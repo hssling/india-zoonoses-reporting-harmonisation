@@ -3,6 +3,7 @@
 Precedence R3 > R2 > R1 > no_change. The recommendation depends only on the
 universe row; current listing is used solely for the R1 timeframe (R4).
 """
+import numpy as np
 import pandas as pd
 
 from zrh.schema import ENDEMICITY, HOST_STRATA
@@ -13,15 +14,17 @@ TIMEFRAME_ORDER = ("immediate", "24h", "weekly", "longer_than_weekly", "none")
 OUT_COLS = ["disease_id", "recommendation", "rule", "timeframe_recommendation"]
 
 
-def _bool(v, what):
-    if isinstance(v, (bool,)) or type(v).__name__ == "bool_":
+def _bool(v, column, did):
+    if _blank(v) or v is pd.NA:
+        raise ValueError(f"missing boolean in {column} for {did}")
+    if isinstance(v, (bool, np.bool_)):
         return bool(v)
     s = str(v).strip().lower()
     if s in ("true", "1"):
         return True
     if s in ("false", "0"):
         return False
-    raise ValueError(f"cannot parse boolean for {what}: {v!r}")
+    raise ValueError(f"cannot parse boolean in {column} for {did}: {v!r}")
 
 
 def _flags(v, did):
@@ -35,14 +38,11 @@ def _flags(v, did):
 
 
 def _tf(listed, tf):
-    if not listed or tf is None or (isinstance(tf, float) and pd.isna(tf)):
-        return "none"
-    tf = str(tf).strip()
-    if tf == "":
-        return "none"
-    if tf not in TIMEFRAME_ORDER:
-        raise ValueError(f"unknown timeframe {tf!r}")
-    return tf
+    if not _blank(tf):
+        tf = str(tf).strip()
+        if tf not in TIMEFRAME_ORDER:
+            raise ValueError(f"unknown timeframe {tf!r}")
+    return tf if listed and not _blank(tf) else "none"
 
 
 def _stricter(a, b):
@@ -50,24 +50,29 @@ def _stricter(a, b):
 
 
 def _blank(v):
-    return v is None or (isinstance(v, float) and pd.isna(v)) or str(v).strip() == ""
+    return v is None or v is pd.NA or (isinstance(v, float) and pd.isna(v)) or str(v).strip() == ""
 
 
 def apply_rule(universe: pd.DataFrame, listing: pd.DataFrame) -> pd.DataFrame:
+    for name, df in (("universe", universe), ("listing", listing)):
+        dups = sorted(df.loc[df["disease_id"].duplicated(), "disease_id"].unique())
+        if dups:
+            raise ValueError(f"duplicate disease_id in {name}: {dups}")
     lst = listing.set_index("disease_id")
     rows = []
     for _, u in universe.iterrows():
         did = u["disease_id"]
-        if not _bool(u["in_scope"], f"in_scope of {did}"):
+        if not _bool(u["in_scope"], "in_scope", did):
             continue
         end, host = u["endemicity"], u["host_stratum"]
         if _blank(end) or _blank(host):
             raise ValueError(f"in-scope disease {did} has blank endemicity or host_stratum")
         if end not in ENDEMICITY or host not in HOST_STRATA:
-            raise ValueError(f"unknown endemicity/host_stratum for {did}: {end!r}/{host!r}")
+            raise ValueError(
+                f"unknown endemicity or host_stratum for {did}: {end!r}/{host!r}")
         flags = _flags(u["benchmark_flags"], did)
         crit_i = end in ("endemic", "sporadic")
-        crit_iii = _bool(u["on_priority"], f"on_priority of {did}") or bool(flags)
+        crit_iii = _bool(u["on_priority"], "on_priority", did) or bool(flags)
         rule, rec, tfr = "no_change", "no_change", ""
         if end == "exotic" and "woah" in flags:
             rule = "R3"
@@ -79,8 +84,8 @@ def apply_rule(universe: pd.DataFrame, listing: pd.DataFrame) -> pd.DataFrame:
             rule, rec = "R1", "notifiable_both"
             if did in lst.index:
                 l = lst.loc[did]
-                h = _tf(_bool(l["human_listed"], f"human_listed of {did}"), l["human_timeframe"])
-                a = _tf(_bool(l["animal_listed"], f"animal_listed of {did}"), l["animal_timeframe"])
+                h = _tf(_bool(l["human_listed"], "human_listed", did), l["human_timeframe"])
+                a = _tf(_bool(l["animal_listed"], "animal_listed", did), l["animal_timeframe"])
             else:
                 h = a = "none"
             tfr = _stricter(h, a)

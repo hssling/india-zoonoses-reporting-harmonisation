@@ -162,3 +162,42 @@ def test_unknown_benchmark_flag_raises():
 def test_output_columns():
     out = run(_u())
     assert list(out.columns) == ["disease_id", "recommendation", "rule", "timeframe_recommendation"]
+
+
+def test_missing_listing_row_gives_none_for_R1():
+    out = apply_rule(pd.DataFrame([_u(flags="woah")]),
+                     pd.DataFrame(columns=["disease_id", "human_listed", "animal_listed",
+                                           "human_timeframe", "animal_timeframe"]))
+    assert out.iloc[0].recommendation == "notifiable_both"
+    assert out.iloc[0].timeframe_recommendation == "none"
+
+
+def test_unknown_endemicity_raises():
+    with pytest.raises(ValueError, match="endemicity"):
+        run(_u(endemicity="rare"))
+
+
+def test_unknown_host_stratum_raises():
+    with pytest.raises(ValueError, match="host_stratum"):
+        run(_u(host="cattle"))
+
+
+def test_unlisted_side_with_unknown_timeframe_raises():
+    with pytest.raises(ValueError):
+        one(_u(flags="woah"), _l(hl=False, ht="monthly"))
+
+
+def test_duplicate_universe_id_raises():
+    with pytest.raises(ValueError, match="dup1"):
+        run([_u("dup1"), _u("dup1")], [_l("dup1")])
+
+
+def test_duplicate_listing_id_raises():
+    with pytest.raises(ValueError, match="dup2"):
+        run([_u("dup2")], [_l("dup2"), _l("dup2")])
+
+
+@pytest.mark.parametrize("missing", [pd.NA, None, float("nan")])
+def test_missing_boolean_raises_clear_error(missing):
+    with pytest.raises(ValueError, match=r"missing boolean in human_listed for d1"):
+        one(_u(flags="woah"), _l(hl=missing))
