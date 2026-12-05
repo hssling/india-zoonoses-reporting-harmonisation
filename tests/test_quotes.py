@@ -27,42 +27,64 @@ def test_verify_quote_ok_across_line_breaks(tmp_path):
 
 
 def test_verify_quote_curly_quotes(tmp_path):
-    t = _pages(tmp_path, "Aujeszky\u2019s disease is listed")
-    assert verify_quote("Aujeszky's disease is listed", "src", 1, t) == "ok"
+    t = _pages(tmp_path, "Aujeszky\u2019s disease is listed in the schedule")
+    assert verify_quote("Aujeszky's disease is listed in the schedule", "src", 1, t) == "ok"
 
 
 def test_verify_quote_wrong_page(tmp_path):
-    t = _pages(tmp_path, "nothing here", "the unique sentence")
-    assert verify_quote("the unique sentence", "src", 1, t) == "found_other_page:2"
+    t = _pages(tmp_path, "nothing here", "the unique sentence is on page two")
+    assert verify_quote("the unique sentence is on page two", "src", 1, t) == "found_other_page:2"
 
 
 def test_verify_quote_hallucinated(tmp_path):
-    t = _pages(tmp_path, "abc")
-    assert verify_quote("not in the page", "src", 1, t) == "not_found"
+    t = _pages(tmp_path, "abc def")
+    assert verify_quote("this text is not in the page", "src", 1, t) == "not_found"
 
 
 def test_verify_quote_no_text_and_empty_quote(tmp_path):
+    q = "a quote of sufficient length"
     t = _pages(tmp_path, "abc", "   ")
-    assert verify_quote("abc", "src", 5, t) == "no_text"
-    assert verify_quote("abc", "src", 2, t) == "no_text"
-    assert verify_quote("abc", "missing_source", 1, t) == "no_text"
-    assert verify_quote("   ", "src", 1, t) == "not_found"
+    assert verify_quote(q, "src", 5, t) == "no_text"
+    assert verify_quote(q, "src", 2, t) == "no_text"
+    assert verify_quote(q, "missing_source", 1, t) == "no_text"
+
+
+def test_too_short_single_word(tmp_path):
+    t = _pages(tmp_path, "Rabies is a notifiable disease")
+    assert verify_quote("rabies", "src", 1, t) == "too_short"
+    assert verify_quote("rabies is a notifiable", "src", 1, t) == "too_short"  # 22 chars
+    assert verify_quote("a b c d e", "src", 1, t) == "too_short"  # 5 words, 9 chars
+
+
+def test_empty_quote_too_short(tmp_path):
+    t = _pages(tmp_path, "abc")
+    assert verify_quote("   ", "src", 1, t) == "too_short"
+    assert verify_quote("", "nosuch", 1, t) == "too_short"
+
+
+def test_no_match_inside_longer_word(tmp_path):
+    t = _pages(tmp_path, "this disease is non-notifiable in the state of kerala for now",
+               "the state of kerala for no")
+    assert verify_quote("the state of kerala for no", "src", 1, t) == "found_other_page:2"
+    t2 = _pages(tmp_path, "this disease is non-notifiable in the state of kerala for now", sid="b")
+    assert verify_quote("the state of kerala for no", "b", 1, t2) == "not_found"
+    assert verify_quote("e state of kerala for now", "b", 1, t2) == "not_found"
 
 
 def test_verify_quote_ocr_fallback(tmp_path):
     t = _pages(tmp_path, "", "other text")
-    (tmp_path / "src" / "p001.ocr.txt").write_text("Annex 2 Smallpox", encoding="utf-8")
-    assert verify_quote("annex 2 smallpox", "src", 1, t) == "ok_ocr"
-    assert verify_quote("annex 2 smallpox", "src", 2, t) == "found_other_page:1"
+    (tmp_path / "src" / "p001.ocr.txt").write_text("Annex 2 Smallpox emergency listing", encoding="utf-8")
+    assert verify_quote("annex 2 smallpox emergency listing", "src", 1, t) == "ok_ocr"
+    assert verify_quote("annex 2 smallpox emergency listing", "src", 2, t) == "found_other_page:1"
     # native text is checked first
-    (tmp_path / "src" / "p001.txt").write_text("Annex 2 Smallpox", encoding="utf-8")
-    assert verify_quote("annex 2 smallpox", "src", 1, t) == "ok"
+    (tmp_path / "src" / "p001.txt").write_text("Annex 2 Smallpox emergency listing", encoding="utf-8")
+    assert verify_quote("annex 2 smallpox emergency listing", "src", 1, t) == "ok"
 
 
 def test_verify_facts_adds_column(tmp_path):
     import pandas as pd
-    t = _pages(tmp_path, "good quote here")
-    df = pd.DataFrame({"quote": ["good quote here", "bad"], "source_id": ["src", "src"],
+    t = _pages(tmp_path, "good quote is right here today")
+    df = pd.DataFrame({"quote": ["good quote is right here today", "bad quote not on this page"], "source_id": ["src", "src"],
                        "pdf_page": [1, 1]})
     out = verify_facts(df, t)
     assert list(out["quote_check"]) == ["ok", "not_found"]
@@ -77,7 +99,7 @@ def _blank_pdf(path, with_image_text=None):
     if with_image_text:
         src = fitz.open()
         sp = src.new_page(width=600, height=200)
-        sp.insert_text((20, 100), with_image_text, fontsize=36)
+        sp.insert_text((20, 100), with_image_text, fontsize=22)
         pix = sp.get_pixmap(dpi=150)
         p2.insert_image(p2.rect, pixmap=pix)
     doc.save(path)
@@ -104,13 +126,13 @@ def test_ocr_skips_dense_pages_and_never_overwrites(tmp_path, monkeypatch):
 @pytest.mark.skipif(not TESS.exists(), reason="Tesseract not installed")
 def test_ocr_real_image_page(tmp_path):
     pdf = tmp_path / "img.pdf"
-    _blank_pdf(pdf, with_image_text="Smallpox Poliomyelitis")
+    _blank_pdf(pdf, with_image_text="Smallpox Poliomyelitis Human Influenza Cholera")
     tdir = tmp_path / "text"
     (tdir / "s").mkdir(parents=True)
     (tdir / "s" / "p001.txt").write_text("y" * 100, encoding="utf-8")
     (tdir / "s" / "p002.txt").write_text("", encoding="utf-8")
     assert ocr_sparse_pages("s", pdf, tdir) == [2]
-    assert verify_quote("smallpox poliomyelitis", "s", 2, tdir) == "ok_ocr"
+    assert verify_quote("smallpox poliomyelitis human influenza cholera", "s", 2, tdir) == "ok_ocr"
 
 
 def _text_plus_image_pdf(path, img_w, img_h):

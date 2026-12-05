@@ -27,6 +27,15 @@ def normalise(s: str) -> str:
     return re.sub(r"\s+", " ", text).strip().lower()
 
 
+MIN_QUOTE_WORDS = 5
+MIN_QUOTE_CHARS = 25
+
+
+def _contains(q: str, text: str) -> bool:
+    """Token-boundary match: the quote may not start or end inside a longer word."""
+    return re.search(r"(?<!\w)" + re.escape(q) + r"(?!\w)", text) is not None
+
+
 def _read(path: Path) -> str:
     return normalise(path.read_text(encoding="utf-8")) if path.exists() else ""
 
@@ -38,21 +47,21 @@ def _page_texts(sdir: Path, page: int) -> tuple[str, str]:
 def verify_quote(quote: str, source_id: str, pdf_page: int, text_dir: Path) -> str:
     sdir = Path(text_dir) / source_id
     q = normalise(quote)
+    if len(q.split()) < MIN_QUOTE_WORDS or len(q) < MIN_QUOTE_CHARS:
+        return "too_short"
     native, ocr = _page_texts(sdir, int(pdf_page))
     if not native and not ocr:
         return "no_text"
-    if not q:
-        return "not_found"
-    if q in native:
+    if _contains(q, native):
         return "ok"
-    if q in ocr:
+    if _contains(q, ocr):
         return "ok_ocr"
     pages = sorted({int(m.group(1)) for f in sdir.glob("p*.txt")
                     if (m := re.fullmatch(r"p(\d+)(?:\.ocr)?\.txt", f.name))})
     for n in pages:
         if n == int(pdf_page):
             continue
-        if any(q in t for t in _page_texts(sdir, n)):
+        if any(_contains(q, t) for t in _page_texts(sdir, n)):
             return f"found_other_page:{n}"
     return "not_found"
 
