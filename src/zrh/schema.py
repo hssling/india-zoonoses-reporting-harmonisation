@@ -15,8 +15,24 @@ ENDEMICITY = ("endemic", "sporadic", "exotic")
 SIDES = ("human", "animal")
 EXTRACTORS = ("pass1", "pass2", "author", "adjudicated")
 
+# Case-definition elements (CODING_MANUAL.md section 7), coded in dimensions 5-7 (controller ruling R19).
+CASE_DEF_ELEMENTS = ("tier", "clinical", "epi_link", "specimen", "test")
+# facts.element per dimension (CODING_MANUAL.md section 6); "" = the dimension has a single value per side.
+FACT_ELEMENTS: dict[int, tuple[str, ...]] = {
+    1: ("idsp_p", "idsp_l", "schedule", "s38_notification"),
+    2: ("",),
+    3: ("owner_or_public", "practitioner", "laboratory", "institution"),
+    4: ("",),
+    5: ("tier",),
+    6: ("clinical", "epi_link"),
+    7: ("specimen", "test"),
+    8: ("unit", "platform", "data_link"),
+    9: ("",),
+    10: ("route", "obligation"),
+}
+
 TABLES: dict[str, list[str]] = {
-    "facts": ["disease_id", "side", "dimension", "value", "quote", "source_id", "pdf_page", "extractor"],
+    "facts": ["disease_id", "side", "dimension", "element", "value", "quote", "source_id", "pdf_page", "extractor"],
     "ratings": ["disease_id", "dimension", "rating", "rationale", "extractor"],
     "universe": ["disease_id", "zoonotic_ref", "on_priority", "on_idsp_p", "on_idsp_l",
                  "on_animal_schedule", "schedule_group", "benchmark_flags", "endemicity",
@@ -64,6 +80,12 @@ def validate_table(df: pd.DataFrame, kind: str, synonyms: pd.DataFrame) -> list[
         if "dimension" in cols:
             if not _is_int(r["dimension"]) or int(str(r["dimension"])) not in DIMENSIONS:
                 problems.append(f"{tag}: dimension {r['dimension']!r} is not an integer 1-10")
+            elif "element" in cols:
+                dim, el = int(str(r["dimension"])), str(r["element"]).strip()
+                if el not in FACT_ELEMENTS[dim]:
+                    need = "required, one of" if dim in (5, 6, 7) else "allowed"
+                    shown = ", ".join(repr(e) for e in FACT_ELEMENTS[dim])
+                    problems.append(f"{tag}: bad element {el!r} for dimension {dim} ({need}: {shown})")
         if "pdf_page" in cols:
             if not _is_int(r["pdf_page"]) or int(str(r["pdf_page"])) < 1:
                 if not (kind == "state_matrix" and r["status"] == "not_located"

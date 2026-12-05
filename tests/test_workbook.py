@@ -71,6 +71,15 @@ def test_compare_duplicate_keys_fail():
         compare(b, a, ["k"], "v")
 
 
+def test_facts_rows_differing_only_by_element_are_not_duplicates():
+    key, field = R.KEYS["facts"]
+    assert key == ["disease_id", "side", "dimension", "element"]
+    rows = pd.DataFrame({"disease_id": ["d1", "d1"], "side": ["human", "human"], "dimension": ["6", "6"],
+                         "element": ["clinical", "epi_link"], "value": ["a", "b"]})
+    out = compare(rows, rows.copy(), key, field)
+    assert len(out) == 2 and out["agree"].all()
+
+
 def test_compare_one_pass_only_key_is_disagreement():
     a = pd.DataFrame({"k": ["x", "y"], "v": ["1", "2"]})
     b = pd.DataFrame({"k": ["x", "z"], "v": ["1", "3"]})
@@ -96,7 +105,8 @@ def _root(tmp_path, quote_on_page=True):
 
 
 def _facts(value, extractor, quote=QUOTE):
-    rows = [{"disease_id": d, "side": "human", "dimension": "1", "value": value if d == "d1" else "same",
+    rows = [{"disease_id": d, "side": "human", "dimension": "1", "element": "idsp_p",
+             "value": value if d == "d1" else "same",
              "quote": quote, "source_id": "S1", "pdf_page": "1", "extractor": extractor} for d in ("d1", "d2")]
     return pd.DataFrame(rows)
 

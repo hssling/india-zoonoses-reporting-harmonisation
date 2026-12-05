@@ -55,10 +55,11 @@ the same task separately. Do not look for, open or read any other extraction: st
   value, write no facts row for it, and the rating that depends on it follows the status rules; where the documents
   do not allow a rating, the rating is `not_determinable` with no quote. `not_determinable` is always better than a
   guess.
-- **One row per fact.** At most one facts row per disease, side and dimension, with one value and one quote. Tokens
-  that the anchor quote does not support go into the rating's rationale as `cite=<source_id> p<n> "<quote>"`.
+- **One row per fact.** At most one facts row per disease, side, dimension and element (the elements of each
+  dimension are listed in manual 6.0), with one value and one quote. Tokens of that element that its quote does not
+  support go into the rating's rationale as `cite=<source_id> p<n> "<quote>"`.
 - **Controlled values only.** Write ratings, codes and tokens exactly as printed in the manual (lower case,
-  underscores, `+` between tokens in alphabetical order, `;` between elements).
+  underscores, `+` between tokens in alphabetical order, no spaces).
 - Use only `disease_id` values from the synonym table and `source_id` values from the register. If you meet a
   disease name that has no synonym row, do not write rows for it; list it in `notes.md`.
 
@@ -71,11 +72,12 @@ index column. Set every `extractor` cell to the name of the last folder of {OUTP
 1. `facts.csv` — header:
 
    ```
-   disease_id,side,dimension,value,quote,source_id,pdf_page,extractor
+   disease_id,side,dimension,element,value,quote,source_id,pdf_page,extractor
    ```
-   One row for each disease x side x dimension whose status is located (manual 13.1). `side` is `human` or
-   `animal`; `dimension` is the integer 1-10; `value` as in manual section 6; `quote`, `source_id`, `pdf_page` as
-   in manual section 12.
+   One row for each disease x side x dimension x element that is located (manual 6.0 and 13.1). `side` is `human`
+   or `animal`; `dimension` is the integer 1-10; `element` is one of the values manual 6.0 gives for that
+   dimension (empty for dimensions 2, 4 and 9; always filled for dimensions 5-7); `value` as in manual section 6;
+   `quote`, `source_id`, `pdf_page` as in manual section 12.
 
 2. `ratings.csv` — header:
 

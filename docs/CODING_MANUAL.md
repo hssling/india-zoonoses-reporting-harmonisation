@@ -1,6 +1,6 @@
 # Coding manual — study 12 (zoonosis reporting rules, India)
 
-Version: **v0 (6 Dec 2026, pre-pilot)**. Binding authority: the design spec
+Version: **v0 (6 Dec 2026, pre-pilot; facts `element` column added by controller ruling R19)**. Binding authority: the design spec
 `nexus_studies/docs/superpowers/specs/2026-12-06-zoonoses-reporting-harmonisation-design.md` (sections 4-6b).
 After the pilot (rabies, brucellosis, scrub typhus) this manual becomes v1 and is frozen with the analysis plan;
 every later change is logged in `docs/DEVIATIONS.md` with its date and whether results had been seen.
@@ -18,8 +18,8 @@ underscores).
 ## 1. What is coded, and the reference point
 
 **Unit of analysis.** One zoonosis (`disease_id`) x one dimension (1-10, section 3). For each pair the coder writes
-(a) single-side **facts** (what the human rule says; what the animal rule says), each with a verbatim quote, and then
-(b) one **rating** of the pair.
+(a) single-side **facts** (what the human rule says; what the animal rule says), one row per element of the
+dimension (section 6.0), each with its own verbatim quote, and then (b) one **rating** of the pair.
 
 **Reference point for the primary rating.** The primary rating compares the **HUMAN rule with the ANIMAL rule for the
 same disease**. That is the study's question. Facts are extracted per side first; the pair is then rated only by the
@@ -51,7 +51,8 @@ A source supplies facts only for the side in its register `side` column (`human`
 whose register `owner` names both the human-health and the animal-health ministry or department (a jointly issued
 national instrument) also supplies facts for the other side, but only from passages that assign a duty or procedure
 to that other sector's actors. Sources with side `priority`, `benchmark`, `state` or `context` never supply
-human-side or animal-side facts.
+human-side or animal-side facts, with one exception: the dimension-10 element `obligation` is quoted from the
+benchmark text that creates the obligation (WOAH list for the animal side, IHR Annex 2 for the human side; 6.10).
 
 ### 2.2 Governing and non-governing sources (as registered on 6 Dec 2026)
 
@@ -85,7 +86,8 @@ For each disease, side and dimension, the side has exactly one status:
 - **located** — at least one governing source of that side contains a provision on this dimension that applies to
   this disease. A provision "applies" if it names the disease, or if it is generic text that applies to every
   disease on a list on which this disease is itself named (for example a reporting duty for "scheduled diseases").
-  A located status always produces one `facts.csv` row (section 13).
+  A located status produces one `facts.csv` row per element of the dimension that the provision contains
+  (section 6.0, 13.1).
 - **absent** — no governing source of that side contains such a provision, and every governing source of that side
   that could contain one was available to you as text (see next item). No facts row is written.
 - **unlocated** — no provision was found, but at least one governing source of that side that could contain one was
@@ -110,14 +112,17 @@ Apply in order:
   must be part of a case definition or laboratory criterion for the disease.
 - **B. Specific over generic.** Within that rank, use the passages that name this disease, if there are any;
   otherwise the generic passages that apply to it.
-- **C. Combine.** For multi-token dimensions (1, 3, 5, 6, 7, 8) the value is the union of tokens over all passages
-  kept in step B. For single-code dimensions (2, 4, 9, 10), if the kept passages give different codes, use the most
-  recent source (register `version_date`); if still tied, use the code listed first in that dimension's code list
-  (code lists are printed strongest first).
-- **D. Anchor quote.** Quote one passage kept in step B that supports the value: from the most recent source, and
-  within it the lowest `pdf_page`. Every token of a multi-token value that the anchor quote does not support must be
-  cited in the rating's rationale as `cite=<source_id> p<pdf_page> "<verbatim quote>"` (same quote rules as section
-  12; these citations are checked by the author at adjudication).
+- **C. Combine, element by element.** Steps A-B are applied separately to each element of the dimension
+  (section 6.0). Where an element's value is a set of tokens (dimension 3 recipients; elements of dimensions 5-8),
+  the value is the union of tokens over all passages kept for that element. Where it is a single code
+  (dimensions 2, 4, 9, the `route` element of 10), if the kept passages give different codes, use the most recent
+  source (register `version_date`); if still tied, use the code listed first in that dimension's code list (code
+  lists are printed strongest first).
+- **D. Quote per element.** Each facts row quotes one passage kept for its element: from the most recent source,
+  and within it the lowest `pdf_page`, choosing a passage that supports as many of the element's tokens as one
+  contiguous quote can. A token of that element that the row's quote does not support is cited in the rating's
+  rationale as `cite=<source_id> p<pdf_page> "<verbatim quote>"` (same quote rules as section 12; checked by the
+  author at adjudication). Prefer quotes that make such citations unnecessary.
 
 ---
 
@@ -186,10 +191,30 @@ The rationale of every rating follows section 13.2.
 
 ## 6. Dimension rules: fact codes and compatibility rules
 
-Value format (all dimensions): codes in lower case exactly as printed; several tokens in one element are joined by
-`+` in alphabetical order with no spaces; elements of a structured value are written `element=tokens` and joined by
-`;` in the order printed for that dimension. An element that the located provision does not contain is written
-`none`. Example of the format only: `reporters=laboratory+practitioner;to=own_sector_authority`.
+### 6.0 Elements and value format (controller ruling R19)
+
+Each facts row is one `disease_id` x `side` x `dimension` x `element`, with one value and one quote. The `element`
+values are fixed per dimension (they are `FACT_ELEMENTS` in `src/zrh/schema.py`; validation rejects any other):
+
+| Dimension | `element` values | `value` of that row |
+|---|---|---|
+| 1 `listed` | `idsp_p`, `idsp_l` (human); `schedule`, `s38_notification` (animal): the list naming the disease | `listed` or `listed_restricted` |
+| 2 `legal_basis` | empty (one row per side) | one code of 6.2 |
+| 3 `who_reports` | the reporter: `owner_or_public`, `practitioner`, `laboratory`, `institution` | first-recipient tokens |
+| 4 `timeframe` | empty (one row per side) | one code of 6.4 |
+| 5 `definition_tiers` | `tier` | tier tokens |
+| 6 `clinical_criteria` | `clinical`, `epi_link` | sign-class or link-class tokens |
+| 7 `lab_confirmation` | `specimen`, `test` | specimen-class or test-class tokens |
+| 8 `unit_and_platform` | `unit`, `platform`, `data_link` | unit tokens; platform tokens; `documented_link` or `planned_link` |
+| 9 `cross_sector_alert` | empty (one row per side) | `mandatory` or `discretionary` |
+| 10 `international_obligation` | `route`, `obligation` | `international_route` or `national_route`; `applies` |
+
+The case-definition elements of dimensions 5-7 (`tier`, `clinical`, `epi_link`, `specimen`, `test`) are
+`CASE_DEF_ELEMENTS` in the schema and are required on every dimension 5-7 row.
+
+Value format: codes in lower case exactly as printed; several tokens in one value are joined by `+` in alphabetical
+order with no spaces (format: `token_a+token_b`). An element that a located provision does not contain has
+no row; for scoring it counts as `none` (section 7.1).
 
 ### 6.1 Dimension 1 — `listed`
 - **Lists.** Human: the current IDSP-IHIP P list and L list (the national P- and L-form case-definition sets with the
@@ -203,19 +228,20 @@ Value format (all dimensions): codes in lower case exactly as printed; several t
   diseases.
 - **Never** take list membership from `data/disease_synonyms.csv`: a synonym row only says how a name maps to an id;
   it is not evidence that the name is an entry on a list (R12). Read the list itself.
-- **Value tokens.** Human: `idsp_l`, `idsp_p`. Animal: `s38_notification`, `schedule`. Value = all lists naming the
-  disease (joined with `+`). Anchor quote: the entry on the first list in the order P list, L list (human) or
-  Schedule, section-38 notification (animal); the quote must contain the disease name as printed.
+- **Rows.** One row per list naming the disease: `element` = `idsp_p` or `idsp_l` (human), `schedule` or
+  `s38_notification` (animal). `value` = `listed_restricted` if the entry itself is restricted as defined in D1
+  below, otherwise `listed`. The quote is the entry on that list and must contain the disease name as printed.
 - If a registered list source of the side is not available to you as text, a disease not found on the available
   lists of that side is unlocated, not absent (2.3).
-- **D1.** Both located: `aligned`, unless one side's entry is expressly restricted to a narrower agent, subtype or
+- **D1.** Both located (each side has at least one dimension-1 row): `aligned`, unless one side's entry is expressly restricted to a narrower agent, subtype or
   animal host species than the other side's entry for the same disease_id, in which case `partly_aligned`. Only words
   in the entry itself count (for instance "in poultry", or a single named serovar or subtype, where the other side's
   entry has no such limit). The word "human" in a human-side entry, a disease name that is itself a host name, and
-  the host-group heading under which a Schedule entry is printed are NOT restrictions. One side located, other
-  absent: `not_aligned` (G4).
+  the host-group heading under which a Schedule entry is printed are NOT restrictions. (A side is restricted only if
+  every one of its dimension-1 rows is `listed_restricted`.) One side located, other absent: `not_aligned` (G4).
 
 ### 6.2 Dimension 2 — `legal_basis`
+- **Row:** `element` empty; one row per side.
 - **Codes (strongest first).**
   - `statute_names_disease` — an Act, its Schedule, or a statutory rule or notification made under an Act, names the
     disease (directly or by a list the Act makes binding) and imposes a duty to report it. Anchor quote: the
@@ -242,10 +268,12 @@ Value format (all dimensions): codes in lower case exactly as printed; several t
     an institution rather than through a named individual.
 - **First recipients** (`to=`): `local_body` (village officer, panchayat, local authority), `own_sector_authority`
   (the side's own health-surveillance or veterinary authority, unit or portal), `other_sector_authority`.
-- **Value:** `reporters=<tokens>;to=<tokens>`.
+- **Rows:** one row per reporter: `element` = the reporter token; `value` = that reporter's first-recipient tokens
+  joined by `+`. The quote is the passage placing the duty on that reporter. The side's reporter set is the set of
+  its dimension-3 `element` values.
 - **D3.** Compare reporter sets only: identical = `aligned`; at least one shared token = `partly_aligned`; no shared
-  token = `not_aligned`. (`to=other_sector_authority` is also evidence for dimension 9 and must be coded there from
-  its own quote.)
+  token = `not_aligned`. (A recipient `other_sector_authority` is also evidence for dimension 9 and must be coded
+  there from its own quote.)
 
 ### 6.4 Dimension 4 — `timeframe`
 - **Which duty.** The time limit for the FIRST report of a single case of this disease (or, if the side reports only
@@ -254,6 +282,7 @@ Value format (all dimensions): codes in lower case exactly as printed; several t
   surveillance form) applies to every disease on that form. An outbreak or cluster rule applies to a single case only
   if the text says that a single case of this disease (or of every disease in a named group on which it is itself
   listed) triggers it.
+- **Row:** `element` empty; one row per side.
 - **Codes (strongest first).**
   - `immediate` — immediately, forthwith, at once, without delay, as soon as possible, or a stated limit shorter than
     24 hours.
@@ -274,22 +303,31 @@ Value format (all dimensions): codes in lower case exactly as printed; several t
   = `confirmed`. A definition printed in a P-form set without its own label counts as `probable`; one printed in an
   L-form set without its own label counts as `confirmed`. A side with exactly one definition that carries no tier
   label and belongs to no S/P/L set = `single_untiered`.
-- Value: the tokens of all tier definitions the side has for the disease (union over the kept passages, 2.4 C).
+- **Row:** `element` = `tier`; `value` = the tokens of all tier definitions the side has for the disease (union over
+  the kept passages, 2.4 C).
+- **Status of dimensions 5-7.** The side's dimension-5 status (does it have a case definition for the disease?)
+  is also its status for dimensions 6 and 7. When it is located, an element of dimension 6 or 7 for which the case
+  definitions contain no criteria has no row and counts as `none` in section 7.1 — unless a governing source that
+  could contain those criteria was not available to you, in which case that element is unlocated and the dimension
+  rating is `not_determinable` (G3).
 - **D5:** element-level score of the `tier` element (section 7).
 
 ### 6.6 Dimension 6 — `clinical_criteria`
-- Value: `clinical=<sign classes>;epi_link=<link classes>` using the closed lists in section 7.2-7.3, coded from the
-  clinical description and the epidemiological criteria of the side's case definitions for the disease (all tiers).
+- **Rows:** `element` = `clinical` (value = sign-class tokens, section 7.2) and `element` = `epi_link` (value =
+  link-class tokens, section 7.3), coded from the clinical description and the epidemiological criteria of the
+  side's case definitions for the disease (all tiers).
 - **D6:** mean of the element-level scores of `clinical` and `epi_link` (section 7).
 
 ### 6.7 Dimension 7 — `lab_confirmation`
-- Value: `specimen=<specimen classes>;test=<test classes>` using the closed lists in section 7.4-7.5, coded from the
-  laboratory criteria the side accepts for confirming (or, if the side has no confirmed tier, for classifying) a case.
+- **Rows:** `element` = `specimen` (value = specimen-class tokens, section 7.4) and `element` = `test` (value =
+  test-class tokens, section 7.5), coded from the laboratory criteria the side accepts for confirming (or, if the
+  side has no confirmed tier, for classifying) a case.
 - **D7:** mean of the element-level scores of `specimen` and `test` (section 7). A shared `test` token is the
   operational meaning of "the same test is accepted on both sides".
 
 ### 6.8 Dimension 8 — `unit_and_platform`
-- Value: `unit=<tokens>;platform=<tokens>`.
+- **Rows:** `element` = `unit` and `element` = `platform` (values = tokens below), plus `element` = `data_link` when
+  a passage about a link between the two sides' platforms is found (below).
   - unit: `individual_case` (each case reported individually), `aggregate_count` (numbers of cases per period or
     place), `outbreak` (an outbreak, event, or epidemiological unit such as a herd, flock, village or premises).
   - platform: `ihip`, `nadrs`, `bharat_pashudhan`, `other_named_system` (a named electronic system other than these),
@@ -297,8 +335,10 @@ Value format (all dimensions): codes in lower case exactly as printed; several t
 - **Documented data link** (a pair-level fact): a passage in any governing source of either side, or in a jointly
   issued national instrument, stating that the two sides' platforms currently exchange, share or integrate disease
   report data (an existing arrangement). A plan, proposal, recommendation or future-tense commitment ("will be
-  linked", "should be integrated", "is proposed") is NOT a documented link. Record the evidence in the rating
-  rationale as `link=<source_id> p<n> "<verbatim quote>"`, or `link=none_located`.
+  linked", "should be integrated", "is proposed") is NOT a documented link. Record it as a facts row with
+  `element` = `data_link`, `side` = the register side of the quoting source, and `value` = `documented_link` (an
+  existing arrangement) or `planned_link` (a plan or commitment; recorded for the results, ignored by D8). The
+  rationale states `link=documented_link`, `link=planned_link` or `link=none_located`.
 - **D8:** let U = the two unit sets share at least one token; L = a documented data link exists, or both sides name
   the same platform token other than `unspecified`. U and L = `aligned`; exactly one of U, L = `partly_aligned`;
   neither = `not_aligned`.
@@ -308,6 +348,7 @@ Value format (all dimensions): codes in lower case exactly as printed; several t
   zoonoses, or of a named group of diseases that includes it) is passed to the OTHER sector's authority (human health
   to animal health or the reverse), or that the other sector is called into joint investigation or response on such
   a report.
+- **Row:** `element` empty; one row per side.
 - **Codes (strongest first):** `mandatory` — worded as a duty: shall, must, is required to, is to be, or "will" with
   a named actor assigned to inform or involve the other sector; `discretionary` — should, may, as needed, where
   possible, is encouraged, is recommended. Future mechanisms ("will be developed", "to be established", "is
@@ -324,15 +365,18 @@ Value format (all dimensions): codes in lower case exactly as printed; several t
   Aquatic Code chapter 1.3; universe flag `woah`); human side — the disease is named in IHR (2005) Annex 2 (universe
   flag `ihr`). If the benchmark text needed for a side is not available to you, that side's applicability is
   undetermined.
-- **Per-side fact codes (strongest first):** `international_route` — the side's governing source links the reporting
+- **Rows:** `element` = `obligation`, `value` = `applies`, quoted from the benchmark text that creates the obligation
+  (section 2.1 exception), written for each side to which the obligation applies; and `element` = `route` with the
+  codes below, quoted from the side's governing source.
+- **`route` codes (strongest first):** `international_route` — the side's governing source links the reporting
   of this disease (or of the list it is on) to notification to WOAH, WHO or the National IHR Focal Point; a general
   statement that an instrument serves international obligations, without reference to reporting or notification,
   is not enough. `national_route` — reports of the disease reach a named national authority (central ministry,
   department or national unit) but no international notification is stated. Absent = neither located.
 - **Per-side judgement:** obligation does not apply = side skipped; applies and `international_route` = conforms;
   applies and `national_route` = partly; applies and absent = does_not; applicability undetermined or side
-  unlocated = undetermined. Record `H_conf=` and `A_conf=` (adding the value `skipped`) and the applicability
-  evidence as `cite=` in the rationale.
+  unlocated = undetermined. Record `H_conf=` and `A_conf=` (adding the value `skipped`) in the rationale. No
+  `obligation` row for a side whose benchmark text was available means the obligation does not apply to that side.
 - **D10:** both sides skipped = `not_applicable`; any non-skipped side undetermined = `not_determinable`; all
   non-skipped sides conform = `aligned`; all non-skipped sides does_not = `not_aligned`; otherwise `partly_aligned`.
 
@@ -342,7 +386,8 @@ Value format (all dimensions): codes in lower case exactly as printed; several t
 
 ### 7.1 Elements and the score
 Five elements are coded per side: `tier` (dimension 5), `clinical` and `epi_link` (dimension 6), `specimen` and
-`test` (dimension 7). For each element compare the human token set H with the animal token set A:
+`test` (dimension 7); each is its own facts row (6.0). An element with no row on a side whose case definition is
+located counts as `none` (6.5). For each element compare the human token set H with the animal token set A:
 
 | Situation | Element score |
 |---|---|
@@ -597,7 +642,8 @@ case and spaces as underscores.
    name (section 2.3).
 6. **OCR pages.** A quote matched only in `pNNN.ocr.txt` is accepted provisionally (`ok_ocr`); the author confirms it
    against the page image.
-7. **One fact per row.** Each facts row carries one value and one quote. Never put two quotes in one cell.
+7. **One fact per row.** Each facts row (one disease, side, dimension and element) carries one value and one
+   quote. Never put two quotes in one cell.
 8. **No supporting text, no row.** If no text supports a value, write no facts row and rate the dimension by the
    status rules (absent or unlocated; section 2.3 and rules G3-G5). A value with no text behind it is
    `not_determinable`, never a guess and never a quote from memory.
@@ -610,20 +656,23 @@ by hand.
 
 ## 13. Output rows
 
-### 13.1 `facts` (`disease_id, side, dimension, value, quote, source_id, pdf_page, extractor`)
-- At most one row per `disease_id` x `side` x `dimension`; a row only when the side's status is located.
-- `side` is `human` or `animal`; `dimension` is the integer 1-10; `value` follows section 6; `source_id` from the
-  register; `pdf_page` per section 12; `extractor` is `pass1`, `pass2`, `author` or `adjudicated` as instructed.
+### 13.1 `facts` (`disease_id, side, dimension, element, value, quote, source_id, pdf_page, extractor`)
+- At most one row per `disease_id` x `side` x `dimension` x `element` (controller ruling R19); rows only when the
+  side's status is located, and only for elements the located provision contains.
+- `side` is `human` or `animal`; `dimension` is the integer 1-10; `element` is one of the values in section 6.0 for
+  that dimension (empty for dimensions 2, 4 and 9; required for dimensions 5-7); `value` follows section 6;
+  `source_id` from the register; `pdf_page` per section 12; `extractor` is `pass1`, `pass2`, `author` or
+  `adjudicated` as instructed.
 
 ### 13.2 `ratings` (`disease_id, dimension, rating, rationale, extractor`)
 - Exactly one row per `disease_id` x `dimension` (10 per disease), whatever the statuses.
 - `rating` is one of `aligned`, `partly_aligned`, `not_aligned`, `not_determinable`, `not_applicable`.
-- `rationale` format: `H=<human value, or absent, or unlocated>; A=<animal value, or absent, or unlocated>;
-  rule=<G1|G3|G4|G5|D1..D10>` followed, where needed, by `H_conf=`/`A_conf=` (dimensions 9-10), `link=` (dimension
-  8), `cite=<source_id> p<n> "<quote>"` items (tokens not supported by the anchor quote; applicability evidence),
+- `rationale` format: `H=<human facts, or absent, or unlocated>; A=<animal facts, or absent, or unlocated>;
+  rule=<G1|G3|G4|G5|D1..D10>`, where a side's facts are written `element:value` joined by `,` (just the value when
+  the element is empty), followed where needed by `H_conf=`/`A_conf=` (dimensions 9-10), `link=` (dimension 8),
+  `cite=<source_id> p<n> "<quote>"` items (tokens not supported by their row's quote),
   and for every unlocated side the governing source(s) that were unavailable or the rule that failed to settle it.
-  Rationale items are separated by a semicolon followed by a space (`; `); coded values never contain spaces, so
-  the `;` inside a structured value is not an item separator.
+  Rationale items are separated by a semicolon followed by a space (`; `).
 
 ### 13.3 `universe` and `state_matrix`
 Column formats are in sections 9.1 and 11. `state_matrix.pdf_page` and `quote` follow section 12; for

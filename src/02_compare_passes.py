@@ -25,7 +25,7 @@ from zrh.schema import validate_table  # noqa: E402
 from zrh.workbook import compare, norm_value, write_author_workbook
 from zrh.xlsafe import safe_frame  # noqa: E402
 
-KEYS = {"facts": (["disease_id", "side", "dimension"], "value"),
+KEYS = {"facts": (["disease_id", "side", "dimension", "element"], "value"),
         "ratings": (["disease_id", "dimension"], "rating"),
         "state_matrix": (["state", "disease_id"], "status")}
 STRATA = {"facts": ["dimension", "side"], "ratings": ["dimension"], "state_matrix": ["disease_id"]}

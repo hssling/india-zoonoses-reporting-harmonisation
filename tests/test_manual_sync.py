@@ -7,7 +7,8 @@ write (ratings, host strata, endemicity) must be defined in the manual.
 import re
 from pathlib import Path
 
-from zrh.schema import DIMENSIONS, ENDEMICITY, HOST_STRATA, RATINGS, STATE_STATUS, TABLES
+from zrh.schema import (CASE_DEF_ELEMENTS, DIMENSIONS, ENDEMICITY, FACT_ELEMENTS, HOST_STRATA, RATINGS,
+                        STATE_STATUS, TABLES)
 
 DOCS = Path(__file__).resolve().parents[1] / "docs"
 ROW = re.compile(r"^\|\s*(\d+)\s*\|\s*`?([a-z_]+)`?\s*\|([^|]+)\|([^|]+)\|\s*$")
@@ -38,6 +39,15 @@ def test_manual_lists_every_dimension_and_rating():
         assert definition and rule, f"dimension {n} ({k}) has an empty definition or rule cell"
     for value in (*RATINGS, *HOST_STRATA, *ENDEMICITY, *STATE_STATUS):
         assert re.search(rf"(?<![a-z_]){value}(?![a-z_])", text), f"manual never mentions {value!r}"
+
+
+def test_manual_defines_every_fact_element():
+    text = (DOCS / "CODING_MANUAL.md").read_text(encoding="utf-8")
+    for dim, elements in FACT_ELEMENTS.items():
+        for el in elements:
+            if el:
+                assert f"`{el}`" in text, f"manual never defines element {el!r} (dimension {dim})"
+    assert all(f"`{el}`" in text for el in CASE_DEF_ELEMENTS)
 
 
 def test_prompt_has_placeholders_and_table_columns():

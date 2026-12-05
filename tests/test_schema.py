@@ -57,7 +57,7 @@ def test_validate_dimension_disease_columns():
 
 
 def test_validate_facts_vocab():
-    row = {"disease_id": "rabies", "side": "cat", "dimension": 3, "value": "v", "quote": "q",
+    row = {"disease_id": "rabies", "side": "cat", "dimension": 3, "element": "laboratory", "value": "v", "quote": "q",
            "source_id": "s", "pdf_page": 0, "extractor": "bot"}
     p = validate_table(pd.DataFrame([row], columns=TABLES["facts"]), "facts", SYN)
     assert any("cat" in x for x in p) and any("bot" in x for x in p) and any("pdf_page" in x for x in p)
@@ -68,3 +68,25 @@ def test_validate_universe_vocab():
     row.update(disease_id="rabies", endemicity="rare", host_stratum="domestic")
     p = validate_table(pd.DataFrame([row]), "universe", SYN)
     assert any("rare" in x for x in p)
+
+
+def _fact(**kw):
+    row = {"disease_id": "rabies", "side": "human", "dimension": 5, "element": "tier", "value": "confirmed",
+           "quote": "q", "source_id": "s", "pdf_page": 1, "extractor": "pass1"}
+    row.update(kw)
+    return pd.DataFrame([row], columns=TABLES["facts"])
+
+
+def test_facts_element_vocabulary():
+    from zrh.schema import CASE_DEF_ELEMENTS, FACT_ELEMENTS
+    assert TABLES["facts"][3] == "element"
+    assert set(CASE_DEF_ELEMENTS) == {e for d in (5, 6, 7) for e in FACT_ELEMENTS[d]}
+    assert validate_table(_fact(), "facts", SYN) == []
+    assert validate_table(_fact(dimension=2, element=""), "facts", SYN) == []
+
+
+def test_case_definition_dimension_rejects_unknown_or_missing_element():
+    p = validate_table(_fact(element="symptoms"), "facts", SYN)
+    assert len(p) == 1 and "symptoms" in p[0] and "dimension 5" in p[0]
+    assert validate_table(_fact(element=""), "facts", SYN)
+    assert validate_table(_fact(dimension=7, element="clinical"), "facts", SYN)  # element of another dimension
