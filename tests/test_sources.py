@@ -60,3 +60,33 @@ def test_extract_text_pages(tmp_path):
     assert n == 2
     assert (tmp_path / "text" / "t" / "p001.txt").exists()
     assert (tmp_path / "text" / "t" / "p002.txt").exists()
+
+
+class _Resp:
+    def __init__(self, status, headers):
+        self.status_code = status
+        self.headers = headers
+
+
+def test_wayback_save_reads_redirect_location(monkeypatch):
+    # Observed 6 Dec 2026: /save/ answers 302 with a lower-case 'location' header and no
+    # Content-Location; following the redirect loses the snapshot address.
+    seen = {}
+
+    def fake_get(url, headers=None, timeout=None, allow_redirects=True):
+        seen["allow_redirects"] = allow_redirects
+        return _Resp(302, {"location": "https://web.archive.org/web/20261205204200/https://x.org/a.pdf"})
+
+    monkeypatch.setattr(S.requests, "get", fake_get)
+    assert S.wayback_save("https://x.org/a.pdf") == "https://web.archive.org/web/20261205204200/https://x.org/a.pdf"
+    assert seen["allow_redirects"] is False
+
+
+def test_wayback_save_relative_content_location(monkeypatch):
+    monkeypatch.setattr(S.requests, "get", lambda *a, **k: _Resp(200, {"Content-Location": "/web/2026/https://x.org/a.pdf"}))
+    assert S.wayback_save("https://x.org/a.pdf") == "https://web.archive.org/web/2026/https://x.org/a.pdf"
+
+
+def test_wayback_save_no_snapshot_is_failed(monkeypatch):
+    monkeypatch.setattr(S.requests, "get", lambda *a, **k: _Resp(200, {}))
+    assert S.wayback_save("https://x.org/a.pdf").startswith("failed")

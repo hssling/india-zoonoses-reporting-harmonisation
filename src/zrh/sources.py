@@ -78,10 +78,14 @@ def ingest_local(source_id: str, path: Path, dest_dir: Path, expect: str = "pdf"
 
 def wayback_save(url: str) -> str:
     try:
+        # The save endpoint answers 302 with the snapshot address in 'Location' (observed
+        # 6 Dec 2026); older behaviour used 'Content-Location'. Do not follow the redirect.
         resp = requests.get("https://web.archive.org/save/" + url,
-                            headers={"User-Agent": USER_AGENT}, timeout=TIMEOUT)
-        loc = resp.headers.get("Content-Location")
-        if resp.status_code < 400 and loc:
+                            headers={"User-Agent": USER_AGENT}, timeout=TIMEOUT,
+                            allow_redirects=False)
+        h = {k.lower(): v for k, v in resp.headers.items()}
+        loc = h.get("content-location") or h.get("location")
+        if resp.status_code < 400 and loc and "/web/" in loc:
             return "https://web.archive.org" + loc if loc.startswith("/") else loc
         return f"failed: HTTP {resp.status_code}, no snapshot location"
     except Exception as exc:  # never raises by contract
