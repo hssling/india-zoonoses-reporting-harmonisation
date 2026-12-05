@@ -184,26 +184,77 @@ class (section 8).
 
 **A1. Benchmark concordance.** Jaccard and Sorensen overlap of India's human and animal lists with each other and
 with each benchmark list; the same human-animal overlap computed for the EU and US systems, so India's alignment is
-read against two comparators rather than against an ideal.
+read against two comparators rather than against an ideal. [R45] The EU and US human-animal overlaps are computed
+over the same in-scope universe as India's (section 2; EU and US entries mapped to disease ids through
+`data/disease_synonyms.csv`), so all three systems share one denominator.
 
-**A2. Structural silo analysis.** A disease x instrument bipartite network for India, the EU and the US; modularity Q
-by sector (human vs animal) with a permutation null, following the study 04 silo-index method: 10,000 random
-relabellings of the sector labels, seed 20261206; reported as the observed Q, the null mean, the null 95th percentile
-and the share of relabellings with Q at or above the observed Q. Q is a structural property of the rule set, so the
-permutation result is a statement about structure, not about sampling. For A2 the full EU and US lists are coded only
-at the level "listed or not, by which instrument" (spec 4.1).
+**A2. Structural silo analysis.** For India, the EU and the US, a disease x instrument network; modularity Q by
+sector (human vs animal) with a permutation null. [R43] Method of study 04 D3
+(`code/india-amr-surveillance-harmonisation/src/10_network_analyses.py`, function `silo`):
+- Per system, the network is projected onto instrument nodes. India: IDSP P-form list, IDSP L-form list, 2009 Act
+  Schedule, plus the NADRS list if obtained. EU: Decision (EU) 2018/945 human list, Directive 2003/99/EC Annex I,
+  Reg. (EU) 2018/1882 animal categories. US: NNDSS, NLRAD.
+- Edge weight between two instruments = Jaccard index of their in-scope disease sets (section 2; R45).
+- Q = weighted modularity of the sector partition (human vs animal instruments).
+- Null: 10,000 random permutations of the sector labels, seed 20261206. When there are fewer than 1,000 distinct
+  labellings, the null is enumerated in full instead, and the text states that small node counts limit A2.
+- Reported: Q, the null mean, the null 2.5-97.5% range, and [R42] the share (k+1)/(n+1), where n is the number of null
+  labellings and k the number with Q at or above the observed Q. It is labelled "structural permutation share, not a
+  sampling inference": Q is a structural property of the rule set, so the result is a statement about structure, not
+  about sampling.
+
+The full EU and US lists are coded only at the level "listed or not, by which instrument" (spec 4.1); only their
+in-scope disease sets enter the edge weights.
 
 **A3. Case-definition element coding for the priority zoonoses.** Each definition decomposed into the coded elements
 of manual 7 (tier; clinical; epidemiological link; specimen; test); element-level agreement between human and animal
 definitions (scores of manual 7.1). Secondary and exploratory: TF-IDF cosine similarity of the definition texts as a
 reproducible measure. This feeds the case-definition crosswalk for the 10 priority zoonoses (aim 6).
+[R44] TF-IDF settings: a numpy implementation equal to scikit-learn's `TfidfVectorizer` defaults (scikit-learn is not
+in the project's Python 3.14 environment):
+- text = `zrh.quotes.normalise`, then lowercase;
+- tokens matching `[a-z0-9]{2,}`, unigrams, no stop-word removal, no stemming;
+- idf = ln((1+n)/(1+df)) + 1 (n = number of texts, df = number of texts containing the token), l2 normalisation,
+  cosine similarity;
+- corpus = all case-definition texts of the priority zoonoses on both sides.
+The measure is exploratory and secondary, as the design says.
 
 **A4. Harmonisation index per disease** = mean of its dimension scores (0 / 0.5 / 1). In the primary analysis
-`not_determinable` cells are excluded (S4 scores them 0) and `not_applicable` cells carry no score. Weight robustness:
-(a) equal weights; (b) priority-rank weights; (c) 10,000 random Dirichlet(1,...,1) weight draws over the ten
-dimensions, seed 20261206. Reported: the index under (a) and (b), and rank stability = the share of the 10,000 draws in
-which a disease stays in the bottom quintile. With unequal weights the index is the weighted mean over the disease's
-scored dimensions. (The definition of the priority-rank weights is open: section 12, item O1.)
+`not_determinable` cells are excluded (S4 scores them 0) and `not_applicable` cells carry no score; with unequal
+weights the index is the weighted mean over the disease's scored dimensions.
+
+[R46] A4 ranks only diseases listed on at least one Indian side. Diseases that score only on D10 (listed nowhere in
+India) are reported separately as the candidate list for section-38 Schedule additions.
+
+Weight robustness:
+- (a) equal weights;
+- (b) priority-rank weights [R41]: rank-order-centroid dimension weights, w_k = (1/10) * sum_{j=k..10} 1/j, over the
+  order D1 listed > D9 cross_sector_alert > D4 timeframe > D7 lab_confirmation > D6 clinical_criteria >
+  D5 definition_tiers > D3 who_reports > D8 unit_and_platform > D2 legal_basis > D10 international_obligation.
+  Rationale: the order follows the surveillance cascade — the disease is listed, the other sector is alerted, it is
+  reported fast, then confirmation, definition, then machinery. The author confirms the order at the pilot hold
+  (section 12);
+- (c) 10,000 random Dirichlet(1,...,1) weight draws over the ten dimensions, seed 20261206.
+
+| k | Dimension | w_k |
+|---|---|---|
+| 1 | D1 listed | 0.2929 |
+| 2 | D9 cross_sector_alert | 0.1929 |
+| 3 | D4 timeframe | 0.1429 |
+| 4 | D7 lab_confirmation | 0.1096 |
+| 5 | D6 clinical_criteria | 0.0846 |
+| 6 | D5 definition_tiers | 0.0646 |
+| 7 | D3 who_reports | 0.0479 |
+| 8 | D8 unit_and_platform | 0.0336 |
+| 9 | D2 legal_basis | 0.0211 |
+| 10 | D10 international_obligation | 0.0100 |
+
+The exact weights sum to 1 (checked); the four-decimal values printed here sum to 1.0001 by rounding, and the code
+uses the exact values.
+
+Reported: the index under (a) and (b), and rank stability = the share of the 10,000 draws in which a disease stays in
+the bottom quintile. [R46] Bottom quintile = index at or below the 20th percentile of the ranked diseases' indices
+(numpy linear interpolation), inclusive, so all ties at the boundary count.
 
 **A5. Endemicity stratification.** Each in-scope disease classified endemic, sporadic or exotic in India by the
 two-leg rule of section 2.2; P2 and A1 repeated within endemic diseases only, so that by-design mismatch (exotic
@@ -316,10 +367,10 @@ logged.
 at the cut-off every source is re-fetched and re-hashed, and any change is logged and re-extracted. Changes after the
 cut-off are noted only in the discussion.
 
-**No inferential statistics on lists.** The lists are a census of rules, not a sample: no p-values or confidence
-intervals are computed on list overlap or coverage. Uncertainty is reported only as extraction reliability
-(section 6). The A2 permutation null and the A4 weight draws describe structure and sensitivity to weights, not
-sampling error.
+**No inferential statistics on lists.** The lists are a census of rules, not a sample. [R42] The no-p-values rule
+covers list overlap and coverage (P2, A1, A5): no p-values or confidence intervals are computed on them. Uncertainty is
+reported only as extraction reliability (section 6). The A2 share is a "structural permutation share, not a sampling
+inference", and the A4 weight draws describe sensitivity to weights, not sampling error.
 
 ---
 
@@ -349,17 +400,11 @@ the cut-off re-check (section 9) are also entered there. A change to `src/zrh/ru
 
 ---
 
-## 12. Open items to settle before the freeze
+## 12. Open items for the pilot hold
 
-These are not defined by the design and are not filled in here.
+Items O1-O5 of the draft were settled by controller rulings R41-R46 (sections 5 and 9).
 
-- **O1. Priority-rank weights (A4).** The design names "priority-rank weights" but does not define them (which ranking,
-  and how ranks become weights). Needs an author or controller decision.
-- **O2. A2 network construction.** How disease nodes enter the sector partition of the bipartite network, and which
-  EU and US instruments form the nodes.
-- **O3. A3 TF-IDF settings** (text pre-processing, tokenisation, weighting variant).
-- **O4. Disease set for A1 comparators.** The set over which the EU and US human-animal overlaps are computed.
-- **O5. A4 edge cases.** Whether a disease scored on dimension 10 only (listed on neither Indian side) enters the
-  ranking, and how ties at the bottom-quintile boundary are handled.
-- **O6. Pilot-hold confirmations.** Manual v1 commit replacing cfbecbf; author confirmation of S6 (R29) and of the
-  R24 items (an enabling-only Act is not a national legal basis; endemicity thresholds).
+- **O6. Pilot-hold confirmations.** Manual v1 commit replacing cfbecbf; author confirmation of S6 (R29), of the R24
+  items (an enabling-only Act is not a national legal basis; endemicity thresholds) and of the R41 dimension order
+  for the A4 priority-rank weights. Also to be fixed before the freeze: the sector label (human or animal) of
+  Directive 2003/99/EC Annex I in A2, which R43 does not assign.
