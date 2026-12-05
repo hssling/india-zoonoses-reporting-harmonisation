@@ -10,7 +10,8 @@ data_local/author/<table>_author_check.xlsx (never overwritten once the author h
 
 The universe table is compared in long format, one cell per disease_id x classification column (ruling R51).
 Krippendorff's alpha is nominal everywhere, plus ordinal for ratings, dimension-4 timeframe facts and universe
-endemicity (ruling R52).
+endemicity (ruling R52). A universe cell blank in BOTH passes (not yet classified) is left out of the cells,
+agreement, alpha and blind sample and counted as n_both_blank; blank in one pass only is a disagreement (R58).
 """
 import argparse
 import json
@@ -101,6 +102,11 @@ def main(root: Path = REPO_ROOT, table: str = "facts", pilot: bool = False) -> i
         p1, p2 = _long_universe(p1), _long_universe(p2)
 
     cmp_ = compare(p1, p2, key, field)
+    n_both_blank = None
+    if table == "universe":  # R58: both blank = nothing to compare; one blank = disagreement (kept)
+        both_blank = (cmp_["pass1"] == "") & (cmp_["pass2"] == "")
+        n_both_blank = int(both_blank.sum())
+        cmp_ = cmp_[~both_blank].reset_index(drop=True)
     (root / "data" / "extraction").mkdir(parents=True, exist_ok=True)
     safe_frame(cmp_).to_csv(root / "data" / "extraction" / f"compare_{table}.csv", index=False)
 
@@ -110,12 +116,14 @@ def main(root: Path = REPO_ROOT, table: str = "facts", pilot: bool = False) -> i
     rel = {"n_cells": len(cmp_),
            "percent_agreement": percent_agreement(n1, n2) if len(cmp_) else None,
            "alpha_nominal": _num(krippendorff_alpha(units, "nominal")) if len(cmp_) else None}
+    if n_both_blank is not None:
+        rel["n_both_blank"] = n_both_blank
     if table == "ratings":
         both = [u for u in units if u[0] in ORDER and u[1] in ORDER]
         rel["n_cells_ordinal"] = len(both)
         rel["alpha_ordinal"] = _num(krippendorff_alpha(both, "ordinal", ORDER)) if both else None
     elif table == "facts":
-        _ordinal(rel, units, list(cmp_["dimension"].astype(str) == "4"), TIMEFRAME_ORDER, "timeframe")
+        _ordinal(rel, units, list(pd.to_numeric(cmp_["dimension"], errors="coerce") == 4), TIMEFRAME_ORDER, "timeframe")
     elif table == "universe":
         _ordinal(rel, units, list(cmp_["column"] == "endemicity"), ENDEMICITY_ORDER, "endemicity")
     (root / "outputs").mkdir(parents=True, exist_ok=True)

@@ -103,14 +103,20 @@ TABLES: dict[str, list[str]] = {
                      "pdf_page", "quote", "search_log_ref"],
 }
 
+# Universe yes/no columns (CODING_MANUAL.md 9.1); blank = not yet classified.
+UNIVERSE_BOOLEANS = ("on_priority", "on_idsp_p", "on_idsp_l", "on_animal_schedule", "in_scope")
+YES_NO = ("yes", "no")
+
 # column -> allowed values, per table (empty universe cells are allowed: not yet classified)
 _VOCAB = {
     "facts": {"side": SIDES, "extractor": EXTRACTORS},
     "ratings": {"rating": RATINGS, "extractor": EXTRACTORS},
-    "universe": {"endemicity": ENDEMICITY, "host_stratum": HOST_STRATA},
+    "universe": {"endemicity": ENDEMICITY, "host_stratum": HOST_STRATA,
+                 **{c: YES_NO for c in UNIVERSE_BOOLEANS}},
     "state_matrix": {"status": STATE_STATUS},
 }
-_OPTIONAL_VOCAB = {("universe", "endemicity"), ("universe", "host_stratum")}
+_OPTIONAL_VOCAB = {("universe", "endemicity"), ("universe", "host_stratum"),
+                   *(("universe", c) for c in UNIVERSE_BOOLEANS)}
 # key columns (R31 (i)): surrounding whitespace is reported, never stripped
 KEY_COLUMNS = {"facts": ["disease_id", "side", "dimension", "element"], "ratings": ["disease_id", "dimension"],
                "universe": ["disease_id"], "state_matrix": ["state", "disease_id"]}

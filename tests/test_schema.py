@@ -134,3 +134,14 @@ def test_data_link_is_one_row_per_disease():
                     ignore_index=True)
     p = validate_table(two, "facts", SYN)
     assert len(p) == 1 and "data_link" in p[0] and "rabies" in p[0]
+
+
+def test_universe_boolean_columns_are_yes_no_or_blank():
+    cols = ("on_priority", "on_idsp_p", "on_idsp_l", "on_animal_schedule", "in_scope")
+    row = {c: "" for c in TABLES["universe"]}
+    row.update(disease_id="rabies", on_priority="yes", on_idsp_p="no", on_idsp_l="",
+               on_animal_schedule="true", in_scope="1")
+    p = validate_table(pd.DataFrame([row]), "universe", SYN)
+    assert len(p) == 2 and any("on_animal_schedule" in x for x in p) and any("in_scope" in x for x in p)
+    ok = {**row, **{c: "no" for c in cols}}
+    assert validate_table(pd.DataFrame([ok]), "universe", SYN) == []

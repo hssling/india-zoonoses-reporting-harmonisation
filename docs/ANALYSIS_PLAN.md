@@ -350,7 +350,9 @@ the pilot hold* [R29].
   `on_animal_schedule`, `zoonotic_ref`, `benchmark_flags`, `endemicity`, `host_stratum` and `in_scope`; the compare
   (`--table universe`) is in long format, one cell per disease_id x column, with percent agreement, nominal alpha and
   the ordinal alpha for endemicity; the author's blind sample is stratified by column, and the author workbook is
-  `data_local/author/universe_author_check.xlsx`, never overwritten once filled.
+  `data_local/author/universe_author_check.xlsx`, never overwritten once filled. A cell blank in both passes (not yet
+  classified) is left out of the cell count, agreement, alpha and blind sample and reported as `n_both_blank`; a cell
+  blank in one pass only is a disagreement [R58].
 - **Author blind check** [R15, R16, R27]. A seeded random 20% of agreed units, seed 20261206, stratified by
   dimension x side (facts; by dimension for ratings, by disease for the State matrix and by column for the universe,
   whose tables lack a side), at least one unit per stratum, plus every disagreement. The author codes the blind units
@@ -521,3 +523,4 @@ Every controller ruling this plan cites, with its decision in one line. Rulings 
 | R55 | rule.py accepts yes/no (case-insensitive) alongside true/false/1/0 for the universe booleans; anything else stops the run; the plan carries the new committed-blob hash. |
 | R56 | The EU A2 network (3 nodes) is stated as near-uninformative, as for India. |
 | R57 | A3 document = the full text of the pages quoted by the side's dimension 5-7 facts, each from its own dimension's governing rank, deduplicated by (source_id, pdf_page), concatenated in dimension then page order. |
+| R58 | Universe cells blank in both passes are excluded from the compare statistics and blind sample and counted as n_both_blank; blank in one pass is a disagreement. |

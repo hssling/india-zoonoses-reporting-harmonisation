@@ -339,3 +339,65 @@ def test_runner_facts_reports_ordinal_alpha_for_timeframe(tmp_path):
     R.main(root, "facts", pilot=True)
     rel = json.loads((root / "outputs" / "reliability_facts.json").read_text())
     assert rel["n_cells_ordinal_timeframe"] == 2 and "alpha_ordinal_timeframe" in rel
+
+
+# ---- fix round 3: both-blank universe cells (R58), numeric D4 mask, unfilled-workbook overwrite ----
+
+def test_runner_universe_cells_blank_in_both_passes_are_excluded_and_counted(tmp_path):
+    import json
+    root = _root(tmp_path)
+    u1, u2 = _universe(), _universe()
+    for u in (u1, u2):
+        u["endemicity"] = ""          # blank in both passes for both diseases
+        u["host_stratum"] = ""
+    _put(root, "universe", u1, u2)
+    R.main(root, "universe", pilot=True)
+    rel = json.loads((root / "outputs" / "reliability_universe.json").read_text())
+    assert rel["n_both_blank"] == 4
+    assert rel["n_cells"] == 18 - 4 and rel["percent_agreement"] == 1.0
+    assert rel["n_cells_ordinal_endemicity"] == 0
+    wb = openpyxl.load_workbook(root / "data_local" / "author" / "universe_author_check.xlsx")
+    blind = [[c.value for c in r] for r in wb["blind_sample"].iter_rows()]
+    col = blind[0].index("column")
+    assert {r[col] for r in blind[1:]} == set(UNIVERSE_COLS) - {"endemicity", "host_stratum"}
+
+
+def test_runner_universe_cell_blank_in_one_pass_is_a_disagreement(tmp_path):
+    import json
+    root = _root(tmp_path)
+    u2 = _universe()
+    u2.loc[u2["disease_id"] == "d1", "endemicity"] = ""
+    _put(root, "universe", _universe(), u2)
+    R.main(root, "universe", pilot=True)
+    rel = json.loads((root / "outputs" / "reliability_universe.json").read_text())
+    assert rel["n_both_blank"] == 0 and rel["n_cells"] == 18
+    ws = openpyxl.load_workbook(root / "data_local" / "author" / "universe_author_check.xlsx")["disagreements"]
+    rows = [[c.value for c in r] for r in ws.iter_rows()]
+    head = rows[0]
+    assert [(r[head.index("disease_id")], r[head.index("column")]) for r in rows[1:]] == [("d1", "endemicity")]
+
+
+def test_runner_timeframe_mask_reads_dimension_as_a_number(tmp_path):
+    import json
+    root = _root(tmp_path)
+
+    def f(tf, ex):
+        return pd.DataFrame([
+            {"disease_id": "d1", "side": "human", "dimension": "04", "element": "", "value": tf,
+             "quote": QUOTE, "source_id": "S1", "pdf_page": "1", "extractor": ex},
+            {"disease_id": "d2", "side": "human", "dimension": "2", "element": "", "value": "executive_instrument",
+             "quote": QUOTE, "source_id": "S1", "pdf_page": "1", "extractor": ex}])
+    _put(root, "facts", f("weekly", "pass1"), f("immediate", "pass2"))
+    R.main(root, "facts", pilot=True)
+    rel = json.loads((root / "outputs" / "reliability_facts.json").read_text())
+    assert rel["n_cells"] == 2 and rel["n_cells_ordinal_timeframe"] == 1
+
+
+def test_runner_overwrites_an_unfilled_universe_workbook(tmp_path):
+    root = _root(tmp_path)
+    _put(root, "universe", _universe(), _universe(end_d1="sporadic"))
+    R.main(root, "universe", pilot=True)
+    _put(root, "universe", _universe(), _universe(end_d1="sporadic", prio_d2="yes"))
+    R.main(root, "universe", pilot=True)  # unfilled: rebuilt without complaint
+    ws = openpyxl.load_workbook(root / "data_local" / "author" / "universe_author_check.xlsx")["disagreements"]
+    assert len(list(ws.iter_rows())) == 3  # header + the two disagreements of the second run
