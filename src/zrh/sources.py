@@ -138,7 +138,7 @@ def recheck(register: pd.DataFrame, dest_dir: Path) -> pd.DataFrame:
     return pd.DataFrame(rows, columns=["source_id", "old_sha256", "new_sha256", "status"])
 
 
-def validate_register(df: pd.DataFrame) -> list[str]:
+def validate_register(df: pd.DataFrame, root: Path = REPO_ROOT) -> list[str]:
     problems: list[str] = []
     missing = [c for c in REGISTER_COLUMNS if c not in df.columns]
     if missing:
@@ -156,7 +156,7 @@ def validate_register(df: pd.DataFrame) -> list[str]:
         if lf:
             p = Path(lf)
             if not p.is_absolute():
-                p = REPO_ROOT / p
+                p = root / p
             if not p.exists():
                 problems.append(f"{sid}: local_file missing on disk: {lf}")
             elif r["sha256"] and sha256_file(p) != r["sha256"]:

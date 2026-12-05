@@ -18,12 +18,6 @@ import pandas as pd  # noqa: E402
 from zrh import REPO_ROOT  # noqa: E402
 from zrh import sources as S  # noqa: E402
 
-SEED = REPO_ROOT / "data" / "source_seed.csv"
-REGISTER = REPO_ROOT / "data" / "source_register.csv"
-SOURCES_DIR = REPO_ROOT / "data_raw" / "sources"
-AUTHOR_DIR = REPO_ROOT / "data_raw" / "author_downloads"
-TEXT_DIR = REPO_ROOT / "data_local" / "text"
-AUTHOR_MD = REPO_ROOT / "docs" / "AUTHOR_DOWNLOADS.md"
 SEED_FIELDS = ["title", "owner", "side", "jurisdiction", "version_date", "url", "fetch_method"]
 PRESERVE = ["wayback_url", "notes"] + [c for c in S.REGISTER_COLUMNS if c.startswith("aacods_")]
 
@@ -32,11 +26,17 @@ def read_csv(path: Path) -> pd.DataFrame:
     return pd.read_csv(path, dtype=str, keep_default_na=False)
 
 
-def rel(p: Path) -> str:
-    return p.resolve().relative_to(REPO_ROOT).as_posix()
+def main(root: Path = REPO_ROOT) -> int:
+    SEED = root / "data" / "source_seed.csv"
+    REGISTER = root / "data" / "source_register.csv"
+    SOURCES_DIR = root / "data_raw" / "sources"
+    AUTHOR_DIR = root / "data_raw" / "author_downloads"
+    TEXT_DIR = root / "data_local" / "text"
+    AUTHOR_MD = root / "docs" / "AUTHOR_DOWNLOADS.md"
 
+    def rel(p: Path) -> str:
+        return p.resolve().relative_to(root.resolve()).as_posix()
 
-def main() -> int:
     if not SEED.exists():
         print(f"ERROR: seed file not found: {SEED}\n"
               "Create data/source_seed.csv (source_id,title,owner,side,jurisdiction,"
@@ -78,8 +78,12 @@ def main() -> int:
         archived = None
         existing = SOURCES_DIR / f"{sid}.{expect}"
         try:
-            if existing.exists() and rec["sha256"] and S.sha256_file(existing) == rec["sha256"]:
-                archived = existing  # already archived and verified; do not refetch
+            if existing.exists() and rec["sha256"]:
+                if S.sha256_file(existing) == rec["sha256"]:
+                    archived = existing  # already archived and verified; do not refetch
+                else:
+                    failures.append(f"{sid}: archived file changed on disk (hash differs "
+                                    "from register); not overwritten - use recheck")
             elif rec["fetch_method"] == "script":
                 archived = S.fetch(sid, rec["url"], SOURCES_DIR, expect)
                 rec["access_date"] = today
@@ -96,7 +100,10 @@ def main() -> int:
         if archived is not None:
             rec["local_file"] = rel(archived)
             rec["sha256"] = S.sha256_file(archived)
-            S.extract_text(sid, archived, TEXT_DIR)
+            try:
+                S.extract_text(sid, archived, TEXT_DIR)
+            except Exception as exc:
+                failures.append(f"{sid}: text extraction failed: {type(exc).__name__}: {exc}")
             if (not rec["wayback_url"] or rec["wayback_url"].startswith("failed")) and rec["url"]:
                 rec["wayback_url"] = S.wayback_save(rec["url"])
 
@@ -115,7 +122,7 @@ def main() -> int:
     AUTHOR_MD.parent.mkdir(parents=True, exist_ok=True)
     AUTHOR_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    problems = S.validate_register(out)
+    problems = S.validate_register(out, root)
     for msg in failures + problems:
         print("PROBLEM:", msg, file=sys.stderr)
     print(f"{len(out)} sources in register; {len(missing)} awaiting author download.")
