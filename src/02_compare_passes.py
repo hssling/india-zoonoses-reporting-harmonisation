@@ -1,0 +1,116 @@
+"""Compare the two independent AI extraction passes, compute reliability, build the author workbook.
+
+Run: python -I src/02_compare_passes.py --table {facts,ratings,state_matrix} --pilot
+
+Reads data/extraction/pilot/pass1|pass2/<table>.csv. Both passes are validated (and, for facts and
+state_matrix, every quote is checked against the cited PDF page) BEFORE comparing; any problem stops
+the run with the offending rows. Failed rows go back to the extracting pass, never hand-fixed.
+Writes data/extraction/compare_<table>.csv, outputs/reliability_<table>.json and
+data_local/author/<table>_author_check.xlsx (never overwritten once the author has filled it).
+"""
+import argparse
+import json
+import math
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import pandas as pd  # noqa: E402
+
+from zrh import REPO_ROOT  # noqa: E402
+from zrh.quotes import verify_facts  # noqa: E402
+from zrh.reliability import blind_sample, krippendorff_alpha, percent_agreement  # noqa: E402
+from zrh.schema import validate_table  # noqa: E402
+from zrh.workbook import compare, write_author_workbook  # noqa: E402
+
+KEYS = {"facts": (["disease_id", "side", "dimension"], "value"),
+        "ratings": (["disease_id", "dimension"], "rating"),
+        "state_matrix": (["state", "disease_id"], "status")}
+STRATA = {"facts": ["dimension", "side"], "ratings": ["dimension"], "state_matrix": ["disease_id"]}
+DETAIL = {"facts": ["quote", "source_id", "pdf_page"], "ratings": ["rationale"],
+          "state_matrix": ["instrument", "instrument_date", "quote", "source_id", "pdf_page"]}
+ORDER = ["not_aligned", "partly_aligned", "aligned"]
+
+
+def _read(path: Path) -> pd.DataFrame:
+    return pd.read_csv(path, dtype=str, keep_default_na=False)
+
+
+def _load_checked(root: Path, table: str, name: str, synonyms: pd.DataFrame) -> pd.DataFrame:
+    path = root / "data" / "extraction" / "pilot" / name / f"{table}.csv"
+    if not path.exists():
+        raise SystemExit(f"missing {path}")
+    df = _read(path)
+    problems = [f"{name}: {p}" for p in validate_table(df, table, synonyms)]
+    if problems:
+        raise SystemExit("validation failed:\n" + "\n".join(problems))
+    if table in ("facts", "state_matrix"):
+        if table == "state_matrix":
+            located = df["status"] != "not_located"
+            checked = verify_facts(df[located], root / "data_local" / "text")
+        else:
+            checked = verify_facts(df, root / "data_local" / "text")
+        bad = checked[~checked["quote_check"].isin(["ok", "ok_ocr"])]
+        if len(bad):
+            lines = [f"{name}: row {i} {r['disease_id']} {r['source_id']} p{r['pdf_page']}: {r['quote_check']}"
+                     for i, r in bad.iterrows()]
+            raise SystemExit("quote check failed (return these rows to the extracting pass):\n" + "\n".join(lines))
+    return df
+
+
+def _num(x: float):
+    return None if isinstance(x, float) and math.isnan(x) else x
+
+
+def main(root: Path = REPO_ROOT, table: str = "facts", pilot: bool = False) -> int:
+    if not pilot:
+        raise SystemExit("only --pilot is implemented")
+    root = Path(root)
+    key, field = KEYS[table]
+    synonyms = _read(root / "data" / "disease_synonyms.csv")
+    p1 = _load_checked(root, table, "pass1", synonyms)
+    p2 = _load_checked(root, table, "pass2", synonyms)
+
+    cmp_ = compare(p1, p2, key, field)
+    (root / "data" / "extraction").mkdir(parents=True, exist_ok=True)
+    cmp_.to_csv(root / "data" / "extraction" / f"compare_{table}.csv", index=False)
+
+    # reliability
+    units = [[a or None, b or None] for a, b in zip(cmp_["pass1"], cmp_["pass2"])]
+    rel = {"n_cells": len(cmp_),
+           "percent_agreement": percent_agreement(list(cmp_["pass1"]), list(cmp_["pass2"])) if len(cmp_) else None,
+           "alpha_nominal": _num(krippendorff_alpha(units, "nominal")) if len(cmp_) else None}
+    if table == "ratings":
+        both = [u for u in units if u[0] in ORDER and u[1] in ORDER]
+        rel["n_cells_ordinal"] = len(both)
+        rel["alpha_ordinal"] = _num(krippendorff_alpha(both, "ordinal", ORDER)) if both else None
+    (root / "outputs").mkdir(parents=True, exist_ok=True)
+    (root / "outputs" / f"reliability_{table}.json").write_text(json.dumps(rel, indent=2), encoding="utf-8")
+
+    # author workbook: disagreements with both passes' detail; blind sample from agreed cells only
+    detail = DETAIL[table]
+    d1 = p1[key + detail].rename(columns={c: f"{c}_pass1" for c in detail})
+    d2 = p2[key + detail].rename(columns={c: f"{c}_pass2" for c in detail})
+    full = cmp_.merge(d1, on=key, how="left").merge(d2, on=key, how="left").fillna("")
+    dis = full[~full["agree"]].drop(columns="agree").reset_index(drop=True)
+    agreed = full[full["agree"]].reset_index(drop=True)
+    if "source_id_pass1" in agreed.columns:
+        c1 = agreed["source_id_pass1"] + " p" + agreed["pdf_page_pass1"]
+        c2 = agreed["source_id_pass2"] + " p" + agreed["pdf_page_pass2"]
+        agreed["cited"] = [a if a == b else f"{a}; {b}" for a, b in zip(c1, c2)]
+    else:
+        agreed["cited"] = ""
+    cells = agreed[key + ["cited"]]
+    sample = blind_sample(cells, STRATA[table]) if len(cells) else cells
+    write_author_workbook(dis, sample, root / "data_local" / "author" / f"{table}_author_check.xlsx")
+    print(f"{table}: {len(cmp_)} cells, {len(dis)} disagreements, {len(sample)} blind-check cells; {rel}")
+    return 0
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--table", required=True, choices=sorted(KEYS))
+    ap.add_argument("--pilot", action="store_true")
+    a = ap.parse_args()
+    sys.exit(main(table=a.table, pilot=a.pilot))
