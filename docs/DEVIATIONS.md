@@ -8,3 +8,13 @@ found at the 2026-12-31 re-check, are also recorded here.
 
 | id | date | change | results seen (yes/no) | reason |
 |---|---|---|---|---|
+
+## Addenda
+
+Pre-specified additions registered after the freeze but before the analysis they define is run (they are not
+departures). Each is dated and states whether any results had been seen. The plan requires one addendum here:
+dimension-level benchmark conformity (analysis plan A1, controller ruling R48), registered before any benchmark fact is
+coded.
+
+| id | date | addendum | results seen (yes/no) | reason |
+|---|---|---|---|---|

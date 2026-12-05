@@ -64,13 +64,14 @@ name exactly as in the "Name" column; the `SL-` reference uses the name in lower
 | 29 | Union Territory | Andaman and Nicobar Islands | `SL-andaman_and_nicobar_islands-` |
 | 30 | Union Territory | Chandigarh | `SL-chandigarh-` |
 | 31 | Union Territory | Dadra and Nagar Haveli and Daman and Diu | `SL-dadra_and_nagar_haveli_and_daman_and_diu-` |
-| 32 | Union Territory | Delhi (National Capital Territory of Delhi) | `SL-delhi-` |
+| 32 | Union Territory | Delhi | `SL-delhi-` |
 | 33 | Union Territory | Jammu and Kashmir | `SL-jammu_and_kashmir-` |
 | 34 | Union Territory | Ladakh | `SL-ladakh-` |
 | 35 | Union Territory | Lakshadweep | `SL-lakshadweep-` |
 | 36 | Union Territory | Puducherry | `SL-puducherry-` |
 
-For Delhi the name written in the data is `Delhi`. The full reference is `SL-<stem><disease_id>`, for example
+Note on Delhi: the official long name is "National Capital Territory of Delhi"; the data and the search string use
+the short form `Delhi`, as in the Name column [R54]. The full reference is `SL-<stem><disease_id>`, for example
 `SL-tamil_nadu-scrub_typhus`.
 
 ## 3. Search sequence (per State x disease; manual 11.2)
