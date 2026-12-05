@@ -1,0 +1,654 @@
+# Coding manual — study 12 (zoonosis reporting rules, India)
+
+Version: **v0 (6 Dec 2026, pre-pilot)**. Binding authority: the design spec
+`nexus_studies/docs/superpowers/specs/2026-12-06-zoonoses-reporting-harmonisation-design.md` (sections 4-6b).
+After the pilot (rabies, brucellosis, scrub typhus) this manual becomes v1 and is frozen with the analysis plan;
+every later change is logged in `docs/DEVIATIONS.md` with its date and whether results had been seen.
+
+This manual is the rulebook for the two independent AI extraction passes and for the author. Apply it literally.
+Where a rule below does not settle a case, do not improvise: record the value as not determinable (section 5,
+rule G3) and say in the rationale which rule failed to settle it. Such cases are collected after the pilot and
+the manual is amended; they are never settled silently.
+
+Controlled vocabularies come from `src/zrh/schema.py` and must be written exactly as printed here (lower case,
+underscores).
+
+---
+
+## 1. What is coded, and the reference point
+
+**Unit of analysis.** One zoonosis (`disease_id`) x one dimension (1-10, section 3). For each pair the coder writes
+(a) single-side **facts** (what the human rule says; what the animal rule says), each with a verbatim quote, and then
+(b) one **rating** of the pair.
+
+**Reference point for the primary rating.** The primary rating compares the **HUMAN rule with the ANIMAL rule for the
+same disease**. That is the study's question. Facts are extracted per side first; the pair is then rated only by the
+pre-written compatibility rule for that dimension (sections 5-6). The coder never rates "how good" a rule is.
+
+**Dimensions 9 and 10** are different: each side is first judged against an external obligation (dimension 9:
+the Tripartite Surveillance and Information Sharing Operational Tool, SIS-OT, source `tripartite_sisot_2022`;
+dimension 10: WOAH listing obligations for the animal side and WHO IHR (2005) Annex 2 for the human side), and the
+two per-side judgements are then combined into the one pair rating by the fixed rule in sections 6.9-6.10.
+
+**Benchmark conformity is a separate, secondary rating.** Whether an Indian rule matches a WOAH, IHR, EU or US rule
+(feeding analysis A1) is never mixed into the primary rating and is never written in the primary `ratings.csv`. In
+the primary extraction, benchmark texts are used only for (i) the universe columns `benchmark_flags` and
+`zoonotic_ref` (section 9) and (ii) the applicability test of dimension 10. The secondary rating applies the
+compatibility rules of section 6 with the benchmark rule in place of the other Indian side; it is coded in a later
+phase into its own table, defined in that phase's plan.
+
+**Scope of "the rules".** National instruments in force on the audit cut-off date **2026-12-31**, as registered in
+`data/source_register.csv`. State instruments belong only to the State tracer layer (section 11). An instrument that
+is not in the register is not part of the audit until it is registered and archived; adding one triggers
+re-extraction of the affected cells.
+
+---
+
+## 2. Sources: sides, governing sources, and which passage supplies a fact
+
+### 2.1 The side of a source
+A source supplies facts only for the side in its register `side` column (`human` or `animal`). Exception: a source
+whose register `owner` names both the human-health and the animal-health ministry or department (a jointly issued
+national instrument) also supplies facts for the other side, but only from passages that assign a duty or procedure
+to that other sector's actors. Sources with side `priority`, `benchmark`, `state` or `context` never supply
+human-side or animal-side facts.
+
+### 2.2 Governing and non-governing sources (as registered on 6 Dec 2026)
+
+A **governing source** is a national instrument of a side that is in force at the cut-off and not superseded.
+Rank 1 is the strongest.
+
+| Rank | Kind | Human side | Animal side |
+|---|---|---|---|
+| 1 | Statute, its Schedule, or a statutory rule/notification under it | `epidemic_diseases_act_1897`, `epidemic_diseases_amendment_act_2020` (read together) | `pcicda_act_2009` and `pcicda_act_2009_gazette` (same Act; one source for every rule here); section-38 notifications when registered |
+| 2 | National case-definition or reporting-list set | `idsp_pform_casedef_2024`, `idsp_lform_casedef_2024`, `ihip_casedef_manual` | NADRS / Bharat Pashudhan disease list or manual, when registered |
+| 3 | National disease manual, programme guideline or action plan | `ncdc_zdphi_manual_2025`, `napre_2021` | `dahd_glanders_action_plan_2025` |
+| 4 | National training manual | `idsp_tot_manual_2020` | none registered |
+
+**Non-governing sources** (never used for primary facts): superseded versions (`idsp_pform_casedef_legacy`,
+`idsp_pform_casedef_2017`, and the 2024 P/L sets if `ihip_casedef_manual` proves to be a later version of the same
+lists), which feed only the version timeline (A6); drafts not in force (`dahd_draft_amendment_bill_2025`, unless
+enacted and in force by the cut-off); the priority paper `tiwari_2025_priority_zoonoses` (universe column
+`on_priority` only); State-layer sources such as `rs_uq3470_2025_rabies` (section 11 only); benchmarks (sections 1
+and 9 only); context sources such as `us_ohzdp_2019`.
+
+Citation copy rule (controller ruling R8): when both `pcicda_act_2009_gazette` and `pcicda_act_2009` have text
+extracts, cite the Gazette copy; otherwise cite the copy whose text you have.
+
+When a new source is registered, its rank follows the "Kind" column; a later version of an instrument makes the
+earlier version non-governing.
+
+### 2.3 Status of a side for a dimension
+
+For each disease, side and dimension, the side has exactly one status:
+
+- **located** — at least one governing source of that side contains a provision on this dimension that applies to
+  this disease. A provision "applies" if it names the disease, or if it is generic text that applies to every
+  disease on a list on which this disease is itself named (for example a reporting duty for "scheduled diseases").
+  A located status always produces one `facts.csv` row (section 13).
+- **absent** — no governing source of that side contains such a provision, and every governing source of that side
+  that could contain one was available to you as text (see next item). No facts row is written.
+- **unlocated** — no provision was found, but at least one governing source of that side that could contain one was
+  NOT available to you as text (its folder was not among the text folders supplied). A generic national instrument
+  (an Act, a national case-definition set or manual, a training manual) could always contain one; a
+  disease-specific instrument could contain one only for its own disease. Also **unlocated**: a provision exists but
+  its wording fits no code of the dimension, or fits two codes equally after applying every tie-break rule. No facts
+  row is written.
+
+"Absent" is a statement about the registered national instruments only. It is never a statement that no rule
+exists anywhere, and it is never used for the State layer (section 11 has its own vocabulary).
+
+### 2.4 Which passage supplies a located fact
+
+Apply in order:
+
+- **A. Rank.** Find the strongest rank (1 best) at which any governing source of the side addresses the dimension for
+  this disease. Use only that rank. (Dimension 1 is the exception: it is read from the lists named in section 6.1.)
+  A passage "addresses" a dimension only if it supplies a code or token of that dimension other than `none`:
+  for dimension 2 it must meet one of the codes in 6.2; for dimension 4 it must state a time limit or a reporting
+  cycle (the code `none` is used only when no governing source at any rank states one, 6.4); for dimensions 5-7 it
+  must be part of a case definition or laboratory criterion for the disease.
+- **B. Specific over generic.** Within that rank, use the passages that name this disease, if there are any;
+  otherwise the generic passages that apply to it.
+- **C. Combine.** For multi-token dimensions (1, 3, 5, 6, 7, 8) the value is the union of tokens over all passages
+  kept in step B. For single-code dimensions (2, 4, 9, 10), if the kept passages give different codes, use the most
+  recent source (register `version_date`); if still tied, use the code listed first in that dimension's code list
+  (code lists are printed strongest first).
+- **D. Anchor quote.** Quote one passage kept in step B that supports the value: from the most recent source, and
+  within it the lowest `pdf_page`. Every token of a multi-token value that the anchor quote does not support must be
+  cited in the rating's rationale as `cite=<source_id> p<pdf_page> "<verbatim quote>"` (same quote rules as section
+  12; these citations are checked by the author at adjudication).
+
+---
+
+## 3. Dimension table
+
+Rule identifiers (D1 ... D10) refer to section 6. The general rules G1-G5 of section 5 are applied before any
+dimension rule.
+
+| n | key | definition | compatibility rule |
+|---|---|---|---|
+| 1 | listed | Whether the side names the disease as its own entry on its national list(s): human = current IDSP-IHIP P and L lists; animal = Schedule of the 2009 Act and any section-38 notification. Value = the lists naming it. | D1: aligned if both sides list it; partly_aligned if both list it but one side's entry is restricted to a narrower agent, subtype or host species than the other side's entry for the same disease_id; not_aligned if only one side lists it. |
+| 2 | legal_basis | The strongest legal footing of the side's reporting duty for the disease: statute naming it, statute covering it by its own words, or executive instrument only. | D2: aligned if both sides have the same code; partly_aligned if both are located with different codes; G4/G5 otherwise. |
+| 3 | who_reports | Who must originate a report of a case or outbreak (owner or public, practitioner, laboratory, institution) and the first recipient. | D3: compare reporter token sets; aligned if identical; partly_aligned if they share at least one token; not_aligned if they share none. Recipients are recorded, not rated. |
+| 4 | timeframe | Time limit for the first report of a single case (or of the side's reporting unit): immediate, 24h, weekly, longer_than_weekly, none. | D4: aligned if both sides fall in the same epidemiological week class (both immediate or 24h, or both weekly, or both longer_than_weekly); partly_aligned if one is immediate or 24h and the other weekly; not_aligned if either side has no timeframe (none) or one is longer_than_weekly and the other shorter. |
+| 5 | definition_tiers | Case-definition tiers the side uses for the disease: suspected, probable, confirmed (IDSP S, P, L), or a single untiered definition. | D5: element-level score of the tier element (section 7): score 1 aligned; 0.5 partly_aligned; 0 not_aligned. |
+| 6 | clinical_criteria | Clinical criteria (coded sign classes) and epidemiological-link criteria in the side's case definition. | D6: mean element-level score of the clinical and epi_link elements (section 7): 1 aligned; between 0 and 1 partly_aligned; 0 not_aligned. |
+| 7 | lab_confirmation | Specimens and tests the side accepts to confirm a case, and whether the same test is accepted on both sides. | D7: mean element-level score of the specimen and test elements (section 7): 1 aligned; between 0 and 1 partly_aligned; 0 not_aligned. |
+| 8 | unit_and_platform | Reporting unit (individual case, aggregate count, outbreak or epidemiological unit) and the reporting platform (IHIP, NADRS, other). | D8: aligned if the units share a token AND a documented existing data link between the platforms exists (or both use the same platform); partly_aligned if exactly one of those holds; not_aligned if neither. A planned link is not a documented link. |
+| 9 | cross_sector_alert | Whether the side's rule requires or provides that a report of the disease be passed to the other sector's authority. | D9: each side judged against SIS-OT activity I-7 (mandatory = conforms, discretionary = partly, absent = does not); aligned if both conform; not_aligned if neither has any provision; partly_aligned otherwise. |
+| 10 | international_obligation | Whether the disease carries an international reporting obligation for the side (WOAH-listed for animal; named in IHR Annex 2 for human) and whether the national rule routes reports to it. | D10: per side, conforms if the obligation applies and the rule names the international route; partly if it routes reports only to a national authority; does not if absent; sides without an obligation are skipped; aligned if all applicable sides conform, not_aligned if none does, partly_aligned otherwise, not_applicable if no side has an obligation. |
+
+---
+
+## 4. Rating vocabulary (exact values)
+
+- `aligned` — the human and animal rules satisfy the dimension's compatibility rule completely (for dimensions 9-10:
+  every applicable side conforms to its benchmark obligation).
+- `partly_aligned` — both sides have a located rule and the compatibility rule is met only in part, as defined for
+  that dimension.
+- `not_aligned` — the compatibility rule is not met: the located rules conflict, or one side has a located rule and
+  the other side's status is absent, or neither side has one (rules G4, G5).
+- `not_determinable` — the rating cannot be made from the documents: at least one side needed for the rule is
+  unlocated (section 2.3), or a rule in this manual does not settle the case. Never a guess. Kept separate in every
+  table (P3) and excluded from the harmonisation index in the primary analysis (sensitivity S4 scores it as
+  not_aligned).
+- `not_applicable` — the comparison has no object: the disease is listed on neither side (G1), or no side carries an
+  international obligation (dimension 10), or (applied in code, never by the extractors) the host-stratum rule G2.
+
+---
+
+## 5. Rating procedure: general rules, applied in this order
+
+Determine the status of each side (section 2.3) and, where located, its fact value. Then for each dimension take the
+first rule that applies:
+
+- **G1 — listed on neither side.** If neither side lists the disease (dimension 1 status absent on both sides), all
+  ten dimensions are `not_applicable`. These are benchmark-only universe members (section 9.2); they are reported in
+  coverage (P2) as "listed by neither side".
+- **G2 — host stratum (applied in code, not by the extractors).** If the universe table classifies the disease
+  `wildlife_vector_only` and the animal side does not list it, dimensions 1-8 are set to `not_applicable` in the
+  primary analysis ("no domestic-animal host in an in-scope instrument"; reported as the finding "no sector owns the
+  reservoir"), and dimensions 9-10 are recomputed from the human side alone with rules D9/D10. The extractors'
+  own ratings, made without G2, are kept unchanged and are exactly the values used by sensitivity S5 (where these
+  cells count as not_aligned through G4/G5). Extractors therefore never use the host stratum.
+- **G3 — unlocated.** Dimensions 1-8: if either side is unlocated, the rating is `not_determinable`. Dimensions
+  9-10: see D9/D10 (an unlocated side makes that side undetermined).
+- **G4 — one side absent (dimensions 1-8).** If one side is located and the other absent, the rating is
+  `not_aligned`.
+- **G5 — both absent (dimensions 2-8).** If both sides are absent the rating is `not_aligned`: no common rule exists
+  for that dimension. (Dimension 1 with both absent is G1.)
+- Otherwise both sides are located: apply the dimension rule D1-D10.
+
+The rationale of every rating follows section 13.2.
+
+---
+
+## 6. Dimension rules: fact codes and compatibility rules
+
+Value format (all dimensions): codes in lower case exactly as printed; several tokens in one element are joined by
+`+` in alphabetical order with no spaces; elements of a structured value are written `element=tokens` and joined by
+`;` in the order printed for that dimension. An element that the located provision does not contain is written
+`none`. Example of the format only: `reporters=laboratory+practitioner;to=own_sector_authority`.
+
+### 6.1 Dimension 1 — `listed`
+- **Lists.** Human: the current IDSP-IHIP P list and L list (the national P- and L-form case-definition sets with the
+  most recent `version_date` among governing sources). Animal: the Schedule of the 2009 Act, plus section-38
+  notifications in force when registered.
+- **Listing.** The disease must appear as its own entry (its own line or numbered item). A name that appears only as
+  an example of a slot ("e.g.", "for example", "such as", "like", in brackets after a slot) is NOT a listing
+  (controller ruling R12; sensitivity S2 counts such examples as listed). A syndrome entry (for example an
+  encephalitis, fever, respiratory, diarrhoeal or hepatitis syndrome) is not a listing of any specific disease it may
+  include. Slot entries (`slot_state_specific_disease`, `slot_unusual_syndromes`, `slot_any_other`) are never
+  diseases.
+- **Never** take list membership from `data/disease_synonyms.csv`: a synonym row only says how a name maps to an id;
+  it is not evidence that the name is an entry on a list (R12). Read the list itself.
+- **Value tokens.** Human: `idsp_l`, `idsp_p`. Animal: `s38_notification`, `schedule`. Value = all lists naming the
+  disease (joined with `+`). Anchor quote: the entry on the first list in the order P list, L list (human) or
+  Schedule, section-38 notification (animal); the quote must contain the disease name as printed.
+- If a registered list source of the side is not available to you as text, a disease not found on the available
+  lists of that side is unlocated, not absent (2.3).
+- **D1.** Both located: `aligned`, unless one side's entry is expressly restricted to a narrower agent, subtype or
+  animal host species than the other side's entry for the same disease_id, in which case `partly_aligned`. Only words
+  in the entry itself count (for instance "in poultry", or a single named serovar or subtype, where the other side's
+  entry has no such limit). The word "human" in a human-side entry, a disease name that is itself a host name, and
+  the host-group heading under which a Schedule entry is printed are NOT restrictions. One side located, other
+  absent: `not_aligned` (G4).
+
+### 6.2 Dimension 2 — `legal_basis`
+- **Codes (strongest first).**
+  - `statute_names_disease` — an Act, its Schedule, or a statutory rule or notification made under an Act, names the
+    disease (directly or by a list the Act makes binding) and imposes a duty to report it. Anchor quote: the
+    provision imposing the duty (the listing is already quoted in dimension 1).
+  - `statute_covers_disease` — a national Act's own text imposes a reporting duty on a class of diseases that includes
+    this disease by the Act's own words, with no further declaration, notification or regulation needed.
+  - `executive_instrument` — the reporting duty or listing rests only on a national guideline, manual,
+    case-definition set, programme document, action plan or administrative order with no statutory source stated.
+- An Act that only empowers a government to make regulations or take measures (for example once it is satisfied
+  that an outbreak threatens) is not a legal basis for a disease at national level until a national regulation or
+  notification under it names the disease. State regulations under such an Act belong to the State layer only.
+- **D2.** Same code on both sides: `aligned`. Different codes: `partly_aligned`.
+
+### 6.3 Dimension 3 — `who_reports`
+- **Reporters** = everyone on whom the rule places a duty to originate a report of a case or outbreak they suspect
+  or detect (including on their own observation). People or bodies whose duty is only to forward a report they
+  received are not reporters.
+  - `owner_or_public` — owner, keeper or person in charge of an animal; any person; household; village panchayat,
+    community body, non-governmental organisation.
+  - `practitioner` — an individual health or animal-health worker who sees or examines the case: medical officer,
+    clinician, private practitioner, veterinarian, paraveterinarian, nurse, frontline health worker.
+  - `laboratory` — a laboratory (public or private, human or veterinary) that tests specimens.
+  - `institution` — a hospital, health facility, veterinary hospital or dispensary, or other institution reporting as
+    an institution rather than through a named individual.
+- **First recipients** (`to=`): `local_body` (village officer, panchayat, local authority), `own_sector_authority`
+  (the side's own health-surveillance or veterinary authority, unit or portal), `other_sector_authority`.
+- **Value:** `reporters=<tokens>;to=<tokens>`.
+- **D3.** Compare reporter sets only: identical = `aligned`; at least one shared token = `partly_aligned`; no shared
+  token = `not_aligned`. (`to=other_sector_authority` is also evidence for dimension 9 and must be coded there from
+  its own quote.)
+
+### 6.4 Dimension 4 — `timeframe`
+- **Which duty.** The time limit for the FIRST report of a single case of this disease (or, if the side reports only
+  outbreaks or epidemiological units, of the first such unit). If different reporters have different limits, take
+  the shortest limit that applies to a reporter (6.3). A generic reporting cycle (for example the weekly cycle of a
+  surveillance form) applies to every disease on that form. An outbreak or cluster rule applies to a single case only
+  if the text says that a single case of this disease (or of every disease in a named group on which it is itself
+  listed) triggers it.
+- **Codes (strongest first).**
+  - `immediate` — immediately, forthwith, at once, without delay, as soon as possible, or a stated limit shorter than
+    24 hours.
+  - `24h` — within 24 hours or within one day.
+  - `weekly` — a stated limit longer than 24 hours and up to 7 days, or a weekly reporting cycle.
+  - `longer_than_weekly` — fortnightly, monthly, or a limit longer than 7 days.
+  - `none` — a reporting duty is located (dimension 3) but no governing source of the side, at any rank, states a
+    time limit or cycle for it. Quote the strongest-rank duty provision.
+- **D4** (intent: both sides' first reports fall in the same epidemiological week and the same urgency class):
+  both in {`immediate`, `24h`}, or both `weekly`, or both `longer_than_weekly` = `aligned`; one in {`immediate`,
+  `24h`} and the other `weekly` = `partly_aligned`; either side `none` (including both), or one side
+  `longer_than_weekly` and the other shorter = `not_aligned`.
+
+### 6.5 Dimension 5 — `definition_tiers`
+- **Tokens:** `confirmed`, `probable`, `suspected`, `single_untiered`.
+- Code the tier labels the text uses, not your reading of the criteria. Synonyms: suspect, suspected, syndromic, S
+  form = `suspected`; probable, presumptive, P form = `probable`; confirmed, laboratory-confirmed, definitive, L form
+  = `confirmed`. A definition printed in a P-form set without its own label counts as `probable`; one printed in an
+  L-form set without its own label counts as `confirmed`. A side with exactly one definition that carries no tier
+  label and belongs to no S/P/L set = `single_untiered`.
+- Value: the tokens of all tier definitions the side has for the disease (union over the kept passages, 2.4 C).
+- **D5:** element-level score of the `tier` element (section 7).
+
+### 6.6 Dimension 6 — `clinical_criteria`
+- Value: `clinical=<sign classes>;epi_link=<link classes>` using the closed lists in section 7.2-7.3, coded from the
+  clinical description and the epidemiological criteria of the side's case definitions for the disease (all tiers).
+- **D6:** mean of the element-level scores of `clinical` and `epi_link` (section 7).
+
+### 6.7 Dimension 7 — `lab_confirmation`
+- Value: `specimen=<specimen classes>;test=<test classes>` using the closed lists in section 7.4-7.5, coded from the
+  laboratory criteria the side accepts for confirming (or, if the side has no confirmed tier, for classifying) a case.
+- **D7:** mean of the element-level scores of `specimen` and `test` (section 7). A shared `test` token is the
+  operational meaning of "the same test is accepted on both sides".
+
+### 6.8 Dimension 8 — `unit_and_platform`
+- Value: `unit=<tokens>;platform=<tokens>`.
+  - unit: `individual_case` (each case reported individually), `aggregate_count` (numbers of cases per period or
+    place), `outbreak` (an outbreak, event, or epidemiological unit such as a herd, flock, village or premises).
+  - platform: `ihip`, `nadrs`, `bharat_pashudhan`, `other_named_system` (a named electronic system other than these),
+    `unspecified` (paper forms, email, or no system named).
+- **Documented data link** (a pair-level fact): a passage in any governing source of either side, or in a jointly
+  issued national instrument, stating that the two sides' platforms currently exchange, share or integrate disease
+  report data (an existing arrangement). A plan, proposal, recommendation or future-tense commitment ("will be
+  linked", "should be integrated", "is proposed") is NOT a documented link. Record the evidence in the rating
+  rationale as `link=<source_id> p<n> "<verbatim quote>"`, or `link=none_located`.
+- **D8:** let U = the two unit sets share at least one token; L = a documented data link exists, or both sides name
+  the same platform token other than `unspecified`. U and L = `aligned`; exactly one of U, L = `partly_aligned`;
+  neither = `not_aligned`.
+
+### 6.9 Dimension 9 — `cross_sector_alert`
+- **Provision:** text in a governing source of the side providing that a report or alert of this disease (or of
+  zoonoses, or of a named group of diseases that includes it) is passed to the OTHER sector's authority (human health
+  to animal health or the reverse), or that the other sector is called into joint investigation or response on such
+  a report.
+- **Codes (strongest first):** `mandatory` — worded as a duty: shall, must, is required to, is to be, or "will" with
+  a named actor assigned to inform or involve the other sector; `discretionary` — should, may, as needed, where
+  possible, is encouraged, is recommended. Future mechanisms ("will be developed", "to be established", "is
+  proposed") are plans, not provisions: they count as absent.
+- **Per-side judgement against SIS-OT activity I-7 (surveillance data sharing):** `mandatory` = conforms;
+  `discretionary` = partly; absent = does not; unlocated = undetermined. Write the per-side judgements in the
+  rationale as `H_conf=` and `A_conf=` with the values conforms, partly, does_not or undetermined.
+- **D9:** any side undetermined = `not_determinable`; both conform = `aligned`; both does_not = `not_aligned`; every
+  other combination = `partly_aligned`. G1 still applies first; G2 (code) recomputes from the human side alone:
+  conforms = `aligned`, partly = `partly_aligned`, does_not = `not_aligned`.
+
+### 6.10 Dimension 10 — `international_obligation`
+- **Obligation applicability (from benchmark texts):** animal side — the disease is on the WOAH list (Terrestrial or
+  Aquatic Code chapter 1.3; universe flag `woah`); human side — the disease is named in IHR (2005) Annex 2 (universe
+  flag `ihr`). If the benchmark text needed for a side is not available to you, that side's applicability is
+  undetermined.
+- **Per-side fact codes (strongest first):** `international_route` — the side's governing source links the reporting
+  of this disease (or of the list it is on) to notification to WOAH, WHO or the National IHR Focal Point; a general
+  statement that an instrument serves international obligations, without reference to reporting or notification,
+  is not enough. `national_route` — reports of the disease reach a named national authority (central ministry,
+  department or national unit) but no international notification is stated. Absent = neither located.
+- **Per-side judgement:** obligation does not apply = side skipped; applies and `international_route` = conforms;
+  applies and `national_route` = partly; applies and absent = does_not; applicability undetermined or side
+  unlocated = undetermined. Record `H_conf=` and `A_conf=` (adding the value `skipped`) and the applicability
+  evidence as `cite=` in the rationale.
+- **D10:** both sides skipped = `not_applicable`; any non-skipped side undetermined = `not_determinable`; all
+  non-skipped sides conform = `aligned`; all non-skipped sides does_not = `not_aligned`; otherwise `partly_aligned`.
+
+---
+
+## 7. Case-definition elements and element-level scoring (dimensions 5-7; analysis A3)
+
+### 7.1 Elements and the score
+Five elements are coded per side: `tier` (dimension 5), `clinical` and `epi_link` (dimension 6), `specimen` and
+`test` (dimension 7). For each element compare the human token set H with the animal token set A:
+
+| Situation | Element score |
+|---|---|
+| H and A both `none` (element absent on both sides) | excluded from the mean |
+| exactly one of H, A is `none` | 0 |
+| H and A identical | 1 |
+| H and A share at least one token but are not identical | 0.5 |
+| H and A share no token | 0 |
+
+Dimension rating from the mean m of the dimension's included element scores: m = 1 `aligned`; 0 < m < 1
+`partly_aligned`; m = 0 `not_aligned`; no included element (every element `none` on both sides) `not_aligned`
+(no common criteria exist). The same 0 / 0.5 / 1 scale feeds the harmonisation index (A4).
+
+Each sign, link, specimen or test named in the text is mapped to exactly ONE class: the first class in the table
+order whose description fits. Terms that fit no class go to the `other_*` class of that table.
+
+### 7.2 `clinical` sign classes
+| Order | Token | Covers |
+|---|---|---|
+| 1 | `fever` | fever, pyrexia, raised temperature, febrile illness |
+| 2 | `haemorrhagic` | bleeding, haemorrhage, petechiae, purpura, haematemesis, melaena, epistaxis |
+| 3 | `neurological` | encephalitis, altered sensorium, convulsions, paralysis, behaviour change, aggression, hydrophobia, aerophobia, neck stiffness, incoordination |
+| 4 | `respiratory` | cough, breathlessness, pneumonia, nasal discharge, respiratory distress |
+| 5 | `gastrointestinal` | diarrhoea, vomiting, abdominal pain, dysentery |
+| 6 | `skin_or_mucosa` | rash, eschar, ulcer, papule, vesicle, nodule, skin or oral lesion |
+| 7 | `lymph_node` | lymphadenopathy, lymphadenitis, bubo |
+| 8 | `reproductive` | abortion, stillbirth, orchitis, epididymitis, infertility, retained placenta |
+| 9 | `musculoskeletal` | myalgia, arthralgia, arthritis, back pain, lameness, hygroma |
+| 10 | `visceral` | jaundice, hepatomegaly, splenomegaly, oliguria, renal failure |
+| 11 | `ocular` | conjunctival suffusion, conjunctivitis |
+| 12 | `constitutional` | headache, malaise, weakness, chills, sweats, weight loss, anorexia, lethargy |
+| 13 | `sudden_death` | sudden or unexplained death, found dead |
+| 14 | `production_loss` | fall in milk yield, egg production or growth |
+| 15 | `other_sign` | any other sign or symptom |
+
+### 7.3 `epi_link` classes
+| Order | Token | Covers |
+|---|---|---|
+| 1 | `case_or_outbreak` | link to a confirmed case or outbreak in the same host group (human side: another human case or a human outbreak; animal side: an infected animal, herd, flock, premises or outbreak) |
+| 2 | `animal_contact` | exposure to an animal of another host group (human side: any animal, including bite, scratch, lick, handling, assisting births, slaughter; animal side: wildlife or another named species as source) |
+| 3 | `animal_product` | consumption or handling of milk, meat, tissues, hides or other animal products |
+| 4 | `vector` | bite of, or exposure to, ticks, mites, mosquitoes, fleas, sandflies or other vectors |
+| 5 | `environment` | exposure to water, soil, floods, vegetation, forest or fields |
+| 6 | `area_or_travel` | residence in or travel to an endemic or affected area, or the transmission season |
+| 7 | `other_link` | any other epidemiological criterion |
+
+### 7.4 `specimen` classes
+| Order | Token | Covers |
+|---|---|---|
+| 1 | `blood` | blood, serum, plasma |
+| 2 | `csf` | cerebrospinal fluid |
+| 3 | `tissue` | biopsy, necropsy or post-mortem tissue, brain, skin biopsy, organ, lymph node or aspirate |
+| 4 | `milk` | milk |
+| 5 | `aborted_material` | aborted foetus, placenta, foetal membranes, uterine or vaginal discharge after abortion |
+| 6 | `urine` | urine |
+| 7 | `faeces` | faeces, stool, rectal swab |
+| 8 | `secretion_or_swab` | saliva, nasal, throat or lesion swab, vesicular fluid, pus, other discharge or secretion |
+| 9 | `other_specimen` | any other specimen |
+
+### 7.5 `test` classes
+| Order | Token | Covers |
+|---|---|---|
+| 1 | `antibody_paired` | seroconversion, or a fourfold (or stated) rise in antibody titre between paired samples |
+| 2 | `nucleic_acid` | PCR, RT-PCR, real-time PCR, LAMP, sequencing, other nucleic-acid detection |
+| 3 | `antigen_detection` | antigen ELISA, fluorescent antibody test on tissue, immunohistochemistry, NS1 or other antigen test, rapid antigen test |
+| 4 | `culture` | isolation or culture of the agent (including cell culture and embryonated eggs) |
+| 5 | `animal_inoculation` | mouse or other animal inoculation, bioassay |
+| 6 | `antibody_single` | antibody detection in a single sample: IgM or IgG ELISA, agglutination tests (e.g. RBPT, SAT, MAT), complement fixation, indirect immunofluorescence, rapid antibody test |
+| 7 | `microscopy` | microscopy of a smear or specimen, staining, dark-field examination |
+| 8 | `histopathology` | histopathological lesions |
+| 9 | `other_test` | any other test |
+
+---
+
+## 8. Disease identity: synonyms, merges and keep-apart rules
+
+### 8.1 Disease ids
+Every `disease_id` written in any table must already exist in `data/disease_synonyms.csv`; map printed names with
+that table. Never invent an id or a mapping. A printed name that has no synonym row is reported (prompt: `notes.md`)
+and no row is written for it until the synonym table is updated with its source.
+
+### 8.2 List membership is never taken from the synonym table (controller ruling R12)
+The synonym table records how names map to ids, including names that appear only as examples (for instance the IDSP
+ToT manual names two diseases only as examples of its "State-specific diseases" slot). An example is not a listing.
+Membership comes only from reading the lists themselves into the universe table and dimension 1 (section 6.1).
+Sensitivity S2 counts examples of the State-specific slot as listed.
+
+### 8.3 Merge and keep-apart decisions that change counts (controller ruling R13)
+These decisions are fixed in `data/disease_synonyms.csv`. Coders must not merge or split differently.
+
+| Pair | Rule | Reason | Pre-specified sensitivity |
+|---|---|---|---|
+| `leishmaniosis` (animal Schedule) vs `kala_azar` (human visceral leishmaniasis) | Kept apart | The Schedule entry is the WOAH animal disease (dog-reservoir leishmaniosis); the human entry is visceral leishmaniasis, which in India is maintained human-to-sandfly-to-human. Merging would create a both-sides listing that does not describe one transmission system. | Yes: S6 merges them into one disease. |
+| `trypanosomosis` (cattle group) vs `surra` (Trypanosoma evansi, equine group) | Kept apart | The Schedule lists them as two entries in different host groups with different agents. | No: both are animal-side entries, so a merge cannot create or remove a human-animal match; it changes the animal-only count by at most one, which is stated in the text. |
+| `meningitis` (ToT 2020 syndrome) vs `meningococcal_disease` (2024 P/L entry) | Kept apart | One is an all-cause syndrome, the other a named bacterial disease; a syndrome is not a disease listing (6.1). | No: neither is counted as a listing of any zoonosis. |
+| `ari_ili` (ToT 2020) vs `ili` (2024 P form) | Kept apart | Different syndrome definitions on different list versions; both are syndromes. | No: syndromes are never listings of influenza or any other zoonosis. |
+| ToT "Acute Hepatitis" -> `acute_viral_hepatitis` | Merged | The same P-form syndrome slot, renamed between list versions. | No: a syndrome, not a listing of hepatitis E or any other zoonosis. |
+| `avian_influenza` (Schedule: HPAI and LPAI in poultry) vs `influenza` (human L entry) vs `equine_influenza` (Schedule) | Kept apart | Host- and subtype-restricted animal entries are not the human influenza entry. A human-side listing of `avian_influenza` requires a human instrument that names avian, zoonotic or novel influenza A in humans. | Yes: S3 counts `avian_influenza` and `equine_influenza` as animal listings of `influenza`. |
+| `salmonellosis_abortusovis` (Schedule, sheep and goat group) vs `non_typhoidal_salmonellosis` (human L entry) | Kept apart | The Schedule entry is restricted to one host-adapted serovar of sheep; the human entry is non-typhoidal salmonellosis in general. | Yes: S3 counts the restricted animal entry as an animal listing of `non_typhoidal_salmonellosis`. |
+| `ovine_epididymitis` (Brucella ovis) vs `brucellosis` | Kept apart | Different agent and a separate Schedule entry; brucellosis has its own Schedule entry. | Yes: S3 counts it as an animal listing of `brucellosis` (this cannot change brucellosis's own animal-side status, which comes from its own entry). |
+| `bovine_tuberculosis` | Own id | The Schedule entry is bovine tuberculosis (Mycobacterium bovis); a human tuberculosis listing is a listing of bovine or zoonotic tuberculosis only if it names Mycobacterium bovis or zoonotic tuberculosis. | Yes, conditional: S6 merges it with a human tuberculosis listing if a national human tuberculosis notification instrument is in the register at the cut-off. |
+| Same-pathogen names across documents (`rabies`, `nipah_virus_disease`, `japanese_encephalitis`, `west_nile_fever`, `crimean_congo_haemorrhagic_fever`, `anthrax`, `leptospirosis`) | Merged | The same agent under different printed names (e.g. "Human Rabies", "Nipah virus encephalitis", "West Nile Virus"). | No. |
+
+S3 and S6 are pre-specified sensitivity analyses (section 14). The primary analysis always uses the rule column.
+
+---
+
+## 9. Universe classification (the `universe` table)
+
+### 9.1 Columns and value formats
+- `disease_id` — from the synonym table.
+- `zoonotic_ref` — `woah=<yes|no|no_page>;taylor=<yes|no|not_checked>` (9.3).
+- `on_priority`, `on_idsp_p`, `on_idsp_l`, `on_animal_schedule` — `yes` or `no`. `on_priority`: named in the list of 10
+  national priority zoonoses extracted verbatim from `tiwari_2025_priority_zoonoses`. `on_idsp_p` / `on_idsp_l`:
+  own entry on the current P / L list (6.1). `on_animal_schedule`: own entry on the Schedule or a section-38
+  notification in force.
+- `schedule_group` — the Schedule group letter(s) as printed, `a` to `l`, joined by `+`; empty if not scheduled.
+- `benchmark_flags` — `;`-separated, in this order, the benchmarks that list the disease: `woah` (WOAH Terrestrial or
+  Aquatic Code ch. 1.3), `ihr` (IHR Annex 2), `eu_ah` (Reg. (EU) 2016/429 with Implementing Reg. (EU) 2018/1882),
+  `eu_zoo` (Directive 2003/99/EC Annex I), `eu_hum` (Decision (EU) 2018/945), `us_nndss` (CDC nationally notifiable
+  conditions), `us_nlrad` (USDA NLRAD). Empty if none. Only from the benchmark texts themselves.
+- `endemicity` — `endemic`, `sporadic` or `exotic` (9.4); empty until classified.
+- `host_stratum` — `domestic`, `wildlife_vector_only` or `both` (9.5); empty until classified.
+- `in_scope` — `yes` or `no`; `exclusion_reason` — empty when in scope, otherwise one of `not_zoonotic`,
+  `syndrome_or_slot`, `benchmark_only_exotic`.
+- The basis of every `zoonotic_ref`, `endemicity` and `host_stratum` value (WOAH page or Manual chapter, WAHIS
+  report and semester, PMID or DOI, Taylor 2001 entry) is recorded in `universe_sources.csv` with columns
+  `disease_id, field, value, basis, reference, note` (the universe table has no column for it).
+
+### 9.2 Who enters the universe (spec 4.1)
+A disease is in scope if it is zoonotic (9.3) AND named as its own entry in at least one of: (i) the 10 national
+priority zoonoses; (ii) the IDSP/IHIP P or L lists (current version, or the 2020 ToT manual lists) or the IDSP
+ToT manual's zoonotic-disease group; (iii) the Schedule of the 2009 Act or a section-38 notification.
+**Benchmark-only zoonoses** (listed by a benchmark but by no Indian instrument) enter the universe if they are
+`endemic` or `sporadic` in India (9.4); `exotic` benchmark-only zoonoses are counted in the flow diagram with
+`exclusion_reason = benchmark_only_exotic` and are not audited. For A2 the full EU and US lists are coded only as
+listed or not, by which instrument.
+Diseases on the Schedule or the IDSP lists that are not zoonotic are out of scope (`not_zoonotic`) but counted in
+the flow diagram; syndromes and slots are `syndrome_or_slot`.
+
+### 9.3 Zoonosis reference (spec 4.1; sensitivity S1)
+- **Primary:** WOAH's own designation. `woah=yes` if a WOAH Terrestrial Manual chapter or WOAH disease page states
+  that the disease or its agent is zoonotic or infects humans; `woah=no` if such a chapter or page exists and states
+  that it is not zoonotic or makes no statement that humans are infected; `woah=no_page` if WOAH has neither.
+- **Fallback:** Taylor LH, Latham SM, Woolhouse MEJ. Risk factors for human disease emergence. Philos Trans R Soc
+  Lond B Biol Sci 2001;356(1411):983-989. doi:10.1098/rstb.2001.0888 (PMID 11516376; verified on PubMed 6 Dec 2026).
+  `taylor=yes` if the agent is recorded as zoonotic in its pathogen database; `taylor=no` if recorded as not
+  zoonotic or absent; `not_checked` if WOAH decided the case and Taylor was not consulted (consult it whenever S1
+  needs it).
+- **Primary rule:** zoonotic if `woah=yes`, or `woah=no_page` and `taylor=yes`.
+- **S1:** (a) WOAH-only: zoonotic only if `woah=yes`; (b) broad: zoonotic if `woah=yes` or `taylor=yes`.
+
+### 9.4 Endemicity (analysis A5)
+Window: 1 Jan 2016 to the cut-off 2026-12-31. A locally acquired case (human or animal) counts; an imported case does
+not.
+- **Source order:** WAHIS (WOAH World Animal Health Information System) status for India first; peer-reviewed
+  literature on India only when WAHIS gives no status for India for the disease in the window. Record the basis.
+- `endemic` — WAHIS shows the disease present in India (any form of "present", including limited to zones) in the
+  latest six-monthly report available at the cut-off and in at least one other six-monthly report in the preceding
+  5 years; or, without a WAHIS status, peer-reviewed reports of locally acquired cases in India in at least 3
+  different calendar years of the window.
+- `sporadic` — occurred in India in the window (any WAHIS presence or immediate notification; or, without a WAHIS
+  status, at least one peer-reviewed report of a locally acquired case) but does not meet `endemic`.
+- `exotic` — no occurrence in India in the window by the applicable source (WAHIS absent, never reported, or last
+  occurrence before 2016; or, without a WAHIS status, no peer-reviewed report of a locally acquired case in the
+  window).
+
+### 9.5 Host-relevance stratum (rule G2; sensitivity S5)
+Decision question: in India, does a domestic animal species (livestock, poultry, companion or working animal) act as
+a maintenance or amplifying host of the agent, or is it named as a source of human infection?
+- `domestic` — yes, and no wildlife or vector cycle is needed to maintain the agent.
+- `both` — yes, and a wildlife or vector cycle also maintains the agent or infects humans.
+- `wildlife_vector_only` — no: the agent is maintained only in wildlife and/or arthropod vectors; any infection of
+  domestic animals is incidental (dead-end) and not named as a source of human infection.
+Source order: the WOAH Terrestrial Manual chapter or WOAH disease page (host and epidemiology sections) first; then a
+peer-reviewed review, preferring Indian evidence. Record the basis. The stratum is used only in code (G2), in A5 and
+in the harmonised-list rule; extractors never use it when rating.
+
+---
+
+## 10. One-sided diseases and the host stratum (spec section 5)
+
+- A disease classified `wildlife_vector_only` whose animal side has no rule in an in-scope instrument is NOT scored
+  as a human-animal gap in the primary analysis: dimensions 1-8 are `not_applicable` ("no domestic-animal host in an
+  in-scope instrument"), applied in code by rule G2, because wildlife (MoEFCC) rules are out of scope. These diseases
+  are reported as a distinct finding, "no sector owns the reservoir", and in the harmonised-list rule they fall
+  under R2 (human-side notification plus a flag for a wildlife or vector surveillance instrument).
+- Sensitivity S5 scores the same cells `not_aligned` (the extractors' own ratings, section 5 G2).
+- A `wildlife_vector_only` disease that the animal side DOES list is rated normally on all dimensions.
+- `domestic` and `both` diseases are always rated normally: an absent animal side is a gap (G4/G5).
+- The State tracer layer (section 11) is about where the HUMAN legal duty sits, so a tracer with no animal
+  counterpart stays a tracer; the host stratum does not affect section 11.
+
+---
+
+## 11. State tracer layer (rabies, brucellosis, scrub typhus x 36 States/UTs)
+
+### 11.1 Status vocabulary (`state_matrix.status`)
+- `notified` — a located State instrument in force at the cut-off (a regulation under the Epidemic Diseases Act, a
+  notification under a State public health Act, a State Act itself, or an executive order, G.O. or circular) declares
+  the human disease notifiable or reportable in that State. Quote the declaring words.
+- `not_notified` — a located State instrument in force at the cut-off is the State's complete list of notifiable
+  diseases and does not include the disease, or expressly removes it. Quote the words that enact the list (or remove
+  the disease).
+- `not_located` — the search sequence (11.2) ended without locating an in-force State instrument either way.
+  `instrument` is empty, `search_log_ref` is required.
+
+**`not_located` never equals `not_notified`.** It is reported in its own column and map class, with the search record,
+and is never counted as a legal absence.
+
+Parliament answers and PIB releases are cross-checks, never the sole basis of a status: if only such a statement is
+found, the status is `not_located` and the statement is logged as a cross-check finding (reported separately). Where
+a statement conflicts with a located State instrument, the instrument decides and the conflict is logged. If several
+State instruments exist, the latest in force at the cut-off decides.
+
+### 11.2 Search sequence and stop rule (per State x disease)
+| Step | Where | How |
+|---|---|---|
+| 1 | State e-gazette (for UTs, the UT or national e-gazette) | site search for the disease name and for "notifiable"; if the site has no search, record `no_search_function` |
+| 2 | State health department website | notifications, orders and circulars pages, then site search for the disease name |
+| 3 | National Health Mission State website | as step 2 |
+| 4 | PIB and Parliament (Lok Sabha and Rajya Sabha questions) | search for the disease name with "notifiable" and the State name |
+| 5 | Fixed web search | Google Web Search, exact string `"<State>" notifiable disease <disease> notification` (State name as in SEARCH_PROTOCOL.md; disease name in English as printed on the IDSP list), no date filter, first 20 results examined |
+
+Stop rule: run the steps in order and stop after the first step that locates an in-force State instrument (the
+status is then `notified` or `not_notified` from that instrument). Step 4 results can lead to an instrument (for
+example by citing its number and date), but the instrument must itself be located. If steps 1-5 locate none, the
+status is `not_located`. A located instrument must be archived and registered in `data/source_register.csv` (side
+`state`) before a `state_matrix` row cites it, so that its quote can be verified.
+
+Every step is logged in `data/state_search_log.csv` with columns `search_log_ref, state, disease_id, step, date,
+where, results_examined, outcome` (`outcome` in `instrument_located`, `nothing_relevant`, `cross_check_only`,
+`site_unavailable`, `no_search_function`). `search_log_ref` = `SL-<state>-<disease_id>` with the State name in lower
+case and spaces as underscores.
+
+---
+
+## 12. Quote rules (every quote in every table and every `cite=` / `link=` in a rationale)
+
+1. **Verbatim.** Copy the words exactly as they appear in the text extract of the cited page
+   (`data_local/text/<source_id>/pNNN.txt`, or `pNNN.ocr.txt` for image-only pages). Keep the source's spelling
+   errors. Do not paraphrase, summarise, translate, correct, or add words. Line breaks, runs of spaces, curly versus
+   straight quotation marks and dash types do not matter (they are normalised when checked).
+2. **Physical page.** `pdf_page` is the 1-based index of the page in the PDF file (`p001.txt` is page 1), NOT the
+   page number printed on the page.
+3. **One page, one passage.** The quote must lie wholly on the cited page and be one contiguous passage. No ellipses
+   ("..." or "…"), no brackets, no joining of non-adjacent text. If a passage runs across a page break, quote only
+   the part on one page. Avoid quoting across a word hyphenated at a line break.
+4. **Minimum length.** At least 5 words AND at least 25 characters; shorter quotes fail the check.
+5. **Decisive words.** The quote must contain the words that decide the value (the disease name for a listing; the
+   time words for a timeframe; the duty words for a legal basis; and so on). Generic provisions may lack the disease
+   name (section 2.3).
+6. **OCR pages.** A quote matched only in `pNNN.ocr.txt` is accepted provisionally (`ok_ocr`); the author confirms it
+   against the page image.
+7. **One fact per row.** Each facts row carries one value and one quote. Never put two quotes in one cell.
+8. **No supporting text, no row.** If no text supports a value, write no facts row and rate the dimension by the
+   status rules (absent or unlocated; section 2.3 and rules G3-G5). A value with no text behind it is
+   `not_determinable`, never a guess and never a quote from memory.
+
+Quotes are machine-checked (`zrh.quotes.verify_quote`): a quote that is not found on the cited page, is found on a
+different page, or is too short fails, and the row is returned to the pass that wrote it. Failed rows are never fixed
+by hand.
+
+---
+
+## 13. Output rows
+
+### 13.1 `facts` (`disease_id, side, dimension, value, quote, source_id, pdf_page, extractor`)
+- At most one row per `disease_id` x `side` x `dimension`; a row only when the side's status is located.
+- `side` is `human` or `animal`; `dimension` is the integer 1-10; `value` follows section 6; `source_id` from the
+  register; `pdf_page` per section 12; `extractor` is `pass1`, `pass2`, `author` or `adjudicated` as instructed.
+
+### 13.2 `ratings` (`disease_id, dimension, rating, rationale, extractor`)
+- Exactly one row per `disease_id` x `dimension` (10 per disease), whatever the statuses.
+- `rating` is one of `aligned`, `partly_aligned`, `not_aligned`, `not_determinable`, `not_applicable`.
+- `rationale` format: `H=<human value, or absent, or unlocated>; A=<animal value, or absent, or unlocated>;
+  rule=<G1|G3|G4|G5|D1..D10>` followed, where needed, by `H_conf=`/`A_conf=` (dimensions 9-10), `link=` (dimension
+  8), `cite=<source_id> p<n> "<quote>"` items (tokens not supported by the anchor quote; applicability evidence),
+  and for every unlocated side the governing source(s) that were unavailable or the rule that failed to settle it.
+  Rationale items are separated by a semicolon followed by a space (`; `); coded values never contain spaces, so
+  the `;` inside a structured value is not an item separator.
+
+### 13.3 `universe` and `state_matrix`
+Column formats are in sections 9.1 and 11. `state_matrix.pdf_page` and `quote` follow section 12; for
+`not_located` rows `instrument`, `instrument_date`, `source_id`, `pdf_page` and `quote` are empty and
+`search_log_ref` is filled. `instrument_date` is an ISO date (YYYY-MM-DD, or YYYY-MM or YYYY when only that is
+printed).
+
+---
+
+## 14. Pre-specified sensitivity analyses that use this manual's codes
+
+- **S1** zoonosis reference: WOAH-only vs broad Taylor 2001 (9.3).
+- **S2** IDSP "State-specific" slot examples counted as listed (8.2).
+- **S3** species- or agent-restricted animal entries counted as animal listings of the broader disease (8.3:
+  `avian_influenza` and `equine_influenza` -> `influenza`; `salmonellosis_abortusovis` ->
+  `non_typhoidal_salmonellosis`; `ovine_epididymitis` -> `brucellosis`).
+- **S4** `not_determinable` scored as `not_aligned` (0) instead of excluded.
+- **S5** `wildlife_vector_only` diseases rated without G2, i.e. with the extractors' own ratings (absent animal side
+  counts as not_aligned).
+- **S6** keep-apart pairs merged (8.3: `leishmaniosis` + `kala_azar`; `bovine_tuberculosis` + a human tuberculosis
+  listing if registered). Added by controller ruling R13 on 6 Dec 2026, before any rating.
+
+---
+
+## 15. Change control
+v0 is applied in the pilot. Every change made after the pilot is listed with its reason in `docs/PILOT_REPORT.md`,
+the header becomes `v1 (pilot-revised, <date>)`, and v1 is frozen by commit hash in `docs/ANALYSIS_PLAN.md`. After
+the freeze, changes go to `docs/DEVIATIONS.md`.
