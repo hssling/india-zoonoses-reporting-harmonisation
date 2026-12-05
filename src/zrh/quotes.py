@@ -70,8 +70,30 @@ def _ocr_page(page) -> str:
     return page.get_text(textpage=tp)
 
 
-def ocr_sparse_pages(source_id: str, pdf_path: Path, text_dir: Path, min_chars: int = 50) -> list[int]:
-    """OCR pages whose native text has < min_chars non-whitespace chars; write pNNN.ocr.txt."""
+def _image_fraction(page) -> float:
+    """Fraction of the page area covered by embedded images (boxes clipped to the page, capped at 1)."""
+    area = page.rect.get_area()
+    if area <= 0:
+        return 0.0
+    total = 0.0
+    for info in page.get_image_info():
+        box = fitz_rect(info["bbox"]) & page.rect
+        if not box.is_empty:
+            total += box.get_area()
+    return min(total, area) / area
+
+
+def fitz_rect(bbox):
+    import fitz
+    return fitz.Rect(bbox)
+
+
+def ocr_sparse_pages(source_id: str, pdf_path: Path, text_dir: Path, min_chars: int = 50,
+                     min_image_frac: float = 0.30) -> list[int]:
+    """OCR pages with < min_chars non-whitespace native chars OR images covering >= min_image_frac.
+
+    Writes pNNN.ocr.txt; never touches pNNN.txt.
+    """
     import fitz
     sdir = Path(text_dir) / source_id
     sdir.mkdir(parents=True, exist_ok=True)
@@ -80,7 +102,7 @@ def ocr_sparse_pages(source_id: str, pdf_path: Path, text_dir: Path, min_chars: 
         for i, page in enumerate(doc, start=1):
             native = sdir / f"p{i:03d}.txt"
             text = native.read_text(encoding="utf-8") if native.exists() else ""
-            if len(re.sub(r"\s+", "", text)) >= min_chars:
+            if len(re.sub(r"\s+", "", text)) >= min_chars and _image_fraction(page) < min_image_frac:
                 continue
             (sdir / f"p{i:03d}.ocr.txt").write_text(_ocr_page(page), encoding="utf-8")
             done.append(i)

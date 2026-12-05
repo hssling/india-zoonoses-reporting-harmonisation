@@ -111,3 +111,29 @@ def test_ocr_real_image_page(tmp_path):
     (tdir / "s" / "p002.txt").write_text("", encoding="utf-8")
     assert ocr_sparse_pages("s", pdf, tdir) == [2]
     assert verify_quote("smallpox poliomyelitis", "s", 2, tdir) == "ok_ocr"
+
+
+def _text_plus_image_pdf(path, img_w, img_h):
+    doc = fitz.open()
+    pg = doc.new_page(width=600, height=800)
+    pg.insert_text((72, 72), "A full line of selectable native text, comfortably over fifty characters.",
+                   fontsize=9)
+    src = fitz.open()
+    sp = src.new_page(width=img_w, height=img_h)
+    sp.draw_rect(sp.rect, fill=(0.5, 0.5, 0.5))
+    pg.insert_image(fitz.Rect(10, 100, 10 + img_w, 100 + img_h), pixmap=sp.get_pixmap(dpi=36))
+    doc.save(path)
+    doc.close()
+
+
+@pytest.mark.parametrize("w,h,selected", [(500, 600, True), (60, 40, False)])
+def test_ocr_selects_by_image_fraction(tmp_path, monkeypatch, w, h, selected):
+    pdf = tmp_path / "i.pdf"
+    _text_plus_image_pdf(pdf, w, h)
+    tdir = tmp_path / "text"
+    (tdir / "s").mkdir(parents=True)
+    (tdir / "s" / "p001.txt").write_text("z" * 100, encoding="utf-8")
+    import zrh.quotes as Q
+    monkeypatch.setattr(Q, "_ocr_page", lambda page: "ocr")
+    assert ocr_sparse_pages("s", pdf, tdir) == ([1] if selected else [])
+    assert (tdir / "s" / "p001.txt").read_text(encoding="utf-8") == "z" * 100

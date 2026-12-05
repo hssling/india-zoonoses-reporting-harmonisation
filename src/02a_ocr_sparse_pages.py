@@ -16,11 +16,6 @@ from zrh import REPO_ROOT  # noqa: E402
 from zrh.quotes import ocr_sparse_pages  # noqa: E402
 
 
-# IHR Annex 2 (physical p. 47) is a flowchart image under a 300-character text header, so the
-# default 50-character test misses it; a higher threshold for this source OCRs it too.
-MIN_CHARS = {"who_ihr_2005_consolidated": 400}
-
-
 def main() -> int:
     reg = pd.read_csv(REPO_ROOT / "data" / "source_register.csv", keep_default_na=False)
     text_dir = REPO_ROOT / "data_local" / "text"
@@ -33,8 +28,7 @@ def main() -> int:
         if not pdf.exists():
             print(f"{r['source_id']}: file missing, skipped")
             continue
-        pages = ocr_sparse_pages(r["source_id"], pdf, text_dir,
-                                 MIN_CHARS.get(r["source_id"], 50))
+        pages = ocr_sparse_pages(r["source_id"], pdf, text_dir)
         total += len(pages)
         print(f"{r['source_id']}: {len(pages)} page(s) OCR'd" + (f" {pages[:12]}" if pages else ""))
     print(f"total OCR'd pages: {total}")
