@@ -20,9 +20,9 @@ def _bool(v, column, did):
     if isinstance(v, (bool, np.bool_)):
         return bool(v)
     s = str(v).strip().lower()
-    if s in ("true", "1"):
+    if s in ("true", "1", "yes"):  # yes/no: manual 9.1 (R55)
         return True
-    if s in ("false", "0"):
+    if s in ("false", "0", "no"):
         return False
     raise ValueError(f"cannot parse boolean in {column} for {did}: {v!r}")
 

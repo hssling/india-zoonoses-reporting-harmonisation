@@ -149,9 +149,17 @@ def test_csv_string_booleans_parsed():
     assert r.timeframe_recommendation == "weekly"
 
 
+def test_yes_no_booleans_parsed_case_insensitive():
+    # R55: the coding manual (9.1) writes the universe booleans as yes/no
+    r = one(_u(on_priority="yes", in_scope="Yes"), _l(hl="No", al="YES", ht="immediate", at="weekly"))
+    assert r.recommendation == "notifiable_both"
+    assert r.timeframe_recommendation == "weekly"
+    assert run(_u(in_scope="no")).empty
+
+
 def test_bad_boolean_raises():
-    with pytest.raises(ValueError):
-        run(_u(on_priority="yes"))
+    with pytest.raises(ValueError, match="cannot parse boolean"):
+        run(_u(on_priority="maybe"))
 
 
 def test_unknown_benchmark_flag_raises():
