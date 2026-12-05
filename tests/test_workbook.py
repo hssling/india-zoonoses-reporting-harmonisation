@@ -401,3 +401,30 @@ def test_runner_overwrites_an_unfilled_universe_workbook(tmp_path):
     R.main(root, "universe", pilot=True)  # unfilled: rebuilt without complaint
     ws = openpyxl.load_workbook(root / "data_local" / "author" / "universe_author_check.xlsx")["disagreements"]
     assert len(list(ws.iter_rows())) == 3  # header + the two disagreements of the second run
+
+
+# ---- R59: an existing workbook missing an expected sheet or author column is never overwritten ----
+
+def test_refuses_when_expected_sheet_missing(tmp_path):
+    p = tmp_path / "a.xlsx"
+    write_author_workbook(_dis(), _sample(), p)
+    wb = openpyxl.load_workbook(p)
+    wb["disagreements"].title = "my_disagreements"
+    wb.save(p)
+    before = p.read_bytes()
+    with pytest.raises(SystemExit, match="a.xlsx.*disagreements"):
+        write_author_workbook(_dis(), _sample(), p)
+    assert p.read_bytes() == before
+
+
+def test_refuses_when_author_column_missing(tmp_path):
+    p = tmp_path / "a.xlsx"
+    write_author_workbook(_dis(), _sample(), p)
+    wb = openpyxl.load_workbook(p)
+    ws = wb["blind_sample"]
+    ws.delete_cols([c.value for c in ws[1]].index("author_note") + 1)
+    wb.save(p)
+    before = p.read_bytes()
+    with pytest.raises(SystemExit, match="a.xlsx.*author_note"):
+        write_author_workbook(_dis(), _sample(), p)
+    assert p.read_bytes() == before

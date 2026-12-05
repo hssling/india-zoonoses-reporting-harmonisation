@@ -96,6 +96,24 @@ def validate_author_value(dimension: int, element: str, value: str) -> list[str]
     return check_fact_value(dimension, element, v)
 
 
+def _require_expected_layout(path: Path) -> None:
+    """R59: refuse to overwrite an existing workbook that lacks an expected sheet or author column."""
+    expected = {"blind_sample": BLIND_AUTHOR_COLS, "disagreements": DISAGREE_AUTHOR_COLS}
+    wb = openpyxl.load_workbook(path, read_only=True)
+    try:
+        for sheet, cols in expected.items():
+            if sheet not in wb.sheetnames:
+                raise SystemExit(f"{path.name} exists but has no '{sheet}' sheet (found {wb.sheetnames}); "
+                                 "not overwriting, it may hold author work. Move it first.")
+            head = next(wb[sheet].iter_rows(min_row=1, max_row=1, values_only=True), ())
+            missing = [c for c in cols if c not in head]
+            if missing:
+                raise SystemExit(f"{path.name} exists but sheet '{sheet}' lacks author column(s) {missing}; "
+                                 "not overwriting, it may hold author work. Move it first.")
+    finally:
+        wb.close()
+
+
 def write_author_workbook(disagreements: pd.DataFrame, sample: pd.DataFrame, path: Path) -> None:
     path = Path(path)
     if path.exists():
@@ -103,6 +121,7 @@ def write_author_workbook(disagreements: pd.DataFrame, sample: pd.DataFrame, pat
             openpyxl.load_workbook(path).close()
         except Exception as e:  # an unreadable file may hold author work: never overwrite it
             raise SystemExit(f"{path.name} exists but cannot be opened ({e}); not overwriting. Move it first.")
+        _require_expected_layout(path)  # R59: a renamed sheet or deleted author column hides author work from the guard
     guard_author_file(path, "blind_sample", BLIND_AUTHOR_COLS)
     guard_author_file(path, "disagreements", DISAGREE_AUTHOR_COLS)
     blind = sample.drop(columns=[c for c in sample.columns if c in _BLIND_FORBIDDEN]).copy()
