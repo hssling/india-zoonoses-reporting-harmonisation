@@ -195,13 +195,17 @@ sector (human vs animal) with a permutation null. [R43] Method of study 04 D3
   Schedule, plus the NADRS list if obtained. EU: Decision (EU) 2018/945 human list, Directive 2003/99/EC Annex I,
   Reg. (EU) 2018/1882 animal categories. US: NNDSS, NLRAD.
 - Edge weight between two instruments = Jaccard index of their in-scope disease sets (section 2; R45).
-- Q = weighted modularity of the sector partition (human vs animal instruments).
+- Q = weighted modularity of the sector partition (human vs animal instruments). [R47] Directive 2003/99/EC Annex I is
+  assigned to the animal/food-chain sector, because it obliges monitoring of zoonotic agents in animals, food and feed,
+  while EU human notification is Decision (EU) 2018/945.
 - Null: 10,000 random permutations of the sector labels, seed 20261206. When there are fewer than 1,000 distinct
   labellings, the null is enumerated in full instead, and the text states that small node counts limit A2.
 - Reported: Q, the null mean, the null 2.5-97.5% range, and [R42] the share (k+1)/(n+1), where n is the number of null
   labellings and k the number with Q at or above the observed Q. It is labelled "structural permutation share, not a
   sampling inference": Q is a structural property of the rule set, so the result is a statement about structure, not
   about sampling.
+- [R47] A system with fewer than 3 instrument nodes (the US: NNDSS, NLRAD) reports Q only, with no permutation share
+  or null range, because a 2-node null is degenerate.
 
 The full EU and US lists are coded only at the level "listed or not, by which instrument" (spec 4.1); only their
 in-scope disease sets enter the edge weights.
@@ -406,5 +410,4 @@ Items O1-O5 of the draft were settled by controller rulings R41-R46 (sections 5 
 
 - **O6. Pilot-hold confirmations.** Manual v1 commit replacing cfbecbf; author confirmation of S6 (R29), of the R24
   items (an enabling-only Act is not a national legal basis; endemicity thresholds) and of the R41 dimension order
-  for the A4 priority-rank weights. Also to be fixed before the freeze: the sector label (human or animal) of
-  Directive 2003/99/EC Annex I in A2, which R43 does not assign.
+  for the A4 priority-rank weights.
