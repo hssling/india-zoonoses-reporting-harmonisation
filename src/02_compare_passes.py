@@ -22,7 +22,8 @@ from zrh import REPO_ROOT  # noqa: E402
 from zrh.quotes import verify_facts  # noqa: E402
 from zrh.reliability import blind_sample, krippendorff_alpha, percent_agreement  # noqa: E402
 from zrh.schema import validate_table  # noqa: E402
-from zrh.workbook import compare, write_author_workbook  # noqa: E402
+from zrh.workbook import compare, norm_value, write_author_workbook
+from zrh.xlsafe import safe_frame  # noqa: E402
 
 KEYS = {"facts": (["disease_id", "side", "dimension"], "value"),
         "ratings": (["disease_id", "dimension"], "rating"),
@@ -74,12 +75,13 @@ def main(root: Path = REPO_ROOT, table: str = "facts", pilot: bool = False) -> i
 
     cmp_ = compare(p1, p2, key, field)
     (root / "data" / "extraction").mkdir(parents=True, exist_ok=True)
-    cmp_.to_csv(root / "data" / "extraction" / f"compare_{table}.csv", index=False)
+    safe_frame(cmp_).to_csv(root / "data" / "extraction" / f"compare_{table}.csv", index=False)
 
     # reliability
-    units = [[a or None, b or None] for a, b in zip(cmp_["pass1"], cmp_["pass2"])]
+    n1, n2 = list(cmp_["pass1"].map(norm_value)), list(cmp_["pass2"].map(norm_value))
+    units = [[a or None, b or None] for a, b in zip(n1, n2)]
     rel = {"n_cells": len(cmp_),
-           "percent_agreement": percent_agreement(list(cmp_["pass1"]), list(cmp_["pass2"])) if len(cmp_) else None,
+           "percent_agreement": percent_agreement(n1, n2) if len(cmp_) else None,
            "alpha_nominal": _num(krippendorff_alpha(units, "nominal")) if len(cmp_) else None}
     if table == "ratings":
         both = [u for u in units if u[0] in ORDER and u[1] in ORDER]
@@ -97,8 +99,7 @@ def main(root: Path = REPO_ROOT, table: str = "facts", pilot: bool = False) -> i
     agreed = full[full["agree"]].reset_index(drop=True)
     if "source_id_pass1" in agreed.columns:
         c1 = agreed["source_id_pass1"] + " p" + agreed["pdf_page_pass1"]
-        c2 = agreed["source_id_pass2"] + " p" + agreed["pdf_page_pass2"]
-        agreed["cited"] = [a if a == b else f"{a}; {b}" for a, b in zip(c1, c2)]
+        agreed["cited"] = c1  # pass1 only (R18): must not reveal that the passes cited different pages
     else:
         agreed["cited"] = ""
     cells = agreed[key + ["cited"]]

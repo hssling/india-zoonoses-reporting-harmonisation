@@ -154,3 +154,40 @@ def test_runner_ratings_ordinal(tmp_path):
     import json
     rel = json.loads((root / "outputs" / "reliability_ratings.json").read_text())
     assert rel["n_cells"] == 4 and "alpha_ordinal" in rel
+
+
+def test_compare_normalised_agreement_keeps_raw():
+    a = pd.DataFrame({"k": ["x", "y"], "v": ["Weekly ", "weekly"]})
+    b = pd.DataFrame({"k": ["x", "y"], "v": ["weekly.", "immediate"]})
+    out = compare(a, b, ["k"], "v").set_index("k")
+    assert out.loc["x", "agree"] and not out.loc["y", "agree"]
+    assert out.loc["x", "pass1"] == "Weekly" and out.loc["x", "pass2"] == "weekly."
+
+
+def test_compare_csv_is_formula_safe(tmp_path):
+    root = _root(tmp_path)
+    _put(root, "facts", _facts("=HYPERLINK(1)", "pass1"), _facts("B", "pass2"))
+    R.main(root, "facts", pilot=True)
+    text = (root / "data" / "extraction" / "compare_facts.csv").read_text(encoding="utf-8")
+    assert ",=HYPERLINK" not in text and "'=HYPERLINK" in text
+
+
+def test_corrupt_existing_workbook_not_overwritten(tmp_path):
+    p = tmp_path / "a.xlsx"
+    p.write_bytes(b"not a workbook")
+    with pytest.raises(SystemExit, match="a.xlsx"):
+        write_author_workbook(_dis(), _sample(), p)
+    assert p.read_bytes() == b"not a workbook"
+
+
+def test_cited_shows_pass1_only(tmp_path):
+    root = _root(tmp_path)
+    f2 = _facts("same", "pass2").assign(pdf_page="2")
+    sd = root / "data_local" / "text" / "S1"
+    (sd / "p002.txt").write_text(QUOTE, encoding="utf-8")
+    f1 = _facts("same", "pass1")
+    _put(root, "facts", f1, f2)
+    R.main(root, "facts", pilot=True)
+    wb = openpyxl.load_workbook(root / "data_local" / "author" / "facts_author_check.xlsx")
+    vals = {c.value for r in wb["blind_sample"].iter_rows() for c in r}
+    assert "S1 p1" in vals and not any(isinstance(v, str) and ";" in v for v in vals)
