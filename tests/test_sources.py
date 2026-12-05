@@ -1,0 +1,62 @@
+import fitz
+import pandas as pd
+import pytest
+
+import zrh.sources as S
+from zrh.sources import (REGISTER_COLUMNS, SourceError, extract_text, ingest_local,
+                         recheck, sha256_file, sniff_kind, validate_register)
+
+
+def test_sniff_kind_detects_html_impostor(tmp_path):
+    p = tmp_path / "x.pdf"
+    p.write_bytes(b'<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">\n<title>404 Not Found</title>')
+    assert sniff_kind(p) == "html"
+    with pytest.raises(SourceError) as e:
+        ingest_local("ihip38", p, tmp_path / "dest", "pdf")
+    assert "ihip38" in str(e.value) and "html" in str(e.value)
+
+
+def test_sha256_known(tmp_path):
+    p = tmp_path / "a.bin"
+    p.write_bytes(b"abc")
+    assert sha256_file(p) == "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+
+
+def test_recheck_reports_change_without_overwrite(tmp_path, monkeypatch):
+    dest = tmp_path / "sources"
+    dest.mkdir()
+    f = dest / "s1.pdf"
+    f.write_bytes(b"%PDF-old")
+    old = sha256_file(f)
+    monkeypatch.setattr(S, "_download", lambda url: b"%PDF-new")
+    reg = pd.DataFrame([{c: "" for c in REGISTER_COLUMNS}])
+    reg.loc[0, ["source_id", "fetch_method", "url", "local_file", "sha256"]] = [
+        "s1", "script", "http://x/s1.pdf", str(f), old]
+    out = recheck(reg, dest)
+    assert out.loc[0, "status"] == "changed"
+    assert out.loc[0, "old_sha256"] == old
+    assert f.read_bytes() == b"%PDF-old"
+
+
+def test_validate_register_flags_duplicates_and_bad_side(tmp_path):
+    rows = []
+    for sid, side in [("a", "human"), ("a", "animal"), ("b", "vet")]:
+        r = {c: "" for c in REGISTER_COLUMNS}
+        r.update(source_id=sid, side=side, fetch_method="script")
+        rows.append(r)
+    problems = validate_register(pd.DataFrame(rows))
+    text = " ".join(problems)
+    assert "duplicate" in text and "side" in text
+
+
+def test_extract_text_pages(tmp_path):
+    pdf = tmp_path / "t.pdf"
+    doc = fitz.open()
+    for t in ("first page", "second page"):
+        doc.new_page().insert_text((72, 72), t)
+    doc.save(pdf)
+    doc.close()
+    n = extract_text("t", pdf, tmp_path / "text")
+    assert n == 2
+    assert (tmp_path / "text" / "t" / "p001.txt").exists()
+    assert (tmp_path / "text" / "t" / "p002.txt").exists()
