@@ -231,7 +231,7 @@ sector (human vs animal) with a permutation null. [R43] Method of study 04 D3: f
 - Reported for India and the EU: Q, the null values, and the share, labelled "structural permutation share, not a
   sampling inference" [R42]: Q is a structural property of the rule set, so the result is a statement about structure,
   not about sampling. With 3-4 nodes (at most 6 distinct labellings) the India result is near-uninformative, and the
-  text says so [R49].
+  text says so [R49]; the same holds for the EU network, with 3 nodes (3 distinct labellings) [R56].
 - [R49] The US (two nodes, NNDSS and NLRAD) reports the NNDSS-NLRAD Jaccard index, not Q: with two nodes in two
   sectors, Q is the constant -0.5. This replaces the earlier "Q only" wording of R47.
 
@@ -242,8 +242,10 @@ in-scope disease sets enter the edge weights.
 of manual 7 (tier; clinical; epidemiological link; specimen; test); element-level agreement between human and animal
 definitions (scores of manual 7.1). Secondary and exploratory: TF-IDF cosine similarity of the definition texts as a
 reproducible measure. This feeds the case-definition crosswalk for the 10 priority zoonoses (aim 6).
-- [R53] Comparison unit: per disease and per side, the document is the full case-definition text block(s), all tiers,
-  taken from the rank that governs dimensions 5-7 [R28] and concatenated. The cosine is human vs animal per disease.
+- [R53, R57] Comparison unit: for each disease and side, the document is the full text of the pages quoted by that
+  side's dimension 5, 6 and 7 facts, each page coming from its own dimension's governing rank [R28]. Pages are
+  deduplicated by (source_id, pdf_page) and concatenated in dimension order, then page order [R57]. The cosine is
+  human vs animal per disease.
 - [R44, R53] TF-IDF settings: a numpy implementation equal to scikit-learn's `TfidfVectorizer` defaults except the
   token pattern and the pre-normalisation (scikit-learn is not in the project's Python 3.14 environment):
   text = `zrh.quotes.normalise`, then lowercase; tokens matching `[a-z0-9]{2,}`; unigrams; no stop-word removal; no
@@ -366,10 +368,12 @@ the pilot hold* [R29].
 
 Frozen here before any full rating; applied by code to the final adjudicated universe and crosswalk. Implementation:
 `src/zrh/rule.py`, **committed-blob SHA-256
-`512829ec08a032d3f05366b4b5e37e5c286655e733b9f9b6cf09fefc7d31f5bd`**. This is the hash of the committed blob
+`af6e9b7e727a22b64f2a707fbc8f0a0d6e6fc63f9d25f9eabd10405bfdc2b1e0`**. This is the hash of the committed blob
 (`git show HEAD:src/zrh/rule.py | sha256sum`), not of the working file, because `core.autocrlf` can change the
 working-copy bytes. `tests/test_plan_complete.py` recomputes it the same way (outside a git checkout, from the working
-file with CRLF normalised to LF, which gives the same bytes) [R54].
+file with CRLF normalised to LF, which gives the same bytes) [R54] and binds this value. The rule reads the universe
+booleans as `yes`/`no` (as manual 9.1 writes them) or `true`/`false`/`1`/`0`, case-insensitive; any other value stops
+the run [R55].
 
 Precedence: **R3 > R2 > R1 > no_change**. The recommendation depends only on the universe row (what should be, not
 what is); current listing is used solely for the R4 timeframe.
@@ -512,5 +516,8 @@ Every controller ruling this plan cites, with its decision in one line. Rulings 
 | R50 | Fixed table of the outputs each sensitivity analysis repeats. |
 | R51 | Both passes code the universe columns; compared in long format with a blind sample and an author workbook. |
 | R52 | Ordinal alpha for ratings, D4 timeframe and endemicity; every other code nominal. |
-| R53 | A3 document = concatenated case-definition text per disease and side from the governing rank; cosine human vs animal. |
+| R53 | A3: tf = raw count; cosine human vs animal per disease; TfidfVectorizer defaults except the token pattern and the pre-normalisation (document unit as amended by R57). |
 | R54 | Pre-freeze minors: hashing outside git and the manual-commit check in the test; methods frame; models named; A4 per-draw quintile and RNG; study 04 commit pinned; this appendix. |
+| R55 | rule.py accepts yes/no (case-insensitive) alongside true/false/1/0 for the universe booleans; anything else stops the run; the plan carries the new committed-blob hash. |
+| R56 | The EU A2 network (3 nodes) is stated as near-uninformative, as for India. |
+| R57 | A3 document = the full text of the pages quoted by the side's dimension 5-7 facts, each from its own dimension's governing rank, deduplicated by (source_id, pdf_page), concatenated in dimension then page order. |

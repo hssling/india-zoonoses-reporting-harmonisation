@@ -25,6 +25,8 @@ FIXED = ("2026-12-31", "20261206", MANUAL_COMMIT)
 # Rulings R41, R43, R44 settled the former open items O1-O5 (R41-R46).
 SETTLED = ("rank-order-centroid", "Jaccard", "TfidfVectorizer")
 APPENDIX = "## Rulings appendix"
+# Committed-blob sha256 of src/zrh/rule.py after ruling R55; the plan must carry exactly this value.
+RULE_SHA256 = "af6e9b7e727a22b64f2a707fbc8f0a0d6e6fc63f9d25f9eabd10405bfdc2b1e0"
 
 
 def _git(*args, cwd=REPO):
@@ -61,7 +63,8 @@ def test_plan_names_every_analysis():
     assert not unsettled, f"plan lacks settled methods: {unsettled}"
     assert "O1." not in text, "open item O1 is still listed; R41 settled it"
     sha = rule_sha256()
-    assert sha in text, f"plan does not carry the sha256 of the committed src/zrh/rule.py ({sha})"
+    assert sha == RULE_SHA256, f"src/zrh/rule.py changed: sha256 {sha}, test binds {RULE_SHA256}"
+    assert RULE_SHA256 in text, f"plan does not carry the sha256 of the committed src/zrh/rule.py ({RULE_SHA256})"
 
 
 def test_rule_hash_outside_git_normalises_crlf(tmp_path):
