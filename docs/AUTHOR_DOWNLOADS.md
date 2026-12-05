@@ -1,0 +1,43 @@
+# Author downloads still needed
+
+Save each file in browser, named exactly as shown, under `data_raw/author_downloads/`.
+
+- `epidemic_diseases_act_1897` - The Epidemic Diseases Act, 1897 (Act No. 3 of 1897), consolidated text as amended
+  - URL: https://www.indiacode.nic.in/handle/123456789/2326
+  - Save as: `data_raw/author_downloads/epidemic_diseases_act_1897.pdf`
+- `ihip_casedef_manual` - IHIP case-definition manual(s) for S/P/L forms (current version)
+  - URL: https://ihip.mohfw.gov.in/idsp/download?fileid=38
+  - Save as: `data_raw/author_downloads/ihip_casedef_manual.pdf`
+- `dahd_draft_amendment_bill_2025` - Draft: The Prevention and Control of Infectious and Contagious Diseases in Animals (Amendment) Bill, 2025
+  - URL: https://dahd.gov.in/sites/default/files/2025-12/DraftBillPCICDAAct.pdf
+  - Save as: `data_raw/author_downloads/dahd_draft_amendment_bill_2025.pdf`
+- `tiwari_2025_priority_zoonoses` - Tiwari S, Roy I, Daptardar M, Singh R, et al. Transforming One Health in India: National Multisectoral Mixed Method Study on Prioritization of Zoonotic Diseases. JMIR Public Health Surveill 2025;11:e77850. doi:10.2196/77850. PMID 41429420; PMCID PMC12770923
+  - URL: https://publichealth.jmir.org/2025/1/e77850/PDF
+  - Save as: `data_raw/author_downloads/tiwari_2025_priority_zoonoses.pdf`
+- `rs_uq3470_2025_rabies` - Rajya Sabha Unstarred Question No. 3470, answered 1 April 2025: National Rabies Control Programme
+  - URL: https://rsdebate.nic.in/bitstream/123456789/756590/1/PQ_267_01042025_U3470_p377_p378.pdf
+  - Save as: `data_raw/author_downloads/rs_uq3470_2025_rabies.pdf`
+- `woah_tahc_ch1_3` - WOAH Terrestrial Animal Health Code, Chapter 1.3: Diseases, infections and infestations listed by WOAH (edition in force at the audit cut-off)
+  - URL: https://www.woah.org/en/what-we-do/standards/codes-and-manuals/terrestrial-code-online-access/
+  - Save as: `data_raw/author_downloads/woah_tahc_ch1_3.pdf`
+- `woah_aahc_ch1_3` - WOAH Aquatic Animal Health Code, Chapter 1.3: Diseases listed by WOAH (edition in force at the audit cut-off)
+  - URL: https://www.woah.org/en/what-we-do/standards/codes-and-manuals/
+  - Save as: `data_raw/author_downloads/woah_aahc_ch1_3.pdf`
+- `who_ihr_2005_3rd_ed` - International Health Regulations (2005), third edition (Annex 2)
+  - URL: https://www.who.int/publications/i/item/9789241580496
+  - Save as: `data_raw/author_downloads/who_ihr_2005_3rd_ed.pdf`
+- `eu_reg_2016_429` - Regulation (EU) 2016/429 of the European Parliament and of the Council of 9 March 2016 on transmissible animal diseases (Animal Health Law)
+  - URL: https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32016R0429
+  - Save as: `data_raw/author_downloads/eu_reg_2016_429.pdf`
+- `eu_reg_2018_1882` - Commission Implementing Regulation (EU) 2018/1882 of 3 December 2018 on the application of certain disease prevention and control rules to categories of listed diseases
+  - URL: https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32018R1882
+  - Save as: `data_raw/author_downloads/eu_reg_2018_1882.pdf`
+- `eu_dir_2003_99` - Directive 2003/99/EC of the European Parliament and of the Council of 17 November 2003 on the monitoring of zoonoses and zoonotic agents (Annex I)
+  - URL: https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32003L0099
+  - Save as: `data_raw/author_downloads/eu_dir_2003_99.pdf`
+- `eu_dec_2018_945` - Commission Implementing Decision (EU) 2018/945 of 22 June 2018 on the communicable diseases and related special health issues to be covered by epidemiological surveillance as well as relevant case definitions
+  - URL: https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32018D0945
+  - Save as: `data_raw/author_downloads/eu_dec_2018_945.pdf`
+- `us_ohzdp_2019` - Prioritizing Zoonotic Diseases for Multisectoral, One Health Collaboration in the United States: Workshop Summary (US One Health Zoonotic Disease Prioritization report)
+  - URL: https://www.cdc.gov/one-health/media/pdfs/us-ohzdp-report-508.pdf
+  - Save as: `data_raw/author_downloads/us_ohzdp_2019.pdf`
