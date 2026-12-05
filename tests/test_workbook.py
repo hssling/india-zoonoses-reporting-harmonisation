@@ -273,3 +273,69 @@ def test_runner_blind_sample_uses_set_units_for_dimension_3(tmp_path):
     flat = {v for r in rows for v in r}
     assert len(rows) == 2  # header + 1 of the 2 collapsed units (20%, min 1 per stratum)
     assert not {"owner_or_public", "practitioner", "local_body"} & flat
+
+
+# ---- universe classification compare (controller ruling R51) and ordinal scope (R52) ----
+
+UNIVERSE_COLS = ["on_priority", "on_idsp_p", "on_idsp_l", "on_animal_schedule", "zoonotic_ref",
+                 "benchmark_flags", "endemicity", "host_stratum", "in_scope"]
+
+
+def _universe(end_d1="endemic", prio_d2="no"):
+    base = {"zoonotic_ref": "woah=yes;taylor=not_checked", "on_idsp_p": "yes", "on_idsp_l": "no",
+            "on_animal_schedule": "yes", "schedule_group": "a", "benchmark_flags": "woah", "host_stratum": "domestic",
+            "in_scope": "yes", "exclusion_reason": ""}
+    return pd.DataFrame([{**base, "disease_id": "d1", "on_priority": "yes", "endemicity": end_d1},
+                         {**base, "disease_id": "d2", "on_priority": prio_d2, "endemicity": "sporadic"}])
+
+
+def test_runner_universe_compares_long_format_with_endemicity_ordinal(tmp_path):
+    import json
+    root = _root(tmp_path)
+    _put(root, "universe", _universe(), _universe(end_d1="sporadic", prio_d2="yes"))
+    R.main(root, "universe", pilot=True)
+    cmp_ = pd.read_csv(root / "data" / "extraction" / "compare_universe.csv", dtype=str, keep_default_na=False)
+    assert list(cmp_.columns) == ["disease_id", "column", "pass1", "pass2", "agree"]
+    assert len(cmp_) == 2 * len(UNIVERSE_COLS) and set(cmp_["column"]) == set(UNIVERSE_COLS)
+    bad = cmp_[cmp_["agree"] == "False"]
+    assert sorted(zip(bad["disease_id"], bad["column"])) == [("d1", "endemicity"), ("d2", "on_priority")]
+    rel = json.loads((root / "outputs" / "reliability_universe.json").read_text())
+    assert rel["n_cells"] == 18 and rel["alpha_nominal"] is not None
+    assert rel["n_cells_ordinal_endemicity"] == 2 and "alpha_ordinal_endemicity" in rel
+    wb = openpyxl.load_workbook(root / "data_local" / "author" / "universe_author_check.xlsx")
+    blind = [[c.value for c in r] for r in wb["blind_sample"].iter_rows()]
+    assert "column" in blind[0]
+    assert len(blind) - 1 == len(UNIVERSE_COLS)  # stratified by column, at least one per stratum
+    values = {v for r in blind[1:] for v in r}
+    assert not values & {"endemic", "sporadic", "yes", "no", "domestic", "woah"}
+    assert len(list(wb["disagreements"].iter_rows())) == 3
+
+
+def test_runner_universe_never_overwrites_filled_workbook(tmp_path):
+    root = _root(tmp_path)
+    _put(root, "universe", _universe(), _universe(end_d1="sporadic"))
+    R.main(root, "universe", pilot=True)
+    p = root / "data_local" / "author" / "universe_author_check.xlsx"
+    wb = openpyxl.load_workbook(p)
+    ws = wb["blind_sample"]
+    ws.cell(row=2, column=[c.value for c in ws[1]].index("author_value") + 1, value="yes")
+    wb.save(p)
+    with pytest.raises(SystemExit):
+        R.main(root, "universe", pilot=True)
+
+
+def test_runner_universe_stops_on_validation_problem(tmp_path):
+    root = _root(tmp_path)
+    _put(root, "universe", _universe(end_d1="rare"), _universe())
+    with pytest.raises(SystemExit) as e:
+        R.main(root, "universe", pilot=True)
+    assert "rare" in str(e.value)
+
+
+def test_runner_facts_reports_ordinal_alpha_for_timeframe(tmp_path):
+    import json
+    root = _root(tmp_path)
+    _put(root, "facts", _facts("weekly", "pass1"), _facts("immediate", "pass2"))
+    R.main(root, "facts", pilot=True)
+    rel = json.loads((root / "outputs" / "reliability_facts.json").read_text())
+    assert rel["n_cells_ordinal_timeframe"] == 2 and "alpha_ordinal_timeframe" in rel
