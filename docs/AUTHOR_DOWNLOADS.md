@@ -17,15 +17,12 @@ Save each file in browser, named exactly as shown, under `data_raw/author_downlo
 - `rs_uq3470_2025_rabies` - Rajya Sabha Unstarred Question No. 3470, answered 1 April 2025: National Rabies Control Programme
   - URL: https://rsdebate.nic.in/bitstream/123456789/756590/1/PQ_267_01042025_U3470_p377_p378.pdf
   - Save as: `data_raw/author_downloads/rs_uq3470_2025_rabies.pdf`
-- `woah_tahc_ch1_3` - WOAH Terrestrial Animal Health Code, Chapter 1.3: Diseases, infections and infestations listed by WOAH (edition in force at the audit cut-off)
+- `woah_tahc_ch1_3` - WOAH Terrestrial Animal Health Code, Chapter 1.3: Diseases, infections and infestations listed by WOAH (online edition current at access; re-check at cut-off 2026-12-31)
   - URL: https://www.woah.org/en/what-we-do/standards/codes-and-manuals/terrestrial-code-online-access/
   - Save as: `data_raw/author_downloads/woah_tahc_ch1_3.pdf`
-- `woah_aahc_ch1_3` - WOAH Aquatic Animal Health Code, Chapter 1.3: Diseases listed by WOAH (edition in force at the audit cut-off)
+- `woah_aahc_ch1_3` - WOAH Aquatic Animal Health Code, Chapter 1.3: Diseases listed by WOAH (online edition current at access; re-check at cut-off 2026-12-31)
   - URL: https://www.woah.org/en/what-we-do/standards/codes-and-manuals/
   - Save as: `data_raw/author_downloads/woah_aahc_ch1_3.pdf`
-- `who_ihr_2005_3rd_ed` - International Health Regulations (2005), third edition (Annex 2)
-  - URL: https://www.who.int/publications/i/item/9789241580496
-  - Save as: `data_raw/author_downloads/who_ihr_2005_3rd_ed.pdf`
 - `eu_reg_2016_429` - Regulation (EU) 2016/429 of the European Parliament and of the Council of 9 March 2016 on transmissible animal diseases (Animal Health Law)
   - URL: https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32016R0429
   - Save as: `data_raw/author_downloads/eu_reg_2016_429.pdf`
@@ -41,3 +38,6 @@ Save each file in browser, named exactly as shown, under `data_raw/author_downlo
 - `us_ohzdp_2019` - Prioritizing Zoonotic Diseases for Multisectoral, One Health Collaboration in the United States: Workshop Summary (US One Health Zoonotic Disease Prioritization report)
   - URL: https://www.cdc.gov/one-health/media/pdfs/us-ohzdp-report-508.pdf
   - Save as: `data_raw/author_downloads/us_ohzdp_2019.pdf`
+- `pcicda_act_2009_gazette` - The Gazette of India, Extraordinary, Part II, Section 1, 20 March 2009: The Prevention and Control of Infectious and Contagious Diseases in Animals Act, 2009 (No. 27 of 2009)
+  - URL: https://www.indiacode.nic.in/bitstream/123456789/11330/1/gazette_20-03-09_convert.pdf
+  - Save as: `data_raw/author_downloads/pcicda_act_2009_gazette.pdf`
