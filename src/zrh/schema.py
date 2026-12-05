@@ -31,6 +31,68 @@ FACT_ELEMENTS: dict[int, tuple[str, ...]] = {
     10: ("route", "obligation"),
 }
 
+# Closed value lists (CODING_MANUAL.md 6.0 and 7.2-7.5; controller ruling R31 (ii)). A "set" list takes one or
+# more tokens joined by "+" in sorted order; any other list takes exactly one code. Exclusive tokens stand alone.
+VALUE_LISTS: dict[str, tuple[str, ...]] = {
+    "listing": ("listed", "listed_restricted"),
+    "legal_basis": ("statute_names_disease", "statute_covers_disease", "executive_instrument"),
+    "recipient": ("local_body", "own_sector_authority", "other_sector_authority", "not_stated"),
+    "timeframe": ("immediate", "24h", "weekly", "longer_than_weekly", "none"),
+    "tier": ("confirmed", "probable", "suspected", "single_untiered"),
+    "clinical": ("fever", "haemorrhagic", "neurological", "respiratory", "gastrointestinal", "skin_or_mucosa",
+                 "lymph_node", "reproductive", "musculoskeletal", "visceral", "ocular", "constitutional",
+                 "sudden_death", "production_loss", "other_sign"),
+    "epi_link": ("human_case", "infected_animal_or_herd", "wildlife_source", "animal_contact", "animal_product",
+                 "vector", "environment", "area_or_travel", "other_link"),
+    "specimen": ("blood", "csf", "tissue", "milk", "aborted_material", "urine", "faeces", "secretion_or_swab",
+                 "other_specimen"),
+    "test": ("antibody_paired", "nucleic_acid", "antigen_detection", "culture", "animal_inoculation",
+             "antibody_single", "microscopy", "histopathology", "other_test"),
+    "unit": ("individual_case", "aggregate_count", "outbreak"),
+    "platform": ("ihip", "nadrs", "bharat_pashudhan", "other_named_system", "paper_or_email"),
+    "data_link": ("documented_link", "planned_link"),
+    "alert": ("mandatory", "discretionary"),
+    "route": ("international_route", "national_route"),
+    "obligation": ("applies",),
+}
+SET_LISTS = frozenset({"recipient", "tier", "clinical", "epi_link", "specimen", "test", "unit", "platform"})
+EXCLUSIVE_TOKENS = frozenset({"not_stated", "single_untiered"})
+_LIST_BY_DIM = {1: "listing", 2: "legal_basis", 3: "recipient", 4: "timeframe", 9: "alert"}
+VALUE_LIST_OF: dict[tuple[int, str], str] = {
+    (d, e): _LIST_BY_DIM.get(d, e) for d, els in FACT_ELEMENTS.items() for e in els
+}
+# The author may enter this instead of a value (controller ruling R25); it disagrees with both passes.
+ELEMENT_NOT_SUPPORTED = "element_not_supported"
+
+
+def check_fact_value(dimension: int, element: str, value: str) -> list[str]:
+    """Problems with one (dimension, element, value) triple; [] if the value is a canonical closed-list value."""
+    if element not in FACT_ELEMENTS[dimension]:
+        need = "required, one of" if dimension in (5, 6, 7) else "allowed"
+        shown = ", ".join(repr(e) for e in FACT_ELEMENTS[dimension])
+        return [f"bad element {element!r} for dimension {dimension} ({need}: {shown})"]
+    name = VALUE_LIST_OF[(dimension, element)]
+    allowed = VALUE_LISTS[name]
+    where = f"dimension {dimension} element {element!r}"
+    if name not in SET_LISTS:
+        if value in allowed:
+            return []
+        return [f"bad value {value!r} for {where} (one of: {', '.join(allowed)})"]
+    tokens = value.split("+")
+    bad = [t for t in tokens if t not in allowed]
+    if bad:
+        return [f"bad value {value!r} for {where}: unknown token(s) {bad} (allowed: {', '.join(allowed)})"]
+    if len(set(tokens)) != len(tokens):
+        return [f"bad value {value!r} for {where}: repeated token"]
+    lone = [t for t in tokens if t in EXCLUSIVE_TOKENS]
+    if lone and len(tokens) > 1:
+        return [f"bad value {value!r} for {where}: {lone[0]} must stand alone"]
+    canon = "+".join(sorted(tokens))
+    if value != canon:
+        return [f"bad value {value!r} for {where}: write the tokens in sorted order, {canon!r}"]
+    return []
+
+
 TABLES: dict[str, list[str]] = {
     "facts": ["disease_id", "side", "dimension", "element", "value", "quote", "source_id", "pdf_page", "extractor"],
     "ratings": ["disease_id", "dimension", "rating", "rationale", "extractor"],
@@ -49,6 +111,9 @@ _VOCAB = {
     "state_matrix": {"status": STATE_STATUS},
 }
 _OPTIONAL_VOCAB = {("universe", "endemicity"), ("universe", "host_stratum")}
+# key columns (R31 (i)): surrounding whitespace is reported, never stripped
+KEY_COLUMNS = {"facts": ["disease_id", "side", "dimension", "element"], "ratings": ["disease_id", "dimension"],
+               "universe": ["disease_id"], "state_matrix": ["state", "disease_id"]}
 
 
 def _is_int(v) -> bool:
@@ -70,6 +135,9 @@ def validate_table(df: pd.DataFrame, kind: str, synonyms: pd.DataFrame) -> list[
     known = set(synonyms["disease_id"])
     for i, r in df.iterrows():
         tag = f"{kind} row {i}"
+        spaced = [c for c in KEY_COLUMNS[kind] if str(r[c]) != str(r[c]).strip()]
+        for c in spaced:
+            problems.append(f"{tag}: {c} {r[c]!r} has leading or trailing whitespace")
         if r["disease_id"] not in known:
             problems.append(f"{tag}: disease_id {r['disease_id']!r} not in synonym table")
         for col, allowed in _VOCAB[kind].items():
@@ -80,12 +148,11 @@ def validate_table(df: pd.DataFrame, kind: str, synonyms: pd.DataFrame) -> list[
         if "dimension" in cols:
             if not _is_int(r["dimension"]) or int(str(r["dimension"])) not in DIMENSIONS:
                 problems.append(f"{tag}: dimension {r['dimension']!r} is not an integer 1-10")
-            elif "element" in cols:
-                dim, el = int(str(r["dimension"])), str(r["element"]).strip()
-                if el not in FACT_ELEMENTS[dim]:
-                    need = "required, one of" if dim in (5, 6, 7) else "allowed"
-                    shown = ", ".join(repr(e) for e in FACT_ELEMENTS[dim])
-                    problems.append(f"{tag}: bad element {el!r} for dimension {dim} ({need}: {shown})")
+            elif "element" in cols and "element" not in spaced:
+                dim, el, val = int(str(r["dimension"])), str(r["element"]), str(r["value"])
+                if not (val == ELEMENT_NOT_SUPPORTED and r["extractor"] == "author"
+                        and el in FACT_ELEMENTS[dim]):
+                    problems.extend(f"{tag}: {m}" for m in check_fact_value(dim, el, val))
         if "pdf_page" in cols:
             if not _is_int(r["pdf_page"]) or int(str(r["pdf_page"])) < 1:
                 if not (kind == "state_matrix" and r["status"] == "not_located"
@@ -96,4 +163,9 @@ def validate_table(df: pd.DataFrame, kind: str, synonyms: pd.DataFrame) -> list[
                 problems.append(f"{tag}: not_located must have empty instrument")
             if not str(r["search_log_ref"]).strip():
                 problems.append(f"{tag}: not_located needs a non-empty search_log_ref")
+    if kind == "facts":  # the platform data link is one pair-level row per disease (manual 6.8)
+        link = df[(df["dimension"].astype(str) == "8") & (df["element"].astype(str) == "data_link")]
+        for d, n in link.groupby("disease_id").size().items():
+            if n > 1:
+                problems.append(f"facts: {n} data_link rows for {d!r}; write one row per disease (manual 6.8)")
     return problems

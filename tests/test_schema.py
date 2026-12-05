@@ -82,7 +82,7 @@ def test_facts_element_vocabulary():
     assert TABLES["facts"][3] == "element"
     assert set(CASE_DEF_ELEMENTS) == {e for d in (5, 6, 7) for e in FACT_ELEMENTS[d]}
     assert validate_table(_fact(), "facts", SYN) == []
-    assert validate_table(_fact(dimension=2, element=""), "facts", SYN) == []
+    assert validate_table(_fact(dimension=2, element="", value="executive_instrument"), "facts", SYN) == []
 
 
 def test_case_definition_dimension_rejects_unknown_or_missing_element():
@@ -90,3 +90,47 @@ def test_case_definition_dimension_rejects_unknown_or_missing_element():
     assert len(p) == 1 and "symptoms" in p[0] and "dimension 5" in p[0]
     assert validate_table(_fact(element=""), "facts", SYN)
     assert validate_table(_fact(dimension=7, element="clinical"), "facts", SYN)  # element of another dimension
+
+
+# ---- fix round 1: R31 (i) whitespace, R31 (ii) closed value lists, R25 author value, data_link -------------
+
+def test_key_columns_with_surrounding_whitespace_are_rejected():
+    p = validate_table(_fact(element=" tier"), "facts", SYN)
+    assert any("whitespace" in x and "element" in x for x in p)
+    p = validate_table(_ratings(disease_id="rabies "), "ratings", SYN)
+    assert any("whitespace" in x and "disease_id" in x for x in p)
+    p = validate_table(_state(state=" Kerala"), "state_matrix", SYN)
+    assert any("whitespace" in x and "state" in x for x in p)
+
+
+def test_values_must_come_from_the_closed_lists_in_canonical_form():
+    ok = [(1, "idsp_p", "listed"), (2, "", "executive_instrument"), (3, "laboratory", "local_body+own_sector_authority"),
+          (3, "owner_or_public", "not_stated"), (4, "", "24h"), (5, "tier", "confirmed+probable"),
+          (5, "tier", "single_untiered"), (6, "epi_link", "human_case+vector"), (7, "test", "nucleic_acid"),
+          (8, "platform", "paper_or_email"), (8, "data_link", "documented_link"), (9, "", "mandatory"),
+          (10, "route", "national_route"), (10, "obligation", "applies")]
+    for dim, el, val in ok:
+        assert validate_table(_fact(dimension=dim, element=el, value=val), "facts", SYN) == [], (dim, el, val)
+    bad = [(4, "", "soon"), (5, "tier", "probable+confirmed"), (5, "tier", "confirmed+confirmed"),
+           (5, "tier", "confirmed+single_untiered"), (3, "laboratory", "local_body+not_stated"),
+           (6, "clinical", "fever + rash"), (6, "epi_link", "animal_contact+case_or_outbreak"),
+           (8, "platform", "unspecified"), (1, "schedule", "listed+listed_restricted"), (5, "tier", "")]
+    for dim, el, val in bad:
+        p = validate_table(_fact(dimension=dim, element=el, value=val), "facts", SYN)
+        assert len(p) == 1 and "value" in p[0], (dim, el, val, p)
+    p = validate_table(_fact(value="probable+confirmed"), "facts", SYN)
+    assert "confirmed+probable" in p[0]  # the message gives the canonical form
+
+
+def test_element_not_supported_only_for_the_author():
+    from zrh.schema import ELEMENT_NOT_SUPPORTED
+    assert ELEMENT_NOT_SUPPORTED == "element_not_supported"
+    assert validate_table(_fact(value=ELEMENT_NOT_SUPPORTED, extractor="author"), "facts", SYN) == []
+    assert validate_table(_fact(value=ELEMENT_NOT_SUPPORTED, extractor="pass1"), "facts", SYN)
+
+
+def test_data_link_is_one_row_per_disease():
+    two = pd.concat([_fact(dimension=8, element="data_link", value="planned_link", side=s) for s in ("human", "animal")],
+                    ignore_index=True)
+    p = validate_table(two, "facts", SYN)
+    assert len(p) == 1 and "data_link" in p[0] and "rabies" in p[0]

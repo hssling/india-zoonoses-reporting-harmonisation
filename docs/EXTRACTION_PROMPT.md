@@ -58,8 +58,11 @@ the same task separately. Do not look for, open or read any other extraction: st
 - **One row per fact.** At most one facts row per disease, side, dimension and element (the elements of each
   dimension are listed in manual 6.0), with one value and one quote. Tokens of that element that its quote does not
   support go into the rating's rationale as `cite=<source_id> p<n> "<quote>"`.
-- **Controlled values only.** Write ratings, codes and tokens exactly as printed in the manual (lower case,
-  underscores, `+` between tokens in alphabetical order, no spaces).
+- **Controlled values only.** Every `value` comes from the closed value list the manual names for its dimension and
+  element (manual 6.0, "Closed value lists"); write ratings, codes and tokens exactly as printed there (lower case,
+  underscores, `+` between tokens in sorted order, no spaces, no spaces around key columns). Read each dimension's
+  elements from that dimension's strongest rank only (manual 2.4 A). The value `element_not_supported` is for the
+  author, never for you.
 - Use only `disease_id` values from the synonym table and `source_id` values from the register. If you meet a
   disease name that has no synonym row, do not write rows for it; list it in `notes.md`.
 
@@ -117,10 +120,11 @@ index column. Set every `extractor` cell to the name of the last folder of {OUTP
 ## Check your files before you finish
 
 From the repository root, run this and correct every problem it prints by re-reading the source (never by editing a
-quote to make it pass); run it again until it prints `OK`:
+quote to make it pass); run it again until it prints `OK`. It validates every file first and then checks the quotes
+of the rows that passed validation:
 
 ```
-python -I -c "import sys; sys.path.insert(0, 'src'); import pandas as pd; from pathlib import Path; from zrh.schema import validate_table; from zrh.quotes import verify_facts; out = Path(sys.argv[1]); rd = lambda n: pd.read_csv(out / (n + '.csv'), dtype=str, keep_default_na=False); syn = pd.read_csv('data/disease_synonyms.csv', dtype=str, keep_default_na=False); probs = [t + ': ' + p for t in ('facts', 'ratings', 'universe', 'state_matrix') for p in validate_table(rd(t), t, syn)]; f = verify_facts(rd('facts'), Path('data_local/text')); probs += ['facts row ' + str(i) + ': ' + str(q) for i, q in f['quote_check'].items() if q not in ('ok', 'ok_ocr')]; print('\n'.join(probs) or 'OK')" "{OUTPUT_DIR}"
+python -I src/02b_check_pass.py "{OUTPUT_DIR}"
 ```
 
 When it prints `OK`, stop. Report only: the number of rows in each file and the contents of `notes.md`.

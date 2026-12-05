@@ -5,7 +5,8 @@ import openpyxl
 import pandas as pd
 import pytest
 
-from zrh.workbook import compare, write_author_workbook
+from zrh.workbook import (blind_units, compare, norm_set_value, validate_author_value,
+                          write_author_workbook)
 
 _spec = importlib.util.spec_from_file_location(
     "compare_runner", Path(__file__).resolve().parents[1] / "src" / "02_compare_passes.py")
@@ -104,10 +105,11 @@ def _root(tmp_path, quote_on_page=True):
     return tmp_path
 
 
-def _facts(value, extractor, quote=QUOTE):
-    rows = [{"disease_id": d, "side": "human", "dimension": "1", "element": "idsp_p",
-             "value": value if d == "d1" else "same",
-             "quote": quote, "source_id": "S1", "pdf_page": "1", "extractor": extractor} for d in ("d1", "d2")]
+def _facts(value, extractor, quote=QUOTE, diseases=("d1", "d2")):
+    # dimension 4 (timeframe): a row-level blind unit with a closed single-code value list
+    rows = [{"disease_id": d, "side": "human", "dimension": "4", "element": "",
+             "value": value if d == diseases[0] else "24h",
+             "quote": quote, "source_id": "S1", "pdf_page": "1", "extractor": extractor} for d in diseases]
     return pd.DataFrame(rows)
 
 
@@ -120,7 +122,7 @@ def _put(root, name, df1, df2):
 
 def test_runner_writes_outputs(tmp_path):
     root = _root(tmp_path)
-    _put(root, "facts", _facts("A", "pass1"), _facts("B", "pass2"))
+    _put(root, "facts", _facts("weekly", "pass1"), _facts("immediate", "pass2"))
     R.main(root, "facts", pilot=True)
     cmp_ = pd.read_csv(root / "data" / "extraction" / "compare_facts.csv", dtype=str, keep_default_na=False)
     assert list(cmp_["agree"]) == ["False", "True"]
@@ -130,13 +132,13 @@ def test_runner_writes_outputs(tmp_path):
     wb = openpyxl.load_workbook(root / "data_local" / "author" / "facts_author_check.xlsx")
     blind = [[c.value for c in r] for r in wb["blind_sample"].iter_rows()]
     assert len(blind) == 2  # header + the one agreed cell
-    assert "same" not in {v for r in blind for v in r}
+    assert "24h" not in {v for r in blind for v in r}
     assert len(list(wb["disagreements"].iter_rows())) == 2
 
 
 def test_runner_stops_on_failed_quote_check(tmp_path):
     root = _root(tmp_path, quote_on_page=False)
-    _put(root, "facts", _facts("A", "pass1"), _facts("B", "pass2"))
+    _put(root, "facts", _facts("weekly", "pass1"), _facts("immediate", "pass2"))
     with pytest.raises(SystemExit) as e:
         R.main(root, "facts", pilot=True)
     assert "not_found" in str(e.value)
@@ -145,8 +147,8 @@ def test_runner_stops_on_failed_quote_check(tmp_path):
 
 def test_runner_stops_on_validation_problem(tmp_path):
     root = _root(tmp_path)
-    bad = _facts("A", "pass1").assign(side="sideways")
-    _put(root, "facts", bad, _facts("B", "pass2"))
+    bad = _facts("weekly", "pass1").assign(side="sideways")
+    _put(root, "facts", bad, _facts("immediate", "pass2"))
     with pytest.raises(SystemExit) as e:
         R.main(root, "facts", pilot=True)
     assert "sideways" in str(e.value)
@@ -176,7 +178,9 @@ def test_compare_normalised_agreement_keeps_raw():
 
 def test_compare_csv_is_formula_safe(tmp_path):
     root = _root(tmp_path)
-    _put(root, "facts", _facts("=HYPERLINK(1)", "pass1"), _facts("B", "pass2"))
+    ids = ("=HYPERLINK(1)", "d2")  # values are closed lists now, so the formula text rides in a disease_id
+    pd.DataFrame({"disease_id": list(ids)}).to_csv(root / "data" / "disease_synonyms.csv", index=False)
+    _put(root, "facts", _facts("weekly", "pass1", diseases=ids), _facts("immediate", "pass2", diseases=ids))
     R.main(root, "facts", pilot=True)
     text = (root / "data" / "extraction" / "compare_facts.csv").read_text(encoding="utf-8")
     assert ",=HYPERLINK" not in text and "'=HYPERLINK" in text
@@ -192,12 +196,80 @@ def test_corrupt_existing_workbook_not_overwritten(tmp_path):
 
 def test_cited_shows_pass1_only(tmp_path):
     root = _root(tmp_path)
-    f2 = _facts("same", "pass2").assign(pdf_page="2")
+    f2 = _facts("24h", "pass2").assign(pdf_page="2")
     sd = root / "data_local" / "text" / "S1"
     (sd / "p002.txt").write_text(QUOTE, encoding="utf-8")
-    f1 = _facts("same", "pass1")
+    f1 = _facts("24h", "pass1")
     _put(root, "facts", f1, f2)
     R.main(root, "facts", pilot=True)
     wb = openpyxl.load_workbook(root / "data_local" / "author" / "facts_author_check.xlsx")
     vals = {c.value for r in wb["blind_sample"].iter_rows() for c in r}
     assert "S1 p1" in vals and not any(isinstance(v, str) and ";" in v for v in vals)
+
+
+# ---- fix round 1: R27 set-level blind units, R25 author value -------------------------------------------------
+
+def _full(rows):
+    cols = ["disease_id", "side", "dimension", "element", "pass1", "pass2", "agree", "source_id_pass1",
+            "pdf_page_pass1"]
+    return pd.DataFrame(rows, columns=cols)
+
+
+def test_set_dimension_rows_collapse_into_one_unit_that_hides_elements():
+    full = _full([
+        ["d1", "human", "3", "laboratory", "own_sector_authority", "own_sector_authority", True, "S1", "4"],
+        ["d1", "human", "3", "practitioner", "not_stated", "not_stated", True, "S2", "9"],
+        ["d1", "human", "4", "", "weekly", "weekly", True, "S1", "5"],
+        ["d2", "human", "3", "laboratory", "local_body", "own_sector_authority", False, "S1", "4"],
+        ["d2", "human", "3", "practitioner", "not_stated", "not_stated", True, "S1", "4"],
+    ])
+    units = blind_units(full)
+    d1 = units[(units["disease_id"] == "d1") & (units["dimension"] == "3")]
+    assert len(d1) == 1
+    u = d1.iloc[0]
+    assert u["element"] == "" and u["cited"] == "S1 p4; S2 p9"
+    assert u["value"] == "laboratory=own_sector_authority | practitioner=not_stated"
+    assert not ((units["disease_id"] == "d2") & (units["dimension"] == "3")).any()  # one row disagreed: no unit
+    row = units[units["dimension"] == "4"].iloc[0]
+    assert row["element"] == "" and row["cited"] == "S1 p5"
+
+
+def test_blind_sheet_for_a_set_unit_shows_no_element_or_value(tmp_path):
+    full = _full([["d1", "animal", "1", "schedule", "listed", "listed", True, "S1", "14"],
+                  ["d1", "animal", "1", "s38_notification", "listed", "listed", True, "S3", "2"]])
+    p = tmp_path / "a.xlsx"
+    write_author_workbook(_dis(), blind_units(full), p)
+    cells = {c.value for r in openpyxl.load_workbook(p)["blind_sample"].iter_rows() for c in r}
+    assert not {"schedule", "s38_notification", "listed"} & cells
+    assert "S1 p14; S3 p2" in cells
+
+
+def test_set_value_agreement_is_set_equality():
+    assert norm_set_value("b=x | a=y") == norm_set_value(" a=y|b=x ")
+    assert norm_set_value("a=y") != norm_set_value("a=y | b=x")
+
+
+def test_author_value_validation_accepts_element_not_supported_and_sets():
+    assert validate_author_value(5, "tier", "element_not_supported") == []
+    assert validate_author_value(3, "", "element_not_supported") == []
+    assert validate_author_value(5, "tier", "confirmed+probable") == []
+    assert validate_author_value(3, "", "laboratory=local_body | practitioner=not_stated") == []
+    assert validate_author_value(3, "", "laboratory=somewhere")
+    assert validate_author_value(3, "", "plumber=local_body")
+    assert validate_author_value(4, "", "soonish")
+
+
+def test_runner_blind_sample_uses_set_units_for_dimension_3(tmp_path):
+    root = _root(tmp_path)
+
+    def f(ex):
+        return pd.DataFrame([{"disease_id": d, "side": "animal", "dimension": "3", "element": el,
+                              "value": "local_body", "quote": QUOTE, "source_id": "S1", "pdf_page": "1",
+                              "extractor": ex} for d in ("d1", "d2") for el in ("owner_or_public", "practitioner")])
+    _put(root, "facts", f("pass1"), f("pass2"))
+    R.main(root, "facts", pilot=True)
+    wb = openpyxl.load_workbook(root / "data_local" / "author" / "facts_author_check.xlsx")
+    rows = [[c.value for c in r] for r in wb["blind_sample"].iter_rows()]
+    flat = {v for r in rows for v in r}
+    assert len(rows) == 2  # header + 1 of the 2 collapsed units (20%, min 1 per stratum)
+    assert not {"owner_or_public", "practitioner", "local_body"} & flat

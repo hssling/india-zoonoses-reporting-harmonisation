@@ -7,7 +7,13 @@ import openpyxl
 import pandas as pd
 
 from zrh.quotes import normalise
+from zrh.schema import ELEMENT_NOT_SUPPORTED, FACT_ELEMENTS, check_fact_value
 from zrh.xlsafe import guard_author_file, safe_frame
+
+# Dimensions whose element is part of the answer (list, reporter, data link, obligation): the author's blind unit is
+# the whole (disease_id, side, dimension) set, not one element row (controller ruling R27).
+SET_UNIT_DIMENSIONS = (1, 3, 8, 10)
+SET_SEP = " | "
 
 BLIND_AUTHOR_COLS = ["author_value", "author_note", "decision_entry"]
 DISAGREE_AUTHOR_COLS = ["author_decision", "author_note", "decision_entry"]
@@ -35,6 +41,59 @@ def compare(pass1: pd.DataFrame, pass2: pd.DataFrame, key: list[str], field: str
         out[c] = out[c].fillna("").astype(str).str.strip()
     out["agree"] = (out["_merge"] == "both") & (out["pass1"].map(norm_value) == out["pass2"].map(norm_value))
     return out[key + ["pass1", "pass2", "agree"]]
+
+
+def set_unit_value(pairs) -> str:
+    """Canonical set value of a collapsed unit: sorted "element=value" pairs joined by " | "."""
+    return SET_SEP.join(sorted(f"{e}={v}" for e, v in pairs))
+
+
+def norm_set_value(v) -> str:
+    """Normalised form for set-equality agreement of collapsed units (order and spacing ignored)."""
+    parts = {norm_value(x) for x in str(v).split("|")}
+    return SET_SEP.join(sorted(x for x in parts if x))
+
+
+def blind_units(full: pd.DataFrame) -> pd.DataFrame:
+    """Blind-check units from the facts comparison frame (needs key, pass1, agree, source_id_pass1, pdf_page_pass1).
+
+    Row units (dimensions 2, 4-7, 9): each agreed row, keyed by disease_id, side, dimension, element.
+    Set units (SET_UNIT_DIMENSIONS): one unit per (disease_id, side, dimension) whose rows ALL agreed; its element
+    is blank so the key does not reveal the answer; `cited` lists pass 1's citations; `value` (never shown on the
+    blind sheet) is the canonical set value.
+    """
+    cols = ["disease_id", "side", "dimension", "element", "cited", "value"]
+    dim = pd.to_numeric(full["dimension"], errors="coerce")
+    is_set = dim.isin(SET_UNIT_DIMENSIONS)
+    rows = full[~is_set & full["agree"].astype(bool)].copy()
+    rows["cited"] = rows["source_id_pass1"].astype(str) + " p" + rows["pdf_page_pass1"].astype(str)
+    rows["value"] = rows["pass1"]
+    units = []
+    for (d, side, dm), g in full[is_set].groupby(["disease_id", "side", "dimension"], sort=True):
+        if not g["agree"].astype(bool).all():
+            continue
+        cited = sorted({f"{s} p{pg}" for s, pg in zip(g["source_id_pass1"], g["pdf_page_pass1"]) if str(s)})
+        units.append({"disease_id": d, "side": side, "dimension": dm, "element": "",
+                      "cited": "; ".join(cited), "value": set_unit_value(zip(g["element"], g["pass1"]))})
+    out = pd.concat([rows[cols], pd.DataFrame(units, columns=cols)], ignore_index=True)
+    return out.sort_values(["disease_id", "side", "dimension", "element"], kind="stable").reset_index(drop=True)
+
+
+def validate_author_value(dimension: int, element: str, value: str) -> list[str]:
+    """Check one author entry: element_not_supported (R25), a set value for a collapsed unit, or a closed-list value."""
+    dimension, v = int(dimension), str(value).strip()
+    if v == ELEMENT_NOT_SUPPORTED:
+        return []
+    if dimension in SET_UNIT_DIMENSIONS and element == "" and "" not in FACT_ELEMENTS[dimension]:
+        problems = []
+        for part in (x.strip() for x in v.split("|")):
+            if "=" not in part:
+                problems.append(f"set entry {part!r} is not element=value")
+                continue
+            e, val = (x.strip() for x in part.split("=", 1))
+            problems.extend(check_fact_value(dimension, e, val))
+        return problems
+    return check_fact_value(dimension, element, v)
 
 
 def write_author_workbook(disagreements: pd.DataFrame, sample: pd.DataFrame, path: Path) -> None:

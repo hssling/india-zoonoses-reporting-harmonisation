@@ -22,7 +22,7 @@ from zrh import REPO_ROOT  # noqa: E402
 from zrh.quotes import verify_facts  # noqa: E402
 from zrh.reliability import blind_sample, krippendorff_alpha, percent_agreement  # noqa: E402
 from zrh.schema import validate_table  # noqa: E402
-from zrh.workbook import compare, norm_value, write_author_workbook
+from zrh.workbook import blind_units, compare, norm_value, write_author_workbook  # noqa: E402
 from zrh.xlsafe import safe_frame  # noqa: E402
 
 KEYS = {"facts": (["disease_id", "side", "dimension", "element"], "value"),
@@ -97,12 +97,14 @@ def main(root: Path = REPO_ROOT, table: str = "facts", pilot: bool = False) -> i
     full = cmp_.merge(d1, on=key, how="left").merge(d2, on=key, how="left").fillna("")
     dis = full[~full["agree"]].drop(columns="agree").reset_index(drop=True)
     agreed = full[full["agree"]].reset_index(drop=True)
-    if "source_id_pass1" in agreed.columns:
-        c1 = agreed["source_id_pass1"] + " p" + agreed["pdf_page_pass1"]
-        agreed["cited"] = c1  # pass1 only (R18): must not reveal that the passes cited different pages
+    if table == "facts":
+        cells = blind_units(full)  # R27: set units for dims 1, 3, 8, 10; cited = pass1 only (R18)
+    elif "source_id_pass1" in agreed.columns:
+        agreed["cited"] = agreed["source_id_pass1"] + " p" + agreed["pdf_page_pass1"]
+        cells = agreed[key + ["cited"]]
     else:
         agreed["cited"] = ""
-    cells = agreed[key + ["cited"]]
+        cells = agreed[key + ["cited"]]
     sample = blind_sample(cells, STRATA[table]) if len(cells) else cells
     write_author_workbook(dis, sample, root / "data_local" / "author" / f"{table}_author_check.xlsx")
     print(f"{table}: {len(cmp_)} cells, {len(dis)} disagreements, {len(sample)} blind-check cells; {rel}")
