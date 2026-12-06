@@ -80,8 +80,9 @@ def universe_sources_problems(out_dir: Path, universe: pd.DataFrame, root: Path)
     """Every coded zoonotic_ref, endemicity and host_stratum value has its basis in universe_sources.csv (9.1).
 
     A capture id (`<source_id>__<disease_id>`) cited in a basis row's `reference` must have a row in
-    data/reference_captures.csv and name the same disease as the basis row; `root` locates that file and the
-    register (without it no capture id can be confirmed)."""
+    data/reference_captures.csv and name the same disease as the basis row, unless it is a whole-source capture
+    (WHOLE_SOURCE_CAPTURE_SOURCES; P2-R65); `root` locates that file and the register (without it no capture id can
+    be confirmed)."""
     coded = {(str(r["disease_id"]), c) for _, r in universe.iterrows() for c in UNIVERSE_REFERENCED
              if str(r[c]).strip() not in ("", NOT_CLASSIFIED)}
     path = Path(out_dir) / "universe_sources.csv"
@@ -107,8 +108,16 @@ _CAPTURE_TOKEN = re.compile(r"(?<!\w)(\w+" + SEP + r"[\w-]*\w)(?![\w-])(?!\.(?i:
                             + r")(?!\w))")
 
 
+# Ruling P2-R65: captures of these sources are whole-source references (the Taylor 2001 pathogen database and its
+# derived bold table, the WAHIS India exports and their union, the IDSP outbreak archive index), so any disease may
+# cite them. An explicit list of source ids, never inferred from a capture's disease_id; every other capture keeps
+# the own-disease rule.
+WHOLE_SOURCE_CAPTURE_SOURCES = ("taylor_2001", "wahis_animal_reports", "idsp_outbreak_archive")
+
+
 def capture_reference_problems(src: pd.DataFrame, root: Path) -> list[str]:
-    """Capture ids cited in `reference`: a registered base source, a `captured` capture row, the row's own disease."""
+    """Capture ids cited in `reference`: a registered base source, a `captured` capture row, and the row's own
+    disease unless the capture's source_id is a whole-source reference (WHOLE_SOURCE_CAPTURE_SOURCES; P2-R65)."""
     bases = set(read_register(root)["source_id"])
     caps = {r["capture_id"]: r for r in read_captures(root).to_dict("records")}
     out = []
@@ -122,7 +131,7 @@ def capture_reference_problems(src: pd.DataFrame, root: Path) -> list[str]:
                 out.append(f"{where}: capture id {tok!r} has no row in data/reference_captures.csv")
             elif cap["status"] != "captured":
                 out.append(f"{where}: capture {tok!r} has status {cap['status']!r}, not 'captured'")
-            elif cap["disease_id"] != str(r["disease_id"]):
+            elif cap["disease_id"] != str(r["disease_id"]) and cap["source_id"] not in WHOLE_SOURCE_CAPTURE_SOURCES:
                 out.append(f"{where}: basis for {r['disease_id']} cites capture {tok!r}, which was captured for "
                            f"{cap['disease_id']}")
     return out
