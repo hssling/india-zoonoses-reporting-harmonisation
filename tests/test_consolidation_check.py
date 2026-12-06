@@ -28,7 +28,14 @@ INDIA_CODE = ("1. Short title.—(1) This Act may be called the Test Act.\n"
               "1. Subs. by Act 8 of 2026, s. 2 and Sch. (w.e.f. 1-7-2026).\n2. Ins. by s. 2 and Sch., ibid.\n")
 
 
-def _root(tmp_path, india_code=INDIA_CODE, prs=PRS_2009, gazette="", amending=AMENDING, gazette_ocr=None):
+ACCEPTED_HEADER = "provision,item,before,rebuilt_form,india_code_form,after,cause,ruling\n"
+
+
+def _root(tmp_path, india_code=INDIA_CODE, prs=PRS_2009, gazette="", amending=AMENDING, gazette_ocr=None,
+          accepted=ACCEPTED_HEADER):
+    if accepted is not None:   # Hold H fix round 1 (M2): the accepted-differences file is required
+        (tmp_path / "data").mkdir(parents=True, exist_ok=True)
+        (tmp_path / "data" / "consolidation_accepted_differences.csv").write_text(accepted, encoding="utf-8")
     for sid, text in ((V.AMENDING, amending), (V.PRS_2009, prs), (V.GAZETTE_2009, gazette),
                       (V.INDIA_CODE, india_code)):
         d = tmp_path / "data_local" / "text" / sid

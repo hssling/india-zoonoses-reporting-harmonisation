@@ -20,12 +20,14 @@ makes a row match and never changes the exit status. For an operation that acts 
 words are in the Gazette OCR of the section; for a section that does not match, it says, difference by difference,
 whether the Gazette OCR has the rebuilt (base) form or the India Code form.
 
-Accepted differences (author Hold H, 6 Dec 2026): `data/consolidation_accepted_differences.csv` lists the differences
-the author ruled editorial (columns `provision`, `rebuilt_form`, `india_code_form`, `cause`, `ruling`; the forms are
-written as the note prints them, in comparison form). A section whose every difference exactly matches a listed row
-of the same provision gets the status `accepted_editorial`, and so do its operation rows, including an item that
-could not be applied (its own result stays in `operation_result`). A section with any unlisted difference stays
-`mismatch`. A missing file lists nothing; a malformed one stops the check.
+Accepted differences (Hold H: the option the author chose on 6 Dec 2026; fix round 1, ruling P2-R38):
+`data/consolidation_accepted_differences.csv` lists each accepted difference with its place (columns `provision`,
+`item`, `before`, `rebuilt_form`, `india_code_form`, `after`, `cause`, `ruling`; `before` and `after` are the three
+words around the difference and the forms are written as the note prints them, all in comparison form). A section
+whose every difference exactly matches a listed row of the same provision, place included, gets the status
+`accepted_editorial`, and so do its operation rows that applied. An operation that could not be applied is accepted
+only when a matching row names its item in `item` (its own result stays in `operation_result`). A section with any
+unlisted difference stays `mismatch`. The file is required: a missing or malformed file stops the check.
 
 Writes outputs/<run>/consolidation_check.csv and exits 1 when any row's `status` (the native-text base) is neither
 `match` nor `accepted_editorial`, printing each such row. A mismatch is reported, never resolved: no text is changed.
@@ -61,44 +63,55 @@ COLUMNS = ["provision", "item", "operation_result", "status", "note", "gazette_o
 NEAR = 0.85     # Gazette-OCR diagnostic: a fuzzy ratio from here up counts as "near" (OCR noise)
 CONTEXT = 3
 ACCEPTED_FILE = Path("data") / "consolidation_accepted_differences.csv"
-ACCEPTED_COLUMNS = ["provision", "rebuilt_form", "india_code_form", "cause", "ruling"]
+ACCEPTED_COLUMNS = ["provision", "item", "before", "rebuilt_form", "india_code_form", "after", "cause", "ruling"]
+AcceptKey = tuple[str, str, str, str, str]   # provision, before, rebuilt form, India Code form, after
 PASSING = ("match", "accepted_editorial")
 
 
-def load_accepted(root: Path) -> dict[tuple[str, str, str], str]:
-    """(provision, rebuilt_form, india_code_form) -> ruling, from the accepted-differences file (Hold H). A missing
-    file lists nothing; wrong columns, an empty provision, cause or ruling, or a repeated row raise ValueError."""
+def load_accepted(root: Path) -> dict[AcceptKey, tuple[str, str]]:
+    """(provision, before, rebuilt_form, india_code_form, after) -> (item, ruling), from the accepted-differences file
+    (Hold H). FileNotFoundError naming the path when the file is missing; ValueError for wrong columns, a row with
+    missing or extra fields, an empty provision, cause or ruling, or a repeated row."""
     path = Path(root) / ACCEPTED_FILE
     if not path.is_file():
-        return {}
+        raise FileNotFoundError(f"no accepted-differences file {ACCEPTED_FILE.as_posix()} (required; it may hold the "
+                                f"header only) at {path}")
     with open(path, encoding="utf-8", newline="") as fh:
         reader = csv.DictReader(fh)
         if reader.fieldnames != ACCEPTED_COLUMNS:
             raise ValueError(f"{ACCEPTED_FILE.as_posix()}: columns must be {ACCEPTED_COLUMNS}, got {reader.fieldnames}")
-        out: dict[tuple[str, str, str], str] = {}
-        for n, r in enumerate(reader, start=2):
-            if any(r[c] is None for c in ACCEPTED_COLUMNS) or not all(r[c].strip() for c in
-                                                                       ("provision", "cause", "ruling")):
+        out: dict[AcceptKey, tuple[str, str]] = {}
+        for r in reader:
+            n = reader.line_num
+            if None in r:
+                raise ValueError(f"{ACCEPTED_FILE.as_posix()} line {n}: more fields than the {len(ACCEPTED_COLUMNS)} "
+                                 "columns")
+            if any(r[c] is None for c in ACCEPTED_COLUMNS):
+                raise ValueError(f"{ACCEPTED_FILE.as_posix()} line {n}: fewer fields than the {len(ACCEPTED_COLUMNS)} "
+                                 "columns")
+            if not all(r[c].strip() for c in ("provision", "cause", "ruling")):
                 raise ValueError(f"{ACCEPTED_FILE.as_posix()} line {n}: provision, cause and ruling must be filled")
-            key = (r["provision"], r["rebuilt_form"], r["india_code_form"])
+            key = (r["provision"], r["before"], r["rebuilt_form"], r["india_code_form"], r["after"])
             if key in out:
                 raise ValueError(f"{ACCEPTED_FILE.as_posix()} line {n}: repeated row {key}")
-            out[key] = r["ruling"]
+            out[key] = (r["item"].strip(), r["ruling"])
     return out
 
 
 def _accepted(provision: str, diffs: list[tuple[str, str, str, str]],
-              accepted: dict[tuple[str, str, str], str]) -> tuple[str, str]:
-    """(status, note suffix) of a section that differs: `accepted_editorial` only when every difference exactly
-    matches an accepted row of the same provision."""
-    rulings = [accepted.get((provision, old, new)) for _, old, new, _ in diffs]
-    hits = [r for r in rulings if r is not None]
-    if diffs and len(hits) == len(diffs):
-        return "accepted_editorial", (f" (all {len(diffs)} difference(s) accepted as editorial: "
-                                      f"{'; '.join(dict.fromkeys(hits))}; {ACCEPTED_FILE.as_posix()})")
-    if hits:
-        return "mismatch", f" ({len(hits)} of {len(diffs)} difference(s) accepted as editorial; the others are not)"
-    return "mismatch", ""
+              accepted: dict[AcceptKey, tuple[str, str]]) -> tuple[str, str, set[str]]:
+    """(status, note suffix, items the matching rows name) of a section that differs: `accepted_editorial` only when
+    every difference, with the three words before and after it, exactly matches an accepted row of the provision."""
+    hits = [accepted.get((provision, pre, old, new, post)) for pre, old, new, post in diffs]
+    found = [h for h in hits if h is not None]
+    if diffs and len(found) == len(diffs):
+        rulings = "; ".join(dict.fromkeys(r for _, r in found))
+        return ("accepted_editorial", f" (all {len(diffs)} difference(s) accepted as editorial: {rulings}; "
+                f"{ACCEPTED_FILE.as_posix()})", {i for i, _ in found if i})
+    if found:
+        return ("mismatch", f" ({len(found)} of {len(diffs)} difference(s) accepted as editorial; the others are not)",
+                set())
+    return "mismatch", "", set()
 
 
 # ---------------------------------------------------------------------------------------------------- text loading
@@ -481,7 +494,7 @@ def check(root: Path) -> tuple[list[dict], str]:
                     rows.append(dict(provision=prov, item=sops[0]["item"], status="match",
                                      note="section text as substituted or inserted by the item", **na))
                 else:
-                    status, suffix = _accepted(prov, _diffs(norm(ntext), ic[nsid]), accepted)
+                    status, suffix, _ = _accepted(prov, _diffs(norm(ntext), ic[nsid]), accepted)
                     rows.append(dict(provision=prov, item=sops[0]["item"], status=status,
                                      note=_diff_note(norm(ntext), ic[nsid]) + suffix, **na))
             continue
@@ -513,9 +526,9 @@ def check(root: Path) -> tuple[list[dict], str]:
                                 note=note, gazette_ocr_result=diag[0], gazette_ocr_note=diag[1]))
         if expected == ic[sid]:
             status, note = "match", "whole section: India Code text equals the rebuilt text"
-            diag = ("not_applicable", "no difference to look up")
+            diag, items_named = ("not_applicable", "no difference to look up"), set()
         else:
-            status, suffix = _accepted(f"s.{sid}", _diffs(expected, ic[sid]), accepted)
+            status, suffix, items_named = _accepted(f"s.{sid}", _diffs(expected, ic[sid]), accepted)
             note = "whole section: " + _diff_note(expected, ic[sid]) + suffix
             diag = (("no_ocr_text", f"no OCR text for {GAZETTE_2009}") if ocr is None
                     else ocr_differences(_diffs(expected, ic[sid]), hay))
@@ -525,9 +538,10 @@ def check(root: Path) -> tuple[list[dict], str]:
         for r in op_rows:
             if r["operation_result"] == "applied":
                 r["status"], r["note"] = status, f"{r['note']} applied; section result: see the whole-section row"
-            elif status == "accepted_editorial":   # Hold H: the accepted difference is the item not applied
+            elif status == "accepted_editorial" and r["item"] in items_named:   # Hold H: the row names the item
                 r["status"] = status
-                r["note"] += "; covered by the section's accepted difference (see the whole-section row)"
+                r["note"] += (f"; covered by the section's accepted difference, whose row names item {r['item']} "
+                              "(see the whole-section row)")
         rows.extend(op_rows)
         rows.append(dict(provision=f"s.{sid}", item=items, operation_result="", status=status, note=note,
                          gazette_ocr_result=diag[0], gazette_ocr_note=diag[1]))
