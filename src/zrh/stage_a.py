@@ -67,16 +67,29 @@ def page_variants(text: str) -> tuple[str, ...]:
     return tuple(out)
 
 
-# Footnote markers (Task 4c, ruling P2-R34): the text layer fuses a note number onto the name it follows ("Cancer4",
-# "Lyme disease⁸" after NFKC) and prints † * ^ after names. Stripped from the name and the page alike before the
-# exact comparison (so "H5N1" still meets "h5n1"); a number after a space or a hyphen ("COVID-19") is kept.
-_MARK_SYMBOLS = re.compile(r"[†‡*^]")
-_FUSED_NOTE = re.compile(r"(?<=[a-z)])\d+(?=[^\w]|$)")
+# Footnote markers (Task 4c, ruling P2-R34; fix round 1, review C1). Recognised by character only: superscript
+# digits (U+00B9, U+00B2, U+00B3, U+2070-U+2079) and the symbols † ‡ * ^, removed from the name and the page BEFORE
+# NFKC (which would turn "⁸" into a plain "8"). Plain digits are never removed from a name. On the page, a plain digit
+# run fused onto a word ("Cancer4", "fevers2": the text layer's note numbers) may be dropped only where it follows a
+# page token that meets an all-letter name token; a name token that contains any digit ("H5N1", "O1", "O157:H7",
+# "A(H1N1)") must meet its page token exactly, digits included, so "H5N1" never meets "H5N8".
+_NOTE_CHARS = re.compile(r"[\u00b9\u00b2\u00b3\u2070-\u2079\u2020\u2021*^]")
 
 
-def strip_marks(s: str) -> str:
-    """Footnote markers removed from an already normalised (lower-case) text."""
-    return _FUSED_NOTE.sub("", _MARK_SYMBOLS.sub(" ", s))
+def drop_note_chars(s: str) -> str:
+    """The text without footnote-marker characters (superscript digits, † ‡ * ^); to be applied before NFKC."""
+    return _NOTE_CHARS.sub("", str(s))
+
+
+def union_key(name: str) -> str:
+    """The union's key (ruling P2-R36): `name_key` of the name without footnote-marker characters, nothing else
+    removed (plain digits stay), so pass 1's "Anthrax¹" and pass 2's "Anthrax" are one item and "H5N1" / "H5N8" two."""
+    return name_key(drop_note_chars(name))
+
+
+def _key_pattern(key: str) -> str:
+    """A name key as a page regex in which an all-letter word may carry a fused plain digit run (a note number)."""
+    return "".join(re.escape(t) + (r"(?:\d+)?" if t.isalpha() else "") for t in re.findall(r"[^\W_]+|[\W_]+", key))
 
 
 _NAME_BREAK = re.compile(r"-\s+")
@@ -96,28 +109,50 @@ def _on_page(keys: set[str], variants: tuple[str, ...]) -> bool:
 
 
 def _exact(name: str, text: str) -> bool:
-    """The exact tier: today's rule on the page's variants, or the same with footnote markers stripped from both."""
-    keys, variants = name_keys(name), page_variants(text)
-    if _on_page(keys, variants):
+    """The exact tier: today's rule on the page's variants, or the same with footnote markers removed (see above):
+    marker characters from name and page, and a fused note number from a page word that meets an all-letter word."""
+    if _on_page(name_keys(name), page_variants(text)):
         return True
-    stripped = {k2 for k in keys if (k2 := re.sub(r"^[\W_]+|[\W_]+$", "", strip_marks(k)))}
-    return bool(stripped) and _on_page(stripped, tuple(strip_marks(v) for v in variants))
+    keys, variants = name_keys(drop_note_chars(name)), page_variants(drop_note_chars(text))
+    pats = [re.compile(r"(?<!\w)" + _key_pattern(k) + r"(?!\w)") for k in keys]
+    return any(p.search(v) for p in pats for v in variants)
 
 
-# ---- the ok_ocr tier (Task 4c, ruling P2-R34) ----
-# OCR misreads and text-layer layout. The quote check (zrh.quotes) has no character tolerance of its own: its `ok_ocr`
-# is an exact match on OCR text, and its `normalise` is reused here. On top of that the name's tokens are matched, in
-# order, against the page's tokens: a token equals a page token, or is within a small edit distance of it (OCR
-# misread: none for tokens of 1-4 characters, 1 for 5-7, 2 for 8 or more), or two adjacent tokens on one side equal
-# one on the other (OCR joins "of ewes" -> "ofewes" and splits "Poliom yelitis"; a join may carry a misread smaller
-# than its shorter part, never a whole dropped token). Every name token must be met; other
-# page tokens may stand between them (a line of another cell or box), but the matched span is at most
+# ---- the ok_ocr tier (Task 4c, ruling P2-R34; fix round 1, review I1 and I2) ----
+# The quote check (zrh.quotes) has no character tolerance of its own: its `ok_ocr` is an exact match on OCR text, and
+# its `normalise` is reused here. The name's tokens are matched, in order, against the page's tokens; a token meets a
+# page token when they are equal, or the page token is the name token plus a fused note number (all-letter name
+# tokens only; see the footnote markers above). Every name token must be met, within a span of at most
 # 2 x (name tokens) + 6 page tokens. A name whose tokens are not on the page never passes.
+# - OCR pages (`fuzzy=True`): also a small edit distance for an OCR misread (none for tokens of 1-4 characters or with
+#   a digit, 1 edit for 5-7 characters, 2 for 8 or more), and two adjacent tokens on one side against one on the other
+#   (OCR joins "of ewes" -> "ofewes" and splits "Poliom yelitis"; a join may carry a misread smaller than its shorter
+#   part, never a whole dropped token). Other page tokens may stand between name tokens.
+# - Text-layer pages (`fuzzy=False`, the layout tier): equality only (a text layer has no misreads, so a one-letter
+#   difference is another word), no joins, and the gaps are bounded (`gaps=True`): at most 1 skipped page token
+#   between two matched tokens, or more only when the skipped tokens are whole lines of another cell (the previous
+#   matched token ends its line and the next begins one: CDC p2 prints "Suspected" / "cases" between "hemorrhagic"
+#   and "fevers2"); at most 3 skipped in all; a name token of 1-2 characters must follow the previous one directly.
 WINDOW_FACTOR, WINDOW_EXTRA = 2, 6
+MAX_SKIPPED, MAX_SKIPPED_IN_LINE, SHORT_TOKEN = 3, 1, 2
 
 
 def _tokens(text: str) -> list[str]:
-    return re.findall(r"[a-z0-9]+", strip_marks(normalise(_HYPHEN_BREAK.sub("", _prep(text)))))
+    return [t for t, _, _ in _line_tokens(text)]
+
+
+def _line_tokens(text: str) -> list[tuple[str, bool, bool]]:
+    """(token, first on its line, last on its line) for every token of a text, markers removed before NFKC."""
+    out = []
+    for line in _HYPHEN_BREAK.sub("", _prep(drop_note_chars(text))).split("\n"):
+        toks = re.findall(r"[a-z0-9]+", normalise(line))
+        out += [(t, i == 0, i == len(toks) - 1) for i, t in enumerate(toks)]
+    return out
+
+
+def _same(n: str, p: str) -> bool:
+    """A name token meets a page token: equal, or an all-letter name token with a fused note number on the page."""
+    return n == p or (n.isalpha() and p.startswith(n) and p[len(n):].isdigit())
 
 
 def _edits(a: str, b: str) -> int:
@@ -130,49 +165,71 @@ def _edits(a: str, b: str) -> int:
     return prev[-1]
 
 
-def _close(a: str, b: str) -> bool:
-    if a == b:
+def _close(n: str, p: str) -> bool:
+    """A name token meets a page token under the OCR tolerance; a token with a digit must be met exactly."""
+    if _same(n, p):
         return True
-    n = max(len(a), len(b))
-    if min(len(a), len(b)) <= 4 or a.isdigit() or b.isdigit():
+    if n.isalpha() and re.fullmatch(r"[a-z]+\d+", p):
+        p = p.rstrip("0123456789")
+    if not (n.isalpha() and p.isalpha()) or min(len(n), len(p)) <= 4:
         return False
-    return _edits(a, b) <= (1 if n <= 7 else 2)
+    return _edits(n, p) <= (1 if max(len(n), len(p)) <= 7 else 2)
 
 
-def _close_join(parts: tuple[str, str], other: str) -> bool:
-    """Two adjacent tokens against one: equal when joined, or a misread no larger than the shorter part, so a join
-    never swallows a whole token ("hepatitis" + "a" is not "hepatitis")."""
-    joined = "".join(parts)
-    if joined == other:
+def _close_join(n: str, p: str, parts: tuple[str, str]) -> bool:
+    """Two adjacent tokens (`parts`, joined into `n` or `p`) against one: equal when joined, or a misread no larger
+    than the shorter part, so a join never swallows a whole token ("hepatitis" + "a" is not "hepatitis")."""
+    if _same(n, p):
         return True
-    return _close(joined, other) and _edits(joined, other) < min(len(x) for x in parts)
+    if not _close(n, p):
+        return False
+    return _edits(n, p.rstrip("0123456789") if n.isalpha() else p) < min(len(x) for x in parts)
 
 
-def tolerant_match(name: str, text: str) -> bool:
-    """Whether the name's tokens are on the page under the OCR/layout tolerance above."""
-    nt, pt = _tokens(name), _tokens(text)
+def tolerant_match(name: str, text: str, fuzzy: bool = True, gaps: bool = False) -> bool:
+    """Whether the name's tokens are on the page under the tolerance above: `fuzzy` allows OCR misreads and joins
+    (OCR pages only); `gaps` bounds the page tokens skipped between name tokens (the text-layer layout tier)."""
+    nt, lt = _tokens(name), _line_tokens(text)
+    pt = [t for t, _, _ in lt]
     if not nt or not pt:
         return False
     k, span = len(nt), WINDOW_FACTOR * len(nt) + WINDOW_EXTRA
+    meet = _close if fuzzy else _same
+
+    def gap_ok(a: int, b: int, j: int, skipped: int) -> bool:
+        """Whether name token a may be met at page position j when the previous match ended at b."""
+        g = j - b
+        if not gaps or a == 0 or g == 0:
+            return True
+        if len(nt[a]) <= SHORT_TOKEN or skipped + g > MAX_SKIPPED:
+            return False
+        return g <= MAX_SKIPPED_IN_LINE or (lt[b - 1][2] and lt[j][1])
 
     @functools.lru_cache(maxsize=None)
-    def walk(a: int, b: int, start: int) -> bool:
-        """Name tokens a.. met from page position b on, the match having begun at page position `start`."""
+    def walk(a: int, b: int, start: int, skipped: int) -> bool:
+        """Name tokens a.. met from page position b on, the match having begun at page position `start` with
+        `skipped` page tokens skipped so far."""
         if a == k:
             return True
-        for j in range(b, min(len(pt), start + span)):
+        hi = min(len(pt), start + span)
+        for j in range(b, hi):
             if a == 0 and j != start:
                 break
-            if _close(nt[a], pt[j]) and walk(a + 1, j + 1, start):
+            if not gap_ok(a, b, j, skipped):
+                continue
+            s = skipped + (j - b if a else 0)
+            if meet(nt[a], pt[j]) and walk(a + 1, j + 1, start, s):
                 return True
-            if (j + 1 < min(len(pt), start + span) and _close_join((pt[j], pt[j + 1]), nt[a])
-                    and walk(a + 1, j + 2, start)):
+            if not fuzzy:
+                continue
+            if (j + 1 < hi and _close_join(nt[a], pt[j] + pt[j + 1], (pt[j], pt[j + 1]))
+                    and walk(a + 1, j + 2, start, s)):
                 return True
-            if a + 1 < k and _close_join((nt[a], nt[a + 1]), pt[j]) and walk(a + 2, j + 1, start):
+            if a + 1 < k and _close_join(nt[a] + nt[a + 1], pt[j], (nt[a], nt[a + 1])) and walk(a + 2, j + 1, start, s):
                 return True
         return False
 
-    return any(walk(0, s, s) for s in range(len(pt)))
+    return any(walk(0, s, s, 0) for s in range(len(pt)))
 
 
 def _page_texts(root: Path, source_id: str, page: int) -> dict[str, str] | None:
@@ -202,7 +259,7 @@ def locate(name: str, texts: dict[str, str]) -> str | None:
         return "ok_ocr: OCR page, exact"
     if ocr and tolerant_match(name, ocr):
         return "ok_ocr: OCR page, OCR tolerance"
-    if native and tolerant_match(name, native):
+    if native and tolerant_match(name, native, fuzzy=False, gaps=True):
         return "ok_ocr: text layer, layout tolerance"
     return None
 
@@ -338,7 +395,7 @@ def _joined(values) -> str:
 
 def _side(df: pd.DataFrame, suffix: str) -> pd.DataFrame:
     """One row per (source_id, normalised printed name) of one pass; repeated values of the merged rows are joined."""
-    df = df.assign(_key=[name_key(n) for n in df["printed_name"]],
+    df = df.assign(_key=[union_key(n) for n in df["printed_name"]],
                    disease_id=df["disease_id"].str.strip(), proposed_id=df["proposed_id"].str.strip())
     out = []
     for (sid, key), g in df.groupby(["source_id", "_key"], sort=False):
@@ -351,7 +408,8 @@ def _side(df: pd.DataFrame, suffix: str) -> pd.DataFrame:
 
 
 def union_passes(p1: pd.DataFrame, p2: pd.DataFrame) -> pd.DataFrame:
-    """One row per (source_id, normalised printed_name) over both passes (columns UNION_COLUMNS). `mapping_agree` is
+    """One row per (source_id, `union_key` of printed_name: footnote markers dropped, ruling P2-R36) over both passes
+    (columns UNION_COLUMNS); `printed_name` is pass 1's copy when both passes have the row. `mapping_agree` is
     `yes` when the filled id or proposal (disease_id, else proposed_id) is the same in both passes, `no` otherwise and
     empty when only one pass has the row. A pass that holds the same name twice under one source (two list parts)
     contributes one row with its list parts and pages joined by ' | '."""
@@ -378,9 +436,9 @@ def add_ok_ocr_flags(union: pd.DataFrame, ok1: list[dict], ok2: list[dict]) -> p
     empty when the pass does not have it."""
     out = union.copy()
     for suffix, ok in (("pass1", ok1), ("pass2", ok2)):
-        keys = {(r["source_id"], name_key(r["printed_name"])) for r in ok}
+        keys = {(r["source_id"], union_key(r["printed_name"])) for r in ok}
         out[f"ok_ocr_{suffix}"] = [
-            "" if present != "yes" else ("yes" if (sid, name_key(n)) in keys else "no")
+            "" if present != "yes" else ("yes" if (sid, union_key(n)) in keys else "no")
             for sid, n, present in zip(out["source_id"], out["printed_name"], out[f"in_{suffix}"])]
     return out
 
