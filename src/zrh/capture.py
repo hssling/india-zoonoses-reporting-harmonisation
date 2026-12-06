@@ -24,7 +24,10 @@ CAPTURE_COLUMNS = ["capture_id", "source_id", "disease_id", "url", "expect", "ac
                    "sha256", "wayback_url", "status", "note"]
 TARGET_COLUMNS = ["source_id", "disease_id", "url", "expect"]
 STATUSES = {"captured", "author_needed", "failed"}
-EXPECTS = ("pdf", "html")
+# A reference target is a page or a PDF; a capture row may also be `xml`, the PubMed record set that
+# src/04d_capture_literature.py saves (zrh.literature; Task 4d, ADD-3).
+TARGET_EXPECTS = ("pdf", "html")
+EXPECTS = TARGET_EXPECTS + ("xml",)
 MIN_HTML_CHARS = 200
 # An HTML page that is a script shell, a block page or a cookie wall carries no evidence; the author saves it from a
 # browser instead (status author_needed).
@@ -158,7 +161,7 @@ def capture_one(target: dict, root: Path, fetcher=None, existing: dict | None = 
     expect = str(target.get("expect", "")).strip()
     cid = capture_id(sid, did)
     url = str(target.get("url", "")).strip()
-    if not sid or not did or SEP in sid or SEP in did or expect not in EXPECTS or not url:
+    if not sid or not did or SEP in sid or SEP in did or expect not in TARGET_EXPECTS or not url:
         return _row(target, cid, status="failed",
                     note=f"bad target: source_id, disease_id (no '{SEP}'), url and expect pdf|html are required")
     if author_file is not None:
