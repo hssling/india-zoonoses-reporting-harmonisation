@@ -74,7 +74,7 @@ Rank 1 is the strongest.
 
 | Rank | Kind | Human side | Animal side |
 |---|---|---|---|
-| 1 | Statute, its Schedule, or a statutory rule/notification under it | `epidemic_diseases_act_1897`, `epidemic_diseases_amendment_act_2020` (read together) | `jan_vishwas_act_2026` (Act 8 of 2026, serial 65: the provisions and the Schedule it substitutes, inserts or amends; DEV-9); `pcicda_act_2009` and `pcicda_act_2009_gazette` (same Act; one source for every rule here; provisions serial 65 does not touch); section-38 notifications when registered |
+| 1 | Statute, its Schedule, or a statutory rule/notification under it | `epidemic_diseases_act_1897`, `epidemic_diseases_amendment_act_2020` (read together) | `jan_vishwas_act_2026` (Act 8 of 2026, serial 65: the provisions and the Schedule it substitutes, inserts or amends; DEV-9); `pcicda_act_2009` and `pcicda_act_2009_gazette` (same Act; one source for every rule here; provisions serial 65 does not touch); `indiacode_pcicda_2009_as_on_2026_07_01` (citation copy of the Act as amended, for the provisions serial 65 amends; DEV-9); section-38 notifications when registered |
 | 2 | National case-definition or reporting-list set | `idsp_pform_casedef_2024`, `idsp_lform_casedef_2024`, `ihip_casedef_manual` | NADRS / Bharat Pashudhan disease list or manual, when registered |
 | 3 | National disease manual, programme guideline or action plan | `ncdc_zdphi_manual_2025`, `napre_2021` | `dahd_glanders_action_plan_2025`, `napre_2021` (jointly issued, 2.1) |
 | 4 | National training manual | `idsp_tot_manual_2020` | none registered |
@@ -90,7 +90,7 @@ Citation copy rule (controller ruling R8): when both `pcicda_act_2009_gazette` a
 extracts, cite the Gazette copy; otherwise cite the copy whose text you have.
 
 When a new source is registered, its rank follows the "Kind" column; a later version of an instrument makes the
-earlier version non-governing.
+earlier version non-governing (except as the DEV-9 paragraph below provides for amended Acts).
 
 **Jointly issued instruments (deviation DEV-8; author ruling of 6 Dec 2026).** A jointly issued national instrument
 (2.1: its register `owner` names both the human-health and the animal-health ministry or department) governs BOTH
@@ -102,13 +102,21 @@ assign a duty or procedure to that side's actors (2.1), and rule 2.4 A treats it
 is Act 27 of 2009 as amended by the Jan Vishwas (Amendment of Provisions) Act, 2026 (8 of 2026), Schedule serial 65,
 in force from 1 July 2026 (`so_2531e_2026`, S.O. 2531(E)). The amending Act governs the animal side at rank 1, the
 rank the 2009 Act holds, and is listed in the animal column of the table above. For a provision that serial 65
-substitutes, inserts or amends, `jan_vishwas_act_2026` supplies the passage; for a provision serial 65 does not
-touch, the 2009 text supplies it (`pcicda_act_2009_gazette`, then `pcicda_act_2009`, as the citation copy rule
-says). The Schedule that decides `on_animal_schedule` (9.1) and the dimension-1 animal listing (6.1) is the Schedule
-substituted by serial 65, item (O). The Schedule and the sections of the 2009 Act as enacted, where serial 65
-replaced them, are the superseded version: they feed only the version timeline (A6). `so_2531e_2026` (commencement),
-`so_995e_2014` (a section-2 notification of 2014, history only) and `indiacode_pcicda_2009_as_on_2026_07_01` (India
-Code consolidated text, a finding aid) are registered but govern nothing.
+substitutes, inserts or amends, quote the in-force wording from `indiacode_pcicda_2009_as_on_2026_07_01` (the India
+Code text of the Act as on 1 July 2026). That text is a citation copy, as ruling R8 makes the PRS copy one: it
+governs only as the text of the amended Act, and its authority comes from the 2009 Gazette
+(`pcicda_act_2009_gazette`) and the Act 8 of 2026 Gazette (`jan_vishwas_act_2026`); it is listed at the Act's rank
+for that reason only. Its agreement with the two Gazettes, provision by provision, is checked by
+`src/04c_verify_consolidation.py` (`outputs/full/consolidation_check.csv`). A provision that serial 65 does not touch
+is quoted as before (`pcicda_act_2009_gazette`, then `pcicda_act_2009`, as the citation copy rule says). The
+Schedule that decides `on_animal_schedule` (9.1) and the dimension-1 animal listing (6.1) is the Schedule substituted
+by serial 65, item (O); quote its entries from `jan_vishwas_act_2026` (Gazette pp. 140-144) or from
+`indiacode_pcicda_2009_as_on_2026_07_01`. The Schedule and the sections of the 2009 Act as enacted, where serial 65
+replaced them, are the superseded version: they feed only the version timeline (A6). The pass check stops an animal
+fact that quotes words serial 65 replaced from a 2009 copy, and an animal `schedule` row that cites neither source of
+the substituted Schedule nor a registered section-38 notification (`zrh.amended_act`; a full run fails closed, the
+pilot is flagged only). `so_2531e_2026` (commencement) and `so_995e_2014` (a section-2 notification of 2014, history
+only) are registered but govern nothing.
 
 ### 2.3 Status of a side for a dimension
 
@@ -299,8 +307,9 @@ trailing spaces: validation reports them instead of trimming them.
 ### 6.1 Dimension 1 — `listed`
 - **Lists.** Human: the current IDSP-IHIP P list and L list (the national P- and L-form case-definition sets with the
   most recent `version_date` among governing sources). Animal: the Schedule in force, i.e. the Schedule of the 2009
-  Act as substituted by Act 8 of 2026, serial 65, item (O) (`jan_vishwas_act_2026`; groups (a) to (m); deviation
-  DEV-9), plus section-38 notifications in force when registered. The Schedule as enacted in 2009 is not a list for
+  Act as substituted by Act 8 of 2026, serial 65, item (O) (`jan_vishwas_act_2026`, or its citation copy
+  `indiacode_pcicda_2009_as_on_2026_07_01` (2.2); groups (a) to (m); deviation DEV-9), plus section-38 notifications
+  in force when registered. The Schedule as enacted in 2009 is not a list for
   dimension 1 (2.2).
 - **Listing.** The disease must appear as its own entry (its own line or numbered item). A name that appears only as
   an example of a slot ("e.g.", "for example", "such as", "like", in brackets after a slot) is NOT a listing
@@ -628,7 +637,7 @@ These decisions are fixed in `data/disease_synonyms.csv`. Coders must not merge 
 
 | Pair | Rule | Reason | Pre-specified sensitivity |
 |---|---|---|---|
-| `leishmaniosis` (animal Schedule) vs `kala_azar` (human visceral leishmaniasis) | Kept apart | The Schedule entry is the WOAH animal disease (dog-reservoir leishmaniosis); the human entry is visceral leishmaniasis, which in India is maintained human-to-sandfly-to-human. Merging would create a both-sides listing that does not describe one transmission system. | Yes: S6 merges them into one disease. |
+| `leishmaniosis` (animal Schedule) vs `kala_azar` (human visceral leishmaniasis) | Kept apart | The Schedule entry is the WOAH animal disease (dog-reservoir leishmaniosis); the human entry is visceral leishmaniasis, which in India is maintained human-to-sandfly-to-human. Merging would create a both-sides listing that does not describe one transmission system. | Yes: S6 merges them into one disease. Deviation DEV-9: the substituted Schedule has both a multiple-species "Leishmaniasis" entry ((a)11) and an "Other diseases" "Leishmaniosis" entry ((m)2); the mapping of "Leishmaniasis" is made in the controller's synonym step, with its own DEVIATIONS entry if it changes counts. |
 | `trypanosomosis` (cattle group) vs `surra` (Trypanosoma evansi, equine group) | Kept apart | The Schedule lists them as two entries in different host groups with different agents. | No: both are animal-side entries, so a merge cannot create or remove a human-animal match; it changes the animal-only count by at most one, which is stated in the text. Deviation DEV-9: the substituted Schedule (serial 65(O)) has no cattle-group "Trypanosomosis" entry; its multiple-species "Trypnosomiasis" entry (as printed) is mapped in the controller's synonym step, with its own DEVIATIONS entry if it changes counts. |
 | `meningitis` (ToT 2020 syndrome) vs `meningococcal_disease` (2024 P/L entry) | Kept apart | One is an all-cause syndrome, the other a named bacterial disease; a syndrome is not a disease listing (6.1). | No: neither is counted as a listing of any zoonosis. |
 | `ari_ili` (ToT 2020) vs `ili` (2024 P form) | Kept apart | Different syndrome definitions on different list versions; both are syndromes. | No: syndromes are never listings of influenza or any other zoonosis. |
@@ -653,9 +662,10 @@ always uses the rule column.
 - `on_priority`, `on_idsp_p`, `on_idsp_l`, `on_animal_schedule` — `yes` or `no`. `on_priority`: named in the list of 10
   national priority zoonoses extracted verbatim from `tiwari_2025_priority_zoonoses`. `on_idsp_p` / `on_idsp_l`:
   own entry on the current P / L list (6.1). `on_animal_schedule`: own entry on the Schedule in force (the Schedule
-  substituted by Act 8 of 2026, serial 65(O); 6.1; deviation DEV-9) or a section-38 notification in force. IHIP list membership has no column of its own: the current P and L lists are the IDSP-IHIP
-  lists (6.1), so `on_idsp_p` / `on_idsp_l` record it. They are read from the 2024 P- and L-form sets
-  (`idsp_pform_casedef_2024`, `idsp_lform_casedef_2024`), which the IHIP portal index lists as its P-form and L-form
+  substituted by Act 8 of 2026, serial 65(O); 6.1; deviation DEV-9) or a section-38 notification in force. IHIP
+  list membership has no column of its own: the current P and L lists are the IDSP-IHIP lists (6.1), so
+  `on_idsp_p` / `on_idsp_l` record it. They are read from the 2024 P- and L-form sets (`idsp_pform_casedef_2024`,
+  `idsp_lform_casedef_2024`), which the IHIP portal index lists as its P-form and L-form
   publications; if `ihip_casedef_manual` is obtained and proves to be a later version of the same lists, it becomes
   the current list (2.2).
 - `schedule_group` — the Schedule group letter(s) as printed in the Schedule in force (serial 65(O); deviation

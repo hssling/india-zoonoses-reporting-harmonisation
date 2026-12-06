@@ -13,6 +13,7 @@ import re
 
 import pandas as pd
 
+from zrh.amended_act import dev9_problems
 from zrh.capture import SEP, read_captures, validate_captures
 from zrh.governing import governing_problems
 from zrh.quotes import verify_facts
@@ -62,9 +63,10 @@ def ratings_problems(df: pd.DataFrame) -> list[str]:
 
 def rule_problems(df: pd.DataFrame, table: str, root: Path) -> list[str]:
     """Extraction-rule problems beyond the schema (v0.1.1): facts whose source does not govern the row's side (I3);
-    universe cells neither coded nor marked (I1); ratings not one per disease x dimension (I2)."""
+    universe cells neither coded nor marked (I1); ratings not one per disease x dimension (I2); animal facts quoting
+    words serial 65 replaced, or schedule rows not citing the substituted Schedule (DEV-9; zrh.amended_act)."""
     if table == "facts" and len(df):
-        return governing_problems(df, read_register(root), read_captures(root))
+        return governing_problems(df, read_register(root), read_captures(root)) + dev9_problems(df)
     if table == "universe":
         return universe_problems(df)
     if table == "ratings":

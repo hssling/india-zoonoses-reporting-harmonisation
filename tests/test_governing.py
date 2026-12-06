@@ -138,13 +138,19 @@ def test_governing_problems_are_messages():
 
 def test_dev9_the_amending_act_governs_the_animal_side_at_rank_1():
     """DEV-9 (author decision of 6 Dec 2026): Act 27 of 2009 as amended by Act 8 of 2026, serial 65, governs the
-    animal side; the amending Act is a rank-1 animal source beside the 2009 Act. The commencement notice, the 2014
-    s.2 notification and the India Code consolidation are registered but govern nothing."""
+    animal side; the amending Act is a rank-1 animal source beside the 2009 Act, and the India Code consolidated text
+    is listed at the Act's rank as its citation copy for amended provisions (fix round 1, I1). The commencement
+    notice and the 2014 s.2 notification are registered but govern nothing."""
     assert GOVERNING["animal"]["jan_vishwas_act_2026"] == 1
     assert GOVERNING["animal"]["pcicda_act_2009_gazette"] == GOVERNING["animal"]["pcicda_act_2009"] == 1
+    assert GOVERNING["animal"]["indiacode_pcicda_2009_as_on_2026_07_01"] == 1
     assert "jan_vishwas_act_2026" not in GOVERNING["human"]
-    for sid in ("so_2531e_2026", "so_995e_2014", "indiacode_pcicda_2009_as_on_2026_07_01"):
+    assert "indiacode_pcicda_2009_as_on_2026_07_01" not in GOVERNING["human"]
+    for sid in ("so_2531e_2026", "so_995e_2014"):
         assert sid in set(REGISTER["source_id"]) and not any(sid in g for g in GOVERNING.values())
-    assert _issues(_fact("jan_vishwas_act_2026", side="animal")) == []
-    (g,) = _issues(_fact("indiacode_pcicda_2009_as_on_2026_07_01", side="animal"))
-    assert "indiacode_pcicda_2009_as_on_2026_07_01" in g["issue"]
+    assert _issues(_fact("jan_vishwas_act_2026", side="animal"),
+                   _fact("indiacode_pcicda_2009_as_on_2026_07_01", side="animal")) == []
+    (g,) = _issues(_fact("so_2531e_2026", side="animal"))
+    assert "so_2531e_2026" in g["issue"]
+    notes = dict(zip(REGISTER["source_id"], REGISTER["notes"]))["indiacode_pcicda_2009_as_on_2026_07_01"]
+    assert "citation copy for amended provisions (author decision 6 Dec 2026)" in notes

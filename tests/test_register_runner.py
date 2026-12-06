@@ -225,7 +225,7 @@ def test_runner_leaves_a_portal_row_alone(tmp_path, monkeypatch):
     assert row["fetch_method"] == "portal" and row["local_file"] == "" and row["sha256"] == ""
 
 
-# ---- Task 4b (ruling P2-R25): --only <source_id,...> fetches, archives and writes only the named rows ----
+# ---- Task 4b (ruling P2-R26): --only <source_id,...> fetches, archives and writes only the named rows ----
 
 HAND_HEADER = ",".join(S.REGISTER_COLUMNS) + "\r\n"
 # A hand-written row: needless quotes and an empty wayback_url, which a full run would retry; CRLF as on Windows.
@@ -282,3 +282,25 @@ def test_only_refuses_an_id_that_is_not_in_the_seed(tmp_path, monkeypatch, capsy
 def test_only_is_parsed_from_the_command_line():
     assert R.parse_args(["--only", "a1, b2"]).only == ["a1", "b2"]
     assert R.parse_args([]).only is None
+
+
+def test_raw_records_round_trip_a_quoted_cell_with_a_line_separator():
+    """Fix round 1 M6: str.splitlines() also splits at U+2028, U+0085 and the like, which the csv reader keeps inside
+    a quoted cell; the raw lines must be split at \r\n / \n / \r only, or a row's bytes are taken from the next."""
+    text = (HAND_HEADER + 's1,T,O,human,India,2020,,,script,,,,,,,,,,"one\u2028two\x85three"\r\n'
+            + HAND_ROW.split("\r\n")[1] + "\r\n" + 'm1,T,O,human,India,2020,,,script,,,,,,,,,,"multi\r\nline"\r\n')
+    header, records, eol = R._raw_records(text)
+    assert eol == "\r\n" and header == HAND_HEADER
+    assert list(records) == ["s1", "q1", "m1"]
+    assert header + "".join(records.values()) == text  # round trip: every byte, in order
+    assert records["q1"] == HAND_ROW.split("\r\n")[1] + "\r\n"
+
+
+def test_only_keeps_a_row_with_a_line_separator_byte_identical(tmp_path, monkeypatch):
+    _patch(monkeypatch)
+    _seed(tmp_path, "s1", "q1")
+    reg = _hand_register(tmp_path)
+    odd = 'q1,T,O,human,India,2020,http://x/q1.pdf,,author,,,,,,,,,,"Quoted\u2028needlessly"\r\n'
+    reg.write_bytes((HAND_HEADER + HAND_ROW.split("\r\n")[0] + "\r\n" + odd).encode("utf-8"))
+    assert R.main(tmp_path, only=["s1"]) == 0
+    assert reg.read_bytes().decode("utf-8").endswith(odd)

@@ -38,7 +38,7 @@ The lists to read, one or more per source:
 | `idsp_pform_casedef_2024` | every disease and syndrome of the 2024 P-form set |
 | `idsp_lform_casedef_2024` | every disease of the 2024 L-form set |
 | `idsp_tot_manual_2020` | its P-form list, its L-form list, and its zoonotic-disease group |
-| `jan_vishwas_act_2026` | the Schedule substituted by serial 65, item (O), every group (a) to (m) |
+| `jan_vishwas_act_2026` | the Schedule substituted by serial 65, item (O), every group (a) to (m) (Gazette pp. 140-144) |
 | `pcicda_act_2009_gazette` | the Schedule as enacted in 2009, every group (the historical version; read it too) |
 | `woah_tahc_ch1_3` | every disease, infection and infestation listed in chapter 1.3 |
 | `woah_aahc_ch1_3` | every disease listed in chapter 1.3 (find the chapter; read only its list) |

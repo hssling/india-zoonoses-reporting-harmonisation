@@ -10,7 +10,7 @@ Register provenance is never overwritten on a re-run (final review I4): only `ti
 data_raw/author_downloads/) and is not fetched or ingested again. `access_date` is set only when a file is
 newly archived or the cell is empty. A changed archive is never overwritten.
 
-`--only <source_id,...>` (Task 4b, ruling P2-R25) fetches, archives and writes only the named seed rows: every other
+`--only <source_id,...>` (Task 4b, ruling P2-R26) fetches, archives and writes only the named seed rows: every other
 register row keeps its exact bytes (a full run re-serialises the file and may retry failed Wayback snapshots).
 
 Run: python -I src/01_register_sources.py [--only <source_id,...>]
@@ -60,18 +60,25 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 
 
 def _raw_records(text: str) -> tuple[str, dict[str, str], str]:
-    """(header text, {source_id: raw record text incl. its line ending}, line ending) of a register file."""
-    lines = text.splitlines(keepends=True)
+    """(header text, {source_id: raw record text incl. its line ending}, line ending) of a register file.
+
+    The raw lines are split exactly as the csv reader splits them (at \\r\\n, \\n or \\r only; str.splitlines would
+    also split at U+2028, U+0085 and others inside a quoted cell; fix round 1 M6), and the pieces must add up to
+    the whole text, or ValueError."""
+    lines = io.StringIO(text, newline="").readlines()
     eol = "\r\n" if lines and lines[0].endswith("\r\n") else "\n"
     reader = csv.reader(io.StringIO(text, newline=""))
-    header, records, prev = "", {}, 0
+    header, records, prev, pieces = "", {}, 0, []
     for cells in reader:
         raw = "".join(lines[prev:reader.line_num])
         prev = reader.line_num
+        pieces.append(raw)
         if not header:
             header = raw
         elif any(c.strip() for c in cells):
             records[cells[0]] = raw
+    if "".join(pieces) + "".join(lines[prev:]) != text:
+        raise ValueError("register: the raw records do not add up to the file; nothing written")
     return header, records, eol
 
 
