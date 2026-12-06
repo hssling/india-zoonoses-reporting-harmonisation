@@ -133,3 +133,24 @@ def test_manual_9_1_names_every_universe_column():
     s91 = _section(r"9\.1 ")
     missing = [c for c in TABLES["universe"] if f"`{c}`" not in s91]
     assert not missing, f"manual 9.1 does not define universe column(s) {missing}"
+
+
+def test_manual_9_1_benchmark_flags_equal_the_rule():
+    """C2: the flag tokens of manual 9.1, in order, are the frozen rule's FLAGS and the schema's."""
+    from zrh.rule import FLAGS
+    from zrh.schema import BENCHMARK_FLAGS, NO_BENCHMARK, NOT_CLASSIFIED
+    line = re.search(r"^- `benchmark_flags` .*?(?=^- `)", _section(r"9\.1 "), flags=re.M | re.S).group(0)
+    assert tuple(re.findall(r"`([a-z_]+)` \(", line)) == FLAGS == BENCHMARK_FLAGS
+    assert f"`{NO_BENCHMARK}`" in line and f"`{NOT_CLASSIFIED}`" in _section(r"9\.1 ")
+
+
+def test_prompt_codes_every_compared_universe_column_with_the_marker():
+    """I1 (R51): the prompt has the passes code every compared universe column, or write the marker."""
+    from zrh.schema import NOT_CLASSIFIED
+    from zrh.workbook import UNIVERSE_COMPARED
+    text = (DOCS / "EXTRACTION_PROMPT.md").read_text(encoding="utf-8")
+    part = text[text.index("`universe.csv`"):text.index("`state_matrix.csv`")]
+    assert f"`{NOT_CLASSIFIED}`" in part and "`none`" in part
+    assert all(f"`{c}`" in part for c in UNIVERSE_COMPARED)
+    assert "Leave `in_scope` and `exclusion_reason` empty" not in text
+    assert "disease_id,field,value,basis,reference,note" in text

@@ -438,3 +438,35 @@ def test_ocr_sheet_is_guarded_once_filled(tmp_path):
     _fill(p, "ocr_confirm", "author_confirmed", ["yes"])
     with pytest.raises(SystemExit):
         write_author_workbook(empty, empty, p, ocr=ocr)
+
+
+# ---------------------------------------------------------------- I1/I2: the not_classified marker
+
+def test_not_classified_is_compared_as_blank_and_the_author_may_choose_it():
+    u1 = pd.DataFrame([_urow("d1", endemicity="not_classified", on_idsp_l="yes")])
+    u2 = pd.DataFrame([_urow("d1", "pass2", endemicity="not_classified", on_idsp_l="no")])
+    dis = pd.DataFrame([{"disease_id": "d1", "column": "on_idsp_l", "author_decision": "not_classified",
+                         "author_note": "the list text was not available"}])
+    adj, counts = adjudicate(u1, u2, dis, "universe")  # endemicity: both not classified = R58, no decision
+    assert counts["n"] == 1 and counts["not_classified"] == 1
+    row = adj.iloc[0]
+    assert row["on_idsp_l"] == "" and row["endemicity"] == "" and row["extractor"] == "author"
+    assert validate_table(adj.drop(columns="adjudication"), "universe", SYN) == []
+
+
+def test_universe_cells_must_be_coded_or_marked_in_a_full_run():
+    from zrh.passcheck import universe_problems
+    full = {c: "not_classified" for c in ("zoonotic_ref", "on_priority", "benchmark_flags", "endemicity",
+                                          "host_stratum", "in_scope", "exclusion_reason")}
+    ok = pd.DataFrame([_urow("d1", **full, schedule_group="")])
+    assert universe_problems(ok) == []
+    p = universe_problems(pd.DataFrame([_urow("d1")]))  # the pilot style: blank = not coded
+    assert len(p) == 1 and "endemicity" in p[0] and "not_classified" in p[0]
+
+
+def test_ratings_need_ten_rows_per_disease_in_a_full_run():
+    from zrh.passcheck import ratings_problems
+    rows = pd.DataFrame({"disease_id": ["d1"] * 10 + ["d2"] * 9, "dimension": [str(i) for i in range(1, 11)]
+                         + [str(i) for i in range(1, 10)]})
+    (p,) = ratings_problems(rows)
+    assert "d2" in p and "10" in p

@@ -8,7 +8,8 @@ design spec `nexus_studies/docs/superpowers/specs/2026-12-06-zoonoses-reporting-
 4-6b). v1 is frozen with the analysis plan, by commit hash; every later change is logged in `docs/DEVIATIONS.md`
 with its date and whether results had been seen. Freeze edits (6 Dec 2026, before the freeze; no coding rule
 changed): the author's confirmations of plan item O6 recorded (2.3 M1, 6.2, 8.3, 9.4, 14; section 15), the universe
-`extractor` column and the note on IHIP list membership added (9.1, 13.3, 13.4).
+`extractor` column and the note on IHIP list membership added (9.1, 13.3, 13.4). Post-freeze deviations (logged in
+`docs/DEVIATIONS.md`, marked "deviation DEV-n" where they occur; section 15): DEV-2 to DEV-5 and DEV-7.
 
 This manual is the rulebook for the two independent AI extraction passes and for the author. Apply it literally.
 Where a rule below does not settle a case, do not improvise: record the value as not determinable (section 5,
@@ -425,8 +426,9 @@ trailing spaces: validation reports them instead of trimming them.
   lowest page); `side` = the register side of that quoted source. The rationale states `link=documented_link`,
   `link=planned_link` or `link=none_located`.
 - **D8:** let U = the two unit sets share at least one token; L = a documented data link exists, or both sides name
-  the same platform token other than `paper_or_email`. U and L = `aligned`; exactly one of U, L = `partly_aligned`;
-  neither = `not_aligned`.
+  the same platform token other than `paper_or_email` and `other_named_system` (deviation DEV-5: two systems coded
+  `other_named_system` need not be the same system, so that shared token is not a shared platform). U and L =
+  `aligned`; exactly one of U, L = `partly_aligned`; neither = `not_aligned`.
 
 ### 6.9 Dimension 9 — `cross_sector_alert`
 - **Provision:** text in a governing source of the side providing that a report or alert of this disease (or of
@@ -633,12 +635,23 @@ always uses the rule column.
 - `benchmark_flags` — `;`-separated, in this order, the benchmarks that list the disease: `woah` (WOAH Terrestrial or
   Aquatic Code ch. 1.3), `ihr` (IHR Annex 2), `eu_ah` (Reg. (EU) 2016/429 with Implementing Reg. (EU) 2018/1882),
   `eu_zoo` (Directive 2003/99/EC Annex I), `eu_hum` (Decision (EU) 2018/945), `us_nndss` (CDC nationally notifiable
-  conditions), `us_nlrad` (USDA NLRAD). Empty if none. Only from the benchmark texts themselves.
+  conditions), `us_nlrad` (USDA NLRAD). No spaces; each flag once. If the texts of all seven benchmark lists were
+  read and none lists the disease, write `none` and no flag. Only from the benchmark texts themselves.
+  (Deviation DEV-2: v1 said "Empty if none", so an empty cell meant both "listed by no benchmark" and "not yet
+  classified"; an empty cell now means only "not yet classified", and the rule is applied only after every in-scope
+  row is classified.)
 - `endemicity` — one of: `endemic`, `sporadic`, `exotic` (9.4); empty until classified.
 - `host_stratum` — one of: `domestic`, `wildlife_vector_only`, `both` (9.5); empty until classified.
 - `in_scope` — `yes` or `no`; `exclusion_reason` — empty when in scope, otherwise one of `not_zoonotic`,
   `syndrome_or_slot`, `benchmark_only_exotic`.
 - `extractor` — `pass1`, `pass2`, `author` or `adjudicated`, as in the facts and ratings tables (13.1); never empty.
+- `not_classified` — the marker an extraction pass writes in a classification cell (any column except `disease_id`
+  and `extractor`) that it cannot classify because a source the cell needs is not among its text folders (for
+  example the reference texts of 9.3-9.5 before they are registered). It is never a guess and never a finding; it is
+  compared, counted and adjudicated exactly like an empty cell (not yet classified; analysis plan section 6, R58),
+  and the adjudicated universe holds it as an empty cell. `schedule_group` is empty for a disease not on the
+  Schedule and `exclusion_reason` empty for an in-scope disease; every other classification cell of a pass is
+  either coded or `not_classified` (deviation DEV-3).
 - The basis of every `zoonotic_ref`, `endemicity` and `host_stratum` value (WOAH page or Manual chapter, WAHIS
   report and semester, PMID or DOI, Taylor 2001 entry) is recorded in `universe_sources.csv` with columns
   `disease_id, field, value, basis, reference, note` (the universe table has no column for it).
@@ -828,6 +841,13 @@ when only that is printed).
   cited text does not support the element at all; mainly for dimensions 5-7, and on a set unit when no pair is
   supported. It counts as a disagreement with both passes. In a facts table it is valid only with extractor
   `author`. It is an entry for facts elements only; ratings and universe cells take their own vocabularies.
+- **`not_classified` (universe; deviation DEV-4).** Where the correct answer for a disputed universe cell is "not
+  yet classified" (for example its source is not available), the author enters `not_classified`; the adjudicated
+  cell is then empty (9.1). It needs no citation and is counted separately.
+- **OCR quotes (deviation DEV-7).** The facts workbook has a third sheet, `ocr_confirm`, listing every quote that
+  matched only in OCR text (`ok_ocr`, section 12 rule 6), with `author_confirmed` = `yes` or `no` after checking the
+  page image. The adjudication does not complete while an adjudicated facts row rests on an unconfirmed or rejected
+  OCR quote.
 - Author entries are checked with the same closed value lists (`zrh.workbook.validate_author_value` for facts;
   the rating and universe vocabularies otherwise) when `zrh.workbook.read_author_workbook` reads the workbook; a
   blank author cell or an invalid entry stops the run. `decision_entry` records how each entry was made (for
@@ -867,4 +887,8 @@ v0 was applied in the pilot. The changes made after the pilot (M1-M9) are listed
 `docs/PILOT_REPORT.md`; this is v1 (pilot-revised, 2026-12-06), cited by commit hash in `docs/ANALYSIS_PLAN.md` and
 frozen with the plan. The author confirmed the items of plan O6 on 6 Dec 2026 without change: R24 (i) (6.2),
 R24 (ii) (9.4), the R41 dimension order of the plan's A4 weights, S6 (8.3, 14) and M1 (2.3). The freeze edits listed
-in the header changed no coding rule. After the freeze, changes go to `docs/DEVIATIONS.md`.
+in the header changed no coding rule. After the freeze, changes go to `docs/DEVIATIONS.md`, each with its date,
+whether results had been seen and the commit that made it (ruling R63). Post-freeze changes made before any Phase 2
+cell was coded (6 Dec 2026; results seen: pilot only): DEV-2 (9.1 `benchmark_flags` = `none`), DEV-3 (9.1 marker
+`not_classified`), DEV-4 (13.4 author `not_classified`), DEV-5 (6.8 D8 same-platform test), DEV-7 (13.4 OCR
+confirmation sheet).

@@ -10,7 +10,7 @@ import pandas as pd
 
 from zrh.quotes import normalise
 from zrh.reliability import reliability_summary
-from zrh.schema import ELEMENT_NOT_SUPPORTED, TABLES
+from zrh.schema import ELEMENT_NOT_SUPPORTED, NOT_CLASSIFIED, TABLES
 from zrh.workbook import (SET_UNIT_DIMENSIONS, TABLE_KEYS, UNIVERSE_COMPARED, blank_universe_cells, compare,
                           long_universe, norm_set_value, set_unit_value)
 
@@ -70,6 +70,8 @@ def author_agreement(blind: pd.DataFrame, p1: pd.DataFrame, p2: pd.DataFrame, ta
 
 def _resolve(decision: str, note: str, row1, row2, field: str, table: str):
     """(row the adjudicated row is built from, the decision count it adds to) for one disagreement."""
+    if table == "universe" and decision == "":  # `not_classified` (I2): the cell stays blank, no citation needed
+        return (row1 if row1 is not None else row2), "not_classified"
     if decision == ELEMENT_NOT_SUPPORTED:
         # keep the citation of the rejected value (pass 1's if it has one) so the withheld text stays traceable
         base = row1 if row1 is not None and row1[field] != "" else row2
@@ -103,6 +105,8 @@ def adjudicate(p1: pd.DataFrame, p2: pd.DataFrame, dis: pd.DataFrame, table: str
     rows1 = {_key(r, key): r for _, r in k1.iterrows()}
     rows2 = {_key(r, key): r for _, r in k2.iterrows()}
     decisions = {_key(r, key): (norm_set_value(r["author_decision"]), str(r["author_note"])) for _, r in dis.iterrows()}
+    if table == "universe":  # the author's `not_classified` is a blank cell, as in the passes (long_universe)
+        decisions = {k: ("" if d == NOT_CLASSIFIED else d, n) for k, (d, n) in decisions.items()}
     disagree = {_key(r, key) for _, r in cmp_[~cmp_["agree"]].iterrows()}
     if set(decisions) - disagree:
         raise ValueError(f"author decision(s) for {sorted(set(decisions) - disagree)}, which is not a disagreement "
@@ -111,6 +115,8 @@ def adjudicate(p1: pd.DataFrame, p2: pd.DataFrame, dis: pd.DataFrame, table: str
         raise ValueError(f"no author decision for disagreement(s) {sorted(disagree - set(decisions))}")
     counts = {"n": len(disagree), "author_chose_pass1": 0, "author_chose_pass2": 0, "element_not_supported": 0,
               "author_other": 0}
+    if table == "universe":
+        counts["not_classified"] = 0
     out = []
     for _, c in cmp_.iterrows():
         k = _key(c, key)

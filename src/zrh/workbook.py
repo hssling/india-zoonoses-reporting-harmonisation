@@ -7,7 +7,8 @@ import openpyxl
 import pandas as pd
 
 from zrh.quotes import normalise
-from zrh.schema import ELEMENT_NOT_SUPPORTED, FACT_ELEMENTS, RATINGS, check_fact_value, check_universe_value
+from zrh.schema import (ELEMENT_NOT_SUPPORTED, FACT_ELEMENTS, NOT_CLASSIFIED, RATINGS, check_fact_value,
+                        check_universe_value)
 from zrh.xlsafe import guard_author_file, safe_frame
 
 # Comparison key and compared field per table. The universe table is compared in long format, one cell per
@@ -43,8 +44,10 @@ def norm_value(v) -> str:
 
 
 def long_universe(df: pd.DataFrame) -> pd.DataFrame:
-    """One row per disease_id x compared classification column (R51)."""
+    """One row per disease_id x compared classification column (R51). The marker `not_classified` is read as blank
+    (not yet classified), so it is compared, counted and adjudicated as a blank cell (R58; final review I1, I2)."""
     out = df.melt(id_vars=["disease_id"], value_vars=UNIVERSE_COMPARED, var_name="column", value_name="value")
+    out["value"] = out["value"].where(out["value"].astype(str).str.strip() != NOT_CLASSIFIED, "")
     return out.sort_values(["disease_id", "column"], kind="stable").reset_index(drop=True)
 
 

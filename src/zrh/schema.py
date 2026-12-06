@@ -123,11 +123,47 @@ KEY_COLUMNS = {"facts": ["disease_id", "side", "dimension", "element"], "ratings
                "universe": ["disease_id"], "state_matrix": ["state", "disease_id"]}
 
 
+# Benchmark flags (manual 9.1), in the manual's order; equal to zrh.rule.FLAGS (pinned by test). `none` = all seven
+# benchmark texts read and none lists the disease; blank = not yet classified (final review C2).
+BENCHMARK_FLAGS = ("woah", "ihr", "eu_ah", "eu_zoo", "eu_hum", "us_nndss", "us_nlrad")
+NO_BENCHMARK = "none"
+# A universe classification cell the coder could not classify because a source it needs is not available (manual
+# 9.1; final review I1). Compared as blank (R58); the author may enter it as the answer (I2).
+NOT_CLASSIFIED = "not_classified"
+UNIVERSE_CLASSIFICATION = tuple(c for c in TABLES["universe"] if c not in ("disease_id", "extractor"))
+# The basis of every coded zoonotic_ref, endemicity and host_stratum value (manual 9.1), one file per pass.
+UNIVERSE_SOURCES = ["disease_id", "field", "value", "basis", "reference", "note"]
+UNIVERSE_REFERENCED = ("zoonotic_ref", "endemicity", "host_stratum")
+# Dimension-1 list elements belong to one side (manual 6.0, 6.1; final review minor 5).
+LIST_ELEMENT_SIDE = {"idsp_p": "human", "idsp_l": "human", "schedule": "animal", "s38_notification": "animal"}
+
+
+def check_benchmark_flags(value: str) -> list[str]:
+    """Problems with one non-blank benchmark_flags value: `none`, `not_classified`, or known flags joined by `;`
+    with no spaces, each once, in the manual 9.1 order."""
+    if value in (NO_BENCHMARK, NOT_CLASSIFIED):
+        return []
+    tokens = value.split(";")
+    bad = [t for t in tokens if t not in BENCHMARK_FLAGS]
+    if bad:
+        return [f"bad benchmark_flags {value!r}: unknown token(s) {bad} (flags {', '.join(BENCHMARK_FLAGS)} joined "
+                f"by ';', or {NO_BENCHMARK} alone)"]
+    canon = ";".join(t for t in BENCHMARK_FLAGS if t in tokens)
+    if len(set(tokens)) != len(tokens) or value != canon:
+        return [f"bad benchmark_flags {value!r}: write each flag once in the manual 9.1 order, {canon!r}"]
+    return []
+
+
 def check_universe_value(column: str, value: str) -> list[str]:
-    """Problems with one non-blank universe value; columns without a closed vocabulary (zoonotic_ref,
-    benchmark_flags, schedule_group, exclusion_reason) are not checked here, as in validate_table."""
+    """Problems with one non-blank universe value; `not_classified` is accepted in every classification column;
+    benchmark_flags is checked by check_benchmark_flags; zoonotic_ref, schedule_group and exclusion_reason have no
+    closed vocabulary here, as in validate_table."""
     if column not in TABLES["universe"] or column == "disease_id":
         return [f"unknown universe column {column!r}"]
+    if value == NOT_CLASSIFIED and column in UNIVERSE_CLASSIFICATION:
+        return []
+    if column == "benchmark_flags":
+        return check_benchmark_flags(value)
     allowed = _VOCAB["universe"].get(column)
     if allowed is None or value in allowed:
         return []
@@ -159,10 +195,12 @@ def validate_table(df: pd.DataFrame, kind: str, synonyms: pd.DataFrame) -> list[
         if r["disease_id"] not in known:
             problems.append(f"{tag}: disease_id {r['disease_id']!r} not in synonym table")
         for col, allowed in _VOCAB[kind].items():
-            if (kind, col) in _OPTIONAL_VOCAB and r[col] == "":
+            if (kind, col) in _OPTIONAL_VOCAB and r[col] in ("", NOT_CLASSIFIED):
                 continue
             if r[col] not in allowed:
                 problems.append(f"{tag}: bad {col} {r[col]!r} (allowed: {', '.join(allowed)})")
+        if kind == "universe" and str(r["benchmark_flags"]) != "":
+            problems.extend(f"{tag}: {m}" for m in check_benchmark_flags(str(r["benchmark_flags"])))
         if "dimension" in cols:
             if not _is_int(r["dimension"]) or int(str(r["dimension"])) not in DIMENSIONS:
                 problems.append(f"{tag}: dimension {r['dimension']!r} is not an integer 1-10")
@@ -171,6 +209,9 @@ def validate_table(df: pd.DataFrame, kind: str, synonyms: pd.DataFrame) -> list[
                 if not (val == ELEMENT_NOT_SUPPORTED and r["extractor"] == "author"
                         and el in FACT_ELEMENTS[dim]):
                     problems.extend(f"{tag}: {m}" for m in check_fact_value(dim, el, val))
+                if dim == 1 and el in LIST_ELEMENT_SIDE and r["side"] in SIDES and r["side"] != LIST_ELEMENT_SIDE[el]:
+                    problems.append(f"{tag}: element {el!r} is a {LIST_ELEMENT_SIDE[el]}-side list, not {r['side']} "
+                                    "side (manual 6.0, 6.1)")
         if "pdf_page" in cols:
             if not _is_int(r["pdf_page"]) or int(str(r["pdf_page"])) < 1:
                 if not (kind == "state_matrix" and r["status"] == "not_located"

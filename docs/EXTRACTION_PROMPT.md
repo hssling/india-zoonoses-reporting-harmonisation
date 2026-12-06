@@ -67,7 +67,7 @@ the same task separately. Do not look for, open or read any other extraction: st
 - Use only `disease_id` values from the synonym table and `source_id` values from the register. If you meet a
   disease name that has no synonym row, do not write rows for it; list it in `notes.md`.
 
-## Output files (write all five into {OUTPUT_DIR})
+## Output files (write all six into {OUTPUT_DIR})
 
 CSV files: UTF-8, comma-separated, first line exactly the header shown, standard CSV quoting (a field containing a
 comma, a double quote or a line break is enclosed in double quotes, and a double quote inside it is doubled), no
@@ -98,12 +98,23 @@ index column. Set every `extractor` cell to the name of the last folder of {OUTP
    ```
    disease_id,zoonotic_ref,on_priority,on_idsp_p,on_idsp_l,on_animal_schedule,schedule_group,benchmark_flags,endemicity,host_stratum,in_scope,exclusion_reason,extractor
    ```
-   One row per disease. Fill `on_priority`, `on_idsp_p`, `on_idsp_l`, `on_animal_schedule` (`yes`/`no`) and
-   `schedule_group` from the lists themselves (manual 9.1), but only when the list's text folder is available to
-   you; otherwise leave that cell empty. Fill `benchmark_flags` only if the texts of all seven benchmark lists of
-   manual 9.1 are among your folders; otherwise leave it empty. Fill `zoonotic_ref`, `endemicity` and
-   `host_stratum` only if the reference texts manual 9.3-9.5 require are among your folders; otherwise leave them
-   empty (they are classified separately with recorded sources). Leave `in_scope` and `exclusion_reason` empty.
+   One row per disease. You code every classification column (manual section 9), each only from registered sources
+   whose text folder is among your folders, never from outside knowledge. Where the source a cell needs is not
+   among your folders, write `not_classified` in that cell (manual 9.1): it is not a finding, and it is better than
+   a guess. Never leave a classification cell empty, except `schedule_group` for a disease not on the Schedule and
+   `exclusion_reason` for an in-scope disease.
+   - `on_priority`, `on_idsp_p`, `on_idsp_l`, `on_animal_schedule` (`yes`/`no`) and `schedule_group`: from the
+     lists themselves (manual 9.1, 6.1).
+   - `benchmark_flags`: the flags of the benchmarks whose list names the disease, joined by `;` in the manual 9.1
+     order, or `none` if the texts of all seven benchmark lists of manual 9.1 are among your folders and none
+     lists the disease. If any of the seven texts is not among your folders, write `not_classified`.
+   - `zoonotic_ref`, `endemicity`, `host_stratum`: only from the reference sources manual 9.3-9.5 name (a WOAH
+     Terrestrial Manual chapter or WOAH disease page, Taylor 2001, WAHIS reports, peer-reviewed or official Indian
+     surveillance reports), and only when such a source is registered and its folder is among your folders;
+     otherwise `not_classified`. For every value you code in these three columns, write its basis in
+     `universe_sources.csv` (file 6).
+   - `in_scope` and `exclusion_reason`: apply manual 9.2 to your own cells of the row. If 9.2 cannot be decided
+     from them (a cell it needs is `not_classified`), write `not_classified` in both.
    Fill `extractor` on every row, as in the other tables.
 
 4. `state_matrix.csv` — header:
@@ -116,8 +127,19 @@ index column. Set every `extractor` cell to the name of the last folder of {OUTP
    `not_located`; never write `not_notified` because you did not find something.
 
 5. `notes.md` — plain text: disease names without a synonym row; registered governing sources that were not
-   available to you and the cells this made unlocated; every case where a manual rule did not settle a value or
-   rating (quote the manual section). Write "none" under a heading if there is nothing to report.
+   available to you and the cells this made unlocated; the sources whose absence made universe cells
+   `not_classified`; every case where a manual rule did not settle a value or rating (quote the manual section).
+   Write "none" under a heading if there is nothing to report.
+
+6. `universe_sources.csv` — header:
+
+   ```
+   disease_id,field,value,basis,reference,note
+   ```
+   One row for each `zoonotic_ref`, `endemicity` and `host_stratum` value you coded (not for `not_classified`):
+   `field` is the column name, `value` the code, `basis` the rule of manual 9.3-9.5 it meets (for endemicity, the
+   leg), `reference` the registered `source_id` and `pdf_page`, plus the WAHIS report and semester, PMID or DOI where
+   manual 9.1 asks for them. Write the header line only if you coded none.
 
 ## Check your files before you finish
 

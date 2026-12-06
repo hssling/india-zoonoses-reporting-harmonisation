@@ -45,3 +45,14 @@ def test_clean_pass_and_missing_file(tmp_path):
     assert check_pass(out, tmp_path) == []
     (out / "universe.csv").unlink()
     assert any("universe" in p and "missing" in p for p in check_pass(out, tmp_path))
+
+
+def test_universe_sources_cover_every_coded_reference_cell(tmp_path):
+    out = _setup(tmp_path)
+    row = {c: "not_classified" for c in TABLES["universe"]}
+    row.update(disease_id="d1", schedule_group="", extractor="pass1", endemicity="endemic")
+    pd.DataFrame([row], columns=TABLES["universe"]).to_csv(out / "universe.csv", index=False)
+    assert any("universe_sources.csv" in p for p in check_pass(out, tmp_path))
+    pd.DataFrame([{"disease_id": "d1", "field": "endemicity", "value": "endemic", "basis": "human leg",
+                   "reference": "PMID 1", "note": ""}]).to_csv(out / "universe_sources.csv", index=False)
+    assert check_pass(out, tmp_path) == []

@@ -114,7 +114,7 @@ def test_values_must_come_from_the_closed_lists_in_canonical_form():
     bad = [(4, "", "soon"), (5, "tier", "probable+confirmed"), (5, "tier", "confirmed+confirmed"),
            (5, "tier", "confirmed+single_untiered"), (3, "laboratory", "local_body+not_stated"),
            (6, "clinical", "fever + rash"), (6, "epi_link", "animal_contact+case_or_outbreak"),
-           (8, "platform", "unspecified"), (1, "schedule", "listed+listed_restricted"), (5, "tier", "")]
+           (8, "platform", "unspecified"), (1, "idsp_p", "listed+listed_restricted"), (5, "tier", "")]
     for dim, el, val in bad:
         p = validate_table(_fact(dimension=dim, element=el, value=val), "facts", SYN)
         assert len(p) == 1 and "value" in p[0], (dim, el, val, p)
@@ -156,3 +156,45 @@ def test_universe_table_has_an_extractor_column():
     for bad in ("bot", ""):
         p = validate_table(pd.DataFrame([{**row, "extractor": bad}]), "universe", SYN)
         assert len(p) == 1 and "extractor" in p[0]
+
+
+# ---- final review C2, I1, I2 (v0.1.1): benchmark_flags, the not_classified marker, D1 element side ----
+
+def _urow(**kw):
+    row = {c: "" for c in TABLES["universe"]}
+    row.update(disease_id="rabies", extractor="pass1")
+    row.update(kw)
+    return pd.DataFrame([row])
+
+
+def test_benchmark_flags_tokens_order_and_sentinels():
+    from zrh.schema import BENCHMARK_FLAGS, NO_BENCHMARK, NOT_CLASSIFIED
+    assert (NO_BENCHMARK, NOT_CLASSIFIED) == ("none", "not_classified")
+    for ok in ("", "none", "not_classified", "woah", "woah;ihr;us_nlrad", ";".join(BENCHMARK_FLAGS)):
+        assert validate_table(_urow(benchmark_flags=ok), "universe", SYN) == [], ok
+    for bad in ("ihr;woah", "woah; ihr", "woah;woah", "none;woah", "who", "woah,ihr", "woah;"):
+        p = validate_table(_urow(benchmark_flags=bad), "universe", SYN)
+        assert len(p) == 1 and "benchmark_flags" in p[0], (bad, p)
+
+
+def test_not_classified_marker_in_every_classification_column():
+    from zrh.schema import NOT_CLASSIFIED
+    cols = [c for c in TABLES["universe"] if c not in ("disease_id", "extractor")]
+    assert validate_table(_urow(**{c: NOT_CLASSIFIED for c in cols}), "universe", SYN) == []
+    assert validate_table(_urow(extractor=NOT_CLASSIFIED), "universe", SYN)
+
+
+def test_universe_author_values_accept_the_marker_and_check_flags():
+    from zrh.schema import check_universe_value
+    assert check_universe_value("endemicity", "not_classified") == []
+    assert check_universe_value("benchmark_flags", "none") == []
+    assert check_universe_value("benchmark_flags", "ihr;woah")
+
+
+def test_dimension_1_element_matches_the_side():
+    assert validate_table(_fact(dimension=1, element="idsp_p", value="listed"), "facts", SYN) == []
+    assert validate_table(_fact(dimension=1, element="schedule", value="listed", side="animal"), "facts", SYN) == []
+    for side, el in (("human", "schedule"), ("human", "s38_notification"), ("animal", "idsp_p"),
+                     ("animal", "idsp_l")):
+        p = validate_table(_fact(dimension=1, element=el, value="listed", side=side), "facts", SYN)
+        assert len(p) == 1 and "side" in p[0], (side, el, p)

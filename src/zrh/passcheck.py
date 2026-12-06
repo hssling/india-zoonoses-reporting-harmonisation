@@ -13,7 +13,8 @@ import pandas as pd
 
 from zrh.governing import governing_problems
 from zrh.quotes import verify_facts
-from zrh.schema import TABLES, validate_table
+from zrh.schema import (NOT_CLASSIFIED, TABLES, UNIVERSE_REFERENCED, UNIVERSE_SOURCES, validate_table)
+from zrh.workbook import UNIVERSE_COMPARED
 
 
 def _read(path: Path) -> pd.DataFrame:
@@ -24,11 +25,54 @@ def read_register(root: Path) -> pd.DataFrame:
     return _read(Path(root) / "data" / "source_register.csv")
 
 
+def universe_problems(df: pd.DataFrame) -> list[str]:
+    """Every compared universe cell is coded or carries `not_classified` (prompt; manual 9.1; final review I1), so a
+    skipped cell cannot pass for one the coder could not classify; an out-of-scope or unclassified `in_scope`
+    names its `exclusion_reason` (or `not_classified`)."""
+    out = []
+    for i, r in df.iterrows():
+        blank = [c for c in UNIVERSE_COMPARED if str(r[c]).strip() == ""]
+        if blank:
+            out.append(f"universe row {i} ({r['disease_id']}): blank {blank}; write the code or {NOT_CLASSIFIED}")
+        if str(r["in_scope"]) in ("no", NOT_CLASSIFIED) and str(r["exclusion_reason"]).strip() == "":
+            out.append(f"universe row {i} ({r['disease_id']}): in_scope {r['in_scope']!r} needs an exclusion_reason "
+                       f"(manual 9.1) or {NOT_CLASSIFIED}")
+    return out
+
+
+def ratings_problems(df: pd.DataFrame) -> list[str]:
+    """Exactly one rating per disease x dimension 1-10 (manual 13.2; final review I2)."""
+    want = {str(d) for d in range(1, 11)}
+    return [f"ratings: {d} has {len(g)} rows, dimensions {sorted(g, key=int)}; write exactly 10 rows, one per "
+            "dimension 1-10 (manual 13.2)"
+            for d, g in df.groupby("disease_id")["dimension"].agg(list).items()
+            if len(g) != 10 or {str(x) for x in g} != want]
+
+
 def rule_problems(df: pd.DataFrame, table: str, root: Path) -> list[str]:
-    """Extraction-rule problems beyond the schema: facts whose source does not govern the row's side (I3)."""
+    """Extraction-rule problems beyond the schema (v0.1.1): facts whose source does not govern the row's side (I3);
+    universe cells neither coded nor marked (I1); ratings not one per disease x dimension (I2)."""
     if table == "facts" and len(df):
         return governing_problems(df, read_register(root))
+    if table == "universe":
+        return universe_problems(df)
+    if table == "ratings":
+        return ratings_problems(df)
     return []
+
+
+def universe_sources_problems(out_dir: Path, universe: pd.DataFrame) -> list[str]:
+    """Every coded zoonotic_ref, endemicity and host_stratum value has its basis in universe_sources.csv (9.1)."""
+    coded = {(str(r["disease_id"]), c) for _, r in universe.iterrows() for c in UNIVERSE_REFERENCED
+             if str(r[c]).strip() not in ("", NOT_CLASSIFIED)}
+    path = Path(out_dir) / "universe_sources.csv"
+    if not path.exists():
+        return [f"universe_sources.csv: missing; it records the basis of {len(coded)} coded cell(s)"] if coded else []
+    src = _read(path)
+    if list(src.columns) != UNIVERSE_SOURCES:
+        return [f"universe_sources.csv: header must be {','.join(UNIVERSE_SOURCES)}"]
+    have = set(zip(src["disease_id"], src["field"]))
+    return [f"universe_sources.csv: no basis row for {d} {c}" for d, c in sorted(coded - have)]
 
 
 def load_checked_pass(root: Path, table: str, name: str, strict: bool = True, with_quote_check: bool = False):
@@ -80,7 +124,14 @@ def check_pass(out_dir: Path, root: Path) -> list[str]:
         df = _read(path)
         table_problems = validate_table(df, table, synonyms)
         problems.extend(f"{table}: {p}" for p in table_problems)
-        if table not in ("facts", "state_matrix") or any(p.startswith("columns mismatch") for p in table_problems):
+        if any(p.startswith("columns mismatch") for p in table_problems):
+            continue
+        if table in ("universe", "ratings"):
+            problems.extend(rule_problems(df, table, root))
+            if table == "universe":
+                problems.extend(universe_sources_problems(out_dir, df))
+            continue
+        if table == "state_matrix" and not len(df):
             continue
         good = [i for i in df.index if not validate_table(df.loc[[i]], table, synonyms)]
         problems.extend(f"{table}: {p}" for p in rule_problems(df.loc[good], table, root))
