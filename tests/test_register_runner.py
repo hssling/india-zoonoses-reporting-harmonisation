@@ -201,3 +201,25 @@ def test_a_resolved_author_row_is_not_listed_as_awaiting_download(tmp_path, monk
     assert R.main(tmp_path) == 0
     text = (tmp_path / "docs" / "AUTHOR_DOWNLOADS.md").read_text(encoding="utf-8")
     assert "`a3`" not in text and "None outstanding." in text
+
+
+def test_portal_method_is_valid_and_needs_no_file():
+    """R72: a dynamic portal (evidence saved as dated per-disease query exports at extraction) has no archive file."""
+    rec = {c: "" for c in S.REGISTER_COLUMNS}
+    rec.update(source_id="p1", side="benchmark", fetch_method="portal")
+    assert "portal" in S.FETCH_METHODS
+    assert not any("fetch_method" in p for p in S.validate_register(pd.DataFrame([rec]), Path(".")))
+    rec["fetch_method"] = "web"
+    assert any("bad fetch_method" in p for p in S.validate_register(pd.DataFrame([rec]), Path(".")))
+
+
+def test_runner_leaves_a_portal_row_alone(tmp_path, monkeypatch):
+    calls = []
+    monkeypatch.setattr(S, "_download", lambda url: calls.append(url) or b"%PDF")
+    monkeypatch.setattr(S, "wayback_save", lambda url: calls.append(url) or "x")
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data" / "source_seed.csv").write_text(
+        SEED_COLS + "p1,T,O,benchmark,Intl,,http://x/p1,portal,N\n", encoding="utf-8")
+    assert R.main(tmp_path) == 0 and calls == []
+    row = _read(tmp_path).iloc[0]
+    assert row["fetch_method"] == "portal" and row["local_file"] == "" and row["sha256"] == ""

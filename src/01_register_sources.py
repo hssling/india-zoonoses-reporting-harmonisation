@@ -116,6 +116,8 @@ def main(root: Path = REPO_ROOT) -> int:
                 found = sorted(AUTHOR_DIR.glob(f"{sid}.*")) if AUTHOR_DIR.exists() else []
                 if found:
                     archived, new_file = S.ingest_local(sid, found[0], SOURCES_DIR, expect), True
+            elif rec["fetch_method"] == "portal":
+                pass  # dynamic portal: dated query exports are saved at extraction, nothing to archive here (R72)
             else:
                 failures.append(f"{sid}: bad fetch_method {rec['fetch_method']!r}")
         except Exception as exc:

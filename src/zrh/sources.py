@@ -19,7 +19,9 @@ REGISTER_COLUMNS = [
     "aacods_date", "aacods_significance", "notes",
 ]
 SIDES = {"human", "animal", "priority", "benchmark", "state", "context"}
-FETCH_METHODS = {"script", "author"}
+# script: the runner downloads and archives a fixed file; author: the author saves it in a browser; portal (R72): a
+# dynamic portal with no fixed file, whose evidence is saved as dated per-disease query exports at extraction.
+FETCH_METHODS = {"script", "author", "portal"}
 USER_AGENT = "research-archiver/1.0"
 TIMEOUT = 60
 
