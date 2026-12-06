@@ -57,3 +57,42 @@ def test_blind_sample_at_least_one_per_stratum():
     cells = pd.DataFrame({"id": range(12), "stratum": ["a"] * 10 + ["b", "c"]})
     s = blind_sample(cells, ["stratum"], frac=0.1)
     assert set(s["stratum"]) == {"a", "b", "c"}
+
+
+# ---- final review C1: a cell coded in one pass only is a disagreement in alpha too (plan s6, R58) ----
+
+def _facts_frame(n):
+    return pd.DataFrame({"dimension": ["2"] * n})
+
+
+def test_one_pass_only_cell_lowers_alpha_instead_of_being_dropped():
+    from zrh.reliability import reliability_summary
+    a = ["x", "y", "x", "y", "x"]
+    b = ["x", "y", "x", "y", "y"]
+    base = reliability_summary("facts", a, b, _facts_frame(5))
+    with_gap = reliability_summary("facts", a + ["x"], b + [""], _facts_frame(6))
+    assert with_gap["n_cells"] == 6
+    assert with_gap["alpha_nominal"] < base["alpha_nominal"]
+    assert with_gap["n_pairable"] == 5 and with_gap["n_one_side_absent"] == 1
+    # alpha is never above what the same cells give with absence coded as a category
+    units = [[x or "<absent>", y or "<absent>"] for x, y in zip(a + ["x"], b + [""])]
+    assert with_gap["alpha_nominal"] == pytest.approx(krippendorff_alpha(units, "nominal"))
+
+
+def test_one_filled_and_one_agreed_cell_gives_an_alpha_not_none():
+    from zrh.reliability import reliability_summary
+    s = reliability_summary("universe", ["yes", "no"], ["", "no"], pd.DataFrame({"column": ["on_idsp_p"] * 2}))
+    assert s["percent_agreement"] == 0.5 and s["alpha_nominal"] is not None
+
+
+def test_absent_is_off_the_ordinal_scale():
+    from zrh.reliability import reliability_summary
+    s = reliability_summary("ratings", ["aligned", "aligned", "not_aligned"], ["aligned", "", "not_aligned"],
+                            pd.DataFrame({"dimension": ["1", "2", "3"]}))
+    assert s["n_cells_ordinal"] == 2 and s["n_one_side_absent"] == 1
+
+
+def test_both_blank_cells_must_be_filtered_before_the_summary():
+    from zrh.reliability import reliability_summary
+    with pytest.raises(ValueError, match="blank in both"):
+        reliability_summary("universe", ["", "no"], ["", "no"], pd.DataFrame({"column": ["on_idsp_p"] * 2}))

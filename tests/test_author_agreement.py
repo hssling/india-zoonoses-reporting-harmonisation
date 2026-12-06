@@ -198,8 +198,8 @@ def test_reliability_summary_matches_the_pass_compare_fields():
     frame = pd.DataFrame({"column": ["endemicity", "endemicity", "on_idsp_p"]})
     s = reliability_summary("universe", ["endemic", "sporadic", "yes"], ["endemic", "exotic", "yes"], frame,
                             n_both_blank=4)
-    assert list(s) == ["n_cells", "percent_agreement", "alpha_nominal", "n_both_blank",
-                       "n_cells_ordinal_endemicity", "alpha_ordinal_endemicity"]
+    assert list(s) == ["n_cells", "percent_agreement", "alpha_nominal", "n_pairable", "n_one_side_absent",
+                       "n_both_blank", "n_cells_ordinal_endemicity", "alpha_ordinal_endemicity"]
     assert s["n_cells"] == 3 and s["n_both_blank"] == 4 and s["n_cells_ordinal_endemicity"] == 2
 
 

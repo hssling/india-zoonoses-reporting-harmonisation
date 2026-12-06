@@ -113,21 +113,37 @@ def _ordinal(rel: dict, units: list, mask: list, order: list, suffix: str) -> No
     rel[f"alpha_ordinal{suffix}"] = _num(krippendorff_alpha(both, "ordinal", order)) if both else None
 
 
+# A cell coded in one pass only (a key one pass lacks, or a universe cell blank in one pass) is a disagreement
+# (plan section 6, R58; manual 2.4 A: no row = nothing coded). For percent agreement and NOMINAL alpha the blank side
+# takes this explicit category, so the unit stays pairable; it is off every ordinal scale (final review C1).
+ABSENT = "<absent>"
+
+
 def reliability_summary(table: str, a: list[str], b: list[str], frame: pd.DataFrame,
                         n_both_blank: int | None = None, n_missing_key: int | None = None) -> dict:
     """Agreement of two coders on the same cells: n_cells, percent agreement, nominal alpha, and the ordinal alpha
     ruling R52 assigns to the table.
 
     a and b are the two coders' normalised values, aligned with the rows of `frame` (which supplies `dimension`
-    for facts, `column` for universe). A blank value is missing for alpha. Ordinal alpha uses only the cells where
-    both values are on the scale: ratings (RATING_ORDER), dimension-4 facts (TIMEFRAME_ORDER), universe endemicity
-    (ENDEMICITY_ORDER). Alpha that is undefined (no variation) is reported as None. `n_both_blank` and
-    `n_missing_key` (universe cells left out of the comparison, R58 and freeze bundle item 8) are reported when given.
+    for facts, `column` for universe). A value blank on one side only is coded ABSENT, so it counts as a
+    disagreement in percent agreement and in nominal alpha (`n_one_side_absent`); `n_pairable` counts the cells
+    with both values present. Cells blank on BOTH sides must be filtered out before the call (R58: `n_both_blank`,
+    `n_missing_key`); passing one raises. Ordinal alpha uses only the cells where both values are on the scale:
+    ratings (RATING_ORDER), dimension-4 facts (TIMEFRAME_ORDER), universe endemicity (ENDEMICITY_ORDER). Alpha that
+    is undefined (no variation) is reported as None. `n_both_blank` and `n_missing_key` are reported when given.
     """
-    units = [[x or None, y or None] for x, y in zip(a, b)]
+    if len(a) != len(b):
+        raise ValueError("value lists must be the same length")
+    both = [i for i, (x, y) in enumerate(zip(a, b)) if not x and not y]
+    if both:
+        raise ValueError(f"{len(both)} cell(s) blank in both lists (rows {both[:5]}); filter them first (R58)")
+    units = [[x or ABSENT, y or ABSENT] for x, y in zip(a, b)]
+    one_side = sum(1 for x, y in zip(a, b) if not x or not y)
     rel = {"n_cells": len(units),
-           "percent_agreement": percent_agreement(a, b) if units else None,
-           "alpha_nominal": _num(krippendorff_alpha(units, "nominal")) if units else None}
+           "percent_agreement": percent_agreement([u[0] for u in units], [u[1] for u in units]) if units else None,
+           "alpha_nominal": _num(krippendorff_alpha(units, "nominal")) if units else None,
+           "n_pairable": len(units) - one_side,
+           "n_one_side_absent": one_side}
     if n_both_blank is not None:
         rel["n_both_blank"] = n_both_blank
     if n_missing_key is not None:

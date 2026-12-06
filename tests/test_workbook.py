@@ -445,7 +445,8 @@ def test_runner_universe_disease_in_one_pass_only_with_blank_cells_counts_as_mis
     rel = json.loads((root / "outputs" / "reliability_universe.json").read_text())
     assert rel["n_missing_key"] == len(UNIVERSE_COLS) and rel["n_both_blank"] == 0
     assert rel["n_cells"] == len(UNIVERSE_COLS) and rel["percent_agreement"] == 1.0
-    assert list(rel)[:5] == ["n_cells", "percent_agreement", "alpha_nominal", "n_both_blank", "n_missing_key"]
+    assert list(rel)[:7] == ["n_cells", "percent_agreement", "alpha_nominal", "n_pairable", "n_one_side_absent",
+                             "n_both_blank", "n_missing_key"]
 
 
 def test_runner_universe_missing_key_with_a_filled_cell_stays_a_disagreement(tmp_path):
