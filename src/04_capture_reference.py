@@ -6,7 +6,8 @@ data/reference_captures.csv; never alters a `captured` row; prints a count per s
 block "Reference captures still needed" of docs/AUTHOR_DOWNLOADS.md (text outside the block is kept). Literature
 captures (src/04d_capture_literature.py) in the same table are kept as they are and are not counted or listed here.
 
---ingest-author  ingest the files the author saved as data_raw/author_downloads/<capture_id>.<pdf|html>
+--ingest-author  ingest the files the author saved as data_raw/author_downloads/<capture_id>.<expect> (pdf or
+                 html; the WAHIS and Taylor 2001 targets may also be xlsx or csv, and Taylor xls)
 --no-wayback     skip the Wayback Machine save (default: save each newly captured URL)
 
 Run: python -I src/04_capture_reference.py [--ingest-author] [--no-wayback]

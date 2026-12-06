@@ -1,15 +1,20 @@
 """Per-disease captures of reference web pages and PDFs (Phase 2 Task 2).
 
-A capture is one saved page or PDF cited for one disease, identified as `<source_id>__<disease_id>`. Its text lives
-at data_local/text/<capture_id>/pNNN.txt (an HTML page is one page, cite pdf_page = 1), so the quote check reads it
-exactly as it reads a registered source. A capture inherits the side and rank of its base source in the register
-and in zrh.governing; the capture rows are data/reference_captures.csv. Raw files go to data_raw/captures/ and text
-to data_local/text/, both gitignored and never committed.
+A capture is one saved page, PDF or spreadsheet cited for one disease, identified as `<source_id>__<disease_id>`.
+Its text lives at data_local/text/<capture_id>/pNNN.txt (an HTML page is one page, cite pdf_page = 1), so the quote
+check reads it exactly as it reads a registered source. A capture inherits the side and rank of its base source in
+the register and in zrh.governing; the capture rows are data/reference_captures.csv. Raw files go to
+data_raw/captures/ and text to data_local/text/, both gitignored and never committed. A spreadsheet or csv the
+author saves (Task 4e: the WAHIS export, the Taylor 2001 appendix) becomes text pages of tab-separated rows, one
+page per sheet or per ROWS_PER_PAGE data rows, each page starting with the sheet's header row; the capture's note
+lists each sheet's pages.
 """
 from __future__ import annotations
 
 import codecs
+import csv
 import datetime
+import io
 import re
 from html.parser import HTMLParser
 from pathlib import Path
@@ -29,7 +34,13 @@ STATUSES = {"captured", "author_needed", "failed"}
 TARGET_EXPECTS = ("pdf", "html")
 LITERATURE_SOURCES = ("pubmed_india_2016_2026",)
 LITERATURE_EXPECT = "xml"
-EXPECTS = TARGET_EXPECTS + (LITERATURE_EXPECT,)
+# Task 4e: two reference sources may also be a spreadsheet or csv file the author saves. Only these sources may; every
+# other reference target stays pdf or html.
+AUTHOR_FILE_EXPECTS = {"wahis_animal_reports": ("xlsx", "csv"), "taylor_2001": ("xlsx", "xls", "csv")}
+SHEET_EXPECTS = ("xlsx", "xls", "csv")
+EXPECTS = TARGET_EXPECTS + SHEET_EXPECTS + (LITERATURE_EXPECT,)
+ROWS_PER_PAGE = 200
+OLE_MAGIC = b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"
 MIN_HTML_CHARS = 200
 # An HTML page that is a script shell, a block page or a cookie wall carries no evidence; the author saves it from a
 # browser instead (status author_needed).
@@ -39,6 +50,16 @@ TARGETS_CSV = Path("data") / "reference_targets.csv"
 CAPTURE_DIR = Path("data_raw") / "captures"
 AUTHOR_DIR = Path("data_raw") / "author_downloads"
 TEXT_DIR = Path("data_local") / "text"
+
+
+def reference_expects(source_id: str) -> tuple[str, ...]:
+    """The `expect` values a reference target (src/04_capture_reference.py) of this source may take."""
+    return TARGET_EXPECTS + AUTHOR_FILE_EXPECTS.get(str(source_id), ())
+
+
+def target_expects(source_id: str) -> tuple[str, ...]:
+    """The `expect` values a capture row of this source may take: xml for a literature source (review M1)."""
+    return (LITERATURE_EXPECT,) if str(source_id) in LITERATURE_SOURCES else reference_expects(source_id)
 
 
 def capture_id(source_id: str, disease_id: str) -> str:
@@ -134,6 +155,118 @@ def refusal_reason(text: str) -> str:
     return ""
 
 
+class SheetError(ValueError):
+    """A spreadsheet or csv file that cannot be turned into text pages."""
+
+
+def decode_text(data: bytes) -> str | None:
+    """A csv file's text (BOM, then UTF-8, then Windows-1252), or None when the bytes are not text."""
+    for bom, enc in ((codecs.BOM_UTF8, "utf-8-sig"), (codecs.BOM_UTF16_LE, "utf-16"),
+                     (codecs.BOM_UTF16_BE, "utf-16")):
+        if data.startswith(bom):
+            try:
+                return data.decode(enc)
+            except UnicodeError:
+                return None
+    if b"\0" in data[:4096]:
+        return None
+    for enc in ("utf-8", "cp1252"):
+        try:
+            return data.decode(enc)
+        except UnicodeError:
+            pass
+    return None
+
+
+def sheet_kind(data: bytes) -> str:
+    """xlsx (a zip), xls (an OLE file), text, or other: what a file is, judged only for a spreadsheet target."""
+    if data.startswith(b"PK\x03\x04"):
+        return "xlsx"
+    if data.startswith(OLE_MAGIC):
+        return "xls"
+    return "text" if decode_text(data) is not None else "other"
+
+
+def _cell_text(v) -> str:
+    if v is None:
+        return ""
+    if isinstance(v, float) and v.is_integer():
+        v = int(v)
+    elif isinstance(v, datetime.datetime):
+        v = v.date() if v.time() == datetime.time() else v.isoformat(sep=" ")
+    if isinstance(v, datetime.date):
+        v = v.isoformat()
+    return re.sub(r"[\t\r\n]+", " ", str(v))
+
+
+def sheet_pages(sheets, rows_per_page: int = ROWS_PER_PAGE) -> tuple[list[str], list[tuple[str, int, int]]]:
+    """Text pages of (sheet name, rows) pairs: rows as tab-separated lines, empty rows and trailing empty cells
+    dropped; the first remaining row is the header, repeated at the top of every page of its sheet; at most
+    `rows_per_page` rows below it. A sheet with no rows gives no page. Also returns (sheet, first page, last page)."""
+    pages: list[str] = []
+    spans: list[tuple[str, int, int]] = []
+    for name, rows in sheets:
+        lines = []
+        for r in rows:
+            cells = [_cell_text(v) for v in r]
+            while cells and not cells[-1].strip():
+                cells.pop()
+            if any(c.strip() for c in cells):
+                lines.append("\t".join(cells))
+        if not lines:
+            continue
+        header, body = lines[0], lines[1:]
+        first = len(pages) + 1
+        for i in range(0, max(len(body), 1), rows_per_page):
+            pages.append("\n".join([header] + body[i:i + rows_per_page]))
+        spans.append((str(name), first, len(pages)))
+    return pages, spans
+
+
+def _xlsx_sheets(data: bytes):
+    import openpyxl
+    wb = openpyxl.load_workbook(io.BytesIO(data), read_only=True, data_only=True)
+    try:
+        return [(ws.title, [list(r) for r in ws.iter_rows(values_only=True)]) for ws in wb.worksheets]
+    finally:
+        wb.close()
+
+
+def _xls_sheets(data: bytes):
+    try:
+        import xlrd
+    except ImportError:
+        raise SheetError("an .xls file needs the xlrd package, which is not installed: install xlrd, or save the "
+                         "file again as xlsx or csv") from None
+    book = xlrd.open_workbook(file_contents=data)
+
+    def cell(c):
+        if c.ctype == xlrd.XL_CELL_DATE:
+            return xlrd.xldate_as_datetime(c.value, book.datemode)
+        return None if c.ctype == xlrd.XL_CELL_EMPTY else c.value
+    return [(sh.name, [[cell(c) for c in sh.row(i)] for i in range(sh.nrows)]) for sh in book.sheets()]
+
+
+def _csv_sheets(data: bytes):
+    text = decode_text(data)
+    if text is None:
+        raise SheetError("the csv file is not text")
+    try:
+        dialect = csv.Sniffer().sniff(text[:8192], delimiters=",;\t")
+    except csv.Error:
+        dialect = csv.excel
+    return [("csv", list(csv.reader(io.StringIO(text, newline=""), dialect)))]
+
+
+def spreadsheet_pages(data: bytes, expect: str) -> tuple[list[str], list[tuple[str, int, int]]]:
+    """Text pages of an xlsx, xls or csv file (sheet_pages); SheetError when it has no rows."""
+    reader = {"xlsx": _xlsx_sheets, "xls": _xls_sheets, "csv": _csv_sheets}[expect]
+    pages, spans = sheet_pages(reader(data))
+    if not pages:
+        raise SheetError("the file has no rows")
+    return pages, spans
+
+
 def _row(target: dict, cid: str, **kw) -> dict:
     row = {c: "" for c in CAPTURE_COLUMNS}
     row.update(capture_id=cid, source_id=str(target.get("source_id", "")).strip(),
@@ -163,9 +296,11 @@ def capture_one(target: dict, root: Path, fetcher=None, existing: dict | None = 
     expect = str(target.get("expect", "")).strip()
     cid = capture_id(sid, did)
     url = str(target.get("url", "")).strip()
-    if not sid or not did or SEP in sid or SEP in did or expect not in TARGET_EXPECTS or not url:
+    allowed = reference_expects(sid)
+    if not sid or not did or SEP in sid or SEP in did or expect not in allowed or not url:
         return _row(target, cid, status="failed",
-                    note=f"bad target: source_id, disease_id (no '{SEP}'), url and expect pdf|html are required")
+                    note=f"bad target: source_id, disease_id (no '{SEP}'), url and expect {'|'.join(allowed)} "
+                         "are required")
     if author_file is not None:
         if not Path(author_file).exists():
             return dict(existing) if existing else _row(target, cid, status="author_needed",
@@ -185,6 +320,10 @@ def capture_one(target: dict, root: Path, fetcher=None, existing: dict | None = 
         kind = S.sniff_kind(tmp)
         if kind == "other" and looks_html(data):
             kind = "html"
+        if kind == "other" and expect in SHEET_EXPECTS:
+            kind = sheet_kind(data)
+            if kind == "text" and expect == "csv":
+                kind = "csv"
         if kind != expect:
             # an HTML page where a PDF was expected is a block or error page: the author saves it from a browser
             return _row(target, cid, status="author_needed" if kind == "html" else "failed",
@@ -194,6 +333,12 @@ def capture_one(target: dict, root: Path, fetcher=None, existing: dict | None = 
             why = refusal_reason(text)
             if why:
                 return _row(target, cid, status="author_needed", note=f"{how}: {why}")
+        if expect in SHEET_EXPECTS:
+            try:
+                pages, spans = spreadsheet_pages(data, expect)
+            except Exception as exc:
+                return _row(target, cid, status="failed",
+                            note=f"text extraction failed: {type(exc).__name__}: {exc}")
         dest_dir.mkdir(parents=True, exist_ok=True)
         dest = dest_dir / f"{cid}.{expect}"
         dest.write_bytes(data)
@@ -202,12 +347,21 @@ def capture_one(target: dict, root: Path, fetcher=None, existing: dict | None = 
             tdir = text_dir / cid
             tdir.mkdir(parents=True, exist_ok=True)
             (tdir / "p001.txt").write_text(text, encoding="utf-8")
+        elif expect in SHEET_EXPECTS:
+            tdir = text_dir / cid
+            tdir.mkdir(parents=True, exist_ok=True)
+            for old in tdir.glob("p*.txt"):
+                old.unlink()
+            for i, page in enumerate(pages, start=1):
+                (tdir / f"p{i:03d}.txt").write_text(page, encoding="utf-8")
         else:
             S.extract_text(cid, dest, text_dir)
     except Exception as exc:
         return _row(target, cid, status="failed", note=f"text extraction failed: {type(exc).__name__}: {exc}")
     wb = wayback(url) if wayback is not None else ""
     note = how
+    if expect in SHEET_EXPECTS:
+        note += "; pages: " + ", ".join(f"{n} p{a:03d}" + (f"-p{b:03d}" if b != a else "") for n, a, b in spans)
     if wb and not wb.lower().startswith("http"):  # sources.wayback_save reports failure as text, never a URL
         note, wb = f"{how}; wayback save failed: {wb}", ""
     return _row(target, cid, local_file=_rel(dest, root), sha256=S.sha256_file(dest), wayback_url=wb,
@@ -230,7 +384,7 @@ def validate_captures(captures: pd.DataFrame, register: pd.DataFrame, root: Path
             problems.append(f"{cid}: base source {r['source_id']!r} is not in the register")
         if r["status"] not in STATUSES:
             problems.append(f"{cid}: bad status {r['status']!r}")
-        allowed = (LITERATURE_EXPECT,) if r["source_id"] in LITERATURE_SOURCES else TARGET_EXPECTS
+        allowed = target_expects(r["source_id"])
         if r["expect"] not in allowed:
             problems.append(f"{cid}: bad expect {r['expect']!r} (a {r['source_id']!r} row takes "
                             f"{' or '.join(allowed)})")
@@ -279,7 +433,8 @@ def run_targets(targets: pd.DataFrame, captures: pd.DataFrame, root: Path, fetch
                 ingest_author: bool = False, save=None) -> pd.DataFrame:
     """One capture row per target (target order), then any prior row whose target is gone. A `captured` row is never
     touched. A normal run fetches targets with no row or a `failed` row; `author_needed` rows wait for the author's
-    file, which `ingest_author` reads from data_raw/author_downloads/<capture_id>.<pdf|html>. `save(frame)` is
+    file, which `ingest_author` reads from data_raw/author_downloads/<capture_id>.<expect>
+    (a file of another type is not read). `save(frame)` is
     called after every target with the table so far, so a crash loses at most the target in progress."""
     root = Path(root)
     prior = {r["capture_id"]: r for r in captures.to_dict("records")}

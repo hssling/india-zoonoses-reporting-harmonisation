@@ -9,12 +9,15 @@ design spec `nexus_studies/docs/superpowers/specs/2026-12-06-zoonoses-reporting-
 with its date and whether results had been seen. Freeze edits (6 Dec 2026, before the freeze; no coding rule
 changed): the author's confirmations of plan item O6 recorded (2.3 M1, 6.2, 8.3, 9.4, 14; section 15), the universe
 `extractor` column and the note on IHIP list membership added (9.1, 13.3, 13.4). Post-freeze deviations (logged in
-`docs/DEVIATIONS.md`, marked "deviation DEV-n" where they occur; section 15): DEV-2 to DEV-5, DEV-7, DEV-8 and
-DEV-9.
+`docs/DEVIATIONS.md`, marked "deviation DEV-n" where they occur; section 15): DEV-2 to DEV-5, DEV-7, DEV-8,
+DEV-9 and DEV-11.
 
 Amended by DEV-9, 2026-12-06: the animal side is governed by Act 27 of 2009 as amended by the Jan Vishwas
 (Amendment of Provisions) Act, 2026 (8 of 2026), Schedule serial 65, in force from 1 July 2026 (author decision
 of 6 Dec 2026); sections 2.2, 3, 6.1, 8.3, 9.1, 9.2 and 15.
+
+Amended by DEV-11, 2026-12-06: a WOAH disease page that gives no description of the disease (an empty stub)
+counts as no WOAH page for the zoonosis reference (author decision of 6 Dec 2026); sections 9.3 and 15.
 
 This manual is the rulebook for the two independent AI extraction passes and for the author. Apply it literally.
 Where a rule below does not settle a case, do not improvise: record the value as not determinable (section 5,
@@ -719,6 +722,9 @@ the flow diagram; syndromes and slots are `syndrome_or_slot`.
 - **Primary:** WOAH's own designation. `woah=yes` if a WOAH Terrestrial Manual chapter or WOAH disease page states
   that the disease or its agent is zoonotic or infects humans; `woah=no` if such a chapter or page exists and states
   that it is not zoonotic or makes no statement that humans are infected; `woah=no_page` if WOAH has neither.
+  A WOAH disease page whose text gives no description of the disease (only the site's menus, the disease name and
+  the heading "Links to Code and Manual" with no chapter link) is not a page for this rule: it counts as no page
+  (deviation DEV-11).
 - **Fallback:** Taylor LH, Latham SM, Woolhouse MEJ. Risk factors for human disease emergence. Philos Trans R Soc
   Lond B Biol Sci 2001;356(1411):983-989. doi:10.1098/rstb.2001.0888 (PMID 11516376; verified on PubMed 6 Dec 2026).
   `taylor=yes` if the agent is recorded as zoonotic in its pathogen database; `taylor=no` if recorded as not
@@ -941,4 +947,5 @@ cell was coded (6 Dec 2026; results seen: pilot only): DEV-2 (9.1 `benchmark_fla
 `not_classified`), DEV-4 (13.4 author `not_classified`), DEV-5 (6.8 D8 same-platform test), DEV-7 (13.4 OCR
 confirmation sheet), DEV-8 (2.1, 2.2 jointly issued instruments govern both sides at their rank; author ruling),
 DEV-9 (2.2, 3, 6.1, 8.3, 9.1, 9.2: the animal side is governed by Act 27 of 2009 as amended by Act 8 of 2026,
-serial 65, in force from 1 July 2026; author decision).
+serial 65, in force from 1 July 2026; author decision), DEV-11 (9.3: an empty WOAH disease page counts as no
+page; author decision).
