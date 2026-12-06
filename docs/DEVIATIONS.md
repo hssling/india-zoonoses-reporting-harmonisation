@@ -41,3 +41,4 @@ coded.
 
 | id | date | addendum | results seen (yes/no) | reason |
 |---|---|---|---|---|
+| ADD-1 | 2026-12-06 | Reference sources for the universe fields `zoonotic_ref`, `endemicity`, `host_stratum` and `in_scope`, chosen by the author (`docs/REFERENCE_SOURCES.md`): WOAH disease pages and Terrestrial Manual chapters, Taylor et al. 2001, WAHIS six-monthly reports for India, the IDSP outbreak archive and the existing registered sources. Five sources are registered with the new fetch method `portal` (dynamic portal; evidence saved as dated per-disease query exports at extraction). Answers final-review I1. Commit 526bc68. | no (no universe result seen; the pilot universe cells are blank) | The universe passes had no named reference sources, so those cells came back `not_classified`; the author supplied the source choice and the code adapts (one validator value). |
