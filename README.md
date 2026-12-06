@@ -2,9 +2,9 @@
 
 Code and derived outputs for a study by Siddalingaiah H S.
 
-**Status:** in preparation. The analysis plan (`docs/ANALYSIS_PLAN.md`) is a draft, v1.0-rc; it is frozen as v1.0
-after the coding-manual pilot and released here, with `docs/SEARCH_PROTOCOL.md`, before any dimension rating of the
-full universe or any State search. That release carries a Zenodo DOI and serves as the pre-registration. Later
+**Status:** in preparation. The analysis plan (`docs/ANALYSIS_PLAN.md`) is v1.0, frozen on 2026-12-06 after the
+coding-manual pilot; it is released here, with `docs/SEARCH_PROTOCOL.md`, before any dimension rating of the full
+universe or any State search. That release carries a Zenodo DOI and serves as the pre-registration. Later
 changes are logged in `docs/DEVIATIONS.md`. This repository already holds the extraction and reliability code, the
 coding-manual pilot (both AI passes, the adjudicated tables, the reliability and author-agreement outputs) and
 `docs/PILOT_REPORT.md`; the full extraction and the analyses follow in later releases.

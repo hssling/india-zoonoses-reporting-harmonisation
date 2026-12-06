@@ -1,8 +1,8 @@
 # Search protocol: State tracer layer (study 12)
 
-Companion to `docs/ANALYSIS_PLAN.md` (section 8). **Version 1.0-rc (draft, 6 December 2026); frozen and deposited
-with the analysis plan.** The rules restate `docs/CODING_MANUAL.md` section 11 (manual v1 (pilot-revised), commit
-2ecda65); if the two ever differ, the frozen manual decides and the difference is logged in `docs/DEVIATIONS.md`.
+Companion to `docs/ANALYSIS_PLAN.md` (section 8). **Version 1.0 (frozen, 2026-12-06); deposited with the analysis
+plan.** The rules restate `docs/CODING_MANUAL.md` section 11 (manual v1 (pilot-revised), commit 9881406); if the two
+ever differ, the frozen manual decides and the difference is logged in `docs/DEVIATIONS.md`.
 
 No State search is run before the plan and this protocol are frozen and deposited on Zenodo (spec section 7).
 

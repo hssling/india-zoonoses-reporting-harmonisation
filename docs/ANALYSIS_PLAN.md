@@ -2,10 +2,10 @@
 
 A harmonisation audit of India's human and animal zoonosis reporting rules against international benchmarks (study 12).
 
-**Version 1.0-rc (draft, 6 December 2026). Not yet frozen.** The plan is frozen as v1.0 at the freeze commit, which is
-made after the coding-manual pilot (rabies, brucellosis, scrub typhus). Until then this file may change; after the
-freeze every change goes to `docs/DEVIATIONS.md`. The frozen plan and `docs/SEARCH_PROTOCOL.md` are deposited on
-Zenodo before any dimension rating of the full universe and before any State search (spec section 7).
+**Version 1.0 (frozen, 2026-12-06).** Frozen at the freeze commit, made after the coding-manual pilot (rabies,
+brucellosis, scrub typhus) and the author's confirmations of the pilot-hold items (section 12). Every later change
+goes to `docs/DEVIATIONS.md`. The frozen plan and `docs/SEARCH_PROTOCOL.md` are deposited on Zenodo before any
+dimension rating of the full universe and before any State search (spec section 7).
 
 Author: Siddalingaiah H S (Shridevi Institute of Medical Sciences and Research Hospital, Tumkur, Karnataka, India),
 single author.
@@ -16,18 +16,21 @@ single author.
 Decisions taken after the design are controller rulings, cited in square brackets as [Rnn] and resolved in the
 Rulings appendix at the end of this plan. (R1-R4 without brackets are the harmonised-list rules of section 7.)
 
-**Coding manual.** `docs/CODING_MANUAL.md` **v1 (pilot-revised, 2026-12-06), commit 2ecda65** — *the manual as
-revised after the pilot (`docs/PILOT_REPORT.md`); cited by this hash at the freeze unless an O6 confirmation changes a
-rule first (section 12).* The manual is the rulebook for every fact, rating and State status; this plan
-does not restate its codes and refers to its sections as "manual x.y".
+**Coding manual.** `docs/CODING_MANUAL.md` **v1 (pilot-revised, 2026-12-06), commit 9881406** — *the manual as
+revised after the pilot (`docs/PILOT_REPORT.md`, commit 2ecda65), with the freeze edits of commit 9881406: the
+author's confirmations of section 12 recorded, the universe `extractor` column and the IHIP-membership note added;
+no coding rule changed.* The manual is the rulebook for every fact, rating and State status; this plan does not
+restate its codes and refers to its sections as "manual x.y".
 
-**What had been done when this draft was written.** A source register with archived files, SHA-256 hashes and page
+**What had been done when the plan was frozen.** A source register with archived files, SHA-256 hashes and page
 text extracts; the coding manual v0 and extraction prompt; code for schema validation, quote verification, pass
 comparison, reliability and the author workbook; the harmonised-list rule (section 7). A pilot extraction (two
-independent AI passes on rabies, brucellosis and scrub typhus) was started on the 14 sources available as text; the
-13 sources awaiting author download count as "not available" in it [R33]. The pilot tests the instrument only: its
-codes are used to revise the manual, and the full extraction is rerun after the downloads arrive. No dimension rating
-of the full universe, no State search and no analysis in section 5 had been run.
+independent AI passes on rabies, brucellosis and scrub typhus) was run on the 14 sources available as text, with the
+13 sources awaiting author download counted as "not available" [R33]; it was adjudicated by the author and reported
+in `docs/PILOT_REPORT.md`, and the manual was revised to v1. The pilot tests the instrument only: its codes are used
+to revise the manual, and the full extraction is rerun after the downloads arrive. After the pilot
+the author downloaded 12 of those 13 sources (6 Dec 2026); `ihip_casedef_manual` is still missing (section 3). No
+dimension rating of the full universe, no State search and no analysis in section 5 had been run.
 
 ---
 
@@ -80,10 +83,17 @@ slot (for example IDSP "State-specific disease") is not a listing in the primary
 keep-apart decisions are fixed in `data/disease_synonyms.csv` and manual 8.3 [R13].
 
 ### 2.1 Universe table
-Columns and formats as manual 9.1 (`on_priority`, `on_idsp_p`, `on_idsp_l`, `on_animal_schedule`, `schedule_group`,
-`benchmark_flags`, `endemicity`, `host_stratum`, `in_scope`, `exclusion_reason`), with the basis of every
+Columns and formats as manual 9.1 (`zoonotic_ref`, `on_priority`, `on_idsp_p`, `on_idsp_l`, `on_animal_schedule`,
+`schedule_group`, `benchmark_flags`, `endemicity`, `host_stratum`, `in_scope`, `exclusion_reason`, and `extractor`,
+the pass1/pass2 provenance column that the facts and ratings tables also carry), with the basis of every
 `zoonotic_ref`, `endemicity` and `host_stratum` value recorded in `universe_sources.csv`. The universe classification
 is extracted by both AI passes and checked like every other table (section 6) [R51].
+
+**IHIP list membership** has no column of its own. The current P and L lists are the IDSP-IHIP lists (manual 6.1),
+so `on_idsp_p` and `on_idsp_l` record it; they are read from the 2024 P- and L-form case-definition sets
+(`idsp_pform_casedef_2024`, `idsp_lform_casedef_2024`), which the IHIP portal index lists as its P-form and L-form
+publications. If `ihip_casedef_manual` is obtained and proves to be a later version of the same lists, it becomes the
+current list (manual 2.2) and is read into the same two columns.
 
 ### 2.2 Endemicity (manual 9.4; used by A5 and the harmonised-list rule)
 Window 1 January 2016 to the cut-off 2026-12-31; only locally acquired cases count. Two legs:
@@ -93,7 +103,7 @@ Window 1 January 2016 to the cut-off 2026-12-31; only locally acquired cases cou
 
 Each leg is endemic, sporadic or shows no case by the thresholds of manual 9.4. The disease's class is the **higher of
 the two legs** (endemic > sporadic > exotic). A WAHIS "absent" status never overrides reports of locally acquired human
-cases. (The thresholds are among the items the author confirms at the pilot hold [R24].)
+cases. (The thresholds were confirmed by the author on 6 Dec 2026 [R24]; section 12.)
 
 ### 2.3 Host-relevance stratum (manual 9.5)
 `domestic`, `wildlife_vector_only` or `both`, decided from the WOAH Manual chapter or disease page first, then a
@@ -200,7 +210,7 @@ read against two comparators rather than against an ideal.
 
   | System | Human list | Animal list |
   |---|---|---|
-  | India | IDSP P list ∪ IDSP L list (∪ the IHIP list if obtained) | 2009 Act Schedule (∪ section-38 notifications if registered) |
+  | India | IDSP P list ∪ IDSP L list, current version (IHIP membership is read into the same columns; section 2.1) | 2009 Act Schedule (∪ section-38 notifications if registered) |
   | WOAH | — | Terrestrial Code ch. 1.3 ∪ Aquatic Code ch. 1.3 |
   | WHO IHR (2005) | the diseases named in Annex 2 | — |
   | EU | Decision (EU) 2018/945 | Reg. (EU) 2018/1882 categories A-E (union) |
@@ -212,6 +222,10 @@ read against two comparators rather than against an ideal.
   benchmark list, the disease is classed as listed by both, India-only or benchmark-only. **Dimension-level benchmark
   conformity** (the secondary rating of manual 1) is registered as a dated ADDENDUM in `docs/DEVIATIONS.md` before any
   benchmark fact is coded.
+- **Timing of the benchmark addendum.** The benchmark texts were downloaded on 6 December 2026, before the cut-off
+  2026-12-31 and before the addendum is written, so they may have been read when it is written; no benchmark fact
+  has been coded. They are re-fetched and re-hashed at the cut-off (section 9) [R7]; any change is logged in the
+  addenda of `docs/DEVIATIONS.md`.
 
 **A2. Structural silo analysis.** For India, the EU and the US, a disease x instrument network; modularity Q by
 sector (human vs animal) with a permutation null. [R43] Method of study 04 D3: function `silo` in
@@ -219,6 +233,9 @@ sector (human vs animal) with a permutation null. [R43] Method of study 04 D3: f
 - Per system, the network is projected onto instrument nodes. India: the current IDSP P and L lists [R54], the 2009
   Act Schedule, plus the NADRS list if obtained. EU: Decision (EU) 2018/945 human list, Directive 2003/99/EC Annex I,
   Reg. (EU) 2018/1882 animal categories. US: NNDSS, NLRAD.
+- Sectors (India): the IDSP P and L lists are human; the 2009 Act Schedule and the NADRS list (if obtained) are
+  animal. IHIP is not a node: the IHIP P and L lists are the IDSP P and L lists (section 2.1), so an IHIP node would
+  repeat the P and L nodes (Jaccard 1 with them) and add a duplicate human node.
 - Edge weight between two instruments = Jaccard index of their in-scope disease sets (section 2) [R45].
 - Q = weighted modularity of the sector partition (human vs animal instruments). [R47] Directive 2003/99/EC Annex I is
   assigned to the animal/food-chain sector, because it obliges monitoring of zoonotic agents in animals, food and feed,
@@ -247,6 +264,9 @@ reproducible measure. This feeds the case-definition crosswalk for the 10 priori
   side's dimension 5, 6 and 7 facts, each page coming from its own dimension's governing rank [R28]. Pages are
   deduplicated by (source_id, pdf_page) and concatenated in dimension order, then page order [R57]. The cosine is
   human vs animal per disease.
+- If a side's document for a disease is empty (no dimension 5, 6 or 7 fact on that side; a fact adjudicated
+  `element_not_supported` counts as no fact, manual 13.4), the similarity for that pair is "not computable" and is
+  reported as such, never as 0; an empty document is not part of the corpus.
 - [R44, R53] TF-IDF settings: a numpy implementation equal to scikit-learn's `TfidfVectorizer` defaults except the
   token pattern and the pre-normalisation (scikit-learn is not in the project's Python 3.14 environment):
   text = `zrh.quotes.normalise`, then lowercase; tokens matching `[a-z0-9]{2,}`; unigrams; no stop-word removal; no
@@ -269,8 +289,8 @@ weights the index is the weighted mean over the disease's scored dimensions.
     order D1 listed > D9 cross_sector_alert > D4 timeframe > D7 lab_confirmation > D6 clinical_criteria >
     D5 definition_tiers > D3 who_reports > D8 unit_and_platform > D2 legal_basis > D10 international_obligation.
     Rationale: the order follows the surveillance cascade — the disease is listed, the other sector is alerted, it is
-    reported fast, then confirmation, definition, then machinery. The author confirms the order at the pilot hold
-    (section 12);
+    reported fast, then confirmation, definition, then machinery. The order was confirmed by the author on
+    6 Dec 2026 (section 12);
   - (c) 10,000 random Dirichlet(1,...,1) weight draws over the ten dimensions, random generator
     `numpy.random.default_rng(20261206)` [R54].
 
@@ -320,8 +340,8 @@ without G2).
 
 **S6. Keep-apart pairs merged** (manual 8.3): `leishmaniosis` + `kala_azar`; `bovine_tuberculosis` + a human
 tuberculosis listing, if a national human tuberculosis notification instrument is in the register at the cut-off.
-*Proposed by the builder in manual v0; accepted into the analysis plan by controller ruling R22; author to confirm at
-the pilot hold* [R29].
+*Proposed by the builder in manual v0; accepted into the analysis plan by controller ruling R22; confirmed by the
+author on 6 Dec 2026* [R29].
 
 **Which outputs each sensitivity analysis repeats [R50].** Each is reported as the difference from the primary result.
 
@@ -353,13 +373,25 @@ the pilot hold* [R29].
   the ordinal alpha for endemicity; the author's blind sample is stratified by column, and the author workbook is
   `data_local/author/universe_author_check.xlsx`, never overwritten once filled. A cell blank in both passes (not yet
   classified) is left out of the cell count, agreement, alpha and blind sample and reported as `n_both_blank`; a cell
-  blank in one pass only is a disagreement [R58].
+  blank in one pass only is a disagreement [R58]. A cell of a disease that only one pass has, left blank by that
+  pass, is left out the same way and reported separately as `n_missing_key`.
+- **Universe columns that are not double-compared.** `schedule_group`, `exclusion_reason` and `extractor` are
+  outside the compared columns: no pass-vs-pass agreement is computed for them, and they are not part of the P1
+  agreement counts. The adjudicated universe takes them from pass 1 (pass 2 for a disease only pass 2 has;
+  `extractor` is `author` on a row with an author-decided cell). `in_scope`, which is compared, decides whether a
+  disease is excluded; `exclusion_reason` only names its flow-diagram box.
 - **Author blind check** [R15, R16, R27]. A seeded random 20% of agreed units, seed 20261206, stratified by
   dimension x side (facts; by dimension for ratings, by disease for the State matrix and by column for the universe,
-  whose tables lack a side), at least one unit per stratum, plus every disagreement. The author codes the blind units
-  from the cited pages before seeing either AI answer (the blind sheet shows only the key and pass 1's citation). For
-  dimensions 1, 3, 8 and 10 the blind unit is the set of `element=value` pairs per (disease_id, side, dimension),
-  compared by set equality; for the other dimensions it is the facts row.
+  whose tables lack a side), at least one unit per stratum, plus every disagreement. By design the author codes the
+  blind units from the cited pages before seeing either AI answer (the blind sheet shows only the key and pass 1's
+  citation). For dimensions 1, 3, 8 and 10 the blind unit is the set of `element=value` pairs per (disease_id, side,
+  dimension), compared by set equality; for the other dimensions it is the facts row.
+- **What happened in the pilot [R60].** The 48 pilot author entries are the author's own judgements, entered with
+  tool assistance (`decision_entry = tool_entered`). The entry session had access to the AI pass values, so blinding
+  of the 20% sample cannot be independently documented. The pilot author-vs-AI agreement is therefore reported as
+  author-attested, blinding not verifiable, and not as independent blinded validation (`docs/PILOT_REPORT.md`
+  section 3 and limitation 1). In the full extraction the entry method is recorded in the same way, and author-vs-AI
+  agreement is reported as blinded only if the blinding is documented.
 - **`element_not_supported`** entered by the author counts as a disagreement with both passes [R25].
 - **Reported:** pass-vs-pass percent agreement and alpha before adjudication; author-vs-final agreement and alpha on
   the blind sample (percent agreement; Krippendorff's alpha at the levels above); the number of cells changed by the
@@ -435,8 +467,9 @@ inference", and the A4 weight draws describe sensitivity to weights, not samplin
 ## 10. Methods frame, display items and data release (spec 7)
 
 **Methods frame [R54].** Document analysis follows the READ approach (Dalglish SL, Khalid H, McMahon SA. Document
-analysis in health policy research: the READ approach. Health Policy Plan 35(10):1424-1431;
-doi:10.1093/heapol/czaa064; PMID 33175972). The grey-literature search is reported in the style of Godin et al.
+analysis in health policy research: the READ approach. Health Policy Plan 2021;35(10):1424-1431;
+doi:10.1093/heapol/czaa064; PMID 33175972; year as PubMed dates the issue, 16 Feb 2021, checked 6 Dec 2026; first
+published online in November 2020). The grey-literature search is reported in the style of Godin et al.
 (Godin K, Stapleton J, Kirkpatrick SI, Hanning RM, Leatherdale ST. Applying systematic review search methods to the
 grey literature: a case study examining guidelines for school-based breakfast programs in Canada. Syst Rev
 2015;4:138; doi:10.1186/s13643-015-0125-0; PMID 26494010), with a source flow diagram.
@@ -467,13 +500,25 @@ new hash; the matching deviation entry is required by this policy but is not che
 
 ---
 
-## 12. Open items for the pilot hold
+## 12. Pilot-hold items (all settled)
 
 Items O1-O5 of the draft were settled by controller rulings R41-R46 (sections 5 and 9).
 
-- **O6. Pilot-hold confirmations.** Manual v1 is commit 2ecda65 (done). Still pending: author confirmation of S6
-  [R29], of the R24 items (an enabling-only Act is not a national legal basis; endemicity thresholds) and of the R41
-  dimension order for the A4 priority-rank weights.
+- **O6. Pilot-hold confirmations: confirmed.** Manual v1 is commit 9881406. Confirmed by the author on 6 Dec 2026,
+  each without change to its substance:
+  - R24(i): an enabling-only Act (Epidemic Diseases Act 1897) is NOT a national legal basis (manual 6.2).
+  - R24(ii): the endemicity two-leg rule and thresholds of manual 9.4 (section 2.2), kept as drafted. Animal leg:
+    if WAHIS gives a status for India in the window, WAHIS alone decides (endemic = present in the latest six-monthly
+    report and in at least one other six-monthly report in the preceding 5 years; sporadic = any other WAHIS
+    presence or immediate notification in the window); otherwise peer-reviewed reports of locally acquired animal
+    cases decide. Human leg: peer-reviewed or official reports of locally acquired human cases. On the report-based
+    paths, endemic = reports in at least 3 calendar years of the window 2016-2026 and sporadic = 1-2 years. Exotic =
+    no locally acquired case in the window; the disease takes the higher leg.
+  - R41: A4 rank-order-centroid dimension order kept as drafted (section 5, A4).
+  - S6 kept (leishmaniosis + kala-azar; bovine TB + human TB merge sensitivity) [R29].
+  - Manual v1 rule M1 (generic provisions apply only through their own instrument's list; side unlocated, not
+    absent) confirmed (manual 2.3).
+  - R60: the pilot author entries are author-attested, tool-entered, blinding not verifiable (section 6).
 
 ---
 
@@ -493,11 +538,11 @@ Every controller ruling this plan cites, with its decision in one line. Rulings 
 | R19 | Facts carry an `element` column: one row and one quote per disease x side x dimension x element. |
 | R21 | Timeframe order immediate < 24h < weekly < longer_than_weekly < none. |
 | R22 | S6 (merge of keep-apart pairs) is accepted into the analysis plan. |
-| R24 | At the pilot hold the author confirms that an enabling-only Act is not a national legal basis, and the endemicity thresholds. |
+| R24 | (i) An enabling-only Act (Epidemic Diseases Act 1897) is not a national legal basis; (ii) the endemicity two-leg rule and thresholds of manual 9.4, kept as drafted (WAHIS alone decides the animal leg when it gives a status: endemic = present in the latest six-monthly report and one other in the preceding 5 years; on the report-based paths endemic = reports in >=3 calendar years of 2016-2026, sporadic = 1-2 years; exotic = none; section 12). Both confirmed by the author on 6 Dec 2026. |
 | R25 | The author may enter `element_not_supported`; it counts as disagreement with both passes. |
 | R27 | For dimensions 1, 3, 8 and 10 the author's blind unit is the set of element=value pairs per disease x side x dimension (set equality); pass-vs-pass stays row-level. |
 | R28 | Rank is fixed per dimension: every element is read from the strongest rank holding a provision for that dimension. |
-| R29 | S6 is labelled as proposed by the builder, accepted by R22, author to confirm at the pilot hold. |
+| R29 | S6 is labelled as proposed by the builder and accepted by R22; confirmed by the author on 6 Dec 2026. |
 | R30 | Dimension 10 is exempt from G1. |
 | R32 | Cells coded from a weaker rank because the stronger source is not yet available carry `stronger_rank_unavailable` and are re-coded when it arrives. |
 | R33 | The pilot runs on the sources available as text; the rest count as not available; the full extraction reruns after the downloads. |
@@ -507,7 +552,7 @@ Every controller ruling this plan cites, with its decision in one line. Rulings 
 | R37 | Pre-freeze hardening of rule.py (strict tokens, duplicate ids, missing booleans). |
 | R38 | Listing rows are validated only where read (R1 rows). |
 | R40 | The State layer uses the 36 current official State/UT names as a fixed list in SEARCH_PROTOCOL.md. |
-| R41 | A4 priority-rank weights = rank-order-centroid over D1 > D9 > D4 > D7 > D6 > D5 > D3 > D8 > D2 > D10; the author confirms the order. |
+| R41 | A4 priority-rank weights = rank-order-centroid over D1 > D9 > D4 > D7 > D6 > D5 > D3 > D8 > D2 > D10; order confirmed by the author on 6 Dec 2026. |
 | R42 | The A2 share is labelled "structural permutation share, not a sampling inference"; the no-p-values rule covers P2, A1 and A5. |
 | R43 | A2 follows study 04's silo method: instrument nodes, Jaccard edge weights, weighted Q of the sector partition. |
 | R44 | A3 TF-IDF: numpy implementation of TfidfVectorizer defaults with the stated tokenisation and idf. |
@@ -524,4 +569,5 @@ Every controller ruling this plan cites, with its decision in one line. Rulings 
 | R55 | rule.py accepts yes/no (case-insensitive) alongside true/false/1/0 for the universe booleans; anything else stops the run; the plan carries the new committed-blob hash. |
 | R56 | The EU A2 network (3 nodes) is stated as near-uninformative, as for India. |
 | R57 | A3 document = the full text of the pages quoted by the side's dimension 5-7 facts, each from its own dimension's governing rank, deduplicated by (source_id, pdf_page), concatenated in dimension then page order. |
-| R58 | Universe cells blank in both passes are excluded from the compare statistics and blind sample and counted as n_both_blank; blank in one pass is a disagreement. |
+| R58 | Universe cells blank in both passes are excluded from the compare statistics and blind sample and counted as n_both_blank; blank in one pass is a disagreement (cells of a disease that only one pass has, left blank by that pass, are excluded likewise and counted as n_missing_key). |
+| R60 | The 48 pilot author entries are the author's own judgements, entered with tool assistance (`decision_entry = tool_entered`); the entry session had access to the AI pass values, so blinding of the 20% sample cannot be independently documented; reported as author-attested, not as independent blinded validation. Confirmed by the author on 6 Dec 2026. |
