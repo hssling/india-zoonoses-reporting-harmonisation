@@ -14,9 +14,12 @@ were released, unchanged since, every blind entry author_direct).
 Flags in a full run (ruling P2-R6): any flag below keeps that table out of the final folder: the provisional table
 goes to data/extraction/full/adjudicated/pending/<table>.csv with its flags in pending/<table>_flags.json, the other
 tables are still processed, and the run exits non-zero naming the flags and the next command
-(03b_recheck_workbook.py --run full). With --recheck the returned re-check workbook is applied (ratings sheet:
-apply_recheck; `recheck_facts` sheet: keep or element_not_supported, zrh.adjudication.apply_facts_recheck), the
-checks run again, and the final table is written only when its flags are clear; otherwise it is held again.
+(03b_recheck_workbook.py --run full). With --recheck every returned re-check cycle (recheck_author_check.xlsx,
+then recheck_author_check_<k>.xlsx; ruling P2-R9) is applied in order, a later cycle overriding an earlier one for
+the same cell, each logged as `recheck_returned` with its sha256 (ratings sheet: apply_recheck, which in a full run
+applies a changed rating, P2-R7; `recheck_facts` sheet, required: keep or element_not_supported,
+zrh.adjudication.apply_facts_recheck). The checks run again, and the final table is written only when its flags are
+clear; otherwise it is held again and the message names the next cycle. A cycle still blank refuses, naming it.
 
 Pilot (released, v0.1.x):
 
@@ -106,18 +109,24 @@ def apply_recheck_file(adj: pd.DataFrame, book: Path, provenance: str | None = R
             "rows": [{"disease_id": r.disease_id, "dimension": r.dimension} for r in recheck.itertuples()]}
     if entered is None:
         del meta["entered"]
-    if edits is not None and Path(edits).exists():
-        fe = pd.read_csv(edits, dtype=str, keep_default_na=False)
-        rechecked = {(r.disease_id, r.dimension) for r in recheck.itertuples()}
-        bad = [(r.disease_id, r.dimension) for r in fe.itertuples() if (r.disease_id, r.dimension) not in rechecked]
-        if bad:
-            raise ValueError(f"format edit(s) for {bad}, which is not a re-checked rating")
-        for r in fe.itertuples():
-            i = out.index[(out["disease_id"] == r.disease_id) & (out["dimension"].astype(str) == r.dimension)][0]
-            out.loc[i, "rationale"] = r.rationale
-        meta["format_edits"] = [{"disease_id": r.disease_id, "dimension": r.dimension, "basis": r.basis}
-                                for r in fe.itertuples()]
+    _format_edits(out, recheck, edits, meta)
     return out, meta
+
+
+def _format_edits(out: pd.DataFrame, recheck: pd.DataFrame, edits: Path | None, meta: dict) -> None:
+    """Approved format-only restatements of re-checked rationales (R71, R72), applied in place after the re-check."""
+    if edits is None or not Path(edits).exists():
+        return
+    fe = pd.read_csv(edits, dtype=str, keep_default_na=False)
+    rechecked = {(r.disease_id, r.dimension) for r in recheck.itertuples()}
+    bad = [(r.disease_id, r.dimension) for r in fe.itertuples() if (r.disease_id, r.dimension) not in rechecked]
+    if bad:
+        raise ValueError(f"format edit(s) for {bad}, which is not a re-checked rating")
+    for r in fe.itertuples():
+        i = out.index[(out["disease_id"] == r.disease_id) & (out["dimension"].astype(str) == r.dimension)][0]
+        out.loc[i, "rationale"] = r.rationale
+    meta["format_edits"] = [{"disease_id": r.disease_id, "dimension": r.dimension, "basis": r.basis}
+                            for r in fe.itertuples()]
 
 
 def _flags(root: Path, table: str, adj: pd.DataFrame, book: Path, out_dir: Path,
@@ -144,25 +153,58 @@ def _flags(root: Path, table: str, adj: pd.DataFrame, book: Path, out_dir: Path,
     return {}
 
 
+def _merged_cycles(books: list[Path], read, key: list[str]) -> tuple[pd.DataFrame, dict]:
+    """Every returned re-check cycle read with `read` (fails closed, naming the workbook, on a blank or invalid
+    one), merged so that a later cycle overrides an earlier one for the same cell (P2-R9). Returns (the merged rows,
+    {key: cycle})."""
+    rows, cycle = {}, {}
+    frames = []
+    for k, book in enumerate(books, start=1):
+        df = read(book)
+        frames.append(df)
+        for _, r in df.iterrows():
+            kk = tuple(str(r[c]) for c in key)
+            rows[kk], cycle[kk] = r, k
+    cols = frames[0].columns if frames else []
+    return pd.DataFrame(list(rows.values()), columns=cols).reset_index(drop=True), cycle
+
+
 def _apply_full_recheck(adj: pd.DataFrame, table: str, paths):
-    """Full run, `--recheck` (P2-R6): the run's re-check workbook applied to one table. Returns (table, metadata or
-    None, OCR confirmations kept on the workbook or None). Ratings: zrh.adjudication.apply_recheck through
-    apply_recheck_file (provenance = the workbook's decision_entry); facts: apply_facts_recheck."""
-    rbook, redits = recheck_paths(paths)
+    """Full run, `--recheck` (P2-R6, P2-R7, P2-R9): every returned re-check cycle applied to one table, in order, a
+    later cycle overriding an earlier one for the same cell; each cycle is logged (`recheck_returned`, sha256).
+    Returns (table, metadata or None, OCR confirmations kept on the workbooks or None). Ratings:
+    zrh.adjudication.apply_recheck (the author's rating applied, P2-R7); facts: apply_facts_recheck (every full-run
+    workbook must have its `recheck_facts` sheet, P2-R10)."""
+    if table not in ("facts", "ratings"):
+        return adj, None, None  # the universe has no I3/I5/I7 checks, so nothing of it is re-checked
+    books = paths.recheck_cycles()
+    if not books:
+        raise ValueError(f"re-check workbook not found: {paths.recheck_book(1).name} (run 03b_recheck_workbook.py "
+                         "--run full and return it filled)")
     if table == "ratings":
-        out, meta = apply_recheck_file(adj, rbook, provenance=None, entered=None, edits=redits)
-        changes = recheck_changes(adj, out, ["disease_id", "dimension"], "rating",
-                                  read_recheck_workbook(rbook, require_complete=True))
-        return out, {**meta, "changes": changes}, None
-    if table == "facts":
-        rf = read_recheck_facts(rbook)
-        out, conf, counts = apply_facts_recheck(adj, rf)
-        counts["changes"] = recheck_changes(adj, out, FACT_KEY, "value", rf)
-        meta = {"workbook": rbook.name, **counts,
-                "entry_provenance": "; ".join(sorted(set(rf["decision_entry"]))),
-                "rows": [{c: str(r[c]) for c in FACT_KEY} for _, r in rf.iterrows()]}
-        return out, meta, conf
-    return adj, None, None  # the universe has no I3/I5/I7 checks, so nothing of it is re-checked
+        key, field = ["disease_id", "dimension"], "rating"
+        rows, cycle = _merged_cycles(books, lambda b: read_recheck_workbook(b, require_complete=True), key)
+        out = apply_recheck(adj, rows, allow_change=True)
+        meta = {"n_ratings": len(rows)}
+        _format_edits(out, rows, recheck_paths(paths)[1], meta)
+        conf = None
+    else:
+        key, field = FACT_KEY, "value"
+        rows, cycle = _merged_cycles(books, lambda b: read_recheck_facts(b, required=True), key)
+        out, conf, counts = apply_facts_recheck(adj, rows)
+        meta = dict(counts)
+    changes = [{**c, "cycle": cycle[tuple(str(c[k]) for k in key)]}
+               for c in recheck_changes(adj, out, key, field, rows)]
+    if table == "ratings":
+        meta["ratings_changed"] = len(changes)
+    for book in books:
+        _log_event(paths, table, book, "recheck_returned")
+    meta.update({"workbooks": [b.name for b in books],
+                 "entry_provenance": "; ".join(sorted(set(rows["decision_entry"]))) if len(rows) else "",
+                 "rows": [{**{c: str(r[c]) for c in key}, "cycle": cycle[tuple(str(r[c]) for c in key)]}
+                          for _, r in rows.iterrows()],
+                 "changes": changes})
+    return out, meta, conf
 
 
 def _hold_pending(paths, table: str, adj: pd.DataFrame, raised: dict) -> None:
@@ -193,17 +235,47 @@ def _released_disagreements(paths, table: str) -> Path:
     return book
 
 
+def _log_event(paths, table: str, book: Path, event: str) -> None:
+    """Log `event` once per returned version (file and sha256) of an author workbook."""
+    sha = sha256_file(book)
+    if not any(e["event"] == event and e["sha256"] == sha and logged_file(paths.release_log, e) == book.resolve()
+               for e in release_events(paths.release_log, table)):
+        log_release(paths.release_log, table, event, book)
+
+
 def _log_returned(paths, table: str, book: Path) -> None:
     """Log disagreements_returned once per returned version (sha256) of the disagreement workbook."""
-    sha = sha256_file(book)
-    if not any(e["event"] == "disagreements_returned" and e["sha256"] == sha
-               for e in release_events(paths.release_log, table)):
-        log_release(paths.release_log, table, "disagreements_returned", book)
+    _log_event(paths, table, book, "disagreements_returned")
+
+
+def _next_step(paths, recheck: bool) -> str:
+    """What to run after a table is held (P2-R9): the next re-check cycle, or applying the cycles already out."""
+    n = len(paths.recheck_cycles())
+    if n and not recheck:
+        return (f"re-check cycle(s) 1-{n} exist but were not applied: run python -I src/03_author_agreement.py "
+                "--run full --recheck (it applies them in order), then 03b_recheck_workbook.py --run full if flags "
+                "remain")
+    nxt = paths.recheck_book(n + 1).name
+    return (f"Next: python -I src/03b_recheck_workbook.py --run full writes re-check cycle {n + 1} ({nxt}) from the "
+            f"flags still pending; return it filled, then python -I src/03_author_agreement.py --run full --recheck "
+            f"(applies cycles 1-{n + 1} in order, a later cycle overriding an earlier one)")
 
 
 def main(root: Path = REPO_ROOT, tables=TABLES, run: str | None = None, pilot: bool = False,
          recheck: bool = False) -> int:
+    root = Path(root)
     run = resolve_run(run, pilot)
+    held = adjudicate_tables(root, tables, run, recheck)
+    if held:
+        paths = run_paths(root, run)
+        pending = paths.pending_dir.relative_to(root).as_posix()
+        raise SystemExit(f"flags raised, final tables not written for {sorted(held)}: {held}. Provisional tables and "
+                         f"flags are in {pending}/. " + _next_step(paths, recheck))
+    return 0
+
+
+def adjudicate_tables(root: Path, tables, run: str, recheck: bool = False) -> dict:
+    """Adjudicate `tables` of `run`; returns {table: {flag: count}} of the tables a full run held back (P2-R6)."""
     root, paths = Path(root), run_paths(root, run)
     strict = run == "full"
     synonyms = pd.read_csv(root / "data" / "disease_synonyms.csv", dtype=str, keep_default_na=False)
@@ -268,13 +340,7 @@ def main(root: Path = REPO_ROOT, tables=TABLES, run: str | None = None, pilot: b
               f"vs pass2 PA {s2['percent_agreement']}; {decisions['n']} disagreements adjudicated {decisions}")
         for name, items in raised.items():
             print(f"FLAGGED for author re-adjudication ({table} {name}): {len(items)} item(s)")
-    if held:
-        pending = paths.pending_dir.relative_to(root).as_posix()
-        raise SystemExit(f"flags raised, final tables not written for {sorted(held)}: {held}. Provisional tables and "
-                         f"flags are in {pending}/. Next: python -I src/03b_recheck_workbook.py --run full (writes "
-                         "the re-check workbook), return it filled, then python -I src/03_author_agreement.py "
-                         "--run full --recheck")
-    return 0
+    return held
 
 
 def parse_args(argv=None):

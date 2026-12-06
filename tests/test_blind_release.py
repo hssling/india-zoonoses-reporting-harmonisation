@@ -275,6 +275,7 @@ def test_release_refusal_names_every_blank_cell(tmp_path):
         RELEASE.main(root=root, run="full", table="facts")
     msg = str(e.value)
     head, *rows = _sheets(blind)["blind_sample"]
-    line = 2 + [r[2] for r in rows].index("5")
-    assert f"csv_line {line}: author_value" in msg
-    assert f"csv_line {5 - line}:" not in msg  # the filled unit is not listed
+    want = [2 + i for i, r in enumerate(rows) if r[2] == "5"]  # the dimension-5 units, left blank
+    listed = [int(x.split(":")[0].split()[1]) for x in msg.splitlines() if x.startswith("csv_line ")]
+    assert want and listed == want  # exactly the blank units, none of the filled ones
+    assert all(f"csv_line {n}: author_value" in msg.splitlines() for n in want)  # value blank, note and entry filled

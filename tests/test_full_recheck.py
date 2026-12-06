@@ -138,8 +138,10 @@ def test_recheck_cycle_writes_the_final_tables_once_the_flags_clear(tmp_path):
     assert frows[["disease_id", "side", "dimension", "element"]].values.tolist() == [
         ["disease_a", "human", "5", "tier"]]
     assert "ocr_unconfirmed" in frows.loc[0, "flags"] and (frows[["author_value", "decision_entry"]] == "").all().all()
-    with pytest.raises(SystemExit, match="not overwriting"):
-        RECHECK.main(root=root, run="full")  # written once
+    before = book.read_bytes()
+    with pytest.raises(SystemExit, match="recheck_author_check.xlsx"):
+        RECHECK.main(root=root, run="full")  # cycle 1 is not returned: no cycle 2, cycle 1 untouched
+    assert book.read_bytes() == before and not (full.author_dir / "recheck_author_check_2.xlsx").exists()
     _fill(book, "recheck", lambda r: r["adjudicated_rating"], note=lambda r: FIXED[(r["disease_id"], r["dimension"])])
     _fill(book, "recheck_facts", lambda r: "keep")  # the author confirmed the OCR quote against the page image
     assert AGREE.main(root=root, tables=("facts", "ratings"), run="full", recheck=True) == 0
@@ -179,8 +181,8 @@ def test_recheck_that_leaves_a_flag_stops_again_naming_it(tmp_path):
 
 def test_recheck_runner_refuses_without_flags_and_recheck_needs_its_workbook(tmp_path):
     root, full = _released(tmp_path)
-    with pytest.raises(SystemExit, match="no pending flags"):
-        RECHECK.main(root=root, run="full")
+    assert RECHECK.main(root=root, run="full") == 0  # no flag pending: nothing written
+    assert not list(full.author_dir.glob("recheck_author_check*.xlsx"))
     with pytest.raises(SystemExit, match="re-check workbook"):
         AGREE.main(root=root, tables=("facts",), run="full", recheck=True)
 
@@ -222,7 +224,8 @@ def test_full_recheck_may_change_a_rating_and_logs_the_change(tmp_path):
     assert r.loc[("disease_a", "5"), "rating"] == "partly_aligned"
     out = json.loads((full.outputs_dir / "author_agreement_ratings.json").read_text(encoding="utf-8"))
     assert out["changes"] == [{"disease_id": "disease_a", "dimension": "4", "old_value": "partly_aligned",
-                               "new_value": "not_aligned", "author_note": FIXED[("disease_a", "4")]}]
+                               "new_value": "not_aligned", "author_note": FIXED[("disease_a", "4")],
+                               "cycle": 1}]
     assert out["cells_changed_by_author"] == 1 and out["recheck"]["ratings_changed"] == 1
     assert out["flags"]["rationale_vs_facts"] == []  # I7 re-run on the changed rating
     fout = json.loads((full.outputs_dir / "author_agreement_facts.json").read_text(encoding="utf-8"))
@@ -260,3 +263,84 @@ def test_pilot_recheck_still_refuses_a_changed_rating(tmp_path):
                         "extractor": ["pass1"], "adjudication": ["agreed"]})
     with pytest.raises(ValueError, match="changes the rating"):
         AGREE.apply_recheck_file(adj, book)  # the pilot call (R69 provenance): no change allowed
+
+
+# ---------------------------------------------------------------- ruling P2-R9: numbered re-check cycles
+
+def _sha(path):
+    from zrh.sources import sha256_file
+    return sha256_file(path)
+
+
+def _cycle1_leaves_a_flag(tmp_path):
+    """Cycle 1: the author withdraws the OCR fact (I5) and fixes D4, but the D5 note still states the withdrawn
+    fact, so D5 fails I7 and the ratings are held again."""
+    root, full, book = _to_recheck(tmp_path)
+    _fill(book, "recheck", lambda r: r["adjudicated_rating"], note=lambda r: FIXED[(r["disease_id"], r["dimension"])])
+    _fill(book, "recheck_facts", lambda r: "element_not_supported")
+    with pytest.raises(SystemExit) as e:
+        AGREE.main(root=root, tables=("facts", "ratings"), run="full", recheck=True)
+    return root, full, book, str(e.value)
+
+
+def test_held_again_message_names_the_next_cycle(tmp_path):
+    root, full, book, msg = _cycle1_leaves_a_flag(tmp_path)
+    assert "03b_recheck_workbook.py --run full" in msg and "recheck_author_check_2.xlsx" in msg
+    assert "--recheck" in msg
+
+
+def test_second_cycle_keeps_the_first_cycle_decisions(tmp_path):
+    root, full, book, _ = _cycle1_leaves_a_flag(tmp_path)
+    sha1 = _sha(book)
+    assert RECHECK.main(root=root, run="full") == 0
+    assert _sha(book) == sha1  # cycle 1 is never rewritten or edited
+    book2 = full.author_dir / "recheck_author_check_2.xlsx"
+    rows = _sheet(book2, "recheck")
+    assert rows[["disease_id", "dimension"]].values.tolist() == [["disease_a", "5"]]  # only the remaining flag
+    assert rows.loc[0, "adjudicated_rating"] == "partly_aligned" and "I7" in rows.loc[0, "recheck_reason"]
+    assert len(_sheet(book2, "recheck_facts")) == 0  # the facts are clear after cycle 1
+    _fill(book2, "recheck", lambda r: "not_determinable", note=lambda r: "H=absent; A=absent; rule=D5")
+    assert AGREE.main(root=root, tables=("facts", "ratings"), run="full", recheck=True) == 0
+    facts = pd.read_csv(full.adjudicated_dir / "facts.csv", dtype=str, keep_default_na=False)
+    assert facts[facts["dimension"] == "5"].iloc[0]["value"] == "element_not_supported"  # cycle 1 decision kept
+    r = pd.read_csv(full.adjudicated_dir / "ratings.csv", dtype=str, keep_default_na=False).set_index(
+        ["disease_id", "dimension"])
+    assert r.loc[("disease_a", "4"), "rationale"] == FIXED[("disease_a", "4")]  # cycle 1
+    assert r.loc[("disease_a", "5"), "rating"] == "not_determinable"  # cycle 2 overrides cycle 1 for D5
+    assert r.loc[("disease_a", "5"), "rationale"] == "H=absent; A=absent; rule=D5"
+    fout = json.loads((full.outputs_dir / "author_agreement_facts.json").read_text(encoding="utf-8"))
+    rout = json.loads((full.outputs_dir / "author_agreement_ratings.json").read_text(encoding="utf-8"))
+    assert [(c["dimension"], c["new_value"], c["cycle"]) for c in fout["changes"]] == [
+        ("5", "element_not_supported", 1)]
+    assert [(c["dimension"], c["old_value"], c["new_value"], c["cycle"]) for c in rout["changes"]] == [
+        ("5", "partly_aligned", "not_determinable", 2)]
+    assert fout["cells_changed_by_author"] == 1 and rout["cells_changed_by_author"] == 1
+    log = pd.read_csv(full.release_log, dtype=str, keep_default_na=False)
+    applied = log[log["event"] == "recheck_returned"]
+    assert {Path(f).name for f in applied["file"]} == {book.name, book2.name}
+    assert set(applied["sha256"]) == {sha1, _sha(book2)}
+    # nothing is pending any more: 03b writes no cycle 3
+    assert RECHECK.main(root=root, run="full") == 0
+    assert not (full.author_dir / "recheck_author_check_3.xlsx").exists()
+
+
+def test_a_blank_second_cycle_is_refused_naming_it(tmp_path):
+    root, full, book, _ = _cycle1_leaves_a_flag(tmp_path)
+    RECHECK.main(root=root, run="full")
+    with pytest.raises(SystemExit) as e:
+        AGREE.main(root=root, tables=("facts", "ratings"), run="full", recheck=True)
+    assert "recheck_author_check_2.xlsx" in str(e.value) and "blank" in str(e.value)
+    with pytest.raises(SystemExit, match="recheck_author_check_2.xlsx"):
+        RECHECK.main(root=root, run="full")  # no cycle 3 while cycle 2 is out
+    assert not (full.author_dir / "recheck_author_check_3.xlsx").exists()
+
+
+def test_missing_recheck_facts_sheet_fails_closed_when_facts_are_pending(tmp_path):
+    root, full, book = _to_recheck(tmp_path)
+    wb = openpyxl.load_workbook(book)
+    del wb["recheck_facts"]
+    wb.save(book)
+    _fill(book, "recheck", lambda r: r["adjudicated_rating"], note=lambda r: FIXED[(r["disease_id"], r["dimension"])])
+    with pytest.raises(SystemExit) as e:
+        AGREE.main(root=root, tables=("facts", "ratings"), run="full", recheck=True)
+    assert "recheck_facts" in str(e.value) and book.name in str(e.value)

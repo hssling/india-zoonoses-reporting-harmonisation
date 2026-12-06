@@ -211,9 +211,10 @@ def test_recheck_runner_full_run_writes_under_the_full_author_folder(tmp_path):
     for name in ("pass1", "pass2"):
         full.pass_dir(name).mkdir(parents=True)
         rows.drop(columns="adjudication").to_csv(full.pass_dir(name) / "ratings.csv", index=False)
-    # a full run takes its rows from the run's pending flags (P2-R6), never from the pilot's list; none here
-    with pytest.raises(SystemExit, match="no pending flags"):
-        RECHECK.main(root=tmp_path, run="full")
+    # a full run takes its rows from the run's pending flags (P2-R6), never from the pilot's list; none here, so it
+    # writes nothing (P2-R9)
+    assert RECHECK.main(root=tmp_path, run="full") == 0
+    assert not full.author_dir.exists()
     assert not (tmp_path / "data_local" / "author" / "recheck_author_check.xlsx").exists()
     assert RECHECK.default_out(tmp_path, "full") == full.author_dir / "recheck_author_check.xlsx"
     assert RECHECK.default_out(tmp_path, "pilot") == tmp_path / "data_local" / "author" / "recheck_author_check.xlsx"

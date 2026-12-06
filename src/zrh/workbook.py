@@ -532,8 +532,9 @@ def recheck_fact_rows(facts: pd.DataFrame, flagged: dict) -> pd.DataFrame:
     return pd.DataFrame(rows, columns=RECHECK_FACTS_COLS)
 
 
-def read_recheck_facts(path: Path) -> pd.DataFrame:
-    """The filled `recheck_facts` sheet (read only; empty frame when the workbook has no such sheet). Fails closed
+def read_recheck_facts(path: Path, required: bool = False) -> pd.DataFrame:
+    """The filled `recheck_facts` sheet (read only; empty frame when the workbook has no such sheet, unless
+    `required`: a full-run workbook always has it, so its absence fails closed, ruling P2-R10). Fails closed
     (ValueError) on a blank author cell, an `author_value` other than keep or element_not_supported, or a repeated
     key; every offending row is listed (csv_line, header = line 1)."""
     path = Path(path)
@@ -541,6 +542,9 @@ def read_recheck_facts(path: Path) -> pd.DataFrame:
     if not path.exists():
         raise ValueError(f"re-check workbook not found: {path}")
     if RECHECK_FACTS_SHEET not in _sheetnames(path):
+        if required:
+            raise ValueError(f"{path.name} has no '{RECHECK_FACTS_SHEET}' sheet; a full-run re-check workbook always "
+                             "has one, so it may have been re-laid. Not applied")
         return pd.DataFrame(columns=cols)
     problems = _layout_problems(path, {RECHECK_FACTS_SHEET: cols})
     if problems:

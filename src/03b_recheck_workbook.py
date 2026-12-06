@@ -6,8 +6,11 @@ Full run (ruling P2-R6): no hard-coded list. The rows come from the flags that 0
 held back in data/extraction/full/adjudicated/pending/<table>_flags.json, read with the pending (else final)
 adjudicated tables: sheet `recheck` has every I7 rating and every rating resting on a flagged fact; sheet
 `recheck_facts` has every facts row flagged by I3 (governing source) or I5 (OCR-only quote), for `keep` or
-`element_not_supported`. Written once to data_local/author/full/recheck_author_check.xlsx through the same writer
-and guards; read back by 03_author_agreement.py --run full --recheck. The list below is the pilot's only.
+`element_not_supported`. Re-check cycles (ruling P2-R9): cycle 1 is
+data_local/author/full/recheck_author_check.xlsx, cycle k >= 2 recheck_author_check_<k>.xlsx. 03b first applies
+every returned cycle (03_author_agreement.py --run full --recheck; a cycle still blank refuses, naming it), then
+writes the next cycle only from the flags still pending, through the same writer and guards, or nothing when none is
+pending; it never rewrites or edits an existing workbook. The list below is the pilot's only.
 
 Reads the adjudicated pilot tables (data/extraction/pilot/adjudicated/facts.csv, ratings.csv) and the two ratings
 passes, and writes a NEW workbook data_local/author/recheck_author_check.xlsx (sheet `recheck`, author cells
@@ -21,6 +24,7 @@ The six ratings:
   the author's ruling on final review I3 (a) (DEV-8), so each is re-checked at that rank.
 """
 import argparse
+import importlib.util
 import json
 import sys
 from pathlib import Path
@@ -115,17 +119,34 @@ def full_items(facts_flags: dict, ratings_flags: dict) -> tuple[list[tuple[str, 
     return items, fact_flags
 
 
+def _agreement_runner():
+    """03_author_agreement.py, loaded as a module: 03b applies the returned cycles with the same code (P2-R9)."""
+    spec = importlib.util.spec_from_file_location("author_agreement_runner_03b",
+                                                  Path(__file__).resolve().parent / "03_author_agreement.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
 def main_full(root: Path, out: Path | None = None) -> int:
-    """Full run: the re-check workbook from the flags 03_author_agreement.py --run full held back (P2-R6)."""
+    """Full run (P2-R6, P2-R9): apply every returned re-check cycle first (03_author_agreement --run full --recheck;
+    a cycle still blank refuses, naming it), then write the next cycle's workbook from the flags still pending, or
+    nothing when no flag is pending. An existing workbook is never rewritten or edited."""
+    if out is not None:
+        raise SystemExit("--out is for the pilot; a full run names its cycles itself (recheck_author_check[_<k>].xlsx)")
     paths = run_paths(root, "full")
+    cycles = paths.recheck_cycles()
+    if cycles:  # the pending flags must be those left after every returned cycle
+        _agreement_runner().adjudicate_tables(root, ("facts", "ratings"), "full", recheck=True)
     flags = {}
     for table in ("facts", "ratings"):
         path = paths.pending_dir / f"{table}_flags.json"
         if path.exists():
             flags[table] = json.loads(path.read_text(encoding="utf-8"))["flags"]
     if not flags:
-        raise SystemExit(f"no pending flags in {paths.pending_dir.relative_to(root).as_posix()}/; nothing to "
-                         "re-check (run 03_author_agreement.py --run full first)")
+        print(f"no pending flags in {paths.pending_dir.relative_to(root).as_posix()}/ after {len(cycles)} re-check "
+              "cycle(s); no re-check workbook written")
+        return 0
     items, fact_flags = full_items(flags.get("facts", {}), flags.get("ratings", {}))
     facts, ratings = _table(paths, "facts"), _table(paths, "ratings")
     passes = [_read(paths.pass_dir(p) / "ratings.csv") for p in ("pass1", "pass2")]
@@ -134,9 +155,9 @@ def main_full(root: Path, out: Path | None = None) -> int:
         frows = recheck_fact_rows(facts, fact_flags)
     except ValueError as e:
         raise SystemExit(f"re-check rows: {e}")
-    out = default_out(root, "full") if out is None else Path(out)
+    out = paths.recheck_book(len(cycles) + 1)
     write_recheck_workbook(rows, out, facts_rows=frows)
-    print(f"wrote {out.name} ({len(rows)} ratings, {len(frows)} facts): "
+    print(f"wrote re-check cycle {len(cycles) + 1}, {out.name} ({len(rows)} ratings, {len(frows)} facts): "
           + ", ".join(f"{r.disease_id} D{r.dimension}" for r in rows.itertuples()))
     return 0
 
