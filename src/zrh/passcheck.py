@@ -17,7 +17,7 @@ from zrh.amended_act import dev9_problems
 from zrh.capture import SEP, read_captures, validate_captures
 from zrh.governing import governing_problems
 from zrh.quotes import verify_facts
-from zrh.runs import batch_problems, facts_batch_problems, run_batch, run_paths
+from zrh.runs import batch_problems, facts_batch_problems, read_batch, run_batch, run_paths
 from zrh.schema import (NOT_CLASSIFIED, TABLES, UNIVERSE_REFERENCED, UNIVERSE_SOURCES, validate_table)
 from zrh.workbook import UNIVERSE_COMPARED
 
@@ -296,5 +296,53 @@ def check_pass(out_dir: Path, root: Path) -> list[str]:
             checked = verify_facts(rows, root / "data_local" / "text")
             problems.extend(f"{table} row {i}: quote {q}" for i, q in checked["quote_check"].items()
                             if q not in ("ok", "ok_ocr"))
+    problems.extend(capture_file_problems(out_dir, root))
+    return problems
+
+
+# Universe stage B (Task 4d, ruling P2-R48; addendum ADD-3; docs/UNIVERSE_STAGE_B_PROMPT.md): a pass writes these
+# three files only; facts, ratings and State rows are coded later (Task 5) with docs/EXTRACTION_PROMPT.md.
+UNIVERSE_STAGE_FILES = ("universe.csv", "universe_sources.csv", "notes.md")
+
+
+def universe_batch_problems(out_dir: Path, universe: pd.DataFrame, root: Path) -> list[str]:
+    """Stage B batch rule: one row per disease, and the disease_ids are exactly those of the folder's `batch.txt`
+    (zrh.runs). A full-run pass folder must have its batch.txt; any other folder is checked when it has one."""
+    out_dir = Path(out_dir)
+    out = [f"universe.csv: {d} has {n} rows; write one row per disease"
+           for d, n in universe["disease_id"].value_counts().sort_index().items() if n > 1]
+    full_run = out_dir.resolve().parent == run_paths(root, "full").run_dir.resolve()
+    if not full_run and not (out_dir / "batch.txt").exists():
+        return out
+    try:
+        batch = read_batch(out_dir)
+    except SystemExit as e:
+        return out + [f"batch.txt: {e}"]
+    return out + [f"universe.csv: {p}" for p in batch_problems(batch, universe["disease_id"], out_dir.name)]
+
+
+def check_universe_stage(out_dir: Path, root: Path) -> list[str]:
+    """The stage B self-check of one pass folder: universe.csv (validate_table, universe_problems, the batch),
+    universe_sources.csv (universe_sources_problems: header, a basis row for every coded reference cell, the capture
+    ids cited in `reference`), notes.md present, and the capture files of every cited capture (P2-R13). A facts,
+    ratings or state_matrix file in the folder is a problem."""
+    out_dir, root = Path(out_dir), Path(root)
+    problems = [f"{t}: {t}.csv is present; stage B writes only the three universe files "
+                f"({', '.join(UNIVERSE_STAGE_FILES)})" for t in TABLES if t != "universe"
+                and (out_dir / f"{t}.csv").exists()]
+    for name in UNIVERSE_STAGE_FILES[1:]:
+        if not (out_dir / name).exists():
+            problems.append(f"{name}: missing file {name}")
+    path = out_dir / "universe.csv"
+    if not path.exists():
+        problems.append("universe: missing file universe.csv")
+    else:
+        df = _read(path)
+        table_problems = validate_table(df, "universe", _read(root / "data" / "disease_synonyms.csv"))
+        problems.extend(f"universe: {p}" for p in table_problems)
+        if not any(p.startswith("columns mismatch") for p in table_problems):
+            problems.extend(rule_problems(df, "universe", root))
+            problems.extend(universe_sources_problems(out_dir, df, root))
+            problems.extend(universe_batch_problems(out_dir, df, root))
     problems.extend(capture_file_problems(out_dir, root))
     return problems
