@@ -7,8 +7,18 @@ import openpyxl
 import pandas as pd
 
 from zrh.quotes import normalise
-from zrh.schema import ELEMENT_NOT_SUPPORTED, FACT_ELEMENTS, check_fact_value
+from zrh.schema import ELEMENT_NOT_SUPPORTED, FACT_ELEMENTS, RATINGS, check_fact_value, check_universe_value
 from zrh.xlsafe import guard_author_file, safe_frame
+
+# Comparison key and compared field per table. The universe table is compared in long format, one cell per
+# disease_id x classification column (ruling R51).
+TABLE_KEYS = {"facts": (["disease_id", "side", "dimension", "element"], "value"),
+              "ratings": (["disease_id", "dimension"], "rating"),
+              "state_matrix": (["state", "disease_id"], "status"),
+              "universe": (["disease_id", "column"], "value")}
+# Universe columns both passes code and the compare covers (R51).
+UNIVERSE_COMPARED = ["on_priority", "on_idsp_p", "on_idsp_l", "on_animal_schedule", "zoonotic_ref",
+                     "benchmark_flags", "endemicity", "host_stratum", "in_scope"]
 
 # Dimensions whose element is part of the answer (list, reporter, data link, obligation): the author's blind unit is
 # the whole (disease_id, side, dimension) set, not one element row (controller ruling R27).
@@ -25,6 +35,12 @@ _BLIND_FORBIDDEN = {"pass1", "pass2", "agree", "value", "rating", "status", "quo
 def norm_value(v) -> str:
     """Form used for the agree decision: NFKC, ASCII quotes/dashes, collapsed whitespace, lowercase, no trailing .;,:"""
     return normalise(v).rstrip(".;,: ").strip()
+
+
+def long_universe(df: pd.DataFrame) -> pd.DataFrame:
+    """One row per disease_id x compared classification column (R51)."""
+    out = df.melt(id_vars=["disease_id"], value_vars=UNIVERSE_COMPARED, var_name="column", value_name="value")
+    return out.sort_values(["disease_id", "column"], kind="stable").reset_index(drop=True)
 
 
 def compare(pass1: pd.DataFrame, pass2: pd.DataFrame, key: list[str], field: str) -> pd.DataFrame:
@@ -96,22 +112,80 @@ def validate_author_value(dimension: int, element: str, value: str) -> list[str]
     return check_fact_value(dimension, element, v)
 
 
-def _require_expected_layout(path: Path) -> None:
-    """R59: refuse to overwrite an existing workbook that lacks an expected sheet or author column."""
-    expected = {"blind_sample": BLIND_AUTHOR_COLS, "disagreements": DISAGREE_AUTHOR_COLS}
+def _layout_problems(path: Path, expected: dict[str, list[str]]) -> list[str]:
+    """Every expected sheet that is missing and every expected column a present sheet lacks (header row)."""
     wb = openpyxl.load_workbook(path, read_only=True)
     try:
+        problems = []
         for sheet, cols in expected.items():
             if sheet not in wb.sheetnames:
-                raise SystemExit(f"{path.name} exists but has no '{sheet}' sheet (found {wb.sheetnames}); "
-                                 "not overwriting, it may hold author work. Move it first.")
+                problems.append(f"has no '{sheet}' sheet (found {wb.sheetnames})")
+                continue
             head = next(wb[sheet].iter_rows(min_row=1, max_row=1, values_only=True), ())
             missing = [c for c in cols if c not in head]
             if missing:
-                raise SystemExit(f"{path.name} exists but sheet '{sheet}' lacks author column(s) {missing}; "
-                                 "not overwriting, it may hold author work. Move it first.")
+                problems.append(f"sheet '{sheet}' lacks column(s) {missing}")
+        return problems
     finally:
         wb.close()
+
+
+def _require_expected_layout(path: Path) -> None:
+    """R59: refuse to overwrite an existing workbook that lacks an expected sheet or author column."""
+    problems = _layout_problems(path, {"blind_sample": BLIND_AUTHOR_COLS, "disagreements": DISAGREE_AUTHOR_COLS})
+    if problems:
+        raise SystemExit(f"{path.name} exists but {'; '.join(problems)}; "
+                         "not overwriting, it may hold author work. Move it first.")
+
+
+def _author_value_problems(table: str, row: pd.Series, value: str) -> list[str]:
+    """Closed-list check of one author entry for `table` (facts: validate_author_value; R25 applies to facts only)."""
+    if table == "facts":
+        return validate_author_value(row["dimension"], row["element"], value)
+    if value == ELEMENT_NOT_SUPPORTED:
+        return [f"{ELEMENT_NOT_SUPPORTED} is an entry for facts elements only (R25)"]
+    if table == "ratings":
+        return [] if value in RATINGS else [f"bad rating {value!r} (one of: {', '.join(RATINGS)})"]
+    return check_universe_value(row["column"], value)
+
+
+def read_author_workbook(path: Path, table: str) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Read a filled author workbook (never writes to it): (blind_sample, disagreements) as string frames.
+
+    Fails closed (ValueError) when the file, a sheet or a needed column is missing, when any author cell is blank,
+    or when any author value is invalid; every offending row is listed (Excel row numbers, header = row 1).
+    `author_value` / `author_decision` are returned normalised with norm_set_value (set units: sorted pairs).
+    """
+    path = Path(path)
+    if table not in ("facts", "ratings", "universe"):
+        raise ValueError(f"no author workbook for table {table!r}")
+    if not path.exists():
+        raise ValueError(f"author workbook not found: {path}")
+    key = TABLE_KEYS[table][0]
+    author = {"blind_sample": BLIND_AUTHOR_COLS, "disagreements": DISAGREE_AUTHOR_COLS}
+    expected = {"blind_sample": key + BLIND_AUTHOR_COLS,
+                "disagreements": key + ["pass1", "pass2"] + DISAGREE_AUTHOR_COLS}
+    problems = _layout_problems(path, expected)
+    if problems:
+        raise ValueError(f"{path.name} " + "; ".join(problems))
+    frames, problems = [], []
+    for sheet in expected:
+        df = pd.read_excel(path, sheet_name=sheet, dtype=str, keep_default_na=False)
+        df = df.apply(lambda s: s.str.strip())
+        value_col = author[sheet][0]  # author_value or author_decision
+        for i, r in df.iterrows():
+            tag = f"{sheet} row {i + 2}"
+            blank = [c for c in author[sheet] if r[c] == ""]
+            if blank:
+                problems.append(f"{tag}: blank author cell(s) {blank}")
+                continue
+            value = norm_set_value(r[value_col])
+            problems.extend(f"{tag}: {m}" for m in _author_value_problems(table, r, value))
+            df.loc[i, value_col] = value
+        frames.append(df)
+    if problems:
+        raise ValueError(f"{path.name}: invalid author entries:\n" + "\n".join(problems))
+    return frames[0], frames[1]
 
 
 def write_author_workbook(disagreements: pd.DataFrame, sample: pd.DataFrame, path: Path) -> None:

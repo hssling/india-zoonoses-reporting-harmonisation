@@ -1,0 +1,33 @@
+{
+  "table": "universe",
+  "entry_provenance": "author-attested judgements, tool-entered; entry session had access to AI pass values; blinding not verifiable (R60)",
+  "decision_entry_counts": {
+    "tool_entered": 3
+  },
+  "blind_sample": {
+    "n_units": 3,
+    "n_element_not_supported": 0,
+    "author_vs_pass1": {
+      "n_cells": 3,
+      "percent_agreement": 1.0,
+      "alpha_nominal": 1.0,
+      "n_cells_ordinal_endemicity": 0,
+      "alpha_ordinal_endemicity": null
+    },
+    "author_vs_pass2": {
+      "n_cells": 3,
+      "percent_agreement": 1.0,
+      "alpha_nominal": 1.0,
+      "n_cells_ordinal_endemicity": 0,
+      "alpha_ordinal_endemicity": null
+    },
+    "disagreeing_units": []
+  },
+  "disagreements": {
+    "n": 0,
+    "author_chose_pass1": 0,
+    "author_chose_pass2": 0,
+    "element_not_supported": 0,
+    "author_other": 0
+  }
+}

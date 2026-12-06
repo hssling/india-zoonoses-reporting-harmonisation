@@ -37,7 +37,8 @@ the same task separately. Do not look for, open or read any other extraction: st
 
 1. Read the manual. Read the register and the synonym table.
 2. For each disease, read the lists (manual 6.1) and every available governing source of each side for passages that
-   apply to the disease (by name, or generically through a list on which the disease is itself named). Search each
+   apply to the disease (by name, or generically through a list of the same instrument on which the disease is
+   itself named as an entry; manual 2.3). Search each
    source in full; do not stop at the first hit.
 3. For each disease, side and dimension, decide the side's status (located, absent or unlocated; manual 2.3). For a
    located status, choose the passage(s) and code the value exactly as manual 2.4 and section 6 say.

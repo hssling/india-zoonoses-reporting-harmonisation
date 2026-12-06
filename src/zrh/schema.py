@@ -122,6 +122,17 @@ KEY_COLUMNS = {"facts": ["disease_id", "side", "dimension", "element"], "ratings
                "universe": ["disease_id"], "state_matrix": ["state", "disease_id"]}
 
 
+def check_universe_value(column: str, value: str) -> list[str]:
+    """Problems with one non-blank universe value; columns without a closed vocabulary (zoonotic_ref,
+    benchmark_flags, schedule_group, exclusion_reason) are not checked here, as in validate_table."""
+    if column not in TABLES["universe"] or column == "disease_id":
+        return [f"unknown universe column {column!r}"]
+    allowed = _VOCAB["universe"].get(column)
+    if allowed is None or value in allowed:
+        return []
+    return [f"bad {column} {value!r} (allowed: {', '.join(allowed)})"]
+
+
 def _is_int(v) -> bool:
     try:
         return int(str(v).strip()) == float(str(v).strip())

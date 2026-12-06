@@ -1,0 +1,10 @@
+disease_id,column,pass1,pass2,agree
+brucellosis,on_animal_schedule,yes,yes,True
+brucellosis,on_idsp_l,yes,yes,True
+brucellosis,on_idsp_p,yes,yes,True
+rabies,on_animal_schedule,yes,yes,True
+rabies,on_idsp_l,yes,yes,True
+rabies,on_idsp_p,yes,yes,True
+scrub_typhus,on_animal_schedule,no,no,True
+scrub_typhus,on_idsp_l,yes,yes,True
+scrub_typhus,on_idsp_p,yes,yes,True

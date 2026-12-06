@@ -1,0 +1,206 @@
+# Pilot report: coding manual v0 on three tracer diseases (study 12)
+
+Date: 6 December 2026. Author: Siddalingaiah H S (single author). This report is required by the analysis plan and
+by manual section 15. It records what the pilot showed about the instrument (the coding manual, the extraction
+prompt and the checks) and every change made to the manual as a result, giving manual v1 (pilot-revised,
+2026-12-06). The pilot tests the instrument only. Its codes are not study results: the full extraction is rerun
+from manual v1 after the outstanding source downloads arrive.
+
+## 1. Scope
+
+- **Diseases:** rabies, brucellosis, scrub typhus (the State tracer diseases; manual section 11).
+- **Instrument:** coding manual v0 (commit cfbecbf) and `docs/EXTRACTION_PROMPT.md`.
+- **Extraction:** two AI passes, run separately from the same manual and prompt, blind to each other: pass 1
+  `claude-opus-5-5`, pass 2 `claude-sonnet-5-5`. Each pass wrote facts, ratings, universe and State-matrix tables
+  (`data/extraction/pilot/pass1/`, `pass2/`, with each pass's `notes.md`).
+- **Sources:** the 14 registered sources available as page text at the time; registered sources awaiting download
+  count as "not available" (manual 2.3; section 7 below).
+- **Rows:** facts 56 (pass 1) and 59 (pass 2); ratings 30 per pass (3 diseases x 10 dimensions); universe 3 rows
+  per pass; State matrix header only in both passes (no State instruments are registered yet, so it was not
+  compared).
+- **Author steps:** blind check of a seeded 20% sample of agreed units and adjudication of every disagreement, in
+  the author workbooks (not committed: `data_local/` is git-ignored), read by `src/03_author_agreement.py`.
+
+## 2. Pass 1 versus pass 2 (before adjudication)
+
+From `outputs/reliability_{facts,ratings,universe}.json` (`src/02_compare_passes.py --pilot`). Facts and ratings are
+compared row by row; universe in long format, one cell per disease x classification column [R51]. Universe cells
+blank in both passes are left out and counted as `n_both_blank` [R58].
+
+| Table | Cells | Agreed | Percent agreement | Alpha, nominal | Alpha, ordinal [R52] | Blank in both passes |
+|---|---|---|---|---|---|---|
+| facts | 61 | 47 | 0.770 | 0.865 | timeframe (dimension 4): 1.000 on 4 cells | n/a |
+| ratings | 30 | 26 | 0.867 | 0.817 | 0.977 on 22 cells (aligned / partly / not aligned) | n/a |
+| universe | 9 | 9 | 1.000 | 1.000 | endemicity: not computable (0 cells coded) | 18 |
+
+All 14 facts disagreements are on the human side; the 18 animal-side facts rows agreed. By disease: facts 5
+disagreements for brucellosis, 5 for rabies, 4 for scrub typhus; ratings 3 for brucellosis, 1 for rabies, 0 for
+scrub typhus. The universe agreement covers only the three list-membership columns that could be coded from the
+available sources (section 7); it says nothing about the 18 uncoded cells.
+
+`outputs/reliability_facts.json` was regenerated for this report with the current `02_compare_passes.py` (run on a
+copy of the inputs; `compare_facts.csv` came out byte-identical): the earlier file predated the ordinal
+timeframe alpha added under R52 and lacked those two fields. The other two files were unchanged on regeneration.
+
+## 3. Author versus AI on the blind sample
+
+**Disclosure of how the author entries were made [R60].** The author states that the 48 workbook entries (31 facts,
+14 ratings, 3 universe) are the author's own judgements and decisions, entered with tool assistance; every entry is recorded
+as `decision_entry = tool_entered`. The entry session had access to the AI pass values, so blinding of the 20%
+blind sample to the AI values cannot be documented. The author-vs-AI agreement below is therefore reported as
+author-attested, blinding not verifiable; it is not presented as independent blinded validation of the AI passes.
+The workbook entry record (`data_local/author/REVIEW_RECORD.md`) states the same caveat and is kept unchanged.
+
+From `outputs/author_agreement_{facts,ratings,universe}.json` (`src/03_author_agreement.py --pilot`). Same
+statistics and level rules as the pass compare [R52]; facts dimensions 1, 3, 8 and 10 are set units compared by set
+equality [R27]; `element_not_supported` counts as a disagreement with both passes [R25]. Blind units are agreed
+cells, so the pass 1 and pass 2 values (after normalisation) are identical on every unit and both comparisons give
+the same figures; they equal author-versus-final agreement for these units.
+
+| Table | Blind units | Author vs pass 1: percent agreement, alpha nominal | Author vs pass 2 | Ordinal alpha [R52] | `element_not_supported` |
+|---|---|---|---|---|---|
+| facts | 17 | 1.000, 1.000 | 1.000, 1.000 | timeframe: 1.000 on 2 units | 0 |
+| ratings | 10 | 1.000, 1.000 | 1.000, 1.000 | 1.000 on 8 units | 0 |
+| universe | 3 | 1.000, 1.000 | 1.000, 1.000 | endemicity: no units | 0 |
+
+The author's blind entries agreed with the AI value on every one of the 30 blind units. Given the disclosure above,
+this figure is weak evidence about extraction validity and is not used as such.
+
+## 4. Adjudication of the disagreements
+
+Every disagreement went to the author (`data/extraction/pilot/adjudicated/{facts,ratings,universe}.csv`; column
+`adjudication` = `agreed` | `author`; manual 13.4, pilot change M9).
+
+| Table | Disagreements | Author chose pass 1 | Author chose pass 2 | `element_not_supported` | Other value |
+|---|---|---|---|---|---|
+| facts | 14 | 6 | 3 | 5 | 0 |
+| ratings | 4 | 3 | 1 | 0 | 0 |
+| universe | 0 | 0 | 0 | 0 | 0 |
+
+The five `element_not_supported` decisions are the brucellosis human-side facts of theme T1. In the adjudicated
+facts table each keeps the value `element_not_supported`, extractor `author`, and the citation of the pass 2 value
+it replaced (`idsp_tot_manual_2020` pp38, 53, 82), so the withheld text stays traceable; such a row is not a fact
+and analyses treat the element as having no row (manual 13.4). The adjudicated tables pass schema validation, and
+all 61 adjudicated facts quotes pass the quote check. Adjudicated ratings: 10 not aligned, 8 not determinable,
+8 partly aligned, 4 aligned.
+
+## 5. Disagreement themes
+
+All themes are human-side. Counts are disagreement rows (facts / ratings).
+
+| Theme | Rows | What differed | Author decision | Manual change |
+|---|---|---|---|---|
+| T1 Generic IDSP procedures applied to brucellosis, which is only in a State-specific slot | 5 / 3 | Pass 2 applied the generic reporters, weekly cycle, units and platforms of `idsp_tot_manual_2020` (pp38, 51-53, 82) to brucellosis; pass 1 coded the side unlocated because the ToT lists name brucellosis only as an example of the State-specific slot (p41), while the 2024 P and L sets name it. Facts: brucellosis human D3 laboratory, D3 practitioner, D4, D8 platform, D8 unit. Ratings: brucellosis D3, D4, D8. | Facts `element_not_supported` (5); ratings `not_determinable` (3). The author's note: unresolved applicability, not a finding of no duty; manual 2.3 did not settle transfer of the older procedure to the newer list. | M1 |
+| T2 "Suspected" tier with no definition in the source | 1 / 1 | Rabies human tier: pass 1 `confirmed+probable` (no suspected definition at rank 2); pass 2 added `suspected` from "A suspect case ..." (P form p6). Rating rabies D5: partly aligned versus aligned. | `confirmed+probable+suspected`; rating `aligned`. | M2 |
+| T3 Overlapping epidemiological-link tokens | 1 / 0 | Rabies human epi_link: pass 1 `animal_contact+infected_animal_or_herd`, pass 2 `infected_animal_or_herd` (P form p6). | Pass 1: the fallback clause (exposure to a rabies-susceptible animal when the signs cannot be elicited) is a separate criterion. | M4 |
+| T4 Laboratory-animal isolation coded as `animal_inoculation` | 1 / 0 | Rabies human test: pass 2 added `animal_inoculation` for "isolation ... in cell culture or laboratory animal" (L form p10). | Pass 1: one isolation criterion, first fitting class `culture`; not coded twice. | M5 |
+| T5 Unit taken from named forms and generic streams | 2 / 0 | Rabies human unit: pass 1 `individual_case` (NAPRE p87), pass 2 added `aggregate_count` and `outbreak` from the reporting formats on p86. Scrub typhus human unit: pass 1 added `outbreak` from the ToT generic "Weekly reporting of outbreaks" (p38). | Union in both: `aggregate_count+individual_case+outbreak` (rabies from pass 2, scrub typhus from pass 1). | M6 |
+| T6 Sign-class mapping | 1 / 0 | Scrub typhus human clinical: pass 1 mapped "multi-organ involvement like liver, lung or kidney" to `respiratory` and `visceral`; pass 2 to `other_sign` (P form p8). | Pass 2: unspecified organ involvement is `other_sign`; no sign is inferred. | M7 |
+| T7 Dimension-10 human route for diseases not in IHR Annex 2 | 2 / 0 | Rabies and scrub typhus human route: pass 1 `national_route` (ToT p33), pass 2 no row because the human side is skipped for the obligation. | Pass 1: route facts are recorded even where the side is skipped. | M3 |
+| T8 "IDSP portal" coded as `other_named_system` | 1 / 0 | Scrub typhus human platform: pass 1 `ihip+other_named_system+paper_or_email` (ToT p51 "IDSP portal"), pass 2 dropped the IDSP portal because IHIP replaces it. | Pass 1: both named systems occur at the same rank; none is deleted. | M8 |
+
+Totals: facts 5 + 1 + 1 + 1 + 2 + 1 + 2 + 1 = 14; ratings 3 + 1 = 4. The rabies D8 unit row overlaps T1 in kind
+(units read from forms) but involves a disease-specific source and is counted under T5 only.
+
+## 6. Quote-check failures
+
+- Final passes, `src/02b_check_pass.py`: pass 1 OK, pass 2 OK (no validation or quote problem in any table).
+- Facts quotes (`zrh.quotes.verify_facts`): pass 1 56/56 `ok`, pass 2 59/59 `ok`, adjudicated 61/61 `ok`; no quote
+  needed the OCR text layer (`ok_ocr`: 0), so none awaits confirmation against a page image.
+- Rationale `cite=` quotes (tokens a row's quote does not cover; manual 2.4 D), machine-checked for this report with
+  `verify_quote`: pass 1 7/7 `ok`, pass 2 6/6 `ok`.
+- **Quote-check failures: none** in the final pass files. Self-check iterations inside the extraction sessions,
+  before the passes were handed back, were not logged, so any failures fixed there by the extracting pass are not
+  counted here.
+- **Quote length.** Quote columns hold single verbatim passages from national government instruments. Facts quote
+  length: median 153 characters (pass 1) and 114 (pass 2); maximum 614 characters / 92 words (pass 1) and 750
+  characters / 119 words (pass 2, scrub typhus dimension 7 test, the full laboratory-criteria list of the 2024 L-form
+  entry); 11 pass-1 and 9 pass-2 rows exceed 300 characters (section 10, limitation 6). Rationale `cite=` quotes: maximum
+  161 characters.
+
+## 7. Source availability
+
+Several cells are blank or `not_determinable` because registered sources were not yet available as text, not
+because the instruments are silent. These are document-availability limitations, not negative findings.
+
+- `epidemic_diseases_act_1897` (human, rank 1) unavailable: every human cell coded at a weaker rank carries
+  `stronger_rank_unavailable=epidemic_diseases_act_1897`.
+- `ihip_casedef_manual` (human, rank 2) unavailable: scrub typhus human epi_link unlocated (no epidemiological
+  criterion in the 2024 P and L definitions), so scrub typhus D6 is `not_determinable`; it also keeps brucellosis
+  human D3, D4 and D8 unlocated under M1.
+- WOAH Terrestrial and Aquatic Code chapter 1.3 lists unavailable: animal-side obligation applicability undetermined,
+  so dimension 10 is `not_determinable` for all three diseases (the human side is skipped: none of the three is named
+  in IHR Annex 2, `who_ihr_2005_consolidated` p47).
+- `tiwari_2025_priority_zoonoses`, the EU benchmark texts, the WOAH lists and the reference texts of manual 9.3-9.5
+  unavailable: universe `on_priority`, `zoonotic_ref`, `benchmark_flags`, `endemicity`, `host_stratum` and
+  `in_scope` are blank in both passes for all three diseases (the 18 `n_both_blank` cells), so no endemicity ordinal
+  alpha could be computed.
+- `pcicda_act_2009_gazette` unavailable: treated as the same Act as `pcicda_act_2009` (manual 2.2, R8); no animal
+  cell was made unlocated by it.
+- No State instruments registered: the State matrix is header-only and was not compared.
+
+## 8. Coding-manual changes (v0 to v1)
+
+Each change is consistent with the author's adjudications and notes and is marked "(pilot change Mn)" in the
+manual. No vocabulary changed, so `src/zrh/schema.py` is unchanged and the manual-schema sync tests stay green.
+The extraction prompt (step 2 of "What to do") was reworded to match M1.
+
+| Change | Manual section | Change | Reason | Pilot rows |
+|---|---|---|---|---|
+| M1 | 2.3 (new paragraph), 6.4, 13.2 | A generic provision applies to a disease only through its own instrument's list(s), on which the disease must be an entry; being named on a later or different list does not carry the generic procedure over. The side is then unlocated (never absent), the rating `not_determinable` (G3), rationale item `not_transferred=<source_id> p<n>`. | Manual 2.3 did not settle whether an older instrument's generic procedures transfer to a disease named only on a newer list; the author withheld the pass 2 facts (`element_not_supported`) and rated the dimensions `not_determinable`, noting that this is not evidence of absence. The rule settles the case in the direction of the author's decision. | T1: brucellosis human D3 laboratory, D3 practitioner, D4, D8 platform, D8 unit; ratings brucellosis D3, D4, D8 |
+| M2 | 6.5 | A tier label counts when the text uses it to name a class of case of this disease even without a separate definition ("A suspect case ..."); wording that tells the reader to suspect a broader group, or "a case compatible with the clinical description", adds no label. | v0 said "code the tier labels the text uses" but not whether a label without its own definition counts. The author coded rabies `confirmed+probable+suspected` and kept scrub typhus and brucellosis at `confirmed+probable` (blind facts and ratings notes). | T2: rabies human D5 tier; rating rabies D5 |
+| M3 | 6.10 | `route` rows are written for every side with a located route provision, whether or not the obligation applies; for a skipped side the row is recorded for the results and ignored by D10. | v0 did not say whether a skipped side gets route rows; the author kept `national_route` for rabies and scrub typhus (ToT p33). | T7: rabies human D10 route; scrub typhus human D10 route |
+| M4 | 7.1 | One criterion = one named sign, exposure, specimen or test, or one alternative; explanations of a coded criterion add nothing; a separate alternative criterion adds its own token; one test named with alternative systems is mapped once; separately named specimens or tests are each mapped. | The one-class rule did not say what one criterion is. The author coded the rabies fallback exposure as a separate `animal_contact` token, and mapped each listed specimen once (blind rabies human specimen). | T3: rabies human D6 epi_link; blind unit rabies human D7 specimen |
+| M5 | 7.5 | `culture` covers isolation in any system including a laboratory animal; `animal_inoculation` only when inoculation or a bioassay is named as the test. | v0's class descriptions overlapped for "isolation ... in laboratory animal"; the author applied the first-fitting class (`culture`) and refused double coding. | T4: rabies human D7 test |
+| M6 | 6.8 | Unit = union over every kept passage, including named reporting forms and formats (case form or line list = individual case; periodic summary = aggregate count; outbreak form or stream = outbreak); a generic stream applies to entries of its own instrument's list. | v0 did not say whether a named reporting format states a unit. The author took the union for rabies (NAPRE pp86-87) and scrub typhus (ToT pp38, 53). | T5: rabies human D8 unit; scrub typhus human D8 unit |
+| M7 | 7.2 | Map signs as printed: an organ named without a sign is `other_sign`, never an inferred sign; a heading followed by signs is coded through the signs; "encephalopathy" and "meningitis" added to the `neurological` description. | Passes differed on "multi-organ involvement like liver, lung or kidney". The author coded `other_sign` and mapped encephalopathy (scrub typhus) and meningitis (brucellosis, blind unit) to `neurological`. | T6: scrub typhus human D6 clinical; blind unit brucellosis human D6 clinical |
+| M8 | 6.8 | Every reporting system a kept passage names counts, including an older system named alongside a newer one at the same rank; "IDSP portal" = `other_named_system`. | v0 did not say whether a newer system displaces an older one in the same source. The author kept both (ToT p51 and pp81-82). | T8: scrub typhus human D8 platform |
+| M9 | 13.4 | Documents the adjudicated tables (agreed rows from pass 1; author decisions with the chosen pass's citation; `adjudication` column), how `element_not_supported` rows are kept and read, that it is an entry for facts only, the reader's checks, and `decision_entry`. | v0 did not define the adjudicated output or how a withheld fact is carried; the author used `element_not_supported` for five facts. | the five T1 facts rows; all 18 disagreements |
+| (header, 15) | header, 15 | Version `v1 (pilot-revised, 2026-12-06)`; change control updated. | Manual section 15. | n/a |
+
+Not changed (pending, section 9): manual 6.2 on enabling-only Acts (R24 i), the endemicity thresholds of 9.4
+(R24 ii), and the keep-apart and S6 wording of 8.3 and 14.
+
+## 9. Pending author confirmation (plan item O6)
+
+Not changed in v1; the plan stays v1.0-rc until these are recorded:
+
+1. R24 (i): an enabling-only Act (the Epidemic Diseases Act, 1897) is not a national legal basis for a disease
+   until a national regulation or notification under it names the disease (manual 6.2).
+2. R24 (ii): the endemicity thresholds and two-leg rule (manual 9.4).
+3. R41: the dimension order behind the A4 rank-order-centroid weights (plan section 5).
+4. S6: the keep-apart pairs merged in sensitivity S6 (manual 8.3 and 14; R22, R29).
+
+The manual v1 commit is cited by the plan; if one of these confirmations changes a rule, the manual is changed
+before the freeze and the plan cites the new commit (manual 15).
+
+## 10. Limitations
+
+1. **Author entries are author-attested, blinding not verifiable [R60].** The 48 entries were entered with tool
+   assistance in a session that had access to the AI pass values; author-vs-AI agreement (100% on 30 blind units)
+   is not presented as independent blinded validation and is weak evidence about extraction validity.
+2. **Small pilot.** Three diseases, 61 facts cells, 30 ratings, 9 coded universe cells and 30 blind units: alpha on
+   so few units is unstable, and several ordinal alphas rest on 2-8 units.
+3. **Sources not yet downloaded** (section 7) left 18 universe cells blank, dimension 10 `not_determinable` for all
+   three diseases, and several human cells coded below a stronger unavailable rank. The disagreements seen may not
+   cover the cases those sources will raise.
+4. **All disagreements were human-side.** The animal side had a single governing statute for most cells, so the
+   pilot tested the animal-side rules less.
+5. **Manual changes were made after seeing the pilot codes.** They are confined to the eight disagreement themes
+   and the adjudication output, follow the author's decisions, and are listed here; the full extraction is rerun
+   from v1.
+6. **Quote length.** No fair-dealing length limit is fixed in the protocol; the longest quotes are complete
+   laboratory-criteria lists of up to 119 words from national case-definition sets. Each is one passage of a much
+   longer government document, needed to verify the coded value.
+
+## 11. Reproduction
+
+```
+python -I src/02b_check_pass.py data/extraction/pilot/pass1
+python -I src/02b_check_pass.py data/extraction/pilot/pass2
+python -I src/02_compare_passes.py --table facts --pilot      # also ratings, universe
+python -I src/03_author_agreement.py --pilot                  # needs data_local/author/*_author_check.xlsx
+```
+
+`02_compare_passes.py` refuses to overwrite a filled author workbook, so after adjudication it stops at the workbook
+step (its compare CSV and reliability JSON are written before that step).

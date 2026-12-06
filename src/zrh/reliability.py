@@ -5,12 +5,19 @@ alpha-reliability", via the coincidence matrix.
 """
 from __future__ import annotations
 
+import math
 from collections import defaultdict
 from itertools import permutations
 
 import pandas as pd
 
 from zrh import SEED
+
+# Ordinal scales (ruling R52): ratings; dimension-4 timeframe facts in the R4 order; universe endemicity (R51).
+# Every other code is nominal.
+RATING_ORDER = ["not_aligned", "partly_aligned", "aligned"]
+TIMEFRAME_ORDER = ["immediate", "24h", "weekly", "longer_than_weekly", "none"]
+ENDEMICITY_ORDER = ["exotic", "sporadic", "endemic"]
 
 
 def krippendorff_alpha(
@@ -94,3 +101,39 @@ def blind_sample(
         k = min(len(grp), max(1, int(frac * len(grp) + 0.5)))
         parts.append(grp.sample(n=k, random_state=seed + i))
     return pd.concat(parts).sort_index()
+
+
+def _num(x: float):
+    return None if isinstance(x, float) and math.isnan(x) else x
+
+
+def _ordinal(rel: dict, units: list, mask: list, order: list, suffix: str) -> None:
+    both = [u for u, m in zip(units, mask) if m and u[0] in order and u[1] in order]
+    rel[f"n_cells_ordinal{suffix}"] = len(both)
+    rel[f"alpha_ordinal{suffix}"] = _num(krippendorff_alpha(both, "ordinal", order)) if both else None
+
+
+def reliability_summary(table: str, a: list[str], b: list[str], frame: pd.DataFrame,
+                        n_both_blank: int | None = None) -> dict:
+    """Agreement of two coders on the same cells: n_cells, percent agreement, nominal alpha, and the ordinal alpha
+    ruling R52 assigns to the table.
+
+    a and b are the two coders' normalised values, aligned with the rows of `frame` (which supplies `dimension`
+    for facts, `column` for universe). A blank value is missing for alpha. Ordinal alpha uses only the cells where
+    both values are on the scale: ratings (RATING_ORDER), dimension-4 facts (TIMEFRAME_ORDER), universe endemicity
+    (ENDEMICITY_ORDER). Alpha that is undefined (no variation) is reported as None.
+    """
+    units = [[x or None, y or None] for x, y in zip(a, b)]
+    rel = {"n_cells": len(units),
+           "percent_agreement": percent_agreement(a, b) if units else None,
+           "alpha_nominal": _num(krippendorff_alpha(units, "nominal")) if units else None}
+    if n_both_blank is not None:
+        rel["n_both_blank"] = n_both_blank
+    if table == "ratings":
+        _ordinal(rel, units, [True] * len(units), RATING_ORDER, "")
+    elif table == "facts":
+        dim4 = list(pd.to_numeric(frame["dimension"], errors="coerce") == 4)
+        _ordinal(rel, units, dim4, TIMEFRAME_ORDER, "_timeframe")
+    elif table == "universe":
+        _ordinal(rel, units, list(frame["column"] == "endemicity"), ENDEMICITY_ORDER, "_endemicity")
+    return rel

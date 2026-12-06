@@ -17,6 +17,31 @@ def _read(path: Path) -> pd.DataFrame:
     return pd.read_csv(path, dtype=str, keep_default_na=False)
 
 
+def load_checked_pass(root: Path, table: str, name: str) -> pd.DataFrame:
+    """Read data/extraction/pilot/<name>/<table>.csv; stop (SystemExit) on any validation or quote problem.
+
+    Used by the pass comparison and the author-agreement step, so both read a pass under the same checks.
+    """
+    root = Path(root)
+    path = root / "data" / "extraction" / "pilot" / name / f"{table}.csv"
+    if not path.exists():
+        raise SystemExit(f"missing {path}")
+    df = _read(path)
+    synonyms = _read(root / "data" / "disease_synonyms.csv")
+    problems = [f"{name}: {p}" for p in validate_table(df, table, synonyms)]
+    if problems:
+        raise SystemExit("validation failed:\n" + "\n".join(problems))
+    if table in ("facts", "state_matrix"):
+        rows = df if table == "facts" else df[df["status"] != "not_located"]
+        checked = verify_facts(rows, root / "data_local" / "text")
+        bad = checked[~checked["quote_check"].isin(["ok", "ok_ocr"])]
+        if len(bad):
+            lines = [f"{name}: row {i} {r['disease_id']} {r['source_id']} p{r['pdf_page']}: {r['quote_check']}"
+                     for i, r in bad.iterrows()]
+            raise SystemExit("quote check failed (return these rows to the extracting pass):\n" + "\n".join(lines))
+    return df
+
+
 def check_pass(out_dir: Path, root: Path) -> list[str]:
     out_dir, root = Path(out_dir), Path(root)
     synonyms = _read(root / "data" / "disease_synonyms.csv")

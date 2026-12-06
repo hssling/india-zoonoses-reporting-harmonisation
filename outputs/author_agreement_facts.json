@@ -1,0 +1,33 @@
+{
+  "table": "facts",
+  "entry_provenance": "author-attested judgements, tool-entered; entry session had access to AI pass values; blinding not verifiable (R60)",
+  "decision_entry_counts": {
+    "tool_entered": 31
+  },
+  "blind_sample": {
+    "n_units": 17,
+    "n_element_not_supported": 0,
+    "author_vs_pass1": {
+      "n_cells": 17,
+      "percent_agreement": 1.0,
+      "alpha_nominal": 1.0,
+      "n_cells_ordinal_timeframe": 2,
+      "alpha_ordinal_timeframe": 1.0
+    },
+    "author_vs_pass2": {
+      "n_cells": 17,
+      "percent_agreement": 1.0,
+      "alpha_nominal": 1.0,
+      "n_cells_ordinal_timeframe": 2,
+      "alpha_ordinal_timeframe": 1.0
+    },
+    "disagreeing_units": []
+  },
+  "disagreements": {
+    "n": 14,
+    "author_chose_pass1": 6,
+    "author_chose_pass2": 3,
+    "element_not_supported": 5,
+    "author_other": 0
+  }
+}

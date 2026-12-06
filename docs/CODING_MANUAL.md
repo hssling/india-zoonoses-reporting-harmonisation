@@ -1,10 +1,12 @@
 # Coding manual — study 12 (zoonosis reporting rules, India)
 
-Version: **v0 (6 Dec 2026, pre-pilot; facts `element` column added by controller ruling R19; review fix round 1:
-rulings R25, R27-R31)**. Binding authority: the design spec
-`nexus_studies/docs/superpowers/specs/2026-12-06-zoonoses-reporting-harmonisation-design.md` (sections 4-6b).
-After the pilot (rabies, brucellosis, scrub typhus) this manual becomes v1 and is frozen with the analysis plan;
-every later change is logged in `docs/DEVIATIONS.md` with its date and whether results had been seen.
+Version: **v1 (pilot-revised, 2026-12-06)**. Revised after the pilot (rabies, brucellosis, scrub typhus) to match
+the author's adjudications; changes M1-M9 are marked "(pilot change Mn)" where they occur, and each is listed with
+its reason and the pilot rows that prompted it in `docs/PILOT_REPORT.md`. Earlier: v0 (6 Dec 2026, pre-pilot; facts
+`element` column added by controller ruling R19; review fix round 1: rulings R25, R27-R31). Binding authority: the
+design spec `nexus_studies/docs/superpowers/specs/2026-12-06-zoonoses-reporting-harmonisation-design.md` (sections
+4-6b). v1 is frozen with the analysis plan, by commit hash; every later change is logged in `docs/DEVIATIONS.md`
+with its date and whether results had been seen.
 
 This manual is the rulebook for the two independent AI extraction passes and for the author. Apply it literally.
 Where a rule below does not settle a case, do not improvise: record the value as not determinable (section 5,
@@ -100,6 +102,18 @@ For each disease, side and dimension, the side has exactly one status:
 
 "Absent" is a statement about the registered national instruments only. It is never a statement that no rule
 exists anywhere, and it is never used for the State layer (section 11 has its own vocabulary).
+
+**Generic provisions and list versions (pilot change M1).** A generic provision applies to a disease only through
+the list or lists of the provision's OWN instrument: the disease must be named as its own entry (6.1) there. Being
+named on a later or different instrument's list does not carry an instrument's generic procedures over to the
+disease. Example: `idsp_tot_manual_2020` names brucellosis only as an example of its State-specific slot (p41; an
+example is not an entry, 6.1), while the 2024 P and L sets name it; the ToT manual's generic reporters, weekly cycle,
+reporting units and platforms (pp38, 51-53, 82) therefore do not apply to brucellosis. No facts row is written from
+such a provision. The side is then **unlocated** for that dimension, never absent (this rule cannot show that no
+procedure applies), so the rating is `not_determinable` (G3), and the rationale names the instrument that was not
+carried over as `not_transferred=<source_id> p<n>` (the page that shows the disease is not an entry). A disease that
+IS an entry on the instrument's own list (for example rabies and scrub typhus on the ToT list, p41) takes its
+generic provisions as before.
 
 ### 2.4 Which passage supplies a located fact
 
@@ -322,7 +336,7 @@ trailing spaces: validation reports them instead of trimming them.
 - **Which duty.** The time limit for the FIRST report of a single case of this disease (or, if the side reports only
   outbreaks or epidemiological units, of the first such unit). If different reporters have different limits, take
   the shortest limit that applies to a reporter (6.3). A generic reporting cycle (for example the weekly cycle of a
-  surveillance form) applies to every disease on that form. An outbreak or cluster rule applies to a single case only
+  surveillance form) applies to every disease that is an entry on that form's own list (2.3, pilot change M1). An outbreak or cluster rule applies to a single case only
   if the text says that a single case of this disease (or of every disease in a named group on which it is itself
   listed) triggers it.
 - **Row:** `element` empty; one row per side.
@@ -346,6 +360,13 @@ trailing spaces: validation reports them instead of trimming them.
   = `confirmed`. A definition printed in a P-form set without its own label counts as `probable`; one printed in an
   L-form set without its own label counts as `confirmed`. A side with exactly one definition that carries no tier
   label and belongs to no S/P/L set = `single_untiered`.
+- **A label used without its own definition counts (pilot change M2).** A tier label counts when the side's text
+  for this disease uses it to name a class of case of THIS disease, even where no separate definition of that tier
+  is printed: the 2024 P-form rabies definition "A suspect case dying within 10 days of first clinical
+  signs/symptoms" supplies `suspected` (and, by its P-form placement, `probable`). Wording that tells the reader to
+  suspect a broader group ("should be suspected as a case of Rickettsial infection" in the scrub-typhus entry) is
+  not a tier label of the disease, and a definition that refers to "a case compatible with the clinical
+  description" adds no label.
 - **Row:** `element` = `tier`; `value` = the tokens of all tier definitions the side has for the disease (union over
   the kept passages, 2.4 C).
 - **Dimensions 6 and 7 find their own rank** (2.4 A, ruling R28); they do not take the rank or the status of
@@ -376,6 +397,20 @@ trailing spaces: validation reports them instead of trimming them.
     text names no system and no paper or email means, there is no `platform` row; likewise no `unit` row when no
     unit is stated. In D8 a side without a `unit` row shares no unit token, and a side without a `platform` row
     names no platform.
+  - **Units from named formats and reporting streams (pilot change M6).** The `unit` value is the union (2.4 C)
+    over every kept passage that states how the disease is reported, including passages that name a reporting
+    form or format: a case report form, case register or line list of cases = `individual_case`; a periodic
+    (weekly, monthly) summary or count format = `aggregate_count`; an outbreak report, outbreak investigation form
+    or outbreak reporting stream = `outbreak`. A generic stream (for example "Weekly reporting of outbreaks") applies
+    to every disease that is an entry on its instrument's own list (2.3, M1). Example: `napre_2021` p86 (monthly
+    facility reporting format; Outbreak Investigation Form) and p87 (every rabies case recorded and reported) give
+    human rabies `aggregate_count+individual_case+outbreak`.
+  - **Every named system counts (pilot change M8).** Code every reporting system that a kept passage names for
+    reporting the disease, including an older system named alongside a newer one at the same rank: a passage that
+    describes a newer system does not remove an older one that a kept passage still names (union, 2.4 C). "IDSP
+    portal" is `other_named_system`; "IHIP" and "IDSP module of IHIP" are `ihip`. Example: `idsp_tot_manual_2020`
+    p51 (hard-copy forms entered "in the IDSP portal") and p81-82 (IHIP) give scrub typhus
+    `ihip+other_named_system+paper_or_email`.
 - **Documented data link** (a pair-level fact): a passage in any governing source of either side, or in a jointly
   issued national instrument, stating that the two sides' platforms currently exchange, share or integrate disease
   report data (an existing arrangement). A plan, proposal, recommendation or future-tense commitment ("will be
@@ -414,6 +449,12 @@ trailing spaces: validation reports them instead of trimming them.
 - **Rows:** `element` = `obligation`, `value` = `applies`, quoted from the benchmark text that creates the obligation
   (section 2.1 exception), written for each side to which the obligation applies; and `element` = `route` with the
   codes below, quoted from the side's governing source.
+- **Route rows do not depend on the obligation (pilot change M3).** A `route` row is written for every side with
+  a located route provision, whether or not the obligation applies to that side (2.3 and M1 decide whether a
+  generic route provision applies to the disease). For a skipped side the row is recorded for the results and is
+  ignored by D10. Example: rabies and scrub typhus are not named in IHR Annex 2 (human side skipped), but
+  `idsp_tot_manual_2020` p33 (district data transmitted "to the State/Central surveillance unit"), which applies
+  to both through the ToT list p41, gives each a human `national_route` row.
 - **`route` codes (strongest first):** `international_route` — the side's governing source links the reporting
   of this disease (or of the list it is on) to notification to WOAH, WHO or the National IHR Focal Point; a general
   statement that an instrument serves international obligations, without reference to reporting or notification,
@@ -454,12 +495,23 @@ Dimension rating from the mean m of the dimension's included element scores: m =
 Each sign, link, specimen or test named in the text is mapped to exactly ONE class: the first class in the table
 order whose description fits. Terms that fit no class go to the `other_*` class of that table.
 
+**What counts as one criterion (pilot change M4).** A criterion is one named sign, exposure, specimen or test, or
+one alternative of a criterion. Text that only explains a criterion already coded adds no token (for example a
+footnote defining "exposure" as a bite or scratch of the animal named in the criterion). An alternative criterion
+that names a different exposure is a separate criterion and adds its own token: the 2024 P-form rabies definition
+accepts exposure to a suspected, probable or confirmed rabid animal (`infected_animal_or_herd`) and, "whenever the
+history of these signs cannot be elicited", exposure to a rabies-susceptible animal whose health status is not
+stated (`animal_contact`), giving `animal_contact+infected_animal_or_herd`. Conversely, one test named together with
+the alternative systems it may be done in (isolation "in cell culture or laboratory animal") is one test and is
+mapped once, to the first class that fits (7.5, pilot change M5); separately named specimens or tests, even in one
+sentence (serum, CSF, saliva, skin biopsy, urine), are each mapped.
+
 ### 7.2 `clinical` sign classes
 | Order | Token | Covers |
 |---|---|---|
 | 1 | `fever` | fever, pyrexia, raised temperature, febrile illness |
 | 2 | `haemorrhagic` | bleeding, haemorrhage, petechiae, purpura, haematemesis, melaena, epistaxis |
-| 3 | `neurological` | encephalitis, altered sensorium, convulsions, paralysis, behaviour change, aggression, hydrophobia, aerophobia, neck stiffness, incoordination |
+| 3 | `neurological` | encephalitis, encephalopathy, meningitis, altered sensorium, convulsions, paralysis, behaviour change, aggression, hydrophobia, aerophobia, neck stiffness, incoordination |
 | 4 | `respiratory` | cough, breathlessness, pneumonia, nasal discharge, respiratory distress |
 | 5 | `gastrointestinal` | diarrhoea, vomiting, abdominal pain, dysentery |
 | 6 | `skin_or_mucosa` | rash, eschar, ulcer, papule, vesicle, nodule, skin or oral lesion |
@@ -472,6 +524,12 @@ order whose description fits. Terms that fit no class go to the `other_*` class 
 | 13 | `sudden_death` | sudden or unexplained death, found dead |
 | 14 | `production_loss` | fall in milk yield, egg production or growth |
 | 15 | `other_sign` | any other sign or symptom |
+
+**Map the sign as printed (pilot change M7).** An organ named without a sign ("multi-organ involvement like liver,
+lung or kidney") fits none of classes 1-14 and goes to `other_sign`; never infer a specific sign (pneumonia,
+jaundice, renal failure) from an organ name. A heading followed by specific signs ("focal organ involvement
+(endocarditis, orchitis/ epididymitis, hepatomegaly, splenomegaly)") is coded through those signs only.
+Encephalopathy and meningitis are `neurological` (added to the class description in v1).
 
 ### 7.3 `epi_link` classes
 The tokens are side-neutral: the same exposure gets the same token whether the case is a person or an animal.
@@ -506,12 +564,16 @@ The tokens are side-neutral: the same exposure gets the same token whether the c
 | 1 | `antibody_paired` | seroconversion, or a fourfold (or stated) rise in antibody titre between paired samples |
 | 2 | `nucleic_acid` | PCR, RT-PCR, real-time PCR, LAMP, sequencing, other nucleic-acid detection |
 | 3 | `antigen_detection` | antigen ELISA, fluorescent antibody test on tissue, immunohistochemistry, NS1 or other antigen test, rapid antigen test |
-| 4 | `culture` | isolation or culture of the agent (including cell culture and embryonated eggs) |
-| 5 | `animal_inoculation` | mouse or other animal inoculation, bioassay |
+| 4 | `culture` | isolation or culture of the agent in any system (cell culture, embryonated eggs, or a laboratory animal) |
+| 5 | `animal_inoculation` | a test named as animal inoculation or bioassay (for example the mouse inoculation test) |
 | 6 | `antibody_single` | antibody detection in a single sample: IgM or IgG ELISA, agglutination tests (e.g. RBPT, SAT, MAT), complement fixation, indirect immunofluorescence, rapid antibody test |
 | 7 | `microscopy` | microscopy of a smear or specimen, staining, dark-field examination |
 | 8 | `histopathology` | histopathological lesions |
 | 9 | `other_test` | any other test |
+
+**Isolation is `culture` (pilot change M5).** "Isolation of rabies virus ... in cell culture or laboratory animal"
+(2024 L-form) is one isolation criterion and maps to `culture` only (7.1, M4); `animal_inoculation` is coded only
+when the text names inoculation or a bioassay as the test.
 
 ---
 
@@ -731,7 +793,8 @@ by hand.
   rule=<G1|G3|G4|G5|D1..D10>`, where a side's facts are written `element:value` joined by `,` (just the value when
   the element is empty), followed where needed by `H_conf=`/`A_conf=` (dimensions 9-10), `link=` (dimension 8),
   `cite=<source_id> p<n> "<quote>"` items (tokens not supported by their row's quote),
-  and for every unlocated side the governing source(s) that were unavailable or the rule that failed to settle it.
+  and for every unlocated side the governing source(s) that were unavailable or the rule that failed to settle it
+  (`not_transferred=<source_id> p<n>` when 2.3 M1 makes the side unlocated).
   Rationale items are separated by a semicolon followed by a space (`; `).
 
 ### 13.3 `universe` and `state_matrix`
@@ -754,8 +817,21 @@ printed).
 - **`element_not_supported`.** The author may enter this value (on the blind sheet or as an adjudication) when the
   cited text does not support the element at all; mainly for dimensions 5-7, and on a set unit when no pair is
   supported. It counts as a disagreement with both passes. In a facts table it is valid only with extractor
-  `author`.
-- Author entries are checked with the same closed value lists (`zrh.workbook.validate_author_value`).
+  `author`. It is an entry for facts elements only; ratings and universe cells take their own vocabularies.
+- Author entries are checked with the same closed value lists (`zrh.workbook.validate_author_value` for facts;
+  the rating and universe vocabularies otherwise) when `zrh.workbook.read_author_workbook` reads the workbook; a
+  blank author cell or an invalid entry stops the run. `decision_entry` records how each entry was made (for
+  example `tool_entered`) and is reported with the agreement statistics.
+- **Adjudicated tables (pilot change M9).** `src/03_author_agreement.py` writes the adjudicated table of each
+  extraction table: where the passes agree, pass 1's row unchanged (extractor `pass1`); where they disagree, the
+  author's decision (extractor `author`) with the quote and citation, or the rationale, of the pass whose value the
+  author chose (a rating decision that matches neither pass takes the author's note as rationale; a facts decision
+  that matches neither pass has no verified quote and is returned to the author). Column `adjudication` = `agreed`
+  or `author`. A facts row adjudicated `element_not_supported` keeps that value, extractor `author`, and the
+  citation of the pass value it replaced, so the withheld text stays traceable; it is not a fact: analyses treat
+  the element as having no row, and the side's status follows 2.3 (for the M1 case, unlocated, so the rating is
+  `not_determinable`). Author blind entries are compared with the passes (agreement statistics) but do not change
+  agreed rows.
 
 ---
 
@@ -776,6 +852,8 @@ printed).
 ---
 
 ## 15. Change control
-v0 is applied in the pilot. Every change made after the pilot is listed with its reason in `docs/PILOT_REPORT.md`,
-the header becomes `v1 (pilot-revised, <date>)`, and v1 is frozen by commit hash in `docs/ANALYSIS_PLAN.md`. After
-the freeze, changes go to `docs/DEVIATIONS.md`.
+v0 was applied in the pilot. The changes made after the pilot (M1-M9) are listed with their reasons in
+`docs/PILOT_REPORT.md`; this is v1 (pilot-revised, 2026-12-06), cited by commit hash in `docs/ANALYSIS_PLAN.md` and
+frozen with the plan. If an author confirmation still pending at the freeze (plan item O6) changes a rule, the
+change is made before the freeze and the plan cites the new commit. After the freeze, changes go to
+`docs/DEVIATIONS.md`.
