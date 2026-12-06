@@ -4,6 +4,8 @@ No additional author download is required to freeze the current analysis. `ihip_
 
 ## Still needed (reference sources for the universe classification; not yet registered)
 
+**Status 6 Dec 2026: all obtained.** The 245 reference captures in `data/reference_captures.csv` are captured (WOAH disease pages and Terrestrial Manual chapters; the Taylor 2001 electronic appendix, `TB010983s01.pdf`, 9 pages; the WAHIS India export, CSV, 2015-2026; the IDSP weekly-outbreaks index). The literature search terms are committed in `data/literature_queries.csv` (ADD-3). The list below is kept as the record of what was asked for.
+
 Added 6 Dec 2026 (final review I1; `docs/DEVIATIONS.md` DEV-3). The extraction prompt now has both passes classify
 `zoonotic_ref`, `endemicity` and `host_stratum` (and from them `in_scope`), but only from registered sources whose text
 is supplied. None of the reference sources coding manual 9.3-9.5 names is registered yet (controller ruling R23
@@ -57,7 +59,7 @@ None outstanding.
 
 ## Reference captures still needed
 
-Pages that could not be saved by script (script shell, block page or cookie wall). Save each in a browser, named exactly as shown, under `data_raw/author_downloads/`, then run `python -I src/04_capture_reference.py --ingest-author`.
+Pages that could not be saved by script (script shell, block page, cookie wall or a failed download). Save each in a browser, named exactly as shown, under `data_raw/author_downloads/`, then run `python -I src/04_capture_reference.py --ingest-author`.
 
 None outstanding.
 
