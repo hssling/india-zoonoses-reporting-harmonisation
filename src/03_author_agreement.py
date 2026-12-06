@@ -58,7 +58,8 @@ import pandas as pd  # noqa: E402
 
 from zrh import REPO_ROOT  # noqa: E402
 from zrh.adjudication import (ENTRY_PROVENANCE, adjudicate, apply_facts_recheck, apply_recheck,  # noqa: E402
-                              author_agreement, full_entry_provenance, ocr_unconfirmed, rating_fact_mismatches)
+                              author_agreement, full_entry_provenance, ocr_unconfirmed, rating_fact_mismatches,
+                              recheck_changes)
 from zrh.governing import governing_issues  # noqa: E402
 from zrh.passcheck import load_pass_pair, read_register  # noqa: E402
 from zrh.quotes import verify_facts  # noqa: E402
@@ -92,10 +93,11 @@ def apply_recheck_file(adj: pd.DataFrame, book: Path, provenance: str | None = R
     With provenance None (a full run) every author cell must be filled and the provenance is the workbook's own
     `decision_entry` values; `entered` None is left out of the metadata."""
     # pilot: decision_entry is blank by design, the provenance is supplied (R69)
-    recheck = read_recheck_workbook(book, require_complete=provenance is None)
-    if provenance is None:
+    full = provenance is None
+    recheck = read_recheck_workbook(book, require_complete=full)
+    if full:
         provenance = "; ".join(sorted(set(recheck["decision_entry"])))
-    out = apply_recheck(adj, recheck)
+    out = apply_recheck(adj, recheck, allow_change=full)  # P2-R7: a full-run re-check may change a rating
     kept = out.set_index(["disease_id", "dimension"])["rating"]
     changed = sum(kept[(r.disease_id, r.dimension)] != adj.set_index(["disease_id", "dimension"])["rating"][
         (r.disease_id, r.dimension)] for r in recheck.itertuples())
@@ -149,10 +151,13 @@ def _apply_full_recheck(adj: pd.DataFrame, table: str, paths):
     rbook, redits = recheck_paths(paths)
     if table == "ratings":
         out, meta = apply_recheck_file(adj, rbook, provenance=None, entered=None, edits=redits)
-        return out, meta, None
+        changes = recheck_changes(adj, out, ["disease_id", "dimension"], "rating",
+                                  read_recheck_workbook(rbook, require_complete=True))
+        return out, {**meta, "changes": changes}, None
     if table == "facts":
         rf = read_recheck_facts(rbook)
         out, conf, counts = apply_facts_recheck(adj, rf)
+        counts["changes"] = recheck_changes(adj, out, FACT_KEY, "value", rf)
         meta = {"workbook": rbook.name, **counts,
                 "entry_provenance": "; ".join(sorted(set(rf["decision_entry"]))),
                 "rows": [{c: str(r[c]) for c in FACT_KEY} for _, r in rf.iterrows()]}
@@ -247,6 +252,10 @@ def main(root: Path = REPO_ROOT, tables=TABLES, run: str | None = None, pilot: b
             documented = blinding_documented(paths.release_log, table)
             result["entry_provenance"] = full_entry_provenance(documented)
             result["blinding_documented"] = documented
+        if strict:  # plan section 6 "Reported": cells the author's re-check changed (P2-R7)
+            changes = (recheck_meta or {}).pop("changes", [])
+            result["changes"] = changes
+            result["cells_changed_by_author"] = len(changes)
         if recheck_meta:
             result["recheck"] = recheck_meta
         if flags:

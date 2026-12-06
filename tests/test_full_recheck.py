@@ -196,3 +196,67 @@ def test_a_held_table_replaces_a_stale_final_one(tmp_path):
     assert not (full.adjudicated_dir / "facts.csv").exists()
     assert not (full.outputs_dir / "author_agreement_facts.json").exists()
     assert (full.pending_dir / "facts.csv").exists()
+
+
+# ---------------------------------------------------------------- ruling P2-R7: a full-run re-check may change a rating
+
+def _to_recheck(tmp_path):
+    root, full = _released(tmp_path)
+    with pytest.raises(SystemExit):
+        AGREE.main(root=root, tables=("facts", "ratings"), run="full")
+    RECHECK.main(root=root, run="full")
+    return root, full, full.author_dir / "recheck_author_check.xlsx"
+
+
+def test_full_recheck_may_change_a_rating_and_logs_the_change(tmp_path):
+    root, full, book = _to_recheck(tmp_path)
+    new = {("disease_a", "4"): "not_aligned", ("disease_a", "5"): "partly_aligned"}  # D4 changed, D5 kept
+    _fill(book, "recheck", lambda r: new[(r["disease_id"], r["dimension"])],
+          note=lambda r: FIXED[(r["disease_id"], r["dimension"])])
+    _fill(book, "recheck_facts", lambda r: "keep")
+    assert AGREE.main(root=root, tables=("facts", "ratings"), run="full", recheck=True) == 0
+    r = pd.read_csv(full.adjudicated_dir / "ratings.csv", dtype=str, keep_default_na=False).set_index(
+        ["disease_id", "dimension"])
+    assert r.loc[("disease_a", "4"), "rating"] == "not_aligned"
+    assert r.loc[("disease_a", "4"), "rationale"] == FIXED[("disease_a", "4")]
+    assert r.loc[("disease_a", "5"), "rating"] == "partly_aligned"
+    out = json.loads((full.outputs_dir / "author_agreement_ratings.json").read_text(encoding="utf-8"))
+    assert out["changes"] == [{"disease_id": "disease_a", "dimension": "4", "old_value": "partly_aligned",
+                               "new_value": "not_aligned", "author_note": FIXED[("disease_a", "4")]}]
+    assert out["cells_changed_by_author"] == 1 and out["recheck"]["ratings_changed"] == 1
+    assert out["flags"]["rationale_vs_facts"] == []  # I7 re-run on the changed rating
+    fout = json.loads((full.outputs_dir / "author_agreement_facts.json").read_text(encoding="utf-8"))
+    assert fout["changes"] == [] and fout["cells_changed_by_author"] == 0
+
+
+def test_full_recheck_refuses_a_value_outside_the_rating_vocabulary(tmp_path):
+    root, full, book = _to_recheck(tmp_path)
+    _fill(book, "recheck", lambda r: "mostly_aligned" if r["dimension"] == "4" else "partly_aligned",
+          note=lambda r: FIXED[(r["disease_id"], r["dimension"])])
+    _fill(book, "recheck_facts", lambda r: "keep")
+    with pytest.raises(SystemExit) as e:
+        AGREE.main(root=root, tables=("facts", "ratings"), run="full", recheck=True)
+    assert "recheck row 2" in str(e.value) and "mostly_aligned" in str(e.value)
+    assert not (full.adjudicated_dir / "ratings.csv").exists()
+
+
+def test_full_recheck_change_still_meets_the_rationale_check(tmp_path):
+    root, full, book = _to_recheck(tmp_path)
+    _fill(book, "recheck", lambda r: "not_aligned", note=lambda r: RATIONALES[(r["disease_id"], r["dimension"])])
+    _fill(book, "recheck_facts", lambda r: "keep")
+    with pytest.raises(SystemExit) as e:  # D4's note still states 24h: the changed rating stays flagged (I7)
+        AGREE.main(root=root, tables=("facts", "ratings"), run="full", recheck=True)
+    assert "ratings" in str(e.value) and "rationale_vs_facts" in str(e.value)
+
+
+def test_pilot_recheck_still_refuses_a_changed_rating(tmp_path):
+    from zrh.workbook import RECHECK_AUTHOR_COLS, RECHECK_COLS, RECHECK_SHEET
+    book = tmp_path / "re.xlsx"
+    row = {c: "" for c in RECHECK_COLS + RECHECK_AUTHOR_COLS}
+    row.update(disease_id="d1", dimension="3", author_value="not_aligned", author_note="H=a; A=b; rule=D3")
+    with pd.ExcelWriter(book, engine="openpyxl") as xw:
+        pd.DataFrame([row]).to_excel(xw, sheet_name=RECHECK_SHEET, index=False)
+    adj = pd.DataFrame({"disease_id": ["d1"], "dimension": ["3"], "rating": ["partly_aligned"], "rationale": ["o"],
+                        "extractor": ["pass1"], "adjudication": ["agreed"]})
+    with pytest.raises(ValueError, match="changes the rating"):
+        AGREE.apply_recheck_file(adj, book)  # the pilot call (R69 provenance): no change allowed

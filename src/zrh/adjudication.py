@@ -10,7 +10,7 @@ import pandas as pd
 
 from zrh.quotes import normalise
 from zrh.reliability import reliability_summary
-from zrh.schema import ELEMENT_NOT_SUPPORTED, NOT_CLASSIFIED, TABLES
+from zrh.schema import ELEMENT_NOT_SUPPORTED, NOT_CLASSIFIED, RATINGS, TABLES
 from zrh.workbook import (SET_UNIT_DIMENSIONS, TABLE_KEYS, UNIVERSE_COMPARED, blank_universe_cells, compare,
                           long_universe, norm_set_value, set_unit_value)
 
@@ -189,12 +189,14 @@ def _fact_codes(facts: pd.DataFrame) -> dict[tuple[str, str, str], dict[str, set
     return out
 
 
-def apply_recheck(ratings: pd.DataFrame, recheck: pd.DataFrame) -> pd.DataFrame:
+def apply_recheck(ratings: pd.DataFrame, recheck: pd.DataFrame, allow_change: bool = False) -> pd.DataFrame:
     """Apply the author's re-check to adjudicated ratings (R69): the rating is kept, the rationale becomes the
     author's `author_note` and `adjudication` = `author_recheck`.
 
     Fails closed (ValueError) when a re-check row has no adjudicated rating, repeats a key, has a blank note, or
-    states a different rating: a changed rating is a different decision and is not applied here. Returns a copy.
+    states a rating outside the vocabulary. The pilot (default) also refuses a different rating: a changed rating is
+    a different decision and is not applied there. A full run (`allow_change`, ruling P2-R7) applies the author's
+    rating. Returns a copy.
     """
     out = ratings.copy()
     idx = {(str(r["disease_id"]), str(r["dimension"])): i for i, r in out.iterrows()}
@@ -206,7 +208,9 @@ def apply_recheck(ratings: pd.DataFrame, recheck: pd.DataFrame) -> pd.DataFrame:
         seen.add(k)
         if k not in idx:
             problems.append(f"{k}: no adjudicated rating")
-        elif r["author_value"].strip() != str(out.loc[idx[k], "rating"]):
+        elif r["author_value"].strip() not in RATINGS:
+            problems.append(f"{k}: bad rating {r['author_value']!r} (one of: {', '.join(RATINGS)})")
+        elif r["author_value"].strip() != str(out.loc[idx[k], "rating"]) and not allow_change:
             problems.append(f"{k}: the re-check changes the rating {out.loc[idx[k], 'rating']!r} to "
                             f"{r['author_value']!r}; not applied")
         elif not r["author_note"].strip():
@@ -218,6 +222,23 @@ def apply_recheck(ratings: pd.DataFrame, recheck: pd.DataFrame) -> pd.DataFrame:
                                   & (recheck["dimension"].astype(str) == k[1])].iloc[0]
         out.loc[idx[k], "rationale"] = row["author_note"].strip()
         out.loc[idx[k], "adjudication"] = "author_recheck"
+        if allow_change:
+            out.loc[idx[k], "rating"] = row["author_value"].strip()
+    return out
+
+
+def recheck_changes(before: pd.DataFrame, after: pd.DataFrame, key: list[str], field: str,
+                    notes: pd.DataFrame) -> list[dict]:
+    """Cells the author's re-check changed (plan section 6, "Reported"; ruling P2-R7): key, old_value, new_value
+    and the author's note, in table order."""
+    old = {tuple(str(r[c]) for c in key): str(r[field]) for _, r in before.iterrows()}
+    note = {tuple(str(r[c]) for c in key): str(r["author_note"]).strip() for _, r in notes.iterrows()}
+    out = []
+    for _, r in after.iterrows():
+        k = tuple(str(r[c]) for c in key)
+        if k in old and str(r[field]) != old[k]:
+            out.append({**dict(zip(key, k)), "old_value": old[k], "new_value": str(r[field]),
+                        "author_note": note.get(k, "")})
     return out
 
 
