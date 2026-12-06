@@ -24,7 +24,8 @@ rating is kept, its rationale becomes the author's `author_note`, and `adjudicat
 (zrh.adjudication.apply_recheck; a re-check that changes a rating is refused). The workbook's own `decision_entry`
 cells are blank, because the author states that they entered the values themselves on 6 Dec 2026, so the entry
 provenance is passed in from here (RECHECK_PROVENANCE), is not read from the file, and goes to the ratings JSON
-under `recheck`. The re-check does not touch the agreement statistics (blind units only). Without `--recheck` the
+under `recheck`. Approved format-only restatements (RECHECK_FORMAT_EDITS) replace the rationale of re-checked ratings
+after that, and are listed under `recheck.format_edits`. The re-check does not touch the agreement statistics (blind units only). Without `--recheck` the
 ratings are rebuilt from the passes and the disagreement workbook alone, so re-run with it to keep the re-check.
 A full run stops on any of them; on the released pilot they are reported for author re-adjudication, and no pilot
 row is changed (ruling R65).
@@ -53,10 +54,12 @@ TABLES = ("facts", "ratings", "universe")
 RECHECK_PROVENANCE = "author_direct"
 RECHECK_ENTERED = "2026-12-06"
 RECHECK_BOOK = Path("data_local") / "author" / "recheck_author_check.xlsx"
+# Format-only restatements of re-checked rationales (R71, R72; manual 13.2 form), applied after the author's note.
+RECHECK_FORMAT_EDITS = Path("data") / "extraction" / "pilot" / "recheck_format_edits.csv"
 
 
 def apply_recheck_file(adj: pd.DataFrame, book: Path, provenance: str = RECHECK_PROVENANCE,
-                       entered: str = RECHECK_ENTERED) -> tuple[pd.DataFrame, dict]:
+                       entered: str = RECHECK_ENTERED, edits: Path | None = None) -> tuple[pd.DataFrame, dict]:
     """The ratings with the re-check applied, and the metadata recorded in the JSON (book opened read only)."""
     recheck = read_recheck_workbook(book, require_complete=False)  # decision_entry is blank by design (R69)
     out = apply_recheck(adj, recheck)
@@ -66,6 +69,17 @@ def apply_recheck_file(adj: pd.DataFrame, book: Path, provenance: str = RECHECK_
     meta = {"workbook": Path(book).name, "n_ratings": len(recheck), "ratings_changed": int(changed),
             "entry_provenance": provenance, "entered": entered,
             "rows": [{"disease_id": r.disease_id, "dimension": r.dimension} for r in recheck.itertuples()]}
+    if edits is not None and Path(edits).exists():
+        fe = pd.read_csv(edits, dtype=str, keep_default_na=False)
+        rechecked = {(r.disease_id, r.dimension) for r in recheck.itertuples()}
+        bad = [(r.disease_id, r.dimension) for r in fe.itertuples() if (r.disease_id, r.dimension) not in rechecked]
+        if bad:
+            raise ValueError(f"format edit(s) for {bad}, which is not a re-checked rating")
+        for r in fe.itertuples():
+            i = out.index[(out["disease_id"] == r.disease_id) & (out["dimension"].astype(str) == r.dimension)][0]
+            out.loc[i, "rationale"] = r.rationale
+        meta["format_edits"] = [{"disease_id": r.disease_id, "dimension": r.dimension, "basis": r.basis}
+                                for r in fe.itertuples()]
     return out, meta
 
 
@@ -102,7 +116,7 @@ def main(root: Path = REPO_ROOT, tables=TABLES, pilot: bool = False, recheck: bo
             adj, decisions = adjudicate(p1, p2, dis, table)
             recheck_meta = None
             if recheck and table == "ratings":
-                adj, recheck_meta = apply_recheck_file(adj, root / RECHECK_BOOK)
+                adj, recheck_meta = apply_recheck_file(adj, root / RECHECK_BOOK, edits=root / RECHECK_FORMAT_EDITS)
             flags = _flags(root, table, adj, book, out_dir)
         except ValueError as e:
             raise SystemExit(f"{table}: {e}")

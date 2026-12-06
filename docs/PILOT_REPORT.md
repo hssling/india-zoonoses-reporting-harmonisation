@@ -14,8 +14,8 @@ issued instruments govern both sides at their rank (DEV-8), so the six animal-si
 are no longer flagged; the D8 clarification DEV-5 is confirmed; and six adjudicated ratings are out for author
 re-check (pending; section 4). No pilot row, rating or figure changed.
 (re-check note, 6 Dec 2026) The author's re-check came back the same day: all six ratings kept, rationales restated
-by the author, entered directly by the author and applied with `adjudication` = `author_recheck`; the I7 check still
-flags two of them for form; and the IHIP source is resolved (section 4, item 5). No agreement statistic changed.
+by the author, entered directly by the author and applied with `adjudication` = `author_recheck`; the I7 check flagged two of them
+for form, which were then restated (format-only edits, R71) and cleared; and the IHIP source is resolved (section 4, item 5). No agreement statistic changed.
 
 ## 1. Scope
 
@@ -170,8 +170,7 @@ reported, because some of these rows are author adjudications and no author deci
    scrub typhus D6 (ratings line 28): the rationale gives the human clinical codes `respiratory` and `visceral`,
    which are not adjudicated facts, and omits the adjudicated `other_sign`; rabies D8 (ratings line 20): the
    rationale omits the adjudicated human units `aggregate_count` and `outbreak`. (close-out note) The author decided
-   on 6 Dec 2026 to re-adjudicate both ratings; they are in the re-check of item 4. (re-check note) Outcome in item 5: both flags remain, for the form of the
-   author's note.
+   on 6 Dec 2026 to re-adjudicate both ratings; they are in the re-check of item 4. (re-check note) Outcome in item 5: both flags were for the form of the note and are cleared.
 3. *OCR-only quotes awaiting confirmation (DEV-7 (a); final review I5):* none. All 61 adjudicated facts quotes, and
    every quote of both passes, matched the native text layer (`ok`); no `ok_ocr` quote exists, so none is marked
    confirmed and none is pending.
@@ -204,14 +203,22 @@ reported, because some of these rows are author adjudications and no author deci
      2026-12-06), recorded under `recheck` in `outputs/author_agreement_ratings.json`, and never written to the
      author's file. This differs from the other tables' `tool_entered` provenance (R60) in that no tool session
      was involved in the entry. Run the ratings step with `--recheck`, or the re-check is not applied.
-   - **I7 outcome.** The check was re-run on the adjudicated ratings with the author's rationales. Both flags
-     remain, now for the form of the note, not its facts, and the notes are unchanged: scrub typhus D6
-     (`rationale_not_parseable`: the note's second item is `epi_link=unlocated`, not `A=...`, so the `H=`/`A=` items
-     of manual 13.2 are not found) and rabies D8 (`rationale_code_not_in_facts`: the human item carries
-     `data_link:planned_link`, where the manual 13.2 form puts the link in a `link=` item). The other four rows raise
-     none. Flags in the JSON: three before the re-check, two after. No rating or fact changed.
+   - **I7 outcome.** The check was re-run on the adjudicated ratings with the author's rationales. Two flags
+     remained, for the form of the note, not its facts: scrub typhus D6 (`rationale_not_parseable`: the note's second
+     item was `epi_link=unlocated`, not `A=...`) and rabies D8 (`rationale_code_not_in_facts`: the human item carried
+     `data_link:planned_link`, where manual 6.8/13.2 puts the link in a `link=` item). Both were then restated, rating
+     and `adjudication` (`author_recheck`) unchanged, by edits kept in `data/extraction/pilot/recheck_format_edits.csv`
+     and applied by `03_author_agreement.py --pilot --recheck` (listed under `recheck.format_edits` in the JSON):
+     - rabies D8: format-only edit, approved by the author on 6 Dec 2026 (R71): `data_link:planned_link` moved out of
+       the H item into `link=planned_link` (the checker's and manual's form); the rest of the author's note unchanged.
+     - scrub typhus D6 (R71): restated by the controller under the author's instruction "make changes as appropriate"
+       (6 Dec 2026), rating `not_determinable` unchanged (the animal side is still unlocated, G3): H = the adjudicated
+       clinical codes with `epi_link:unlocated` (the manual's token, 2.4 A (i)), `A=unlocated; rule=G3`, the
+       `idsp_pform_casedef_2024` p8 cite kept; the "IHIP set not available" reason is dropped because the 2024 P form
+       is the IHIP set (R68). The `A_unlocated=` reason for the animal side is kept (manual 13.2).
+     Result of the rerun: `flags.rationale_vs_facts` is empty; both flags cleared. No rating or fact changed.
    - **Agreement statistics.** Unchanged: the facts, ratings and universe agreement JSON differ only by the
-     `recheck` block and the ratings flags (author vs pass 1 and pass 2 percent agreement 1.0 on all three tables;
+     `recheck` block, the two restated rationales and the ratings flags (author vs pass 1 and pass 2 percent agreement 1.0 on all three tables;
      the re-checked ratings are not blind units).
    - **IHIP (ruling R68).** `ihip_casedef_manual` is resolved: the current IHIP case definitions are the registered
      2024 P and L form sets (`idsp_pform_casedef_2024`, `idsp_lform_casedef_2024`; coded copy dated 2024-07-24,

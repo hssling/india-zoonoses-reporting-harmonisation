@@ -515,3 +515,23 @@ def test_runner_applies_a_recheck_workbook_and_records_its_provenance(tmp_path):
     assert meta == {"workbook": book.name, "n_ratings": 1, "ratings_changed": 0, "entry_provenance": "author_direct",
                     "entered": "2026-12-06", "rows": [{"disease_id": "d1", "dimension": "3"}]}
     assert AGREE.RECHECK_PROVENANCE == "author_direct"
+
+
+def test_format_edits_replace_a_rationale_after_the_recheck_and_keep_rating_and_label(tmp_path):
+    """R71/R72: approved format-only restatements of re-checked rationales (data/.../recheck_format_edits.csv)."""
+    from zrh.workbook import RECHECK_AUTHOR_COLS, RECHECK_COLS, RECHECK_SHEET
+    book = tmp_path / "re.xlsx"
+    row = {c: "" for c in RECHECK_COLS + RECHECK_AUTHOR_COLS}
+    row.update(disease_id="d1", dimension="3", author_value="partly_aligned", author_note="H=a, data_link:x; A=b")
+    with pd.ExcelWriter(book, engine="openpyxl") as xw:
+        pd.DataFrame([row]).to_excel(xw, sheet_name=RECHECK_SHEET, index=False)
+    edits = tmp_path / "edits.csv"
+    pd.DataFrame([{"disease_id": "d1", "dimension": "3", "rationale": "H=a; A=b; link=x",
+                   "basis": "format only"}]).to_csv(edits, index=False)
+    out, meta = AGREE.apply_recheck_file(pd.DataFrame([_rating("d1", "3", "old")]), book, edits=edits)
+    assert out.loc[0, "rationale"] == "H=a; A=b; link=x" and out.loc[0, "adjudication"] == "author_recheck"
+    assert out.loc[0, "rating"] == "partly_aligned"
+    assert meta["format_edits"] == [{"disease_id": "d1", "dimension": "3", "basis": "format only"}]
+    pd.DataFrame([{"disease_id": "d1", "dimension": "9", "rationale": "x", "basis": "b"}]).to_csv(edits, index=False)
+    with pytest.raises(ValueError, match="not a re-checked rating"):
+        AGREE.apply_recheck_file(pd.DataFrame([_rating("d1", "3", "old")]), book, edits=edits)
