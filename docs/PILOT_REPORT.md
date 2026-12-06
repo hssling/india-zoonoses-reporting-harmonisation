@@ -9,6 +9,10 @@ from manual v1 after the outstanding source downloads arrive. Corrections and di
 Corrections made after the final review of Phase 1 (6 December 2026, after the v0.1.0 release, before any Phase 2
 cell was coded) are marked "(correction note, v0.1.1)": one pilot figure changed (the facts nominal alpha, section
 2), and the new checks flag pilot rows for author re-adjudication (section 4); no pilot row was changed.
+The author's rulings of 6 December 2026, received after that correction, are marked "(close-out note)": jointly
+issued instruments govern both sides at their rank (DEV-8), so the six animal-side rabies facts citing `napre_2021`
+are no longer flagged; the D8 clarification DEV-5 is confirmed; and six adjudicated ratings are out for author
+re-check (pending; section 4). No pilot row, rating or figure changed.
 
 ## 1. Scope
 
@@ -150,14 +154,41 @@ reported, because some of these rows are author adjudications and no author deci
    `partly_aligned` (line 18), D7 `partly_aligned` (line 19) and D9 `aligned` (line 21): if the author rules that
    NAPRE does not govern the animal side, or governs it at a rank below another animal source, the animal side of
    these dimensions must be re-derived and the ratings may change.
+
+   (close-out note) **Ruled by the author on 6 Dec 2026:** a jointly issued instrument (manual 2.1) governs BOTH
+   sides at its rank, so `napre_2021` (NCDC with DAHD) is a rank-3 governing source of the animal side as well
+   (DEVIATIONS DEV-8; manual 2.1, 2.2 and `zrh.governing` updated). The six rows above are no longer flagged: on the
+   rerun, `governing_source` in `outputs/author_agreement_facts.json` is empty and the pass self-checks no longer
+   report them. Their values are unchanged. Because NAPRE now sits at a known rank, the four dependent ratings (D5,
+   D6, D7, D9) go to the author for a re-check at that rank (rule 2.4 A: is there a provision at a stronger
+   animal-side rank, such as the rank-1 Act?); see item 4.
 2. *Rating whose rationale does not state the adjudicated facts (DEV-7 (b); final review I7):* the two rows the freeze
    note above discloses, now caught by code (`outputs/author_agreement_ratings.json`, three items):
    scrub typhus D6 (ratings line 28): the rationale gives the human clinical codes `respiratory` and `visceral`,
    which are not adjudicated facts, and omits the adjudicated `other_sign`; rabies D8 (ratings line 20): the
-   rationale omits the adjudicated human units `aggregate_count` and `outbreak`.
+   rationale omits the adjudicated human units `aggregate_count` and `outbreak`. (close-out note) The author decided
+   on 6 Dec 2026 to re-adjudicate both ratings; they are in the re-check of item 4. They stay flagged until then.
 3. *OCR-only quotes awaiting confirmation (DEV-7 (a); final review I5):* none. All 61 adjudicated facts quotes, and
    every quote of both passes, matched the native text layer (`ok`); no `ok_ocr` quote exists, so none is marked
    confirmed and none is pending.
+4. (close-out note) *Ratings out for author re-check (re-check pending).* By the author's decision of 6 Dec 2026,
+   six adjudicated ratings were written to a NEW workbook, `data_local/author/recheck_author_check.xlsx` (sheet
+   `recheck`, 6 rows; `src/03b_recheck_workbook.py`; the three author check workbooks were not opened or changed).
+   Each row gives the adjudicated rating and rationale, both passes' rationales, each side's adjudicated facts with
+   source and page, the reason for the re-check, and blank `author_value`, `author_note` and `decision_entry`.
+
+   | Rating | Adjudicated | Reason |
+   |---|---|---|
+   | scrub typhus D6 | `not_determinable` | rationale does not state the adjudicated facts (item 2) |
+   | rabies D8 | `partly_aligned` | rationale does not state the adjudicated facts (item 2) |
+   | rabies D5 | `aligned` (author) | rests on animal-side `napre_2021` facts, now rank 3 (item 1) |
+   | rabies D6 | `partly_aligned` | as D5 |
+   | rabies D7 | `partly_aligned` | as D5 |
+   | rabies D9 | `aligned` | as D5 |
+
+   The re-check is pending: no rating has changed. The author's entries are read back with
+   `zrh.workbook.read_recheck_workbook` (fails closed on a blank author cell or a value that is not a rating); any
+   rating that changes will be recorded, with its reason, before the Phase 2 extraction is run.
 
 The universe adjudication JSON gains the count `not_classified` (0: there was no universe disagreement).
 
@@ -192,6 +223,8 @@ agreed D6 rating cites. The pilot tables are left as adjudicated; the full extra
   `on_priority`, `zoonotic_ref`, `benchmark_flags`, `endemicity`, `host_stratum` and `in_scope` cells are blank
   (the v1.0 prompt told the passes to leave cells empty when a source was unavailable; the v0.1.1 prompt asks for
   the marker `not_classified`, DEV-3). Validation and quote checks still pass; the pass files are kept as released.
+  (close-out note) After the author's ruling DEV-8 the six `napre_2021` rows are no longer reported; only the three
+  universe rows are.
 - Facts quotes (`zrh.quotes.verify_facts`): pass 1 56/56 `ok`, pass 2 59/59 `ok`, adjudicated 61/61 `ok`; no quote
   needed the OCR text layer (`ok_ocr`: 0), so none awaits confirmation against a page image.
 - Rationale `cite=` quotes (tokens a row's quote does not cover; manual 2.4 D), machine-checked for this report with
@@ -282,6 +315,11 @@ change to its substance:
 
 No confirmation changed a rule. The manual commit that records them is the one the frozen plan cites (manual 15).
 
+(close-out note) After the freeze, on 6 Dec 2026, the author also confirmed DEV-5 without change: in the D8
+same-platform test (manual 6.8), two systems coded `other_named_system` do not count as a shared platform, like
+`paper_or_email`. No pilot D8 rating had that token on both sides, so no pilot rating is affected. The author's
+ruling on jointly issued instruments (DEV-8) is in section 4, item 1.
+
 ## 10. Limitations
 
 1. **Author entries are author-attested, blinding not verifiable [R60].** The 48 entries were entered with tool
@@ -308,6 +346,7 @@ python -I src/02b_check_pass.py data/extraction/pilot/pass1
 python -I src/02b_check_pass.py data/extraction/pilot/pass2
 python -I src/02_compare_passes.py --table facts --pilot      # also ratings, universe
 python -I src/03_author_agreement.py --pilot                  # needs data_local/author/*_author_check.xlsx
+python -I src/03b_recheck_workbook.py                         # writes the re-check workbook once (section 4, item 4)
 ```
 
 `02_compare_passes.py` refuses to overwrite a filled author workbook, so after adjudication it stops at the workbook
@@ -319,3 +358,7 @@ never written once filled); `outputs/reliability_{facts,ratings,universe}.json` 
 `outputs/author_agreement_{facts,ratings,universe}.json` gained `n_pairable` / `n_one_side_absent`, the `flags` of
 section 4 and, for the universe, the `not_classified` count. On the released pilot passes the new extraction-rule
 checks print `FLAGGED` lines and do not stop the run; a full run stops on them.
+
+(close-out note) Rerun on 6 December 2026 after DEV-8 with the same commands: only
+`outputs/author_agreement_facts.json` changed (its `governing_source` flag list is now empty); the compare CSVs,
+the adjudicated tables, the reliability JSONs and the three author workbooks are unchanged.
