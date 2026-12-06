@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import pandas as pd
 
+from zrh.capture import base_source_id, is_capture_id
 from zrh.schema import ELEMENT_NOT_SUPPORTED
 
 # Manual 2.2: governing sources per side, with their rank (1 = strongest). A jointly issued instrument (manual 2.1:
@@ -30,7 +31,7 @@ OBLIGATION_SOURCES: dict[str, tuple[str, ...]] = {
 _OTHER = {"human": "animal", "animal": "human"}
 
 
-def governing_issues(facts: pd.DataFrame, register: pd.DataFrame) -> list[dict]:
+def governing_issues(facts: pd.DataFrame, register: pd.DataFrame, captures: pd.DataFrame | None = None) -> list[dict]:
     """Facts rows whose source may not supply a fact for the row's side; [] when every row is allowed.
 
     Allowed: a governing source of the row's side (manual 2.2); for `obligation` rows, the benchmark that creates
@@ -43,14 +44,21 @@ def governing_issues(facts: pd.DataFrame, register: pd.DataFrame) -> list[dict]:
     line in the CSV file it was read from (1-based, header = line 1; a frame with a 0-based RangeIndex).
     """
     reg_side = dict(zip(register["source_id"], register["side"]))
+    # A capture id (`<source_id>__<disease_id>`, zrh.capture) inherits its base source's side and rank: once its
+    # capture row exists, every lookup below uses the base source id.
+    cap_ids = set(captures["capture_id"]) if captures is not None and len(captures) else set()
     out = []
     for i, r in facts.iterrows():
         sid, side, el = str(r["source_id"]), str(r["side"]), str(r["element"])
         if str(r.get("value", "")) == ELEMENT_NOT_SUPPORTED:
             continue
         issue = None
+        cited = sid
+        if sid in cap_ids:
+            sid = base_source_id(sid)
         if sid not in reg_side:
-            issue = f"source_id {sid!r} is not in the register"
+            issue = (f"capture id {cited!r} has no row in data/reference_captures.csv" if is_capture_id(cited)
+                     else f"source_id {sid!r} is not in the register")
         elif el == "obligation":
             if sid not in OBLIGATION_SOURCES.get(side, ()):
                 issue = (f"an obligation row quotes the benchmark that creates the {side}-side obligation "
@@ -72,13 +80,13 @@ def governing_issues(facts: pd.DataFrame, register: pd.DataFrame) -> list[dict]:
         if issue:
             # csv_line: the row's line in its CSV file (1-based, header = line 1), not the 0-based frame index
             out.append({"csv_line": int(i) + 2 if str(i).isdigit() else str(i), "disease_id": str(r["disease_id"]),
-                        "side": side, "dimension": str(r["dimension"]), "element": el, "source_id": sid,
+                        "side": side, "dimension": str(r["dimension"]), "element": el, "source_id": cited,
                         "pdf_page": str(r["pdf_page"]), "issue": issue})
     return out
 
 
-def governing_problems(facts: pd.DataFrame, register: pd.DataFrame) -> list[str]:
+def governing_problems(facts: pd.DataFrame, register: pd.DataFrame, captures: pd.DataFrame | None = None) -> list[str]:
     """governing_issues as messages, one per row."""
     return [f"facts csv_line {g['csv_line']} ({g['disease_id']} {g['side']} dimension {g['dimension']} "
             f"{g['element'] or '-'}, {g['source_id']} p{g['pdf_page']}): {g['issue']}"
-            for g in governing_issues(facts, register)]
+            for g in governing_issues(facts, register, captures)]

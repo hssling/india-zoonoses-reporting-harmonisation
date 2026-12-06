@@ -1,0 +1,260 @@
+"""Per-disease captures of reference web pages and PDFs (Phase 2 Task 2).
+
+A capture is one saved page or PDF cited for one disease, identified as `<source_id>__<disease_id>`. Its text lives
+at data_local/text/<capture_id>/pNNN.txt (an HTML page is one page, cite pdf_page = 1), so the quote check reads it
+exactly as it reads a registered source. A capture inherits the side and rank of its base source in the register
+and in zrh.governing; the capture rows are data/reference_captures.csv. Raw files go to data_raw/captures/ and text
+to data_local/text/, both gitignored and never committed.
+"""
+from __future__ import annotations
+
+import datetime
+import re
+from html.parser import HTMLParser
+from pathlib import Path
+
+import pandas as pd
+
+from zrh import REPO_ROOT
+from zrh import sources as S
+
+SEP = "__"
+CAPTURE_COLUMNS = ["capture_id", "source_id", "disease_id", "url", "expect", "access_date", "local_file",
+                   "sha256", "wayback_url", "status", "note"]
+TARGET_COLUMNS = ["source_id", "disease_id", "url", "expect"]
+STATUSES = {"captured", "author_needed", "failed"}
+EXPECTS = ("pdf", "html")
+MIN_HTML_CHARS = 200
+# An HTML page that is a script shell, a block page or a cookie wall carries no evidence; the author saves it from a
+# browser instead (status author_needed).
+REFUSAL_MARKERS = ("enable javascript", "access denied", "cookies")
+CAPTURES_CSV = Path("data") / "reference_captures.csv"
+TARGETS_CSV = Path("data") / "reference_targets.csv"
+CAPTURE_DIR = Path("data_raw") / "captures"
+AUTHOR_DIR = Path("data_raw") / "author_downloads"
+TEXT_DIR = Path("data_local") / "text"
+
+
+def capture_id(source_id: str, disease_id: str) -> str:
+    return f"{source_id}{SEP}{disease_id}"
+
+
+def is_capture_id(sid: str) -> bool:
+    return SEP in str(sid)
+
+
+def base_source_id(sid: str) -> str:
+    """The register source_id a capture id belongs to; any other id is returned unchanged."""
+    return str(sid).split(SEP, 1)[0]
+
+
+def read_captures(root: Path = REPO_ROOT) -> pd.DataFrame:
+    """data/reference_captures.csv as strings; an empty frame with the columns when the file is absent."""
+    path = Path(root) / CAPTURES_CSV
+    if not path.exists():
+        return pd.DataFrame(columns=CAPTURE_COLUMNS)
+    return pd.read_csv(path, dtype=str, keep_default_na=False)
+
+
+class _Html(HTMLParser):
+    SKIP = {"script", "style", "noscript", "nav", "template"}
+    BREAK = {"p", "div", "br", "li", "ul", "ol", "tr", "table", "section", "article", "main", "header",
+             "footer", "aside", "h1", "h2", "h3", "h4", "h5", "h6", "dt", "dd", "blockquote", "pre"}
+
+    def __init__(self):
+        super().__init__()
+        self.out: list[str] = []
+        self._skip = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in self.SKIP:
+            self._skip += 1
+        elif tag in self.BREAK:
+            self.out.append("\n")
+
+    def handle_endtag(self, tag):
+        if tag in self.SKIP:
+            self._skip = max(0, self._skip - 1)
+        elif tag in self.BREAK:
+            self.out.append("\n")
+
+    def handle_data(self, data):
+        if not self._skip:
+            self.out.append(data)
+
+
+def html_to_text(html: str) -> str:
+    """Visible text of a page: script, style, nav and noscript dropped, whitespace collapsed, one block per line."""
+    p = _Html()
+    p.feed(html)
+    p.close()
+    lines = (re.sub(r"\s+", " ", ln).strip() for ln in "".join(p.out).split("\n"))
+    return "\n".join(ln for ln in lines if ln)
+
+
+def refusal_reason(text: str) -> str:
+    """Why an HTML page's text is not usable evidence, or '' when it is."""
+    if len(text) < MIN_HTML_CHARS:
+        return f"page text is {len(text)} characters (< {MIN_HTML_CHARS}): a script shell or empty page"
+    low = text.lower()
+    for m in REFUSAL_MARKERS:
+        if m in low:
+            return f"page text contains {m!r}: a script, block or cookie page"
+    return ""
+
+
+def _row(target: dict, cid: str, **kw) -> dict:
+    row = {c: "" for c in CAPTURE_COLUMNS}
+    row.update(capture_id=cid, source_id=str(target.get("source_id", "")).strip(),
+               disease_id=str(target.get("disease_id", "")).strip(), url=str(target.get("url", "")).strip(),
+               expect=str(target.get("expect", "")).strip(), access_date=datetime.date.today().isoformat())
+    row.update(kw)
+    return row
+
+
+def _rel(path: Path, root: Path) -> str:
+    return path.resolve().relative_to(Path(root).resolve()).as_posix()
+
+
+def capture_one(target: dict, root: Path, fetcher=None, existing: dict | None = None, wayback=None,
+                author_file: Path | None = None) -> dict:
+    """Capture one target and return its capture row; never raises for a bad page or a failed download.
+
+    `fetcher(url) -> bytes` defaults to the registered-source downloader (inject one in tests). `existing` is the
+    current row of this capture id: a `captured` row is returned unchanged, with no fetch. `wayback(url) -> str`
+    is called only for a captured row; None skips it (wayback_url stays empty). `author_file` ingests a file the
+    author saved in a browser instead of fetching; when it is absent the row is returned as it stands.
+    """
+    root = Path(root)
+    if existing and existing.get("status") == "captured":
+        return dict(existing)
+    sid, did = str(target.get("source_id", "")).strip(), str(target.get("disease_id", "")).strip()
+    expect = str(target.get("expect", "")).strip()
+    cid = capture_id(sid, did)
+    url = str(target.get("url", "")).strip()
+    if not sid or not did or SEP in sid or SEP in did or expect not in EXPECTS or not url:
+        return _row(target, cid, status="failed",
+                    note=f"bad target: source_id, disease_id (no '{SEP}'), url and expect pdf|html are required")
+    if author_file is not None:
+        if not Path(author_file).exists():
+            return dict(existing) if existing else _row(target, cid, status="author_needed",
+                                                        note="waiting for the author's download")
+        data, how = Path(author_file).read_bytes(), "author download"
+    else:
+        try:
+            data, how = (fetcher or S._download)(url), "fetched"
+        except Exception as exc:
+            return _row(target, cid, status="failed", note=f"{type(exc).__name__}: {exc}")
+    dest_dir = root / CAPTURE_DIR
+    text_dir = root / TEXT_DIR
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td) / "download"
+        tmp.write_bytes(data)
+        kind = S.sniff_kind(tmp)
+        if kind != expect:
+            # an HTML page where a PDF was expected is a block or error page: the author saves it from a browser
+            return _row(target, cid, status="author_needed" if kind == "html" else "failed",
+                        note=f"{how}: expected {expect}, got {kind} (likely a block or error page)")
+        if expect == "html":
+            text = html_to_text(data.decode("utf-8", errors="replace"))
+            why = refusal_reason(text)
+            if why:
+                return _row(target, cid, status="author_needed", note=f"{how}: {why}")
+        dest_dir.mkdir(parents=True, exist_ok=True)
+        dest = dest_dir / f"{cid}.{expect}"
+        dest.write_bytes(data)
+    try:
+        if expect == "html":
+            tdir = text_dir / cid
+            tdir.mkdir(parents=True, exist_ok=True)
+            (tdir / "p001.txt").write_text(text, encoding="utf-8")
+        else:
+            S.extract_text(cid, dest, text_dir)
+    except Exception as exc:
+        return _row(target, cid, status="failed", note=f"text extraction failed: {type(exc).__name__}: {exc}")
+    wb = wayback(url) if wayback is not None else ""
+    return _row(target, cid, local_file=_rel(dest, root), sha256=S.sha256_file(dest), wayback_url=wb,
+                status="captured", note=how)
+
+
+def validate_captures(captures: pd.DataFrame, register: pd.DataFrame, root: Path | None = None) -> list[str]:
+    """Problems with the capture table; with `root`, each captured file must exist and match its sha256."""
+    if list(captures.columns) != CAPTURE_COLUMNS:
+        return [f"captures: header must be {','.join(CAPTURE_COLUMNS)}"]
+    problems: list[str] = []
+    for cid in captures.loc[captures["capture_id"].duplicated(keep=False), "capture_id"].unique():
+        problems.append(f"duplicate capture_id: {cid}")
+    known = set(register["source_id"])
+    for _, r in captures.iterrows():
+        cid = r["capture_id"]
+        if cid != capture_id(r["source_id"], r["disease_id"]):
+            problems.append(f"{cid}: capture_id must be {capture_id(r['source_id'], r['disease_id'])!r}")
+        if r["source_id"] not in known:
+            problems.append(f"{cid}: base source {r['source_id']!r} is not in the register")
+        if r["status"] not in STATUSES:
+            problems.append(f"{cid}: bad status {r['status']!r}")
+        if r["expect"] not in EXPECTS:
+            problems.append(f"{cid}: bad expect {r['expect']!r}")
+        if r["status"] == "captured":
+            if not r["local_file"] or not r["sha256"]:
+                problems.append(f"{cid}: captured row needs local_file and sha256")
+            elif root is not None:
+                p = Path(root) / r["local_file"]
+                if not p.exists():
+                    problems.append(f"{cid}: local_file missing on disk: {r['local_file']}")
+                elif S.sha256_file(p) != r["sha256"]:
+                    problems.append(f"{cid}: sha256 mismatch with {r['local_file']}")
+    return problems
+
+
+def resolve_source(source_id: str, register: pd.DataFrame, captures: pd.DataFrame) -> pd.Series:
+    """The register row of a source; for a capture id, the register row of its base source (side and rank are
+    inherited). KeyError naming the id when it is neither."""
+    reg = register.set_index("source_id", drop=False)
+    if source_id in reg.index:
+        return reg.loc[source_id]
+    caps = captures.set_index("capture_id", drop=False) if len(captures) else captures
+    if len(captures) and source_id in caps.index:
+        base = caps.loc[source_id, "source_id"]
+        if base in reg.index:
+            return reg.loc[base]
+        raise KeyError(f"{source_id}: its base source {base!r} is not in the register")
+    raise KeyError(f"{source_id}: neither a registered source nor a captured capture id")
+
+
+def merge_block(text: str, start: str, end: str, block: str, title: str = "# Author downloads") -> str:
+    """`text` with the block between the markers replaced (or appended); hand-written text is kept."""
+    if not text:
+        return f"{title}\n\n{block}\n"
+    if start in text and end in text:
+        head, rest = text.split(start, 1)
+        return head + block + rest.split(end, 1)[1]
+    return text.rstrip("\n") + "\n\n" + block + "\n"
+
+
+def run_targets(targets: pd.DataFrame, captures: pd.DataFrame, root: Path, fetcher=None, wayback=None,
+                ingest_author: bool = False) -> pd.DataFrame:
+    """One capture row per target (target order), then any prior row whose target is gone. A `captured` row is never
+    touched. A normal run fetches targets with no row or a `failed` row; `author_needed` rows wait for the author's
+    file, which `ingest_author` reads from data_raw/author_downloads/<capture_id>.<pdf|html>."""
+    root = Path(root)
+    prior = {r["capture_id"]: r for r in captures.to_dict("records")}
+    out: dict[str, dict] = {}
+    for t in targets.to_dict("records"):
+        cid = capture_id(str(t["source_id"]).strip(), str(t["disease_id"]).strip())
+        old = prior.get(cid)
+        if old and old["status"] == "captured":
+            out[cid] = dict(old)
+        elif ingest_author:
+            found = sorted((root / AUTHOR_DIR).glob(f"{cid}.*")) if (root / AUTHOR_DIR).exists() else []
+            found = [f for f in found if f.suffix.lstrip(".") == str(t["expect"]).strip()]
+            out[cid] = capture_one(t, root, existing=old, wayback=wayback,
+                                   author_file=found[0] if found else Path(root / AUTHOR_DIR / f"{cid}.none"))
+        elif old and old["status"] == "author_needed":
+            out[cid] = dict(old)
+        else:
+            out[cid] = capture_one(t, root, fetcher=fetcher, existing=old, wayback=wayback)
+    for cid, old in prior.items():
+        out.setdefault(cid, dict(old))
+    return pd.DataFrame(list(out.values()), columns=CAPTURE_COLUMNS)

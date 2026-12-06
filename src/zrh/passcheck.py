@@ -9,8 +9,11 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import re
+
 import pandas as pd
 
+from zrh.capture import SEP, read_captures
 from zrh.governing import governing_problems
 from zrh.quotes import verify_facts
 from zrh.runs import batch_problems, facts_batch_problems, run_batch, run_paths
@@ -61,7 +64,7 @@ def rule_problems(df: pd.DataFrame, table: str, root: Path) -> list[str]:
     """Extraction-rule problems beyond the schema (v0.1.1): facts whose source does not govern the row's side (I3);
     universe cells neither coded nor marked (I1); ratings not one per disease x dimension (I2)."""
     if table == "facts" and len(df):
-        return governing_problems(df, read_register(root))
+        return governing_problems(df, read_register(root), read_captures(root))
     if table == "universe":
         return universe_problems(df)
     if table == "ratings":
@@ -69,8 +72,12 @@ def rule_problems(df: pd.DataFrame, table: str, root: Path) -> list[str]:
     return []
 
 
-def universe_sources_problems(out_dir: Path, universe: pd.DataFrame) -> list[str]:
-    """Every coded zoonotic_ref, endemicity and host_stratum value has its basis in universe_sources.csv (9.1)."""
+def universe_sources_problems(out_dir: Path, universe: pd.DataFrame, root: Path | None = None) -> list[str]:
+    """Every coded zoonotic_ref, endemicity and host_stratum value has its basis in universe_sources.csv (9.1).
+
+    A capture id (`<source_id>__<disease_id>`) cited in a basis row's `reference` must have a row in
+    data/reference_captures.csv and name the same disease as the basis row; `root` locates that file and the
+    register (without it no capture id can be confirmed)."""
     coded = {(str(r["disease_id"]), c) for _, r in universe.iterrows() for c in UNIVERSE_REFERENCED
              if str(r[c]).strip() not in ("", NOT_CLASSIFIED)}
     path = Path(out_dir) / "universe_sources.csv"
@@ -80,7 +87,28 @@ def universe_sources_problems(out_dir: Path, universe: pd.DataFrame) -> list[str
     if list(src.columns) != UNIVERSE_SOURCES:
         return [f"universe_sources.csv: header must be {','.join(UNIVERSE_SOURCES)}"]
     have = set(zip(src["disease_id"], src["field"]))
-    return [f"universe_sources.csv: no basis row for {d} {c}" for d, c in sorted(coded - have)]
+    out = [f"universe_sources.csv: no basis row for {d} {c}" for d, c in sorted(coded - have)]
+    out.extend(capture_reference_problems(src, root))
+    return out
+
+
+def capture_reference_problems(src: pd.DataFrame, root: Path | None) -> list[str]:
+    """Capture ids cited in `reference`: a registered base source, a capture row, and the row's own disease."""
+    bases = set(read_register(root)["source_id"]) if root is not None else set()
+    caps = read_captures(root) if root is not None else pd.DataFrame(columns=["capture_id", "disease_id"])
+    disease = dict(zip(caps["capture_id"], caps["disease_id"]))
+    out = []
+    for i, r in src.iterrows():
+        for tok in sorted(set(re.findall(r"[A-Za-z0-9_]+" + SEP + r"[A-Za-z0-9_]+", str(r["reference"])))):
+            if tok.split(SEP, 1)[0] not in bases and tok not in disease:
+                continue  # not a capture id (for example a file name in free text)
+            if tok not in disease:
+                out.append(f"universe_sources.csv row {i} ({r['disease_id']} {r['field']}): capture id {tok!r} has "
+                           "no row in data/reference_captures.csv")
+            elif disease[tok] != str(r["disease_id"]):
+                out.append(f"universe_sources.csv row {i}: basis for {r['disease_id']} cites capture {tok!r}, "
+                           f"which was captured for {disease[tok]}")
+    return out
 
 
 def load_checked_pass(root: Path, table: str, name: str, strict: bool = True, with_quote_check: bool = False,
@@ -171,7 +199,7 @@ def check_pass(out_dir: Path, root: Path) -> list[str]:
             continue
         if table == "universe":
             problems.extend(rule_problems(df, table, root))
-            problems.extend(universe_sources_problems(out_dir, df))
+            problems.extend(universe_sources_problems(out_dir, df, root))
             continue
         if table == "state_matrix" and not len(df):
             continue
