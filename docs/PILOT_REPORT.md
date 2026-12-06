@@ -6,6 +6,9 @@ prompt and the checks) and every change made to the manual as a result, giving m
 2026-12-06). The pilot tests the instrument only. Its codes are not study results: the full extraction is rerun
 from manual v1 after the outstanding source downloads arrive. Corrections and disclosures added at the freeze
 (6 December 2026, before the analysis plan was frozen) are marked "(freeze note)"; no pilot figure changed.
+Corrections made after the final review of Phase 1 (6 December 2026, after the v0.1.0 release, before any Phase 2
+cell was coded) are marked "(correction note, v0.1.1)": one pilot figure changed (the facts nominal alpha, section
+2), and the new checks flag pilot rows for author re-adjudication (section 4); no pilot row was changed.
 
 ## 1. Scope
 
@@ -31,9 +34,28 @@ blank in both passes are left out and counted as `n_both_blank` [R58].
 
 | Table | Cells | Agreed | Percent agreement | Alpha, nominal | Alpha, ordinal [R52] | Blank in both passes |
 |---|---|---|---|---|---|---|
-| facts | 61 | 47 | 0.770 | 0.865 | timeframe (dimension 4): 1.000 on 4 cells | n/a |
+| facts | 61 | 47 | 0.770 | **0.761** (v0.1.0 reported 0.865; see the correction note) | timeframe (dimension 4): 1.000 on 4 cells | n/a |
 | ratings | 30 | 26 | 0.867 | 0.817 | 0.977 on 22 cells (aligned / partly / not aligned) | n/a |
 | universe | 9 | 9 | 1.000 | 1.000 | endemicity: not computable (0 cells coded) | 18 |
+
+(correction note, v0.1.1, 6 December 2026) **The facts nominal alpha was overstated in v0.1.0.** Seven of the 14
+facts disagreements are cells coded in one pass only (a key the other pass lacks). Plan section 6 and R58 count such
+a cell as a disagreement, and percent agreement did, but the v0.1.0 code passed the blank side to Krippendorff's
+alpha as a missing value, so alpha dropped those seven units and was computed on 54 pairable units, not the 61 cells
+shown beside it (which is why it exceeded the percent agreement). With the blank side coded as an explicit category
+(`<absent>`, off every ordinal scale), alpha is 0.761 on all 61 cells. `outputs/reliability_*.json` now also report
+`n_pairable` and `n_one_side_absent`:
+
+| Table | Alpha, nominal: v0.1.0 | Alpha, nominal: v0.1.1 | n_pairable | n_one_side_absent | Other figures |
+|---|---|---|---|---|---|
+| facts | 0.865 (54 units) | 0.761 (61 cells) | 54 | 7 | unchanged |
+| ratings | 0.817 | 0.817 | 30 | 0 | unchanged |
+| universe | 1.000 | 1.000 | 9 | 0 | unchanged |
+
+The ordinal alphas are unchanged (they use cells with both values on the scale, as before). The author-versus-AI
+figures of section 3 are unchanged (no blind unit is blank on either side; each summary now reports `n_pairable` =
+`n_cells` and `n_one_side_absent` = 0). The fix is a code correction against the frozen plan, not a plan change; it
+is logged as `docs/DEVIATIONS.md` DEV-1 (ruling R64). The v0.1.0 release copy of this report is not edited.
 
 All 14 facts disagreements are on the human side; the 18 animal-side facts rows agreed. By disease: facts 5
 disagreements for brucellosis, 5 for rabies, 4 for scrub typhus; ratings 3 for brucellosis, 1 for rabies, 0 for
@@ -103,6 +125,42 @@ only, while the adjudicated fact is `aggregate_count+individual_case+outbreak` (
 difference (scrub typhus D6 is `not_determinable` because the human epi_link is unlocated; rabies D8 still shares
 the unit `individual_case`), and neither rating was changed.
 
+(correction note, v0.1.1) **Rows flagged for author re-adjudication.** Checks added after the final review of
+Phase 1 were run on the adjudicated pilot tables by `src/03_author_agreement.py --pilot` (listed under `flags` in
+`outputs/author_agreement_{facts,ratings}.json`). A full run stops on any of them; on the pilot they are only
+reported, because some of these rows are author adjudications and no author decision is made for the author
+(ruling R65). No pilot row was changed. Row numbers are lines of the adjudicated CSV (header = line 1).
+
+1. *Fact from a source that does not govern the row's side (DEV-6; final review I3):* six agreed animal-side rabies
+   facts cite `napre_2021`, which manual 2.2 lists only as a human-side rank-3 source (register side `human`). Both
+   passes used it for the animal side under the manual 2.1 joint-instrument exception (pass 2 notes), but manual 2.2
+   gives no animal-side rank for it, so rule 2.4 A cannot be applied and the case is unsettled until the author rules
+   whether, and at what rank, jointly issued programme documents govern the other side.
+
+   | Line | Dimension, element | Value | Source |
+   |---|---|---|---|
+   | 27 | 5 tier | `confirmed+probable+suspected` | `napre_2021` p91 |
+   | 28 | 6 clinical | `constitutional+neurological+other_sign` | `napre_2021` p91 |
+   | 29 | 6 epi_link | `infected_animal_or_herd` | `napre_2021` p91 |
+   | 30 | 7 specimen | `tissue` | `napre_2021` p85 |
+   | 31 | 7 test | `antigen_detection` | `napre_2021` p85 |
+   | 33 | 9 | `mandatory` | `napre_2021` p87 |
+
+   The adjudicated rabies ratings that rest on these facts are D5 `aligned` (author decision, line 17), D6
+   `partly_aligned` (line 18), D7 `partly_aligned` (line 19) and D9 `aligned` (line 21): if the author rules that
+   NAPRE does not govern the animal side, or governs it at a rank below another animal source, the animal side of
+   these dimensions must be re-derived and the ratings may change.
+2. *Rating whose rationale does not state the adjudicated facts (DEV-7 (b); final review I7):* the two rows the freeze
+   note above discloses, now caught by code (`outputs/author_agreement_ratings.json`, three items):
+   scrub typhus D6 (ratings line 28): the rationale gives the human clinical codes `respiratory` and `visceral`,
+   which are not adjudicated facts, and omits the adjudicated `other_sign`; rabies D8 (ratings line 20): the
+   rationale omits the adjudicated human units `aggregate_count` and `outbreak`.
+3. *OCR-only quotes awaiting confirmation (DEV-7 (a); final review I5):* none. All 61 adjudicated facts quotes, and
+   every quote of both passes, matched the native text layer (`ok`); no `ok_ocr` quote exists, so none is marked
+   confirmed and none is pending.
+
+The universe adjudication JSON gains the count `not_classified` (0: there was no universe disagreement).
+
 ## 5. Disagreement themes
 
 All themes are human-side. Counts are disagreement rows (facts / ratings).
@@ -129,6 +187,11 @@ agreed D6 rating cites. The pilot tables are left as adjudicated; the full extra
 ## 6. Quote-check failures
 
 - Final passes, `src/02b_check_pass.py`: pass 1 OK, pass 2 OK (no validation or quote problem in any table).
+  (correction note, v0.1.1) Under the checks added after the final review, the self-check now reports, for each
+  pass, the six animal-side rabies facts citing `napre_2021` (section 4, item 1) and the three universe rows whose
+  `on_priority`, `zoonotic_ref`, `benchmark_flags`, `endemicity`, `host_stratum` and `in_scope` cells are blank
+  (the v1.0 prompt told the passes to leave cells empty when a source was unavailable; the v0.1.1 prompt asks for
+  the marker `not_classified`, DEV-3). Validation and quote checks still pass; the pass files are kept as released.
 - Facts quotes (`zrh.quotes.verify_facts`): pass 1 56/56 `ok`, pass 2 59/59 `ok`, adjudicated 61/61 `ok`; no quote
   needed the OCR text layer (`ok_ocr`: 0), so none awaits confirmation against a page image.
 - Rationale `cite=` quotes (tokens a row's quote does not cover; manual 2.4 D), machine-checked for this report with
@@ -158,7 +221,11 @@ because the instruments are silent. These are document-availability limitations,
 - `tiwari_2025_priority_zoonoses`, the EU benchmark texts, the WOAH lists and the reference texts of manual 9.3-9.5
   unavailable: universe `on_priority`, `zoonotic_ref`, `benchmark_flags`, `endemicity`, `host_stratum` and
   `in_scope` are blank in both passes for all three diseases (the 18 `n_both_blank` cells), so no endemicity ordinal
-  alpha could be computed.
+  alpha could be computed. (correction note, v0.1.1) The reference sources manual 9.3-9.5 need (WOAH Terrestrial
+  Manual chapters or disease pages, Taylor 2001, WAHIS six-monthly reports for India, peer-reviewed or official
+  surveillance reports) are still not registered; they are listed in `docs/AUTHOR_DOWNLOADS.md` under "Still
+  needed". Until they are registered, the passes write `not_classified` in `zoonotic_ref`, `endemicity`,
+  `host_stratum` and therefore `in_scope` (DEV-3).
 - `pcicda_act_2009_gazette` unavailable: treated as the same Act as `pcicda_act_2009` (manual 2.2, R8); no animal
   cell was made unlocated by it.
 - No State instruments registered: the State matrix is header-only and was not compared.
@@ -245,3 +312,10 @@ python -I src/03_author_agreement.py --pilot                  # needs data_local
 
 `02_compare_passes.py` refuses to overwrite a filled author workbook, so after adjudication it stops at the workbook
 step (its compare CSV and reliability JSON are written before that step).
+
+(correction note, v0.1.1) Recomputed on 6 December 2026 with these four commands after the fixes of the final
+review: the compare CSVs, the adjudicated tables and the author workbooks came out unchanged (the workbooks are
+never written once filled); `outputs/reliability_{facts,ratings,universe}.json` changed as section 2 states, and
+`outputs/author_agreement_{facts,ratings,universe}.json` gained `n_pairable` / `n_one_side_absent`, the `flags` of
+section 4 and, for the universe, the `not_classified` count. On the released pilot passes the new extraction-rule
+checks print `FLAGGED` lines and do not stop the run; a full run stops on them.
