@@ -33,6 +33,14 @@ DISAGREE_AUTHOR_COLS = ["author_decision", "author_note", "decision_entry"]
 OCR_COLS = ["source_id", "pdf_page", "quote", "disease_id", "side", "dimension", "element"]
 OCR_AUTHOR_COLS = ["author_confirmed", "author_note", "decision_entry"]
 OCR_SHEET = "ocr_confirm"
+# Author re-check of adjudicated ratings (ruling R67 (e); author's decision of 6 Dec 2026): one row per rating, with
+# the adjudicated rating, its rationale, both passes' rationales, the adjudicated facts of each side and the reason
+# for the re-check. A NEW workbook, written once; the three author check workbooks are never touched.
+RECHECK_SHEET = "recheck"
+RECHECK_COLS = ["disease_id", "dimension", "adjudicated_rating", "adjudication", "adjudicated_rationale",
+                "rationale_pass1", "rationale_pass2", "human_facts", "animal_facts", "recheck_reason"]
+RECHECK_AUTHOR_COLS = ["author_value", "author_note", "decision_entry"]
+NO_FACTS = "no adjudicated facts row"
 # Never shown on the blind sheet, whatever the caller passes in (R16: key + citation only).
 _BLIND_FORBIDDEN = {"pass1", "pass2", "agree", "value", "rating", "status", "quote", "rationale",
                     "quote_check", "instrument", "instrument_date", "extractor"}
@@ -272,3 +280,92 @@ def write_author_workbook(disagreements: pd.DataFrame, sample: pd.DataFrame, pat
             for c in OCR_AUTHOR_COLS:
                 sheet[c] = ""
             safe_frame(sheet).to_excel(xw, sheet_name=OCR_SHEET, index=False)
+
+
+def _side_facts(facts: pd.DataFrame, disease_id: str, side: str, dimension: str) -> str:
+    """The adjudicated facts of one side and dimension as `element=value (source_id p<page>)` (just `value (...)` for
+    a dimension without elements), sorted and ` | `-joined."""
+    g = facts[(facts["disease_id"] == disease_id) & (facts["side"] == side) & (facts["dimension"] == dimension)]
+    items = sorted(f"{r['element'] + '=' if r['element'] else ''}{r['value']} ({r['source_id']} p{r['pdf_page']})"
+                   for _, r in g.iterrows())
+    return SET_SEP.join(items) if items else NO_FACTS
+
+
+def recheck_rows(ratings: pd.DataFrame, facts: pd.DataFrame, pass1: pd.DataFrame, pass2: pd.DataFrame,
+                 items) -> pd.DataFrame:
+    """One re-check row per (disease_id, dimension, reason) in `items`, from the ADJUDICATED ratings and facts
+    (with their `adjudication` column) and the two ratings passes. ValueError if a rating is not in the tables."""
+    ratings, facts = ratings.astype(str), facts.astype(str)
+    p1, p2 = (p.astype(str).set_index(["disease_id", "dimension"])["rationale"] for p in (pass1, pass2))
+    adj = ratings.set_index(["disease_id", "dimension"])
+    rows = []
+    for disease_id, dimension, reason in items:
+        key = (str(disease_id), str(dimension))
+        if key not in adj.index:
+            raise ValueError(f"no adjudicated rating for {key}")
+        r = adj.loc[key]
+        rows.append({"disease_id": key[0], "dimension": key[1], "adjudicated_rating": r["rating"],
+                     "adjudication": r.get("adjudication", ""), "adjudicated_rationale": r["rationale"],
+                     "rationale_pass1": p1.get(key, ""), "rationale_pass2": p2.get(key, ""),
+                     "human_facts": _side_facts(facts, key[0], "human", key[1]),
+                     "animal_facts": _side_facts(facts, key[0], "animal", key[1]),
+                     "recheck_reason": str(reason)})
+    return pd.DataFrame(rows, columns=RECHECK_COLS)
+
+
+def write_recheck_workbook(rows: pd.DataFrame, path: Path) -> None:
+    """Write the re-check workbook (sheet `recheck`, author cells blank). It is written ONCE: an existing file is
+    never overwritten, filled or not. The R17 / R59 / filled-cell checks run first so the refusal names the reason
+    (an unreadable file, a re-laid sheet, or author entries)."""
+    path = Path(path)
+    if path.exists():
+        try:
+            openpyxl.load_workbook(path).close()
+        except Exception as e:  # R17: an unreadable file may hold author work
+            raise SystemExit(f"{path.name} exists but cannot be opened ({e}); not overwriting. Move it first.")
+        problems = _layout_problems(path, {RECHECK_SHEET: RECHECK_COLS + RECHECK_AUTHOR_COLS})  # R59
+        if problems:
+            raise SystemExit(f"{path.name} exists but {'; '.join(problems)}; not overwriting, it may hold author "
+                             "work. Move it first.")
+        guard_author_file(path, RECHECK_SHEET, RECHECK_AUTHOR_COLS)
+        raise SystemExit(f"{path.name} exists; the re-check workbook is written once, not overwriting. Move it first "
+                         "if a rebuild is really intended.")
+    sheet = rows[RECHECK_COLS].copy()
+    for c in RECHECK_AUTHOR_COLS:
+        sheet[c] = ""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with pd.ExcelWriter(path, engine="openpyxl") as xw:
+        safe_frame(sheet).to_excel(xw, sheet_name=RECHECK_SHEET, index=False)
+
+
+def read_recheck_workbook(path: Path, require_complete: bool = True) -> pd.DataFrame:
+    """Read the filled re-check workbook (never writes to it) as a string frame, author cells stripped.
+
+    Fails closed (ValueError) when the file, the sheet or a column is missing, when a key is duplicated or its
+    dimension is not 1-10, when `author_value` is not a rating (manual 4), and, with `require_complete`, when any
+    author cell is blank. Every offending row is listed (Excel row numbers, header = row 1).
+    """
+    path = Path(path)
+    if not path.exists():
+        raise ValueError(f"re-check workbook not found: {path}")
+    problems = _layout_problems(path, {RECHECK_SHEET: RECHECK_COLS + RECHECK_AUTHOR_COLS})
+    if problems:
+        raise ValueError(f"{path.name} " + "; ".join(problems))
+    df = pd.read_excel(path, sheet_name=RECHECK_SHEET, dtype=str, keep_default_na=False)
+    df = df[RECHECK_COLS + RECHECK_AUTHOR_COLS].apply(lambda s: s.str.strip())
+    problems = []
+    for i, r in df.iterrows():
+        tag = f"{RECHECK_SHEET} row {i + 2}"
+        if r["dimension"] not in {str(d) for d in range(1, 11)}:
+            problems.append(f"{tag}: dimension {r['dimension']!r} is not an integer 1-10")
+        blank = [c for c in RECHECK_AUTHOR_COLS if r[c] == ""]
+        if blank and require_complete:
+            problems.append(f"{tag}: blank author cell(s) {blank}")
+        if r["author_value"] and r["author_value"] not in RATINGS:
+            problems.append(f"{tag}: bad rating {r['author_value']!r} (one of: {', '.join(RATINGS)})")
+    dup = df[df.duplicated(["disease_id", "dimension"], keep=False)]
+    problems.extend(f"{RECHECK_SHEET} row {i + 2}: duplicate key {r['disease_id']} {r['dimension']}"
+                    for i, r in dup.iterrows())
+    if problems:
+        raise ValueError(f"{path.name}: invalid re-check entries:\n" + "\n".join(problems))
+    return df.reset_index(drop=True)
