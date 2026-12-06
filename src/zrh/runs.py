@@ -22,6 +22,7 @@ RUNS = ("pilot", "full")
 RELEASE_EVENTS = ("blind_written", "blind_returned", "disagreements_written", "disagreements_returned")
 RELEASE_COLS = ["table", "event", "file", "sha256", "utc_time"]
 BATCH_FILE = "batch.txt"
+PENDING = "pending"
 # The entry a blind unit needs for a documented blinded claim: the author typed the value into the file directly.
 AUTHOR_DIRECT = "author_direct"
 
@@ -38,6 +39,11 @@ class RunPaths:
 
     def pass_dir(self, name: str) -> Path:
         return self.run_dir / name
+
+    @property
+    def pending_dir(self) -> Path:
+        """Full run (P2-R6): provisional adjudicated tables held back by a raised flag, with their flags."""
+        return self.adjudicated_dir / PENDING
 
 
 def run_paths(root: Path, run: str) -> RunPaths:
@@ -89,6 +95,43 @@ def batch_problems(batch: set[str], ids, name: str) -> list[str]:
     if not (missing or extra):
         return []
     return [f"{name}: missing from the pass {missing}; not in the batch {extra}"]
+
+
+def run_batch(paths: RunPaths) -> set[str]:
+    """The run's batch: pass1's and pass2's `batch.txt` must list the same disease_ids (fix round 1), else
+    SystemExit naming the ids found in one file only."""
+    b1, b2 = read_batch(paths.pass_dir("pass1")), read_batch(paths.pass_dir("pass2"))
+    if b1 != b2:
+        raise SystemExit(f"the two batch.txt files differ: only in pass1 {sorted(b1 - b2)}; only in pass2 "
+                         f"{sorted(b2 - b1)}; both passes must be given the same batch")
+    return b1
+
+
+# Manual 5, G1: a disease listed on neither Indian side has dimensions 1-9 `not_applicable` (D10 exempt, R30).
+G1_DIMENSIONS = tuple(str(d) for d in range(1, 10))
+
+
+def facts_batch_problems(batch: set[str], ids, ratings, name: str) -> list[str]:
+    """The facts batch rule (ruling P2-R5): an id not in the batch is always fatal; a batch disease with NO facts row
+    is allowed only when the same pass rates it G1-consistently (dimensions 1-9 all `not_applicable`; manual 2.3
+    "absent: no facts row is written" and G1), otherwise fatal naming the id. `ratings` is the pass's ratings table
+    (None if it has none)."""
+    have = set(ids)
+    out = []
+    extra = sorted(have - batch)
+    if extra:
+        out.append(f"{name}: not in the batch {extra}")
+    for d in sorted(batch - have):
+        if ratings is None:
+            out.append(f"{name}: {d} has no facts rows and the pass has no ratings.csv to show it is G1 "
+                       "(dimensions 1-9 not_applicable)")
+            continue
+        got = {str(r["dimension"]): str(r["rating"]) for _, r in ratings[ratings["disease_id"] == d].iterrows()}
+        bad = [dim for dim in G1_DIMENSIONS if got.get(dim) != "not_applicable"]
+        if bad:
+            out.append(f"{name}: {d} has no facts rows but is not rated G1 (dimensions 1-9 not_applicable); "
+                       f"dimension(s) {bad} are {[got.get(dim, 'missing') for dim in bad]}")
+    return out
 
 
 # ---------------------------------------------------------------- release log

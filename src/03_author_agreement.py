@@ -10,7 +10,13 @@ blind workbook data_local/author/full/<table>_blind.xlsx and the returned disagr
 disagreements_written line for it), logs `disagreements_returned` (once per returned version), and writes
 data/extraction/full/adjudicated/<table>.csv and outputs/full/author_agreement_<table>.json with
 `blinding_documented` (zrh.runs.blinding_documented: the log shows the blind file returned before the disagreements
-were released, unchanged since, every blind entry author_direct). Any flag below stops a full run.
+were released, unchanged since, every blind entry author_direct).
+Flags in a full run (ruling P2-R6): any flag below keeps that table out of the final folder: the provisional table
+goes to data/extraction/full/adjudicated/pending/<table>.csv with its flags in pending/<table>_flags.json, the other
+tables are still processed, and the run exits non-zero naming the flags and the next command
+(03b_recheck_workbook.py --run full). With --recheck the returned re-check workbook is applied (ratings sheet:
+apply_recheck; `recheck_facts` sheet: keep or element_not_supported, zrh.adjudication.apply_facts_recheck), the
+checks run again, and the final table is written only when its flags are clear; otherwise it is held again.
 
 Pilot (released, v0.1.x):
 
@@ -51,17 +57,18 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pandas as pd  # noqa: E402
 
 from zrh import REPO_ROOT  # noqa: E402
-from zrh.adjudication import (ENTRY_PROVENANCE, adjudicate, apply_recheck, author_agreement,  # noqa: E402
-                              full_entry_provenance, ocr_unconfirmed, rating_fact_mismatches)
+from zrh.adjudication import (ENTRY_PROVENANCE, adjudicate, apply_facts_recheck, apply_recheck,  # noqa: E402
+                              author_agreement, full_entry_provenance, ocr_unconfirmed, rating_fact_mismatches)
 from zrh.governing import governing_issues  # noqa: E402
 from zrh.passcheck import load_pass_pair, read_register  # noqa: E402
 from zrh.quotes import verify_facts  # noqa: E402
-from zrh.runs import (add_run_argument, blinding_documented, log_release, logged_file, release_events,  # noqa: E402
-                      resolve_run, run_paths)
+from zrh.runs import (PENDING, add_run_argument, blinding_documented, log_release, logged_file,  # noqa: E402
+                      release_events, resolve_run, run_paths)
 from zrh.schema import validate_table  # noqa: E402
 from zrh.sources import sha256_file  # noqa: E402
-from zrh.workbook import (read_author_workbook, read_blind_workbook, read_disagreement_workbook,  # noqa: E402
-                          read_ocr_confirmations, read_recheck_workbook)
+from zrh.workbook import (FACT_KEY, read_author_workbook, read_blind_workbook,  # noqa: E402
+                          read_disagreement_workbook, read_ocr_confirmations, read_recheck_facts,
+                          read_recheck_workbook)
 
 TABLES = ("facts", "ratings", "universe")
 # The re-check workbook's decision_entry cells are blank; the author stated on 2026-12-06 that they entered the
@@ -111,20 +118,64 @@ def apply_recheck_file(adj: pd.DataFrame, book: Path, provenance: str | None = R
     return out, meta
 
 
-def _flags(root: Path, table: str, adj: pd.DataFrame, book: Path, out_dir: Path) -> dict:
-    """The v0.1.1 checks of one adjudicated table (see the module docstring)."""
+def _flags(root: Path, table: str, adj: pd.DataFrame, book: Path, out_dir: Path,
+           extra_confirmations: pd.DataFrame | None = None) -> dict:
+    """The v0.1.1 checks of one adjudicated table (see the module docstring). Ratings are checked against the final
+    adjudicated facts, or, in a full run whose facts are still pending (P2-R6), against the pending facts.
+    `extra_confirmations`: OCR quotes the author kept on the re-check workbook (full run)."""
     if table == "facts":
         facts = adj.drop(columns="adjudication")
         checks = verify_facts(facts, root / "data_local" / "text")["quote_check"]
+        conf = read_ocr_confirmations(book)
+        if extra_confirmations is not None and len(extra_confirmations):
+            conf = pd.concat([conf, extra_confirmations], ignore_index=True).fillna("")
         return {"governing_source": governing_issues(facts, read_register(root)),
-                "ocr_unconfirmed": ocr_unconfirmed(facts, checks, read_ocr_confirmations(book))}
+                "ocr_unconfirmed": ocr_unconfirmed(facts, checks, conf)}
     if table == "ratings":
         path = out_dir / "facts.csv"
+        if not path.exists() and (out_dir / PENDING / "facts.csv").exists():
+            path = out_dir / PENDING / "facts.csv"
         if not path.exists():
             return {"rationale_vs_facts": [{"kind": "not_checked", "detail": f"{path} not found"}]}
         facts = pd.read_csv(path, dtype=str, keep_default_na=False)
         return {"rationale_vs_facts": rating_fact_mismatches(facts, adj)}
     return {}
+
+
+def _apply_full_recheck(adj: pd.DataFrame, table: str, paths):
+    """Full run, `--recheck` (P2-R6): the run's re-check workbook applied to one table. Returns (table, metadata or
+    None, OCR confirmations kept on the workbook or None). Ratings: zrh.adjudication.apply_recheck through
+    apply_recheck_file (provenance = the workbook's decision_entry); facts: apply_facts_recheck."""
+    rbook, redits = recheck_paths(paths)
+    if table == "ratings":
+        out, meta = apply_recheck_file(adj, rbook, provenance=None, entered=None, edits=redits)
+        return out, meta, None
+    if table == "facts":
+        rf = read_recheck_facts(rbook)
+        out, conf, counts = apply_facts_recheck(adj, rf)
+        meta = {"workbook": rbook.name, **counts,
+                "entry_provenance": "; ".join(sorted(set(rf["decision_entry"]))),
+                "rows": [{c: str(r[c]) for c in FACT_KEY} for _, r in rf.iterrows()]}
+        return out, meta, conf
+    return adj, None, None  # the universe has no I3/I5/I7 checks, so nothing of it is re-checked
+
+
+def _hold_pending(paths, table: str, adj: pd.DataFrame, raised: dict) -> None:
+    """Full run with flags raised: the provisional table and its flags go to adjudicated/pending/ (P2-R6). A final
+    table (and its JSON) left by an earlier run is removed, so no stale final table stands beside a held one (and the
+    I7 check of the ratings reads the held facts)."""
+    (paths.adjudicated_dir / f"{table}.csv").unlink(missing_ok=True)
+    (paths.outputs_dir / f"author_agreement_{table}.json").unlink(missing_ok=True)
+    pending = paths.pending_dir
+    pending.mkdir(parents=True, exist_ok=True)
+    adj.to_csv(pending / f"{table}.csv", index=False)
+    (pending / f"{table}_flags.json").write_text(json.dumps({"table": table, "flags": raised}, indent=2),
+                                                 encoding="utf-8")
+
+
+def _clear_pending(paths, table: str) -> None:
+    for name in (f"{table}.csv", f"{table}_flags.json"):
+        (paths.pending_dir / name).unlink(missing_ok=True)
 
 
 def _released_disagreements(paths, table: str) -> Path:
@@ -152,6 +203,7 @@ def main(root: Path = REPO_ROOT, tables=TABLES, run: str | None = None, pilot: b
     strict = run == "full"
     synonyms = pd.read_csv(root / "data" / "disease_synonyms.csv", dtype=str, keep_default_na=False)
     out_dir = paths.adjudicated_dir
+    held = {}
     for table in sorted(tables, key=TABLES.index):  # facts before ratings: I7 reads the adjudicated facts
         p1, p2 = load_pass_pair(root, table, run)
         try:
@@ -164,24 +216,28 @@ def main(root: Path = REPO_ROOT, tables=TABLES, run: str | None = None, pilot: b
                 blind, dis = read_author_workbook(book, table)
             agreement = author_agreement(blind, p1, p2, table)
             adj, decisions = adjudicate(p1, p2, dis, table)
-            recheck_meta = None
-            if recheck and table == "ratings":
+            recheck_meta = kept = None
+            if recheck and strict:  # the provenance is the workbook's own decision_entry, never the pilot's statement
+                adj, recheck_meta, kept = _apply_full_recheck(adj, table, paths)
+            elif recheck and table == "ratings":
                 rbook, redits = recheck_paths(paths)
-                if strict:  # the provenance is the workbook's own decision_entry, never the pilot's statement
-                    adj, recheck_meta = apply_recheck_file(adj, rbook, provenance=None, entered=None, edits=redits)
-                else:
-                    adj, recheck_meta = apply_recheck_file(adj, rbook, edits=redits)
-            flags = _flags(root, table, adj, book, out_dir)
+                adj, recheck_meta = apply_recheck_file(adj, rbook, edits=redits)
+            flags = _flags(root, table, adj, book, out_dir, kept)
         except ValueError as e:
             raise SystemExit(f"{table}: {e}")
         problems = validate_table(adj.drop(columns="adjudication"), table, synonyms)
         if problems:
             raise SystemExit(f"adjudicated {table} fails validation:\n" + "\n".join(problems))
         raised = {k: v for k, v in flags.items() if v}
-        if raised and strict:
-            raise SystemExit(f"adjudicated {table}: return to the author: {json.dumps(raised, indent=1)}")
+        if raised and strict:  # P2-R6: provisional table and flags to pending/, no final table, stop at the end
+            _hold_pending(paths, table, adj, raised)
+            held[table] = {k: len(v) for k, v in raised.items()}
+            _log_returned(paths, table, book)
+            continue
         out_dir.mkdir(parents=True, exist_ok=True)
         adj.to_csv(out_dir / f"{table}.csv", index=False)
+        if strict:
+            _clear_pending(paths, table)
         entries = pd.concat([blind["decision_entry"], dis["decision_entry"]]).value_counts()
         result = {"table": table, "entry_provenance": ENTRY_PROVENANCE,
                   "decision_entry_counts": {k: int(v) for k, v in entries.items()},
@@ -203,6 +259,12 @@ def main(root: Path = REPO_ROOT, tables=TABLES, run: str | None = None, pilot: b
               f"vs pass2 PA {s2['percent_agreement']}; {decisions['n']} disagreements adjudicated {decisions}")
         for name, items in raised.items():
             print(f"FLAGGED for author re-adjudication ({table} {name}): {len(items)} item(s)")
+    if held:
+        pending = paths.pending_dir.relative_to(root).as_posix()
+        raise SystemExit(f"flags raised, final tables not written for {sorted(held)}: {held}. Provisional tables and "
+                         f"flags are in {pending}/. Next: python -I src/03b_recheck_workbook.py --run full (writes "
+                         "the re-check workbook), return it filled, then python -I src/03_author_agreement.py "
+                         "--run full --recheck")
     return 0
 
 

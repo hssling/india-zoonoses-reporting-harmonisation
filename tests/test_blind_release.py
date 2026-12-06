@@ -263,3 +263,18 @@ def test_full_agreement_refuses_without_a_released_disagreement_file(tmp_path):
     _fill(full.author_dir / "facts_blind.xlsx", "blind_sample", _blind_truth)
     with pytest.raises(SystemExit, match="disagreements"):
         AGREE.main(root=root, tables=("facts",), run="full")
+
+
+def test_release_refusal_names_every_blank_cell(tmp_path):
+    """Promoted minor: the refusal lists each blank blind cell by csv_line (header = line 1) and column."""
+    root = _root(tmp_path)
+    COMPARE.main(root=root, run="full", table="facts")
+    blind = run_paths(root, "full").author_dir / "facts_blind.xlsx"
+    _fill(blind, "blind_sample", lambda r: "" if r["dimension"] == "5" else "weekly")
+    with pytest.raises(SystemExit) as e:
+        RELEASE.main(root=root, run="full", table="facts")
+    msg = str(e.value)
+    head, *rows = _sheets(blind)["blind_sample"]
+    line = 2 + [r[2] for r in rows].index("5")
+    assert f"csv_line {line}: author_value" in msg
+    assert f"csv_line {5 - line}:" not in msg  # the filled unit is not listed

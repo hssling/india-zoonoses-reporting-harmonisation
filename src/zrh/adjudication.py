@@ -221,6 +221,34 @@ def apply_recheck(ratings: pd.DataFrame, recheck: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
+def apply_facts_recheck(facts: pd.DataFrame, recheck: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
+    """Apply the author's re-check of flagged facts rows (full run, ruling P2-R6) to adjudicated facts.
+
+    `element_not_supported`: the row is withdrawn (value element_not_supported, extractor `author`, adjudication
+    `author_recheck`; manual 13.4). `keep`: the row stands, and its quote counts as confirmed against the page image
+    (manual 12.6; it clears I5, never I3). Returns (facts, OCR confirmations as read_ocr_confirmations gives them,
+    counts). ValueError when a re-check row is not an adjudicated facts row. The input is not changed.
+    """
+    out = facts.copy()
+    key = ["disease_id", "side", "dimension", "element"]
+    idx = {tuple(str(r[c]) for c in key): i for i, r in out.iterrows()}
+    missing = [k for k in (tuple(str(r[c]) for c in key) for _, r in recheck.iterrows()) if k not in idx]
+    if missing:
+        raise ValueError(f"re-check fact(s) {missing} are not adjudicated facts rows; the workbook is stale")
+    conf, withdrawn = [], 0
+    for _, r in recheck.iterrows():
+        i = idx[tuple(str(r[c]) for c in key)]
+        if r["author_value"] == ELEMENT_NOT_SUPPORTED:
+            out.loc[i, ["value", "extractor", "adjudication"]] = [ELEMENT_NOT_SUPPORTED, "author", "author_recheck"]
+            withdrawn += 1
+        else:
+            row = out.loc[i]
+            conf.append({"source_id": str(row["source_id"]), "pdf_page": str(row["pdf_page"]),
+                         "quote": str(row["quote"]), "author_confirmed": "yes"})
+    confirmations = pd.DataFrame(conf, columns=["source_id", "pdf_page", "quote", "author_confirmed"])
+    return out, confirmations, {"n_facts": len(recheck), "withdrawn": withdrawn, "kept": len(recheck) - withdrawn}
+
+
 def rating_fact_mismatches(facts: pd.DataFrame, ratings: pd.DataFrame) -> list[dict]:
     """Adjudicated ratings whose rationale does not state the adjudicated facts (final review I7; manual 13.2).
 

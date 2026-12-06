@@ -211,8 +211,8 @@ def test_recheck_runner_full_run_writes_under_the_full_author_folder(tmp_path):
     for name in ("pass1", "pass2"):
         full.pass_dir(name).mkdir(parents=True)
         rows.drop(columns="adjudication").to_csv(full.pass_dir(name) / "ratings.csv", index=False)
-    # the pilot's re-check list names pilot ratings, so on these tables it stops and says so; it read the full run
-    with pytest.raises(SystemExit, match="re-check list is out of date"):
+    # a full run takes its rows from the run's pending flags (P2-R6), never from the pilot's list; none here
+    with pytest.raises(SystemExit, match="no pending flags"):
         RECHECK.main(root=tmp_path, run="full")
     assert not (tmp_path / "data_local" / "author" / "recheck_author_check.xlsx").exists()
     assert RECHECK.default_out(tmp_path, "full") == full.author_dir / "recheck_author_check.xlsx"
@@ -244,3 +244,71 @@ def test_full_run_recheck_takes_its_provenance_from_the_workbook(tmp_path):
     assert AGREE.recheck_paths(run_paths(tmp_path, "full")) == (
         tmp_path / "data_local" / "author" / "full" / "recheck_author_check.xlsx",
         tmp_path / "data" / "extraction" / "full" / "recheck_format_edits.csv")
+
+
+# ---------------------------------------------------------------- fix round 1: P2-R5 facts batch rule, batch files
+
+def _ratings(ids, ex, g1=(), not_g1_dim=None):
+    """Ten ratings per disease; a G1 disease (manual 5, G1) has dimensions 1-9 `not_applicable` (D10 exempt)."""
+    rows = []
+    for d in ids:
+        for dim in range(1, 11):
+            r = "not_applicable" if d in g1 and dim <= 9 else "not_aligned"
+            if d in g1 and dim == not_g1_dim:
+                r = "aligned"
+            rows.append({"disease_id": d, "dimension": str(dim), "rating": r, "rationale": "H=absent; A=absent",
+                         "extractor": ex})
+    return pd.DataFrame(rows)
+
+
+def _with_ratings(root, ids, g1=(), not_g1_dim=None):
+    for name in ("pass1", "pass2"):
+        _ratings(ids, name, g1, not_g1_dim).to_csv(run_paths(root, "full").pass_dir(name) / "ratings.csv",
+                                                   index=False)
+
+
+def test_g1_disease_without_facts_rows_passes_the_facts_batch_check(tmp_path):
+    batch = ["disease_a", "disease_g"]
+    root = _full_root(tmp_path, ["disease_a"], ["disease_a"], batch)
+    _with_ratings(root, batch, g1={"disease_g"})
+    assert COMPARE.main(root=root, run="full", table="facts") == 0
+
+
+def test_non_g1_disease_without_facts_rows_fails_naming_it_and_the_pass(tmp_path):
+    batch = ["disease_a", "disease_g"]
+    root = _full_root(tmp_path, ["disease_a", "disease_g"], ["disease_a"], batch)
+    _with_ratings(root, batch, g1={"disease_g"}, not_g1_dim=3)  # dimension 3 rated: not G1-consistent
+    with pytest.raises(SystemExit) as e:
+        COMPARE.main(root=root, run="full", table="facts")
+    msg = str(e.value)
+    assert "pass2" in msg and "disease_g" in msg and "G1" in msg and "pass1" not in msg
+
+
+def test_facts_extra_ids_are_always_fatal(tmp_path):
+    batch = ["disease_a"]
+    root = _full_root(tmp_path, ["disease_a", "disease_x"], ["disease_a"], batch)
+    _with_ratings(root, batch)
+    with pytest.raises(SystemExit) as e:
+        COMPARE.main(root=root, run="full", table="facts")
+    assert "pass1" in str(e.value) and "disease_x" in str(e.value)
+
+
+def test_ratings_keep_exact_batch_equality(tmp_path):
+    batch = ["disease_a", "disease_g"]
+    root = _full_root(tmp_path, ["disease_a"], ["disease_a"], batch)
+    _with_ratings(root, ["disease_a"])  # the G1 disease has no ratings: ratings must equal the batch
+    with pytest.raises(SystemExit) as e:
+        COMPARE.main(root=root, run="full", table="ratings")
+    assert "disease_g" in str(e.value)
+
+
+def test_the_two_batch_files_must_be_identical(tmp_path):
+    root = _full_root(tmp_path, ["disease_a"], ["disease_a"], ["disease_a"])
+    _with_ratings(root, ["disease_a"])
+    (run_paths(root, "full").pass_dir("pass2") / "batch.txt").write_text("disease_a\ndisease_c\n", encoding="utf-8")
+    (run_paths(root, "full").pass_dir("pass1") / "batch.txt").write_text("disease_a\ndisease_b\n", encoding="utf-8")
+    for table in ("facts", "ratings"):
+        with pytest.raises(SystemExit) as e:
+            COMPARE.main(root=root, run="full", table=table)
+        msg = str(e.value)
+        assert "batch.txt" in msg and "disease_b" in msg and "disease_c" in msg and "differ" in msg

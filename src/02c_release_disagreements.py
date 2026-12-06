@@ -27,8 +27,8 @@ import pandas as pd  # noqa: E402
 from zrh import REPO_ROOT  # noqa: E402
 from zrh.passcheck import load_pass_pair  # noqa: E402
 from zrh.runs import add_run_argument, log_release, logged_file, release_events, resolve_run, run_paths  # noqa: E402
-from zrh.workbook import TABLE_KEYS, blind_complete, compare_passes, read_blind_workbook, release_frames  # noqa: E402
-from zrh.workbook import write_disagreement_workbook  # noqa: E402
+from zrh.workbook import (TABLE_KEYS, blind_blank_cells, compare_passes, read_blind_workbook,  # noqa: E402
+                          release_frames, write_disagreement_workbook)
 from zrh.xlsafe import safe_frame  # noqa: E402
 
 TABLES = ("facts", "ratings", "universe")
@@ -52,9 +52,13 @@ def main(root: Path = REPO_ROOT, run: str | None = None, table: str = "facts") -
     if not written or logged_file(paths.release_log, written[-1]) != blind.resolve():
         raise SystemExit(f"no blind_written line for {blind.name} in the release log; run "
                          f"02_compare_passes.py --run full --table {table} first")
-    if not blind_complete(blind):
+    blank = blind_blank_cells(blind)
+    if blank is None:
+        raise SystemExit(f"{blind.name} not returned: the file, its sheet blind_sample or an author column is "
+                         "missing")
+    if blank:
         raise SystemExit(f"{blind.name} not returned: every blind unit needs author_value, author_note and "
-                         "decision_entry before any disagreement is released")
+                         "decision_entry before any disagreement is released; blank cells:\n" + "\n".join(blank))
     try:
         returned = read_blind_workbook(blind, table)
     except ValueError as e:

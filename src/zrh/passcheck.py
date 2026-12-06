@@ -13,7 +13,7 @@ import pandas as pd
 
 from zrh.governing import governing_problems
 from zrh.quotes import verify_facts
-from zrh.runs import batch_problems, read_batch, run_paths
+from zrh.runs import batch_problems, facts_batch_problems, run_batch, run_paths
 from zrh.schema import (NOT_CLASSIFIED, TABLES, UNIVERSE_REFERENCED, UNIVERSE_SOURCES, validate_table)
 from zrh.workbook import UNIVERSE_COMPARED
 
@@ -129,18 +129,26 @@ BATCH_TABLES = ("facts", "ratings")
 def load_pass_pair(root: Path, table: str, run: str, with_quote_check: bool = False):
     """Both passes of `run` under load_checked_pass (strict in a full run, flag-only on the released pilot, R65).
 
-    Full run, facts and ratings: each pass must hold exactly the disease_ids of its batch (`batch.txt` in its pass
-    folder); otherwise SystemExit naming each pass's missing and extra ids (Review Focus 1). Returns
-    (pass1, pass2), each as load_checked_pass returns it."""
+    Full run, facts and ratings (Review Focus 1): the two `batch.txt` files must be identical (zrh.runs.run_batch);
+    ratings must hold exactly the batch's disease_ids; facts may not hold an id outside the batch, and may lack a
+    batch disease only if the same pass rates it G1 (ruling P2-R5; zrh.runs.facts_batch_problems). Any problem is a
+    SystemExit naming the pass and the ids; the intersection is never compared. Returns (pass1, pass2), each as
+    load_checked_pass returns it."""
     strict = run == "full"
     out = [load_checked_pass(root, table, name, strict=strict, with_quote_check=with_quote_check, run=run)
            for name in ("pass1", "pass2")]
     if strict and table in BATCH_TABLES:
         paths = run_paths(root, run)
+        batch = run_batch(paths)
         problems = []
         for name, got in zip(("pass1", "pass2"), out):
             df = got[0] if with_quote_check else got
-            problems.extend(batch_problems(read_batch(paths.pass_dir(name)), df["disease_id"], name))
+            if table == "ratings":
+                problems.extend(batch_problems(batch, df["disease_id"], name))
+            else:
+                path = paths.pass_dir(name) / "ratings.csv"
+                ratings = _read(path) if path.exists() else None
+                problems.extend(facts_batch_problems(batch, df["disease_id"], ratings, name))
         if problems:
             raise SystemExit(f"{table}: batch check failed (return the table to the pass, never compare the "
                              "intersection):\n" + "\n".join(problems))

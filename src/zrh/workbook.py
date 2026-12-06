@@ -48,6 +48,13 @@ RECHECK_COLS = ["disease_id", "dimension", "adjudicated_rating", "adjudication",
                 "rationale_pass1", "rationale_pass2", "human_facts", "animal_facts", "recheck_reason"]
 RECHECK_AUTHOR_COLS = ["author_value", "author_note", "decision_entry"]
 NO_FACTS = "no adjudicated facts row"
+# Full run (ruling P2-R6): flagged facts rows (I3 governing source, I5 OCR-only quote) go to a second sheet of the
+# re-check workbook. author_value: `keep` (the row stands; for an OCR-only quote: confirmed against the page image)
+# or `element_not_supported` (the row is withdrawn, manual 13.4).
+RECHECK_FACTS_SHEET = "recheck_facts"
+FACT_KEY = ["disease_id", "side", "dimension", "element"]
+RECHECK_FACTS_COLS = FACT_KEY + ["value", "source_id", "pdf_page", "quote", "flags"]
+FACT_RECHECK_VALUES = ("keep", ELEMENT_NOT_SUPPORTED)
 # The only columns the blind sheet takes from the caller's sample, whatever else it holds (R16: key + citation only;
 # a whitelist, so no pass value, quote, rationale or second pass's citation can reach the sheet).
 BLIND_SHOWN = list(dict.fromkeys([c for key, _ in TABLE_KEYS.values() for c in key] + ["cited"]))
@@ -437,10 +444,19 @@ def _blind_cells(path: Path) -> pd.DataFrame | None:
     return df.apply(lambda s: s.str.strip())
 
 
+def blind_blank_cells(path: Path) -> list[str] | None:
+    """Every blank author cell of the blind workbook as `csv_line N: column, ...` (the sheet's line, header = line
+    1); None when the file, the sheet or an author column is missing."""
+    df = _blind_cells(path)
+    if df is None:
+        return None
+    return [f"csv_line {i + 2}: " + ", ".join(c for c in BLIND_AUTHOR_COLS if r[c] == "")
+            for i, r in df.iterrows() if (r[BLIND_AUTHOR_COLS] == "").any()]
+
+
 def blind_complete(path: Path) -> bool:
     """True when the blind workbook exists and every unit has its author cells filled (value, note, entry)."""
-    df = _blind_cells(path)
-    return df is not None and bool((df[BLIND_AUTHOR_COLS] != "").all().all())
+    return blind_blank_cells(path) == []
 
 
 def read_blind_entries(path: Path) -> list[str]:
@@ -480,19 +496,70 @@ def recheck_rows(ratings: pd.DataFrame, facts: pd.DataFrame, pass1: pd.DataFrame
     return pd.DataFrame(rows, columns=RECHECK_COLS)
 
 
-def write_recheck_workbook(rows: pd.DataFrame, path: Path) -> None:
-    """Write the re-check workbook (sheet `recheck`, author cells blank). It is written ONCE: an existing file is
-    never overwritten, filled or not. The R17 / R59 / filled-cell checks run first so the refusal names the reason
-    (an unreadable file, a re-laid sheet, or author entries)."""
-    _refuse_existing(path, {RECHECK_SHEET: RECHECK_COLS + RECHECK_AUTHOR_COLS},
-                     {RECHECK_SHEET: RECHECK_AUTHOR_COLS}, "re-check workbook")
+def write_recheck_workbook(rows: pd.DataFrame, path: Path, facts_rows: pd.DataFrame | None = None) -> None:
+    """Write the re-check workbook (sheet `recheck`, author cells blank; plus `recheck_facts` when `facts_rows` is
+    given, full run, P2-R6). It is written ONCE: an existing file is never overwritten, filled or not. The R17 / R59
+    / filled-cell checks run first so the refusal names the reason (an unreadable file, a re-laid sheet, or author
+    entries)."""
+    layout = {RECHECK_SHEET: RECHECK_COLS + RECHECK_AUTHOR_COLS}
+    author = {RECHECK_SHEET: RECHECK_AUTHOR_COLS}
+    if facts_rows is not None:
+        layout[RECHECK_FACTS_SHEET] = RECHECK_FACTS_COLS + RECHECK_AUTHOR_COLS
+        author[RECHECK_FACTS_SHEET] = RECHECK_AUTHOR_COLS
+    _refuse_existing(path, layout, author, "re-check workbook")
     path = Path(path)
-    sheet = rows[RECHECK_COLS].copy()
-    for c in RECHECK_AUTHOR_COLS:
-        sheet[c] = ""
     path.parent.mkdir(parents=True, exist_ok=True)
     with pd.ExcelWriter(path, engine="openpyxl") as xw:
-        safe_frame(sheet).to_excel(xw, sheet_name=RECHECK_SHEET, index=False)
+        _with_author_cols(rows[RECHECK_COLS], RECHECK_AUTHOR_COLS).to_excel(xw, sheet_name=RECHECK_SHEET, index=False)
+        if facts_rows is not None:
+            _with_author_cols(facts_rows[RECHECK_FACTS_COLS], RECHECK_AUTHOR_COLS).to_excel(
+                xw, sheet_name=RECHECK_FACTS_SHEET, index=False)
+
+
+def recheck_fact_rows(facts: pd.DataFrame, flagged: dict) -> pd.DataFrame:
+    """One `recheck_facts` row per flagged facts row: `flagged` maps (disease_id, side, dimension, element) to its
+    flag texts; the row's value and citation come from the (pending) adjudicated facts. ValueError if a flagged key
+    is not in the facts."""
+    facts = facts.astype(str)
+    idx = {tuple(r[c] for c in FACT_KEY): r for _, r in facts.iterrows()}
+    rows = []
+    for k in sorted(flagged):
+        if k not in idx:
+            raise ValueError(f"flagged fact {k} is not in the adjudicated facts")
+        r = idx[k]
+        rows.append({**{c: r[c] for c in FACT_KEY}, "value": r["value"], "source_id": r["source_id"],
+                     "pdf_page": r["pdf_page"], "quote": r["quote"], "flags": "; ".join(flagged[k])})
+    return pd.DataFrame(rows, columns=RECHECK_FACTS_COLS)
+
+
+def read_recheck_facts(path: Path) -> pd.DataFrame:
+    """The filled `recheck_facts` sheet (read only; empty frame when the workbook has no such sheet). Fails closed
+    (ValueError) on a blank author cell, an `author_value` other than keep or element_not_supported, or a repeated
+    key; every offending row is listed (csv_line, header = line 1)."""
+    path = Path(path)
+    cols = RECHECK_FACTS_COLS + RECHECK_AUTHOR_COLS
+    if not path.exists():
+        raise ValueError(f"re-check workbook not found: {path}")
+    if RECHECK_FACTS_SHEET not in _sheetnames(path):
+        return pd.DataFrame(columns=cols)
+    problems = _layout_problems(path, {RECHECK_FACTS_SHEET: cols})
+    if problems:
+        raise ValueError(f"{path.name} " + "; ".join(problems))
+    df = pd.read_excel(path, sheet_name=RECHECK_FACTS_SHEET, dtype=str, keep_default_na=False)
+    df = df[cols].apply(lambda s: s.str.strip())
+    problems = []
+    for i, r in df.iterrows():
+        tag = f"{RECHECK_FACTS_SHEET} csv_line {i + 2}"
+        blank = [c for c in RECHECK_AUTHOR_COLS if r[c] == ""]
+        if blank:
+            problems.append(f"{tag}: blank author cell(s) {blank}")
+        elif r["author_value"] not in FACT_RECHECK_VALUES:
+            problems.append(f"{tag}: author_value {r['author_value']!r} (one of: {', '.join(FACT_RECHECK_VALUES)})")
+    dup = df[df.duplicated(FACT_KEY, keep=False)]
+    problems.extend(f"{RECHECK_FACTS_SHEET} csv_line {i + 2}: repeated fact" for i in dup.index)
+    if problems:
+        raise ValueError(f"{path.name}: invalid re-check entries:\n" + "\n".join(problems))
+    return df.reset_index(drop=True)
 
 
 def read_recheck_workbook(path: Path, require_complete: bool = True) -> pd.DataFrame:
