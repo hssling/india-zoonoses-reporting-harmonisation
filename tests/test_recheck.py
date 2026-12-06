@@ -137,10 +137,14 @@ def _runner():
 def test_runner_on_a_copy_of_the_pilot_tables_writes_the_six_ratings_once(tmp_path):
     """The runner on COPIES of the committed pilot CSVs, writing into tmp_path (never data_local/author)."""
     repo = Path(__file__).resolve().parents[1]
-    for rel in ("adjudicated/facts.csv", "adjudicated/ratings.csv", "pass1/ratings.csv", "pass2/ratings.csv"):
+    for rel in ("adjudicated/facts.csv", "pass1/ratings.csv", "pass2/ratings.csv"):
         dst = tmp_path / "data" / "extraction" / "pilot" / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(repo / "data" / "extraction" / "pilot" / rel, dst)
+    # The adjudicated ratings as they were when the workbook was written (v0.1.1, before the author's re-check,
+    # R69): the committed ratings.csv now carries the author's rationales, which the I7 reasons would not flag.
+    shutil.copy(repo / "tests" / "fixtures" / "pilot_ratings_before_recheck.csv",
+                tmp_path / "data" / "extraction" / "pilot" / "adjudicated" / "ratings.csv")
     run = _runner()
     assert run.main(root=tmp_path) == 0
     out = tmp_path / "data_local" / "author" / "recheck_author_check.xlsx"

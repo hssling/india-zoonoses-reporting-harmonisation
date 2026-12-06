@@ -34,31 +34,56 @@
     "element_not_supported": 0,
     "author_other": 0
   },
+  "recheck": {
+    "workbook": "recheck_author_check.xlsx",
+    "n_ratings": 6,
+    "ratings_changed": 0,
+    "entry_provenance": "author_direct",
+    "entered": "2026-12-06",
+    "rows": [
+      {
+        "disease_id": "scrub_typhus",
+        "dimension": "6"
+      },
+      {
+        "disease_id": "rabies",
+        "dimension": "8"
+      },
+      {
+        "disease_id": "rabies",
+        "dimension": "5"
+      },
+      {
+        "disease_id": "rabies",
+        "dimension": "6"
+      },
+      {
+        "disease_id": "rabies",
+        "dimension": "7"
+      },
+      {
+        "disease_id": "rabies",
+        "dimension": "9"
+      }
+    ]
+  },
   "flags": {
     "rationale_vs_facts": [
       {
         "disease_id": "rabies",
         "dimension": "8",
         "side": "human",
-        "kind": "fact_not_in_rationale",
-        "detail": "unit: ['aggregate_count', 'outbreak']",
-        "adjudication": "agreed"
-      },
-      {
-        "disease_id": "scrub_typhus",
-        "dimension": "6",
-        "side": "human",
         "kind": "rationale_code_not_in_facts",
-        "detail": "clinical: ['respiratory', 'visceral']",
-        "adjudication": "agreed"
+        "detail": "data_link: ['planned_link']",
+        "adjudication": "author_recheck"
       },
       {
         "disease_id": "scrub_typhus",
         "dimension": "6",
-        "side": "human",
-        "kind": "fact_not_in_rationale",
-        "detail": "clinical: ['other_sign']",
-        "adjudication": "agreed"
+        "side": "",
+        "kind": "rationale_not_parseable",
+        "detail": "H=clinical:constitutional+fever+lymph_node+neurological+other_sign+skin_or_mucos",
+        "adjudication": "author_recheck"
       }
     ]
   }

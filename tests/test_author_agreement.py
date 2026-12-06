@@ -470,3 +470,48 @@ def test_ratings_need_ten_rows_per_disease_in_a_full_run():
                          + [str(i) for i in range(1, 10)]})
     (p,) = ratings_problems(rows)
     assert "d2" in p and "10" in p
+
+
+# ---------------------------------------------------------------- R69: apply the author's re-check to the ratings
+
+def _recheck(rows):
+    return pd.DataFrame([{"disease_id": d, "dimension": dim, "author_value": v, "author_note": n,
+                          "decision_entry": ""} for d, dim, v, n in rows])
+
+
+def test_apply_recheck_keeps_the_rating_and_takes_the_authors_rationale():
+    from zrh.adjudication import apply_recheck
+    ratings = pd.DataFrame([_rating("d1", "6", "old one"), _rating("d1", "7", "untouched")])
+    out = apply_recheck(ratings, _recheck([("d1", "6", "partly_aligned", "H=x; A=y; rule=D6")]))
+    assert list(out["rating"]) == ["partly_aligned"] * 2
+    assert list(out["rationale"]) == ["H=x; A=y; rule=D6", "untouched"]
+    assert list(out["adjudication"]) == ["author_recheck", "agreed"] and list(out["extractor"]) == ["pass1"] * 2
+    assert ratings.loc[0, "rationale"] == "old one"  # the input is not changed
+
+
+def test_apply_recheck_refuses_a_changed_rating_or_an_unknown_row():
+    from zrh.adjudication import apply_recheck
+    ratings = pd.DataFrame([_rating("d1", "6", "old")])
+    with pytest.raises(ValueError, match="changes the rating"):
+        apply_recheck(ratings, _recheck([("d1", "6", "aligned", "n")]))
+    with pytest.raises(ValueError, match="no adjudicated rating"):
+        apply_recheck(ratings, _recheck([("d9", "6", "partly_aligned", "n")]))
+    with pytest.raises(ValueError, match="blank"):
+        apply_recheck(ratings, _recheck([("d1", "6", "partly_aligned", " ")]))
+
+
+def test_runner_applies_a_recheck_workbook_and_records_its_provenance(tmp_path):
+    from zrh.workbook import RECHECK_COLS, RECHECK_AUTHOR_COLS, RECHECK_SHEET
+    root = _root(tmp_path)
+    book = root / "data_local" / "author" / "recheck_author_check.xlsx"
+    book.parent.mkdir(parents=True, exist_ok=True)
+    row = {c: "" for c in RECHECK_COLS + RECHECK_AUTHOR_COLS}
+    row.update(disease_id="d1", dimension="3", author_value="partly_aligned", author_note="H=a; A=b; rule=D3")
+    with pd.ExcelWriter(book, engine="openpyxl") as xw:
+        pd.DataFrame([row]).to_excel(xw, sheet_name=RECHECK_SHEET, index=False)
+    adj = pd.DataFrame([_rating("d1", "3", "old")])
+    out, meta = AGREE.apply_recheck_file(adj, book, "author_direct")
+    assert out.loc[0, "rationale"] == "H=a; A=b; rule=D3" and out.loc[0, "adjudication"] == "author_recheck"
+    assert meta == {"workbook": book.name, "n_ratings": 1, "ratings_changed": 0, "entry_provenance": "author_direct",
+                    "entered": "2026-12-06", "rows": [{"disease_id": "d1", "dimension": "3"}]}
+    assert AGREE.RECHECK_PROVENANCE == "author_direct"

@@ -176,6 +176,38 @@ def _fact_codes(facts: pd.DataFrame) -> dict[tuple[str, str, str], dict[str, set
     return out
 
 
+def apply_recheck(ratings: pd.DataFrame, recheck: pd.DataFrame) -> pd.DataFrame:
+    """Apply the author's re-check to adjudicated ratings (R69): the rating is kept, the rationale becomes the
+    author's `author_note` and `adjudication` = `author_recheck`.
+
+    Fails closed (ValueError) when a re-check row has no adjudicated rating, repeats a key, has a blank note, or
+    states a different rating: a changed rating is a different decision and is not applied here. Returns a copy.
+    """
+    out = ratings.copy()
+    idx = {(str(r["disease_id"]), str(r["dimension"])): i for i, r in out.iterrows()}
+    problems, seen = [], set()
+    for _, r in recheck.astype(str).iterrows():
+        k = (r["disease_id"], r["dimension"])
+        if k in seen:
+            problems.append(f"{k}: repeated re-check row")
+        seen.add(k)
+        if k not in idx:
+            problems.append(f"{k}: no adjudicated rating")
+        elif r["author_value"].strip() != str(out.loc[idx[k], "rating"]):
+            problems.append(f"{k}: the re-check changes the rating {out.loc[idx[k], 'rating']!r} to "
+                            f"{r['author_value']!r}; not applied")
+        elif not r["author_note"].strip():
+            problems.append(f"{k}: blank author_note")
+    if problems:
+        raise ValueError("re-check not applied: " + "; ".join(problems))
+    for k in seen:
+        row = recheck.astype(str)[(recheck["disease_id"].astype(str) == k[0])
+                                  & (recheck["dimension"].astype(str) == k[1])].iloc[0]
+        out.loc[idx[k], "rationale"] = row["author_note"].strip()
+        out.loc[idx[k], "adjudication"] = "author_recheck"
+    return out
+
+
 def rating_fact_mismatches(facts: pd.DataFrame, ratings: pd.DataFrame) -> list[dict]:
     """Adjudicated ratings whose rationale does not state the adjudicated facts (final review I7; manual 13.2).
 
