@@ -57,7 +57,7 @@ def test_a_faithful_consolidation_matches_and_exits_0(tmp_path, capsys):
     # the Gazette text of 2009 is empty here, so the PRS copy is the base and every note says so
     assert all(f"{V.PRS_2009} (PRS copy, native text), because the native text of {V.GAZETTE_2009} is empty"
                in r["note"] for r in rows)
-    assert "4 rows; 4 match; 0 not matched" in capsys.readouterr().out
+    assert "4 rows; 4 match; 0 accepted_editorial; 0 not matched" in capsys.readouterr().out
 
 
 def test_a_differing_word_is_a_mismatch_named_and_exits_1(tmp_path, capsys):
