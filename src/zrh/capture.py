@@ -8,6 +8,7 @@ to data_local/text/, both gitignored and never committed.
 """
 from __future__ import annotations
 
+import codecs
 import datetime
 import re
 from html.parser import HTMLParser
@@ -92,6 +93,31 @@ def html_to_text(html: str) -> str:
     return "\n".join(ln for ln in lines if ln)
 
 
+_META_CHARSET = re.compile(rb"<meta[^>]+charset\s*=\s*[\"']?\s*([A-Za-z0-9_.:-]+)", re.I)
+
+
+def decode_html(data: bytes) -> str:
+    """Decode a page by its BOM, then its <meta charset>, then UTF-8 (a charset sent in the HTTP header is not
+    available: the fetcher returns bytes only). Undecodable bytes become U+FFFD as a last resort."""
+    for bom, enc in ((codecs.BOM_UTF8, "utf-8-sig"), (codecs.BOM_UTF16_LE, "utf-16"),
+                     (codecs.BOM_UTF16_BE, "utf-16")):
+        if data.startswith(bom):
+            return data.decode(enc, errors="replace")
+    m = _META_CHARSET.search(data[:4096])
+    if m:
+        try:
+            return data.decode(m.group(1).decode("ascii"), errors="replace")
+        except (LookupError, UnicodeError):
+            pass
+    return data.decode("utf-8", errors="replace")
+
+
+def looks_html(data: bytes) -> bool:
+    """Markup that is plainly HTML although it does not start with a doctype or <html> (for example a comment)."""
+    head = data[:4096].lower()
+    return any(t in head for t in (b"<html", b"<head", b"<body", b"<!doctype html"))
+
+
 def refusal_reason(text: str) -> str:
     """Why an HTML page's text is not usable evidence, or '' when it is."""
     if len(text) < MIN_HTML_CHARS:
@@ -152,12 +178,14 @@ def capture_one(target: dict, root: Path, fetcher=None, existing: dict | None = 
         tmp = Path(td) / "download"
         tmp.write_bytes(data)
         kind = S.sniff_kind(tmp)
+        if kind == "other" and looks_html(data):
+            kind = "html"
         if kind != expect:
             # an HTML page where a PDF was expected is a block or error page: the author saves it from a browser
             return _row(target, cid, status="author_needed" if kind == "html" else "failed",
                         note=f"{how}: expected {expect}, got {kind} (likely a block or error page)")
         if expect == "html":
-            text = html_to_text(data.decode("utf-8", errors="replace"))
+            text = html_to_text(decode_html(data))
             why = refusal_reason(text)
             if why:
                 return _row(target, cid, status="author_needed", note=f"{how}: {why}")
@@ -174,8 +202,11 @@ def capture_one(target: dict, root: Path, fetcher=None, existing: dict | None = 
     except Exception as exc:
         return _row(target, cid, status="failed", note=f"text extraction failed: {type(exc).__name__}: {exc}")
     wb = wayback(url) if wayback is not None else ""
+    note = how
+    if wb and not wb.lower().startswith("http"):  # sources.wayback_save reports failure as text, never a URL
+        note, wb = f"{how}; wayback save failed: {wb}", ""
     return _row(target, cid, local_file=_rel(dest, root), sha256=S.sha256_file(dest), wayback_url=wb,
-                status="captured", note=how)
+                status="captured", note=note)
 
 
 def validate_captures(captures: pd.DataFrame, register: pd.DataFrame, root: Path | None = None) -> list[str]:
@@ -196,6 +227,8 @@ def validate_captures(captures: pd.DataFrame, register: pd.DataFrame, root: Path
             problems.append(f"{cid}: bad status {r['status']!r}")
         if r["expect"] not in EXPECTS:
             problems.append(f"{cid}: bad expect {r['expect']!r}")
+        if r["wayback_url"] and not r["wayback_url"].lower().startswith("http"):
+            problems.append(f"{cid}: wayback_url must be blank or a URL, not {r['wayback_url']!r}")
         if r["status"] == "captured":
             if not r["local_file"] or not r["sha256"]:
                 problems.append(f"{cid}: captured row needs local_file and sha256")
@@ -205,6 +238,8 @@ def validate_captures(captures: pd.DataFrame, register: pd.DataFrame, root: Path
                     problems.append(f"{cid}: local_file missing on disk: {r['local_file']}")
                 elif S.sha256_file(p) != r["sha256"]:
                     problems.append(f"{cid}: sha256 mismatch with {r['local_file']}")
+                if not (Path(root) / TEXT_DIR / cid / "p001.txt").exists():
+                    problems.append(f"{cid}: text extract missing (data_local/text/{cid}/p001.txt)")
     return problems
 
 
@@ -234,10 +269,11 @@ def merge_block(text: str, start: str, end: str, block: str, title: str = "# Aut
 
 
 def run_targets(targets: pd.DataFrame, captures: pd.DataFrame, root: Path, fetcher=None, wayback=None,
-                ingest_author: bool = False) -> pd.DataFrame:
+                ingest_author: bool = False, save=None) -> pd.DataFrame:
     """One capture row per target (target order), then any prior row whose target is gone. A `captured` row is never
     touched. A normal run fetches targets with no row or a `failed` row; `author_needed` rows wait for the author's
-    file, which `ingest_author` reads from data_raw/author_downloads/<capture_id>.<pdf|html>."""
+    file, which `ingest_author` reads from data_raw/author_downloads/<capture_id>.<pdf|html>. `save(frame)` is
+    called after every target with the table so far, so a crash loses at most the target in progress."""
     root = Path(root)
     prior = {r["capture_id"]: r for r in captures.to_dict("records")}
     out: dict[str, dict] = {}
@@ -255,6 +291,9 @@ def run_targets(targets: pd.DataFrame, captures: pd.DataFrame, root: Path, fetch
             out[cid] = dict(old)
         else:
             out[cid] = capture_one(t, root, fetcher=fetcher, existing=old, wayback=wayback)
+        if save is not None:
+            rest = {k: v for k, v in prior.items() if k not in out}
+            save(pd.DataFrame(list(out.values()) + list(rest.values()), columns=CAPTURE_COLUMNS))
     for cid, old in prior.items():
         out.setdefault(cid, dict(old))
     return pd.DataFrame(list(out.values()), columns=CAPTURE_COLUMNS)

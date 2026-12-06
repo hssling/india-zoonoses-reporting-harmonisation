@@ -46,7 +46,8 @@ def governing_issues(facts: pd.DataFrame, register: pd.DataFrame, captures: pd.D
     reg_side = dict(zip(register["source_id"], register["side"]))
     # A capture id (`<source_id>__<disease_id>`, zrh.capture) inherits its base source's side and rank: once its
     # capture row exists, every lookup below uses the base source id.
-    cap_ids = set(captures["capture_id"]) if captures is not None and len(captures) else set()
+    cap_rows = ({r["capture_id"]: r for r in captures.to_dict("records")}
+                if captures is not None and len(captures) else {})
     out = []
     for i, r in facts.iterrows():
         sid, side, el = str(r["source_id"]), str(r["side"]), str(r["element"])
@@ -54,9 +55,15 @@ def governing_issues(facts: pd.DataFrame, register: pd.DataFrame, captures: pd.D
             continue
         issue = None
         cited = sid
-        if sid in cap_ids:
+        cap = cap_rows.get(cited)
+        if cap is not None:
             sid = base_source_id(sid)
-        if sid not in reg_side:
+        if cap is not None and cap["status"] != "captured":
+            issue = f"capture {cited!r} has status {cap['status']!r}, not 'captured': no evidence file or text exists"
+        elif cap is not None and cap["disease_id"] != str(r["disease_id"]):
+            issue = (f"capture {cited!r} was captured for {cap['disease_id']!r} but the row is for "
+                     f"{str(r['disease_id'])!r}")
+        elif sid not in reg_side:
             issue = (f"capture id {cited!r} has no row in data/reference_captures.csv" if is_capture_id(cited)
                      else f"source_id {sid!r} is not in the register")
         elif el == "obligation":

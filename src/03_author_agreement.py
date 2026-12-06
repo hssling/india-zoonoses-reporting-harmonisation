@@ -63,6 +63,7 @@ from zrh import REPO_ROOT  # noqa: E402
 from zrh.adjudication import (ENTRY_PROVENANCE, adjudicate, apply_facts_recheck, apply_recheck,  # noqa: E402
                               author_agreement, full_entry_provenance, ocr_unconfirmed, rating_fact_mismatches,
                               recheck_changes)
+from zrh.capture import read_captures  # noqa: E402
 from zrh.governing import governing_issues  # noqa: E402
 from zrh.passcheck import load_pass_pair, read_register  # noqa: E402
 from zrh.quotes import verify_facts  # noqa: E402
@@ -140,7 +141,7 @@ def _flags(root: Path, table: str, adj: pd.DataFrame, book: Path, out_dir: Path,
         conf = read_ocr_confirmations(book)
         if extra_confirmations is not None and len(extra_confirmations):
             conf = pd.concat([conf, extra_confirmations], ignore_index=True).fillna("")
-        return {"governing_source": governing_issues(facts, read_register(root)),
+        return {"governing_source": governing_issues(facts, read_register(root), read_captures(root)),
                 "ocr_unconfirmed": ocr_unconfirmed(facts, checks, conf)}
     if table == "ratings":
         path = out_dir / "facts.csv"

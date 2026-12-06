@@ -240,3 +240,166 @@ def test_script_main_with_empty_targets_writes_block(tmp_path):
     md = (root / "docs" / "AUTHOR_DOWNLOADS.md").read_text(encoding="utf-8")
     assert "hand-written" in md and "Reference captures still needed" in md
     assert (root / "data" / "reference_captures.csv").exists()
+
+
+# ---- fix round 1 (review I1-I4, M2-M6) ----
+import importlib.util  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+from zrh.governing import governing_issues  # noqa: E402
+from zrh.passcheck import check_pass  # noqa: E402
+from zrh.schema import UNIVERSE_SOURCES  # noqa: E402
+
+QUOTE = "rabies is a zoonotic viral disease affecting domestic and wild animals"
+JOINT_REG = pd.DataFrame([
+    {"source_id": "woah_disease_pages", "side": "benchmark", "fetch_method": "portal"},
+    {"source_id": "idsp_tot_manual_2020", "side": "human", "fetch_method": "script"}])
+
+
+def _real_root(tmp_path, disease="rabies", status="captured", tamper=None):
+    """A root holding one real capture (raw file + text) of woah_disease_pages for `disease`."""
+    (tmp_path / "data").mkdir(parents=True, exist_ok=True)
+    JOINT_REG.to_csv(tmp_path / "data" / "source_register.csv", index=False)
+    f, _ = _fetcher(HTML.encode())
+    row = capture_one(_target(disease_id=disease), tmp_path, fetcher=f)
+    row["status"] = status
+    if tamper == "file":
+        (tmp_path / row["local_file"]).write_bytes(b"<html>edited</html>")
+    if tamper == "missing_file":
+        (tmp_path / row["local_file"]).unlink()
+    if tamper == "missing_text":
+        (tmp_path / "data_local" / "text" / row["capture_id"] / "p001.txt").unlink()
+    pd.DataFrame([row], columns=CAPTURE_COLUMNS).to_csv(tmp_path / "data" / "reference_captures.csv", index=False)
+    pd.DataFrame({"disease_id": ["rabies", "nipah", "anthrax"]}).to_csv(
+        tmp_path / "data" / "disease_synonyms.csv", index=False)
+    return tmp_path, row["capture_id"]
+
+
+def _fact_for(disease, source_id, side="animal", **kw):
+    r = {"disease_id": disease, "side": side, "dimension": "1", "element": "", "value": "listed", "quote": QUOTE,
+         "source_id": source_id, "pdf_page": "1", "extractor": "pass1"}
+    r.update(kw)
+    return pd.DataFrame([r], columns=TABLES["facts"])
+
+
+def test_governing_checks_status_and_disease_of_a_cited_capture():
+    caps = _caps(("woah_disease_pages", "rabies"))
+    ok = governing_issues(_fact_for("rabies", "woah_disease_pages__rabies"), JOINT_REG, caps)
+    assert ok and "benchmark" in ok[0]["issue"]  # reaches the base-source side judgement
+    wrong = governing_issues(_fact_for("nipah", "woah_disease_pages__rabies"), JOINT_REG, caps)
+    assert "nipah" in wrong[0]["issue"] and "rabies" in wrong[0]["issue"]
+    for st in ("failed", "author_needed"):
+        c = caps.copy()
+        c["status"] = st
+        iss = governing_issues(_fact_for("rabies", "woah_disease_pages__rabies"), JOINT_REG, c)
+        assert st in iss[0]["issue"] and "woah_disease_pages__rabies" in iss[0]["issue"]
+
+
+def test_03_author_agreement_uses_captures_like_the_pass_check(tmp_path):
+    root, cid = _real_root(tmp_path)
+    spec = importlib.util.spec_from_file_location(
+        "agree03", Path(__file__).resolve().parents[1] / "src" / "03_author_agreement.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    for facts in (_fact_for("rabies", cid), _fact_for("nipah", cid), _fact_for("rabies", "woah_disease_pages__zz")):
+        at_pass = rule_problems(facts, "facts", root)
+        adj = facts.assign(adjudication="")
+        at_03 = mod._flags(root, "facts", adj, root / "none.xlsx", root)["governing_source"]
+        assert len(at_pass) == len(at_03) == 1
+        assert at_03[0]["issue"] in at_pass[0]
+        assert "no row" not in at_03[0]["issue"] or cid not in facts["source_id"].tolist()
+
+
+def _us(out, disease, reference):
+    out.mkdir(exist_ok=True)
+    pd.DataFrame([{"disease_id": disease, "field": "zoonotic_ref", "value": "yes", "basis": "WOAH page",
+                   "reference": reference, "note": ""}], columns=UNIVERSE_SOURCES).to_csv(
+        out / "universe_sources.csv", index=False)
+    u = pd.DataFrame([{c: "" for c in TABLES["universe"]}])
+    u.loc[0, ["disease_id", "zoonotic_ref"]] = [disease, "yes"]
+    return u
+
+
+def test_universe_sources_requires_captured_status(tmp_path):
+    for st in ("failed", "author_needed"):
+        root, cid = _real_root(tmp_path / st, status=st)
+        out = root / "out"
+        u = _us(out, "rabies", cid)
+        probs = universe_sources_problems(out, u, root)
+        assert any(cid in p and st in p for p in probs)
+
+
+def test_universe_sources_unknown_prefix_and_hyphen_and_filename(tmp_path):
+    root, cid = _real_root(tmp_path)
+    out = root / "out"
+    u = _us(out, "rabies", "see woah_dissease_pagess__rabies p3")
+    assert any("woah_dissease_pagess__rabies" in p for p in universe_sources_problems(out, u, root))
+    u = _us(out, "rabies", "woah_disease_pages__foot-and-mouth")
+    assert any("woah_disease_pages__foot-and-mouth" in p for p in universe_sources_problems(out, u, root))
+    u = _us(out, "rabies", "supplement AAa2009__27.pdf and " + cid)
+    assert universe_sources_problems(out, u, root) == []
+    try:
+        universe_sources_problems(out, u)  # root is required
+    except TypeError:
+        pass
+    else:
+        raise AssertionError("root must be required")
+
+
+def test_check_pass_rejects_tampered_or_missing_capture_files(tmp_path):
+    for tamper in ("file", "missing_file", "missing_text"):
+        root, cid = _real_root(tmp_path / tamper, tamper=tamper)
+        out = root / "out"
+        out.mkdir()
+        for t, cols in TABLES.items():
+            pd.DataFrame(columns=cols).to_csv(out / f"{t}.csv", index=False)
+        pd.DataFrame([{"disease_id": "rabies", "field": "zoonotic_ref", "value": "yes", "basis": "b",
+                       "reference": cid, "note": ""}], columns=UNIVERSE_SOURCES).to_csv(
+            out / "universe_sources.csv", index=False)
+        row = {c: "not_classified" for c in TABLES["universe"]}
+        row.update(disease_id="rabies", schedule_group="", extractor="pass1", zoonotic_ref="yes",
+                   endemicity="not_classified", host_stratum="not_classified")
+        pd.DataFrame([row], columns=TABLES["universe"]).to_csv(out / "universe.csv", index=False)
+        probs = check_pass(out, root)
+        assert any(cid in p for p in probs), (tamper, probs)
+
+
+def test_failed_rows_listed_for_author_and_htmlish_other_is_author_needed(tmp_path):
+    for body in (b"<!-- c --><html><body>x</body></html>", b"<head><title>x</title></head><body>y</body>"):
+        f, _ = _fetcher(body)
+        assert capture_one(_target(expect="pdf"), tmp_path, fetcher=f)["status"] == "author_needed"
+    spec = importlib.util.spec_from_file_location(
+        "cap04b", Path(__file__).resolve().parents[1] / "src" / "04_capture_reference.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    caps = _caps(("woah_disease_pages", "rabies"))
+    caps.loc[0, ["status", "note"]] = ["failed", "HTTP 500"]
+    assert "woah_disease_pages__rabies" in mod.author_block(caps)
+
+
+def test_wayback_failure_is_blank_with_note(tmp_path):
+    f, _ = _fetcher(HTML.encode())
+    row = capture_one(_target(), tmp_path, fetcher=f, wayback=lambda u: "failed: HTTP 429, no snapshot location")
+    assert row["status"] == "captured" and row["wayback_url"] == "" and "HTTP 429" in row["note"]
+    bad = _caps(("woah_disease_pages", "rabies"))
+    bad.loc[0, "wayback_url"] = "failed: x"
+    assert any("wayback" in p for p in validate_captures(bad, REGISTER))
+
+
+def test_csv_written_after_each_target(tmp_path):
+    seen = []
+    targets = pd.DataFrame([_target(disease_id="a1"), _target(disease_id="a2")])
+    f, _ = _fetcher(HTML.encode())
+    run_targets(targets, pd.DataFrame(columns=CAPTURE_COLUMNS), tmp_path, fetcher=f, save=lambda df: seen.append(len(df)))
+    assert seen == [1, 2]
+
+
+def test_html_charset_honoured(tmp_path):
+    text = PAGE + "Caf\u00e9 \u00fcber " + PAGE
+    for body in (('<!DOCTYPE html><html><head><meta charset="windows-1252"></head><body><p>' + text
+                  + "</p></body></html>").encode("cp1252"),
+                 b"\xef\xbb\xbf" + ("<!DOCTYPE html><html><body><p>" + text + "</p></body></html>").encode("utf-8")):
+        f, _ = _fetcher(body)
+        row = capture_one(_target(), tmp_path, fetcher=f)
+        got = (tmp_path / "data_local" / "text" / row["capture_id"] / "p001.txt").read_text(encoding="utf-8")
+        assert "Caf\u00e9 \u00fcber" in got and "\ufffd" not in got

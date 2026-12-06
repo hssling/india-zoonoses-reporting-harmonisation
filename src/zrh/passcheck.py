@@ -13,7 +13,7 @@ import re
 
 import pandas as pd
 
-from zrh.capture import SEP, read_captures
+from zrh.capture import SEP, read_captures, validate_captures
 from zrh.governing import governing_problems
 from zrh.quotes import verify_facts
 from zrh.runs import batch_problems, facts_batch_problems, run_batch, run_paths
@@ -72,7 +72,7 @@ def rule_problems(df: pd.DataFrame, table: str, root: Path) -> list[str]:
     return []
 
 
-def universe_sources_problems(out_dir: Path, universe: pd.DataFrame, root: Path | None = None) -> list[str]:
+def universe_sources_problems(out_dir: Path, universe: pd.DataFrame, root: Path) -> list[str]:
     """Every coded zoonotic_ref, endemicity and host_stratum value has its basis in universe_sources.csv (9.1).
 
     A capture id (`<source_id>__<disease_id>`) cited in a basis row's `reference` must have a row in
@@ -92,23 +92,62 @@ def universe_sources_problems(out_dir: Path, universe: pd.DataFrame, root: Path 
     return out
 
 
-def capture_reference_problems(src: pd.DataFrame, root: Path | None) -> list[str]:
-    """Capture ids cited in `reference`: a registered base source, a capture row, and the row's own disease."""
-    bases = set(read_register(root)["source_id"]) if root is not None else set()
-    caps = read_captures(root) if root is not None else pd.DataFrame(columns=["capture_id", "disease_id"])
-    disease = dict(zip(caps["capture_id"], caps["disease_id"]))
+# Any `<x>__<y>` token in a reference is a capture id, except a file name (`x__y.pdf`): an unknown base source or a
+# capture row that does not exist fails, so a typo cannot pass for free text.
+_CAPTURE_TOKEN = re.compile(r"(?<!\w)(\w+" + SEP + r"[\w-]*\w)(?![\w-])(?!\.[A-Za-z]{2,4}(?!\w))")
+
+
+def capture_reference_problems(src: pd.DataFrame, root: Path) -> list[str]:
+    """Capture ids cited in `reference`: a registered base source, a `captured` capture row, the row's own disease."""
+    bases = set(read_register(root)["source_id"])
+    caps = {r["capture_id"]: r for r in read_captures(root).to_dict("records")}
     out = []
     for i, r in src.iterrows():
-        for tok in sorted(set(re.findall(r"[A-Za-z0-9_]+" + SEP + r"[A-Za-z0-9_]+", str(r["reference"])))):
-            if tok.split(SEP, 1)[0] not in bases and tok not in disease:
-                continue  # not a capture id (for example a file name in free text)
-            if tok not in disease:
-                out.append(f"universe_sources.csv row {i} ({r['disease_id']} {r['field']}): capture id {tok!r} has "
-                           "no row in data/reference_captures.csv")
-            elif disease[tok] != str(r["disease_id"]):
-                out.append(f"universe_sources.csv row {i}: basis for {r['disease_id']} cites capture {tok!r}, "
-                           f"which was captured for {disease[tok]}")
+        where = f"universe_sources.csv row {i} ({r['disease_id']} {r['field']})"
+        for tok in sorted(set(_CAPTURE_TOKEN.findall(str(r["reference"])))):
+            cap = caps.get(tok)
+            if tok.split(SEP, 1)[0] not in bases:
+                out.append(f"{where}: {tok!r} looks like a capture id but its base source is not in the register")
+            elif cap is None:
+                out.append(f"{where}: capture id {tok!r} has no row in data/reference_captures.csv")
+            elif cap["status"] != "captured":
+                out.append(f"{where}: capture {tok!r} has status {cap['status']!r}, not 'captured'")
+            elif cap["disease_id"] != str(r["disease_id"]):
+                out.append(f"{where}: basis for {r['disease_id']} cites capture {tok!r}, which was captured for "
+                           f"{cap['disease_id']}")
     return out
+
+
+def cited_capture_ids(out_dir: Path) -> set[str]:
+    """Every capture id a pass folder cites: a capture-form `source_id` in a table that has one, or a capture
+    token in universe_sources.csv `reference`."""
+    out_dir, ids = Path(out_dir), set()
+    for table in TABLES:
+        path = out_dir / f"{table}.csv"
+        if path.exists():
+            df = _read(path)
+            if "source_id" in df.columns:
+                ids.update(v for v in df["source_id"] if SEP in v)
+    path = out_dir / "universe_sources.csv"
+    if path.exists():
+        df = _read(path)
+        if "reference" in df.columns:
+            for v in df["reference"]:
+                ids.update(_CAPTURE_TOKEN.findall(v))
+    return ids
+
+
+def capture_file_problems(out_dir: Path, root: Path) -> list[str]:
+    """When a pass cites any capture: validate_captures (raw file present, sha256 as recorded, text extract present)
+    on the cited rows, and a cited id with no row is reported."""
+    cited = cited_capture_ids(out_dir)
+    if not cited:
+        return []
+    caps = read_captures(root)
+    rows = caps[caps["capture_id"].isin(cited)]
+    out = [f"capture {c!r} is cited but has no row in data/reference_captures.csv"
+           for c in sorted(cited - set(caps["capture_id"]))]
+    return out + [f"captures: {p}" for p in validate_captures(rows, read_register(root), root)]
 
 
 def load_checked_pass(root: Path, table: str, name: str, strict: bool = True, with_quote_check: bool = False,
@@ -216,4 +255,5 @@ def check_pass(out_dir: Path, root: Path) -> list[str]:
             checked = verify_facts(rows, root / "data_local" / "text")
             problems.extend(f"{table} row {i}: quote {q}" for i, q in checked["quote_check"].items()
                             if q not in ("ok", "ok_ocr"))
+    problems.extend(capture_file_problems(out_dir, root))
     return problems
