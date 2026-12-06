@@ -1,9 +1,20 @@
-item,provision,replaced_words,match_text
-(B)(i),s.4(1),"Every owner, or any other person, non-governmental organisation, public bodies or the village panchayat, in-charge of any animal","non-governmental organisation, public bodies or the village panchayat"
-(B)(ii),s.4(3),report the matter to the Veterinary Officer,report the matter to the Veterinary Officer
-(D)(i),s.6(3),public notice,public notice
-(D)(ii),s.6(4),obligatory,it shall be obligatory on the part of
-(H)(i),s.26,dispose it of,dispose it of
-(J),s.29(3),"in the manner provided by the Code of Criminal Procedure, 1973 (2 of 1974) for the recovery of fines imposed by a Court","in the manner provided by the Code of Criminal Procedure, 1973"
-(K),s.30,"All Municipal, Panchayat or Village Officers and all officers of the rural and dairy development, revenue, agriculture,","All Municipal, Panchayat or Village Officers"
-(M),s.39,"statistics on scheduled diseases, and vaccination","statistics on scheduled diseases, and vaccination"
+item,provision,kind,replaced_words,match_text
+(A)(i),s.2(a),substitute_units,"the 2009 text of s.2(a), whole unit","buffalo, sheep, goat, yak, mithun"
+(A)(iii),s.2(k),substitute_units,"the 2009 text of s.2(k), whole unit",means notification published in the official gazette
+(A)(iv),s.2(o),substitute_units,"the 2009 text of s.2(o), whole unit",means any disease included in the schedule
+(A)(iv),s.2(p),substitute_units,"the 2009 text of s.2(p), whole unit",is allowed to treat animal diseases
+(A)(iv),s.2(q),substitute_units,"the 2009 text of s.2(q), whole unit",appointed as such by the state government under clause (b) of section 3
+(A)(iv),s.2(r),substitute_units,"the 2009 text of s.2(r), whole unit","in relation to a village, means any person who is authorised or designated"
+(B)(i),s.4(1),substitute_words,"Every owner, or any other person, non-governmental organisation, public bodies or the village panchayat, in-charge of any animal","non-governmental organisation, public bodies or the village panchayat"
+(B)(ii),s.4(3),substitute_words,report the matter to the Veterinary Officer,report the matter to the Veterinary Officer
+(C),s.5(3),substitute_units,"the 2009 text of s.5(3), whole unit","segregated by the municipality, panchayat or other local administration"
+(D)(i),s.6(3),substitute_words,public notice,public notice
+(D)(ii),s.6(4),substitute_words,obligatory,it shall be obligatory on the part of
+(G),s.13,omit_words,or attempt to bring,or attempt to bring
+(G),s.13,omit_words,known to be,is known to be infected
+(H)(i),s.26,substitute_words,dispose it of,dispose it of
+(J),s.29(3),substitute_words,"in the manner provided by the Code of Criminal Procedure, 1973 (2 of 1974) for the recovery of fines imposed by a Court","in the manner provided by the Code of Criminal Procedure, 1973"
+(K),s.30,substitute_words,"All Municipal, Panchayat or Village Officers and all officers of the rural and dairy development, revenue, agriculture,","All Municipal, Panchayat or Village Officers"
+(L),s.32,substitute_sections,"the 2009 text of s.32, whole section",fine which may extend to one thousand rupees
+(L),s.33,substitute_sections,"the 2009 text of s.33, whole section",places or causes or permits to be placed in any river
+(M),s.39,substitute_words,"statistics on scheduled diseases, and vaccination","statistics on scheduled diseases, and vaccination"

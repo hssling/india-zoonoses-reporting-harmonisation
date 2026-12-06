@@ -1,20 +1,34 @@
-"""Verify the India Code consolidated text of Act 27 of 2009 against the two Gazettes (author decision of 6 Dec 2026).
+"""Verify the India Code consolidated text of Act 27 of 2009 against the 2009 text and the Act 8 of 2026 amending
+words (author decision of 6 Dec 2026, DEV-9 decision (3); rulings P2-R30 and P2-R32).
 
 For every provision that Act 8 of 2026, Schedule serial 65, items (A) to (N) amends (read from the registered Gazette
 text of `jan_vishwas_act_2026`), the expected in-force text is rebuilt: the 2009 text of the section with the
-amending words applied. The 2009 text is the Gazette copy (`pcicda_act_2009_gazette`); when its native text is empty,
-the PRS copy (`pcicda_act_2009`) is used and the note says so. The rebuilt section is compared with the same section
-of the India Code text (`indiacode_pcicda_2009_as_on_2026_07_01`), word for word after normalising:
+amending words applied. The comparison base is a native-text copy of the 2009 Act: the Gazette copy
+(`pcicda_act_2009_gazette`) if its native text is not empty, otherwise the PRS copy (`pcicda_act_2009`), and every
+note names the base used. The 2009 Gazette's native text is empty (a scan), so the base is the PRS copy, which stands
+in for the Gazette as the native-text base (P2-R30). The rebuilt section is compared with the same section of the
+India Code text (`indiacode_pcicda_2009_as_on_2026_07_01`), word for word after normalising:
 - whitespace, letter case and quotation marks (all quote characters compared as one);
 - dashes and hyphens, compared as spaces (the copies differ in "in charge" / "in-charge" and "- (1)" / "—(1)");
 - India Code's footnote anchors ("1[", "]") and omission marks ("***"), page numbers, running heads and footnotes;
   the PRS copy's "@ ... % ... !" heading duplicates and chapter headings.
 
-Writes outputs/<run>/consolidation_check.csv (provision, item, status, note) and exits 1 when any row is not
+Gazette-OCR diagnostic (P2-R32): every row is also looked up in the OCR text of the 2009 Gazette
+(`pcicda_act_2009_gazette/pNNN.ocr.txt`). OCR is noisy (joined words, misread letters, marginal notes in the running
+text), so the lookup is fuzzy, letters, digits and brackets only, and it is reported in its own columns; it never
+makes a row match and never changes the exit status. For an operation that acts on words, it says whether those
+words are in the Gazette OCR of the section; for a section that does not match, it says, difference by difference,
+whether the Gazette OCR has the rebuilt (base) form or the India Code form.
+
+Writes outputs/<run>/consolidation_check.csv and exits 1 when any row's `status` (the native-text base) is not
 `match`, printing each such row. A mismatch is reported, never resolved: no text is changed.
 
-Status values: `match`; `mismatch` (the India Code text differs from the rebuilt text; the note shows where);
-`base_words_not_found` (the words the amendment acts on are not in the 2009 text, so it cannot be applied);
+Columns: `provision`, `item`; `operation_result` (an operation row: `applied` or `base_words_not_found` on the
+native-text base; empty on a whole-section row); `status` (the row's result on the native-text base: an operation
+row that applied takes its section's result); `note`; `gazette_ocr_result` and `gazette_ocr_note` (the diagnostic).
+
+Status values: `match`; `mismatch` (the India Code text differs from the rebuilt text; the note lists every
+difference); `base_words_not_found` (the words the amendment acts on are not in the base, so it cannot be applied);
 `not_found` (the provision could not be located in a text).
 
 Run: python -I src/04c_verify_consolidation.py [--run full]
@@ -35,17 +49,19 @@ from zrh.amended_act import AMENDING, INDIA_CODE, norm  # noqa: E402
 
 GAZETTE_2009 = "pcicda_act_2009_gazette"
 PRS_2009 = "pcicda_act_2009"
-COLUMNS = ["provision", "item", "status", "note"]
+COLUMNS = ["provision", "item", "operation_result", "status", "note", "gazette_ocr_result", "gazette_ocr_note"]
+NEAR = 0.85     # Gazette-OCR diagnostic: a fuzzy ratio from here up counts as "near" (OCR noise)
 CONTEXT = 3
 
 
 # ---------------------------------------------------------------------------------------------------- text loading
 
-def _pages(root: Path, sid: str) -> list[str]:
+def _pages(root: Path, sid: str, ocr: bool = False) -> list[str]:
     d = Path(root) / "data_local" / "text" / sid
     if not d.is_dir():
         raise FileNotFoundError(f"no text folder data_local/text/{sid}/")
-    return [f.read_text(encoding="utf-8") for f in sorted(d.glob("p[0-9][0-9][0-9].txt"))]
+    pattern = "p[0-9][0-9][0-9].ocr.txt" if ocr else "p[0-9][0-9][0-9].txt"
+    return [f.read_text(encoding="utf-8") for f in sorted(d.glob(pattern))]
 
 
 def _lines_without_furniture(page: str) -> list[str]:
@@ -276,19 +292,107 @@ def apply_op(sec: str, op: dict) -> str:
     raise ValueError(kind)
 
 
-def _diff_note(expected: str, actual: str) -> str:
-    """Every word-level difference, each as rebuilt 'words' vs India Code 'words' with two words of context."""
+def _diffs(expected: str, actual: str) -> list[tuple[str, str, str, str]]:
+    """Every word-level difference as (words before, rebuilt words, India Code words, words after)."""
     a, b = expected.split(), actual.split()
-    parts = []
-    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
-        if tag == "equal":
-            continue
-        pre = " ".join(a[max(0, i1 - CONTEXT):i1])
-        post = " ".join(a[i2:i2 + CONTEXT])
-        old = " ".join(a[i1:i2]) or "(nothing)"
-        new = " ".join(b[j1:j2]) or "(nothing)"
-        parts.append(f"after '{pre}': rebuilt '{old}' vs India Code '{new}' (before '{post}')")
+    return [(" ".join(a[max(0, i1 - CONTEXT):i1]), " ".join(a[i1:i2]), " ".join(b[j1:j2]), " ".join(a[i2:i2 + CONTEXT]))
+            for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes()
+            if tag != "equal"]
+
+
+def _diff_note(expected: str, actual: str) -> str:
+    """Every word-level difference, each as rebuilt 'words' vs India Code 'words' with three words of context."""
+    parts = [f"after '{pre}': rebuilt '{old or '(nothing)'}' vs India Code '{new or '(nothing)'}' (before '{post}')"
+             for pre, old, new, post in _diffs(expected, actual)]
     return f"{len(parts)} word-level difference(s): " + " | ".join(parts)
+
+
+# ------------------------------------------------------------------------------- Gazette-OCR diagnostic (P2-R32)
+
+def _squash(s: str) -> str:
+    """Letters, digits and brackets of the comparison form only: OCR joins and splits words and misreads marks."""
+    return re.sub(r"[^a-z0-9()]", "", norm(s))
+
+
+def gazette_ocr_sections(pages: list[str]) -> dict[str, str]:
+    """Section id -> squashed text of the Gazette OCR. The Gazette prints headings in the margin, so a section starts
+    at a line opening with its number and a full stop or comma ("27. (1) Where", "'33. Whoever", "31, If"). Of all
+    such lines, the longest run whose numbers rise in page order is taken (Schedule items "1. Anthrax" and misread
+    numbers fall out of it)."""
+    text = "\n".join(pages)
+    cands = [(int(m.group(1)), m.start()) for m in re.finditer(r"(?m)^\W{0,3}(\d{1,2})[.,](?:\s|$)", text)
+             if 1 <= int(m.group(1)) <= 45]
+    length, prev = [1] * len(cands), [-1] * len(cands)
+    for j in range(len(cands)):
+        for i in range(j):
+            if cands[i][0] < cands[j][0] and length[i] + 1 > length[j]:
+                length[j], prev[j] = length[i] + 1, i
+    k = max(range(len(cands)), key=lambda x: (length[x], -x)) if cands else -1
+    chain = []
+    while k >= 0:
+        chain.append(cands[k])
+        k = prev[k]
+    starts = [(str(n), pos) for n, pos in reversed(chain)]
+    return {sid: _squash(text[st:(starts[i + 1][1] if i + 1 < len(starts) else len(text))])
+            for i, (sid, st) in enumerate(starts)}
+
+
+def _best(needle: str, hay: str) -> tuple[float, str]:
+    """(ratio, span) of the window of `hay` closest to `needle` (1.0 when it occurs exactly)."""
+    if not needle or needle in hay:
+        return 1.0, needle
+    best, span, n = 0.0, "", len(needle)
+    for i in range(max(1, len(hay) - n + 1)):
+        window = hay[i:i + n]
+        sm = difflib.SequenceMatcher(None, needle, window, autojunk=False)
+        if sm.real_quick_ratio() > best and sm.quick_ratio() > best:
+            r = sm.ratio()
+            if r > best:
+                best, span = r, window
+    return best, span
+
+
+def _free(form: str, other: str, hay: str) -> bool:
+    """Whether `form` occurs in `hay` other than inside an occurrence of `other` ("1)where" inside "(1)where")."""
+    covers = [(m.start(), m.start() + len(other)) for m in re.finditer(re.escape(other), hay)] if other else []
+    return any(not any(a <= m.start() and m.start() + len(form) <= b for a, b in covers)
+               for m in re.finditer(re.escape(form), hay)) if form else False
+
+
+def ocr_words(words: str, hay: str | None) -> tuple[str, str]:
+    """Diagnostic for words an operation acts on: (result, note)."""
+    if hay is None:
+        return "section_not_found", "section not located in the Gazette OCR"
+    ratio, span = _best(_squash(words), hay)
+    result = "found" if ratio == 1.0 else ("near" if ratio >= NEAR else "not_found")
+    return f"base_words_{result}", f"Gazette OCR, closest span (ratio {ratio:.2f}): '{span}'"
+
+
+def ocr_differences(diffs: list[tuple[str, str, str, str]], hay: str | None) -> tuple[str, str]:
+    """Diagnostic for the differences of a section that does not match: which form the Gazette OCR has, each
+    difference read with the three words after it (not before: the Gazette's marginal headings break that side)."""
+    if hay is None:
+        return "section_not_found", "section not located in the Gazette OCR"
+    verdicts, parts = [], []
+    for pre, old, new, post in diffs:
+        rb, ic = _squash(f"{old} {post}"), _squash(f"{new} {post}")
+        rb_in, ic_in = _free(rb, ic, hay), _free(ic, rb, hay)
+        if rb == ic:
+            v = "punctuation_or_spacing_only"
+            parts.append(f"'{old}' vs '{new}': the forms differ only in marks or spacing, which the OCR lookup ignores")
+        elif rb_in != ic_in:
+            v = "rebuilt_form" if rb_in else "india_code_form"
+            parts.append(f"'{old}' vs '{new}': Gazette OCR has the {v.replace('_', ' ')}")
+        else:
+            (r1, s1), (r2, s2) = _best(rb, hay), _best(ic, hay)
+            v = "both_forms" if rb_in else ("neither_form" if max(r1, r2) < NEAR else
+                                            ("near_rebuilt_form" if r1 > r2 else
+                                             "near_india_code_form" if r2 > r1 else "tie"))
+            parts.append(f"'{old}' vs '{new}': {v.replace('_', ' ')} (rebuilt {r1:.2f} '{s1}'; India Code {r2:.2f} "
+                         f"'{s2}')")
+        verdicts.append(v)
+    result = verdicts[0] if len(set(verdicts)) == 1 else "mixed"
+    return result, " | ".join(parts)
 
 
 def _provision(op: dict) -> str:
@@ -304,8 +408,11 @@ def check(root: Path) -> tuple[list[dict], str]:
         base_text, base_note = gaz, f"2009 base: {GAZETTE_2009} (Gazette text)"
     else:
         base_text = _prs_body(_pages(root, PRS_2009))
-        base_note = (f"2009 base: {PRS_2009} (PRS copy), because the native text of {GAZETTE_2009} is empty")
+        base_note = (f"2009 base: {PRS_2009} (PRS copy, native text), because the native text of {GAZETTE_2009} "
+                     "is empty (P2-R30); the Gazette OCR is a diagnostic only (P2-R32)")
     base = {k: norm(v) for k, v in sections(_collapse(_strip_chapters(base_text))).items()}
+    ocr_pages = _pages(root, GAZETTE_2009, ocr=True)
+    ocr = gazette_ocr_sections(ocr_pages) if any(p.strip() for p in ocr_pages) else None
     ic = {k: norm(v) for k, v in sections(_collapse(_strip_chapters(_india_code_body(_pages(root, INDIA_CODE)))))
           .items()}
     rows: list[dict] = []
@@ -317,43 +424,62 @@ def check(root: Path) -> tuple[list[dict], str]:
             new = sections(_collapse(sops[0]["new"]))
             for nsid, ntext in new.items():
                 prov = f"s.{nsid}"
+                na = dict(gazette_ocr_result="not_applicable",
+                          gazette_ocr_note="the section text comes from the amending Act, not the 2009 text")
                 if nsid not in ic:
                     rows.append(dict(provision=prov, item=sops[0]["item"], status="not_found",
-                                     note=f"s.{nsid} not found in the India Code text"))
+                                     note=f"s.{nsid} not found in the India Code text", **na))
                 elif norm(ntext) == ic[nsid]:
                     rows.append(dict(provision=prov, item=sops[0]["item"], status="match",
-                                     note="section text as substituted or inserted by the item"))
+                                     note="section text as substituted or inserted by the item", **na))
                 else:
                     rows.append(dict(provision=prov, item=sops[0]["item"], status="mismatch",
-                                     note=_diff_note(norm(ntext), ic[nsid])))
+                                     note=_diff_note(norm(ntext), ic[nsid]), **na))
             continue
         items = " ".join(o["item"] for o in sops)
         if sid not in base or sid not in ic:
             where = "2009 text" if sid not in base else "India Code text"
-            rows.append(dict(provision=f"s.{sid}", item=items, status="not_found", note=f"s.{sid} not found in the {where}"))
+            rows.append(dict(provision=f"s.{sid}", item=items, status="not_found",
+                             note=f"s.{sid} not found in the {where}", gazette_ocr_result="not_applicable",
+                             gazette_ocr_note=""))
             continue
+        hay = None if ocr is None else ocr.get(sid)
         expected, failed = base[sid], []
+        op_rows = []
         for op in sops:
+            words = op.get("old") or op.get("anchor")
+            if ocr is None:
+                diag = ("no_ocr_text", f"no OCR text for {GAZETTE_2009}")
+            elif words:
+                diag = ocr_words(words, hay)
+            else:
+                diag = ("not_applicable", "the operation replaces or inserts whole units; no 2009 words to look up")
             try:
                 expected = apply_op(expected, op)
-                rows.append(dict(provision=_provision(op), item=op["item"], status="applied", note=op["kind"]))
+                result, note = "applied", op["kind"]
             except LookupError as exc:
                 failed.append(op["item"])
-                rows.append(dict(provision=_provision(op), item=op["item"], status="base_words_not_found",
-                                 note=f"{op['kind']}: {exc}"))
+                result, note = "base_words_not_found", f"{op['kind']}: {exc}"
+            op_rows.append(dict(provision=_provision(op), item=op["item"], operation_result=result, status=result,
+                                note=note, gazette_ocr_result=diag[0], gazette_ocr_note=diag[1]))
         if expected == ic[sid]:
             status, note = "match", "whole section: India Code text equals the rebuilt text"
+            diag = ("not_applicable", "no difference to look up")
         else:
             status, note = "mismatch", "whole section: " + _diff_note(expected, ic[sid])
+            diag = (("no_ocr_text", f"no OCR text for {GAZETTE_2009}") if ocr is None
+                    else ocr_differences(_diffs(expected, ic[sid]), hay))
         if failed:
             note += f" (items {', '.join(failed)} could not be applied)"
-        rows.append(dict(provision=f"s.{sid}", item=items, status=status, note=note))
-    # a per-operation row takes the result of its whole-section comparison
-    final = {r["provision"].split("(")[0]: r["status"] for r in rows if r["note"].startswith("whole section")}
+        # an operation row that applied takes its section's result; its own result stays in operation_result
+        for r in op_rows:
+            if r["operation_result"] == "applied":
+                r["status"], r["note"] = status, f"{r['note']} applied; section result: see the whole-section row"
+        rows.extend(op_rows)
+        rows.append(dict(provision=f"s.{sid}", item=items, operation_result="", status=status, note=note,
+                         gazette_ocr_result=diag[0], gazette_ocr_note=diag[1]))
     for r in rows:
-        if r["status"] == "applied":
-            r["status"] = final[r["provision"].split("(")[0]]
-            r["note"] = f"{r['note']}; see the whole-section row"
+        r.setdefault("operation_result", "")
     return rows, base_note
 
 

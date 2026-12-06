@@ -28,12 +28,14 @@ INDIA_CODE = ("1. Short title.—(1) This Act may be called the Test Act.\n"
               "1. Subs. by Act 8 of 2026, s. 2 and Sch. (w.e.f. 1-7-2026).\n2. Ins. by s. 2 and Sch., ibid.\n")
 
 
-def _root(tmp_path, india_code=INDIA_CODE, prs=PRS_2009, gazette="", amending=AMENDING):
+def _root(tmp_path, india_code=INDIA_CODE, prs=PRS_2009, gazette="", amending=AMENDING, gazette_ocr=None):
     for sid, text in ((V.AMENDING, amending), (V.PRS_2009, prs), (V.GAZETTE_2009, gazette),
                       (V.INDIA_CODE, india_code)):
         d = tmp_path / "data_local" / "text" / sid
         d.mkdir(parents=True)
         (d / "p001.txt").write_text(text, encoding="utf-8")
+    if gazette_ocr is not None:
+        (tmp_path / "data_local" / "text" / V.GAZETTE_2009 / "p001.ocr.txt").write_text(gazette_ocr, encoding="utf-8")
     return tmp_path
 
 
@@ -48,10 +50,13 @@ def test_a_faithful_consolidation_matches_and_exits_0(tmp_path, capsys):
     rows = _rows(root)
     assert [r["provision"] for r in rows] == ["s.2(b)", "s.2", "s.4(1)", "s.4"]
     assert {r["status"] for r in rows} == {"match"}
-    assert list(rows[0]) == ["provision", "item", "status", "note"]
+    assert list(rows[0]) == ["provision", "item", "operation_result", "status", "note", "gazette_ocr_result",
+                             "gazette_ocr_note"]
+    assert [r["operation_result"] for r in rows] == ["applied", "", "applied", ""]
+    assert {r["gazette_ocr_result"] for r in rows if r["operation_result"]} == {"no_ocr_text"}
     # the Gazette text of 2009 is empty here, so the PRS copy is the base and every note says so
-    assert all(f"{V.PRS_2009} (PRS copy), because the native text of {V.GAZETTE_2009} is empty" in r["note"]
-               for r in rows)
+    assert all(f"{V.PRS_2009} (PRS copy, native text), because the native text of {V.GAZETTE_2009} is empty"
+               in r["note"] for r in rows)
     assert "4 rows; 4 match; 0 not matched" in capsys.readouterr().out
 
 
@@ -125,3 +130,42 @@ def test_unrecognised_amending_wording_stops_the_check(tmp_path, capsys):
     assert V.main([], root) == 1
     assert "amendment wording not recognised" in capsys.readouterr().err
     assert not (root / "outputs" / "full" / "consolidation_check.csv").exists()
+
+
+# ---- fix round 2 (ruling P2-R32): the Gazette OCR as a diagnostic beside the native-text base ----
+
+# The 2009 Gazette as OCR reads it: marginal headings, joined words, a misread number, and Schedule items after s.4.
+GAZETTE_OCR = ("1. (1) This Act may be called the Test Act.\nDefinitions.\n2. In this Act,- (a) \"animal\" means any cow;\n"
+               "(b) \"disease\" means oldwords here; (c) \"owner\" means a keeper.\nDuty to\n"
+               "4. (1) Every keeper shall report theanchor to the officer.\n(2) Nothing else.\n"
+               "THE SCHEDULE\n1. Anthrax.\n3, Bluetongue.\n")
+
+
+def test_the_gazette_ocr_is_a_diagnostic_column_and_never_changes_the_status(tmp_path):
+    prs = PRS_2009.replace("(2) Nothing else.", "2) Nothing else.")     # a defect of the PRS base, as in s.27
+    root = _root(tmp_path, prs=prs, gazette_ocr=GAZETTE_OCR)
+    assert V.main([], root) == 1                                   # the native-text base decides the exit status
+    by = {(r["provision"], r["item"]): r for r in _rows(root)}
+    sec4 = by[("s.4", "(B)")]
+    assert sec4["status"] == "mismatch" and sec4["gazette_ocr_result"] == "india_code_form"
+    assert "'2)' vs '(2)': Gazette OCR has the india code form" in sec4["gazette_ocr_note"]
+    op = by[("s.4(1)", "(B)")]
+    assert op["operation_result"] == "applied" and op["status"] == "mismatch"   # its own result stays visible
+    assert op["gazette_ocr_result"] == "base_words_found"
+    assert by[("s.2(b)", "(A)")]["gazette_ocr_result"] == "base_words_found"
+    assert by[("s.2", "(A)")]["status"] == "match" and by[("s.2", "(A)")]["gazette_ocr_result"] == "not_applicable"
+    assert all("2009 base: pcicda_act_2009 (PRS copy, native text)" in r["note"] for r in by.values())
+
+
+def test_base_words_missing_from_the_base_are_looked_up_in_the_gazette_ocr(tmp_path):
+    root = _root(tmp_path, prs=PRS_2009.replace("old words", "older words"), gazette_ocr=GAZETTE_OCR)
+    assert V.main([], root) == 1
+    op = {(r["provision"], r["item"]): r for r in _rows(root)}[("s.2(b)", "(A)")]
+    assert op["operation_result"] == op["status"] == "base_words_not_found"
+    assert op["gazette_ocr_result"] == "base_words_found" and "'oldwords'" in op["gazette_ocr_note"]
+
+
+def test_gazette_ocr_sections_take_the_longest_rising_run_of_numbers():
+    secs = V.gazette_ocr_sections([GAZETTE_OCR])
+    assert list(secs) == ["1", "2", "4"]                       # Schedule items "1." and "3," fall out of the run
+    assert secs["4"].startswith("4(1)everykeeper") and "anthrax" in secs["4"]

@@ -27,12 +27,21 @@ def _issues(*rows):
     return A.dev9_issues(pd.DataFrame(list(rows)))
 
 
-def test_the_replaced_words_file_holds_the_for_the_words_phrases_of_items_b_to_n():
+KINDS = ("substitute_words", "omit_words", "substitute_units", "substitute_sections")
+
+
+def test_the_replaced_words_file_holds_every_wording_serial_65_replaced_or_omitted():
+    """Fix round 2 N2: word substitutions, the (G) omissions and the superseded whole units and sections."""
     rw = A.read_replaced_words()
-    assert list(rw.columns) == ["item", "provision", "replaced_words", "match_text"]
-    assert list(rw["item"]) == ["(B)(i)", "(B)(ii)", "(D)(i)", "(D)(ii)", "(H)(i)", "(J)", "(K)", "(M)"]
-    for r in rw.itertuples():
-        # the match text is the replaced words, a distinctive part of them, or them with the 2009 words around them
+    assert list(rw.columns) == ["item", "provision", "kind", "replaced_words", "match_text"]
+    assert set(rw["kind"]) == set(KINDS)
+    assert list(zip(rw["item"], rw["provision"])) == [
+        ("(A)(i)", "s.2(a)"), ("(A)(iii)", "s.2(k)"), ("(A)(iv)", "s.2(o)"), ("(A)(iv)", "s.2(p)"),
+        ("(A)(iv)", "s.2(q)"), ("(A)(iv)", "s.2(r)"), ("(B)(i)", "s.4(1)"), ("(B)(ii)", "s.4(3)"), ("(C)", "s.5(3)"),
+        ("(D)(i)", "s.6(3)"), ("(D)(ii)", "s.6(4)"), ("(G)", "s.13"), ("(G)", "s.13"), ("(H)(i)", "s.26"),
+        ("(J)", "s.29(3)"), ("(K)", "s.30"), ("(L)", "s.32"), ("(L)", "s.33"), ("(M)", "s.39")]
+    for r in rw[rw["kind"].isin(["substitute_words", "omit_words"])].itertuples():
+        # the match text is the words, a distinctive part of them, or them with the 2009 words around them
         assert A.norm(r.match_text) in A.norm(r.replaced_words) or A.norm(r.replaced_words) in A.norm(r.match_text)
 
 
@@ -42,15 +51,30 @@ def test_the_replaced_words_are_those_of_the_registered_gazette_and_unique_in_th
     v = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(v)
     ops = v.parse_ops(v.serial_65_items(v._pages(REPO, A.AMENDING)))
-    words = [(o["item"], o["old"]) for o in ops if o["kind"] == "substitute_words"]
+    expected = []
+    for o in ops:
+        prov = f"s.{o['section']}" + "".join(f"({u})" for u in o["scope"])
+        if o["kind"] in ("substitute_words", "omit_words"):
+            expected.append((o["item"], prov, o["kind"], o["old"]))
+        elif o["kind"] == "substitute_units":
+            expected += [(o["item"], f"{prov}({u})", o["kind"], f"the 2009 text of {prov}({u}), whole unit")
+                         for u in o["units"]]
+        elif o["kind"] == "substitute_sections":
+            expected += [(o["item"], f"s.{x}", o["kind"], f"the 2009 text of s.{x}, whole section")
+                         for x in o["sections"]]
     rw = A.read_replaced_words()
-    assert words == list(zip(rw["item"], rw["replaced_words"]))
+    assert sorted(expected) == sorted(zip(rw["item"], rw["provision"], rw["kind"], rw["replaced_words"]))
     secs = {k: A.norm(s) for k, s in v.sections(v._collapse(v._strip_chapters(
         v._prs_body(v._pages(REPO, "pcicda_act_2009"))))).items()}
+    whole = A.norm(" ".join(secs.values()))
     for r in rw.itertuples():
-        hits = [k for k, s in secs.items() if A.norm(r.match_text) in s]
-        assert hits == [r.provision[2:].split("(")[0]], (r.item, hits)
-        assert secs[hits[0]].count(A.norm(r.match_text)) == 1
+        m = A.norm(r.match_text)
+        assert whole.count(m) == 1, (r.item, r.provision, whole.count(m))        # once in the whole 2009 Act
+        sid, *units = r.provision[2:].replace(")", "").split("(")
+        assert m in secs[sid], (r.item, r.provision)
+        if r.kind == "substitute_units":                                         # and inside the superseded unit
+            lo, hi = v._scope_span(secs[sid], units)
+            assert m in secs[sid][lo:hi], (r.item, r.provision)
 
 
 def test_a_2009_copy_quoting_replaced_words_is_an_issue_naming_the_row_and_item():
@@ -125,7 +149,7 @@ def test_the_guard_fails_closed_unless_pilot(tmp_path, capsys):
 def test_the_data_file_is_utf8_csv_with_one_header():
     with open(A.REPLACED_WORDS, encoding="utf-8", newline="") as fh:
         rows = list(csv.reader(fh))
-    assert rows[0] == ["item", "provision", "replaced_words", "match_text"] and len(rows) == 9
+    assert rows[0] == ["item", "provision", "kind", "replaced_words", "match_text"] and len(rows) == 20
 
 
 def test_p2_r30_ocr_text_is_not_a_text_extract_under_r8(tmp_path):
@@ -142,3 +166,15 @@ def test_p2_r30_ocr_text_is_not_a_text_extract_under_r8(tmp_path):
     (gdir / "p001.txt").write_text("every owner shall vaccinate the animal", encoding="utf-8")
     assert A.dev9_issues(pd.DataFrame([fact]), text_dir=tmp_path) == []
     assert "P2-R30" in (REPO / "docs" / "CODING_MANUAL.md").read_text(encoding="utf-8")
+
+
+def test_omitted_words_and_superseded_units_are_issues():
+    """Fix round 2 N2: the reviewer's scenarios, a 2009 s.2(r) or s.2(o) definition, or the (G) knowledge condition."""
+    for quote, item in (("“Village Officer”, in relation to a village, means any person who is authorised "
+                         "or designated as such", "(A)(iv)"),
+                        ("\"scheduled disease\" means any disease included in the Schedule", "(A)(iv)"),
+                        ("any animal which is known to be infected with a scheduled disease", "(G)"),
+                        ("shall be guilty of an offence punishable with fine which may extend to one thousand rupees",
+                         "(L)")):
+        (g,) = _issues(_fact(quote=quote))
+        assert item in g["issue"], quote

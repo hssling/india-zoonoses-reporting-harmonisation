@@ -15,8 +15,8 @@ from zrh.schema import ELEMENT_NOT_SUPPORTED
 # owner names both ministries) governs both sides at its rank and is listed under both (DEV-8; author ruling 6 Dec
 # 2026): napre_2021, NCDC with DAHD, rank 3 on each side. The animal-side statute is Act 27 of 2009 as amended by Act
 # 8 of 2026, serial 65 (DEV-9; author decision 6 Dec 2026): jan_vishwas_act_2026 is rank 1 beside the 2009 Act, and
-# the India Code consolidated text is listed at the Act's rank as the citation copy for amended provisions (it
-# governs only as the text of the amended Act; its authority is the two Gazettes).
+# the India Code consolidated text is listed at the Act's rank as the citation copy for amended provisions (controller
+# rulings P2-R30, P2-R31: it governs only as the text of the amended Act; its authority is the two Gazettes).
 GOVERNING: dict[str, dict[str, int]] = {
     "human": {"epidemic_diseases_act_1897": 1, "epidemic_diseases_amendment_act_2020": 1,
               "idsp_pform_casedef_2024": 2, "idsp_lform_casedef_2024": 2, "ihip_casedef_manual": 2,

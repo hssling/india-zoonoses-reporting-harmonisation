@@ -89,8 +89,8 @@ and 9 only); context sources such as `us_ohzdp_2019`.
 Citation copy rule (controller ruling R8): when both `pcicda_act_2009_gazette` and `pcicda_act_2009` have text
 extracts, cite the Gazette copy; otherwise cite the copy whose text you have. OCR text is not a text extract under
 this rule (ruling P2-R30): while `pcicda_act_2009_gazette` has OCR text only, a provision serial 65 does not touch is
-quoted from `pcicda_act_2009`, and the Gazette OCR serves only the stage A historical Schedule and the verification
-of the India Code text.
+quoted from `pcicda_act_2009`. The Gazette OCR is used for the stage A historical Schedule and, as a diagnostic
+only, in the check of the India Code text below, whose comparison base is the PRS copy (ruling P2-R32).
 
 When a new source is registered, its rank follows the "Kind" column; a later version of an instrument makes the
 earlier version non-governing (except as the DEV-9 paragraph below provides for amended Acts).
@@ -109,14 +109,20 @@ substitutes, inserts or amends, quote the in-force wording from `indiacode_pcicd
 Code text of the Act as on 1 July 2026). That text is a citation copy, as ruling R8 makes the PRS copy one: it
 governs only as the text of the amended Act, and its authority comes from the 2009 Gazette
 (`pcicda_act_2009_gazette`) and the Act 8 of 2026 Gazette (`jan_vishwas_act_2026`); it is listed at the Act's rank
-for that reason only. Its agreement with the two Gazettes, provision by provision, is checked by
-`src/04c_verify_consolidation.py` (`outputs/full/consolidation_check.csv`). A provision that serial 65 does not touch
-is quoted as before (`pcicda_act_2009_gazette`, then `pcicda_act_2009`, as the citation copy rule says). The
+for that reason only. `src/04c_verify_consolidation.py` (`outputs/full/consolidation_check.csv`) checks each
+provision serial 65 amends in that text, word for word, against the 2009 text with the Act 8 of 2026 amending words
+(read from the Act 8 of 2026 Gazette) applied. The 2009 text used is the PRS copy (`pcicda_act_2009`, native text),
+which stands in for the 2009 Gazette because the Gazette copy has no native text (P2-R30); the Gazette OCR is
+reported beside it as a diagnostic (P2-R32). A provision that serial 65 does not touch is quoted as before
+(`pcicda_act_2009_gazette`, then `pcicda_act_2009`, as the citation copy rule says). Between the copies of Act 27 of
+2009, this paragraph, not the most-recent-source rule of 2.4 C and D, chooses the copy: a provision serial 65 does
+not touch is never quoted from the India Code text, although its `version_date` is the most recent. The
 Schedule that decides `on_animal_schedule` (9.1) and the dimension-1 animal listing (6.1) is the Schedule substituted
 by serial 65, item (O); quote its entries from `jan_vishwas_act_2026` (Gazette pp. 140-144) or from
 `indiacode_pcicda_2009_as_on_2026_07_01`. The Schedule and the sections of the 2009 Act as enacted, where serial 65
 replaced them, are the superseded version: they feed only the version timeline (A6). The pass check stops an animal
-fact that quotes words serial 65 replaced from a 2009 copy, and an animal `schedule` row that cites neither source of
+fact that quotes, from a 2009 copy, 2009 wording serial 65 replaced or omitted (the words items (B) to (M) substitute,
+the words item (G) omits, and the units and sections items (A), (C) and (L) substitute whole), and an animal `schedule` row that cites neither source of
 the substituted Schedule nor a registered section-38 notification (`zrh.amended_act`; a full run fails closed, the
 pilot is flagged only). `so_2531e_2026` (commencement) and `so_995e_2014` (a section-2 notification of 2014, history
 only) are registered but govern nothing.
