@@ -255,7 +255,8 @@ def test_union_marks_one_pass_rows_and_mapping_disagreements(tmp_path, capsys):
     df = _compare(root)
     assert list(df.columns) == ["source_id", "list_part_pass1", "list_part_pass2", "printed_name", "pdf_page_pass1",
                                 "pdf_page_pass2", "in_pass1", "in_pass2", "disease_id_pass1", "disease_id_pass2",
-                                "proposed_id_pass1", "proposed_id_pass2", "mapping_agree"]
+                                "proposed_id_pass1", "proposed_id_pass2", "mapping_agree", "ok_ocr_pass1",
+                                "ok_ocr_pass2"]
     row = lambda sid, n: df[(df["source_id"] == sid) & (df["printed_name"].str.lower() == n)].iloc[0]  # noqa: E731
     assert row(s, "rabies")["mapping_agree"] == "no"
     assert row(s, "q fever")["mapping_agree"] == "yes"  # q_fever proposed by one pass, mapped by the other

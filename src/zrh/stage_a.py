@@ -9,6 +9,7 @@ who writes the synonym rows (a commit of its own, manual 8.1); no candidate set 
 from __future__ import annotations
 
 import csv
+import functools
 import io
 import re
 import unicodedata
@@ -16,7 +17,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from zrh.quotes import _MAP
+from zrh.quotes import _MAP, normalise
 
 STAGE_A_SOURCES = (
     "tiwari_2025_priority_zoonoses", "idsp_pform_casedef_2024", "idsp_lform_casedef_2024", "idsp_tot_manual_2020",
@@ -50,11 +51,32 @@ def name_key(name: str) -> str:
     return re.sub(r"^[\W_]+|[\W_]+$", "", _squash(_prep(name)))
 
 
-def page_variants(text: str) -> tuple[str, str]:
-    """A page's text normalised two ways: words hyphenated across a line break joined (`brucel-` / `losis` ->
-    `brucellosis`), and the hyphen kept (`foot-and-` / `mouth` -> `foot-and-mouth`); the name may match either."""
+_SLASH_BREAK = re.compile(r"/[ \t]*\r?\n[ \t]*")
+
+
+def page_variants(text: str) -> tuple[str, ...]:
+    """A page's text normalised four ways: words hyphenated across a line break joined (`brucel-` / `losis` ->
+    `brucellosis`) or the hyphen kept (`foot-and-` / `mouth` -> `foot-and-mouth`), each with a line break directly
+    after "/" joined with a space and without one (`granulosis/` / `multiloculosis` -> `granulosis/multiloculosis`;
+    Task 4c); the name may match any of them."""
     t = _prep(text)
-    return _squash(_HYPHEN_BREAK.sub("", t)), _squash(_HYPHEN_BREAK.sub("-", t))
+    out = []
+    for slash in (None, "/"):
+        u = t if slash is None else _SLASH_BREAK.sub(slash, t)
+        out += [_squash(_HYPHEN_BREAK.sub("", u)), _squash(_HYPHEN_BREAK.sub("-", u))]
+    return tuple(out)
+
+
+# Footnote markers (Task 4c, ruling P2-R34): the text layer fuses a note number onto the name it follows ("Cancer4",
+# "Lyme disease⁸" after NFKC) and prints † * ^ after names. Stripped from the name and the page alike before the
+# exact comparison (so "H5N1" still meets "h5n1"); a number after a space or a hyphen ("COVID-19") is kept.
+_MARK_SYMBOLS = re.compile(r"[†‡*^]")
+_FUSED_NOTE = re.compile(r"(?<=[a-z)])\d+(?=[^\w]|$)")
+
+
+def strip_marks(s: str) -> str:
+    """Footnote markers removed from an already normalised (lower-case) text."""
+    return _FUSED_NOTE.sub("", _MARK_SYMBOLS.sub(" ", s))
 
 
 _NAME_BREAK = re.compile(r"-\s+")
@@ -68,25 +90,121 @@ def name_keys(name: str) -> set[str]:
     return {k for k in keys if k}
 
 
-def _on_page(keys: set[str], variants: tuple[str, str]) -> bool:
+def _on_page(keys: set[str], variants: tuple[str, ...]) -> bool:
     pats = [re.compile(r"(?<!\w)" + re.escape(k) + r"(?!\w)") for k in keys]
     return any(p.search(v) for p in pats for v in variants)
 
 
-def _page_texts(root: Path, source_id: str, page: int) -> list[str] | None:
-    """The page's native and OCR texts (None if neither file exists); ValueError naming the file if one is not UTF-8."""
+def _exact(name: str, text: str) -> bool:
+    """The exact tier: today's rule on the page's variants, or the same with footnote markers stripped from both."""
+    keys, variants = name_keys(name), page_variants(text)
+    if _on_page(keys, variants):
+        return True
+    stripped = {k2 for k in keys if (k2 := re.sub(r"^[\W_]+|[\W_]+$", "", strip_marks(k)))}
+    return bool(stripped) and _on_page(stripped, tuple(strip_marks(v) for v in variants))
+
+
+# ---- the ok_ocr tier (Task 4c, ruling P2-R34) ----
+# OCR misreads and text-layer layout. The quote check (zrh.quotes) has no character tolerance of its own: its `ok_ocr`
+# is an exact match on OCR text, and its `normalise` is reused here. On top of that the name's tokens are matched, in
+# order, against the page's tokens: a token equals a page token, or is within a small edit distance of it (OCR
+# misread: none for tokens of 1-4 characters, 1 for 5-7, 2 for 8 or more), or two adjacent tokens on one side equal
+# one on the other (OCR joins "of ewes" -> "ofewes" and splits "Poliom yelitis"; a join may carry a misread smaller
+# than its shorter part, never a whole dropped token). Every name token must be met; other
+# page tokens may stand between them (a line of another cell or box), but the matched span is at most
+# 2 x (name tokens) + 6 page tokens. A name whose tokens are not on the page never passes.
+WINDOW_FACTOR, WINDOW_EXTRA = 2, 6
+
+
+def _tokens(text: str) -> list[str]:
+    return re.findall(r"[a-z0-9]+", strip_marks(normalise(_HYPHEN_BREAK.sub("", _prep(text)))))
+
+
+def _edits(a: str, b: str) -> int:
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i]
+        for j, cb in enumerate(b, 1):
+            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb)))
+        prev = cur
+    return prev[-1]
+
+
+def _close(a: str, b: str) -> bool:
+    if a == b:
+        return True
+    n = max(len(a), len(b))
+    if min(len(a), len(b)) <= 4 or a.isdigit() or b.isdigit():
+        return False
+    return _edits(a, b) <= (1 if n <= 7 else 2)
+
+
+def _close_join(parts: tuple[str, str], other: str) -> bool:
+    """Two adjacent tokens against one: equal when joined, or a misread no larger than the shorter part, so a join
+    never swallows a whole token ("hepatitis" + "a" is not "hepatitis")."""
+    joined = "".join(parts)
+    if joined == other:
+        return True
+    return _close(joined, other) and _edits(joined, other) < min(len(x) for x in parts)
+
+
+def tolerant_match(name: str, text: str) -> bool:
+    """Whether the name's tokens are on the page under the OCR/layout tolerance above."""
+    nt, pt = _tokens(name), _tokens(text)
+    if not nt or not pt:
+        return False
+    k, span = len(nt), WINDOW_FACTOR * len(nt) + WINDOW_EXTRA
+
+    @functools.lru_cache(maxsize=None)
+    def walk(a: int, b: int, start: int) -> bool:
+        """Name tokens a.. met from page position b on, the match having begun at page position `start`."""
+        if a == k:
+            return True
+        for j in range(b, min(len(pt), start + span)):
+            if a == 0 and j != start:
+                break
+            if _close(nt[a], pt[j]) and walk(a + 1, j + 1, start):
+                return True
+            if (j + 1 < min(len(pt), start + span) and _close_join((pt[j], pt[j + 1]), nt[a])
+                    and walk(a + 1, j + 2, start)):
+                return True
+            if a + 1 < k and _close_join((nt[a], nt[a + 1]), pt[j]) and walk(a + 2, j + 1, start):
+                return True
+        return False
+
+    return any(walk(0, s, s) for s in range(len(pt)))
+
+
+def _page_texts(root: Path, source_id: str, page: int) -> dict[str, str] | None:
+    """The page's texts by kind, `native` (pNNN.txt) and `ocr` (pNNN.ocr.txt), for the files that exist (None if
+    neither exists); ValueError naming the file if one is not UTF-8."""
     d = Path(root) / "data_local" / "text" / source_id
-    files = [d / f"p{page:03d}.txt", d / f"p{page:03d}.ocr.txt"]
-    found = [f for f in files if f.exists()]
+    files = {"native": d / f"p{page:03d}.txt", "ocr": d / f"p{page:03d}.ocr.txt"}
+    found = {k: f for k, f in files.items() if f.exists()}
     if not found:
         return None
-    out = []
-    for f in found:
+    out = {}
+    for kind, f in found.items():
         try:
-            out.append(f.read_text(encoding="utf-8"))
+            out[kind] = f.read_text(encoding="utf-8")
         except (OSError, UnicodeDecodeError) as exc:
             raise ValueError(f"{f.name} of {source_id} cannot be read as UTF-8 ({exc})") from exc
     return out
+
+
+def locate(name: str, texts: dict[str, str]) -> str | None:
+    """How a printed name is found on its page: `ok` (exact on the text layer), an `ok_ocr` reason (exact on the OCR
+    text; OCR tolerance on the OCR text; layout tolerance on the text layer), or None (not on the page)."""
+    native, ocr = texts.get("native", ""), texts.get("ocr", "")
+    if native and _exact(name, native):
+        return "ok"
+    if ocr and _exact(name, ocr):
+        return "ok_ocr: OCR page, exact"
+    if ocr and tolerant_match(name, ocr):
+        return "ok_ocr: OCR page, OCR tolerance"
+    if native and tolerant_match(name, native):
+        return "ok_ocr: text layer, layout tolerance"
+    return None
 
 
 def _read_rows(path: Path) -> tuple[list[str] | None, list[tuple[int, list[str]]], list[str]]:
@@ -112,15 +230,24 @@ def _read_rows(path: Path) -> tuple[list[str] | None, list[tuple[int, list[str]]
 
 
 def check_stage_a(folder: Path, root: Path) -> list[str]:
-    """Problems with one stage A pass folder (empty list = OK). Fails closed; every row problem names its csv line."""
+    """Problems with one stage A pass folder (empty list = OK). Fails closed; every row problem names its csv line.
+    Rows accepted in the `ok_ocr` tier are not problems; check_stage_a_detail lists them."""
+    return check_stage_a_detail(folder, root)[0]
+
+
+def check_stage_a_detail(folder: Path, root: Path) -> tuple[list[str], list[dict]]:
+    """(problems, ok_ocr rows) of one stage A pass folder. An ok_ocr row (csv_line, source_id, pdf_page,
+    printed_name, reason) is a name found only on an OCR page or only under the OCR/layout tolerance (Task 4c,
+    ruling P2-R34): not a problem, but listed for confirmation against the page image."""
     folder, root = Path(folder), Path(root)
     problems: list[str] = []
+    ok_ocr: list[dict] = []
     path = folder / CANDIDATES
     if not path.exists():
-        return [f"{CANDIDATES}: missing file {path}"]
+        return [f"{CANDIDATES}: missing file {path}"], ok_ocr
     syn_path = root / "data" / "disease_synonyms.csv"
     if not syn_path.exists():
-        return ["data/disease_synonyms.csv: missing; the disease_id mapping cannot be checked"]
+        return ["data/disease_synonyms.csv: missing; the disease_id mapping cannot be checked"], ok_ocr
     syn = pd.read_csv(syn_path, dtype=str, keep_default_na=False)
     known_ids = set(syn["disease_id"])
     variants: dict[str, set[str]] = {}
@@ -128,12 +255,12 @@ def check_stage_a(folder: Path, root: Path) -> list[str]:
         variants.setdefault(name_key(nv), set()).add(did)
     header, rows, io_problems = _read_rows(path)
     if io_problems:
-        return io_problems
+        return io_problems, ok_ocr
     if header != STAGE_A_COLUMNS:
-        return [f"{CANDIDATES} csv_line 1: header must be exactly {','.join(STAGE_A_COLUMNS)}"]
+        return [f"{CANDIDATES} csv_line 1: header must be exactly {','.join(STAGE_A_COLUMNS)}"], ok_ocr
     if folder.name not in STAGE_A_EXTRACTORS:
         problems.append(f"{folder.name}: the folder must be named one of {' or '.join(STAGE_A_EXTRACTORS)}")
-    pages: dict[tuple[str, int], tuple[str, str] | str | None] = {}
+    pages: dict[tuple[str, int], dict[str, str] | str | None] = {}
     seen: dict[tuple[str, str, str, str], int] = {}
     per_source = {s: 0 for s in STAGE_A_SOURCES}
     for line, cells in rows:
@@ -174,18 +301,21 @@ def check_stage_a(folder: Path, root: Path) -> list[str]:
             page = int(r["pdf_page"])
             if (sid, page) not in pages:
                 try:
-                    texts = _page_texts(root, sid, page)
-                    pages[(sid, page)] = None if texts is None else tuple(
-                        " ".join(v[i] for v in (page_variants(t) for t in texts)) for i in (0, 1))
+                    pages[(sid, page)] = _page_texts(root, sid, page)
                 except ValueError as exc:
                     pages[(sid, page)] = str(exc)
-            variant = pages[(sid, page)]
-            if variant is None:
+            texts = pages[(sid, page)]
+            if texts is None:
                 problems.append(f"{tag}: no text file data_local/text/{sid}/p{page:03d}.txt or .ocr.txt")
-            elif isinstance(variant, str):
-                problems.append(f"{tag}: {variant}")
-            elif not _on_page(keys, variant):
-                problems.append(f"{tag}: printed_name {r['printed_name']!r} is not on page {page} of {sid}")
+            elif isinstance(texts, str):
+                problems.append(f"{tag}: {texts}")
+            else:
+                found = locate(r["printed_name"], texts)
+                if found is None:
+                    problems.append(f"{tag}: printed_name {r['printed_name']!r} is not on page {page} of {sid}")
+                elif found != "ok":
+                    ok_ocr.append({"csv_line": line, "source_id": sid, "pdf_page": page,
+                                   "printed_name": r["printed_name"], "reason": found.split(": ", 1)[1]})
         dup = (sid, r["list_part"], r["printed_name"], r["pdf_page"])
         if dup in seen:
             problems.append(f"{tag}: duplicate of csv_line {seen[dup]} (source_id, list_part, printed_name, "
@@ -195,7 +325,7 @@ def check_stage_a(folder: Path, root: Path) -> list[str]:
     problems.extend(f"{CANDIDATES}: source {s} has no rows" for s, n in per_source.items() if n == 0)
     if not (folder / NOTES).exists():
         problems.append(f"{NOTES}: missing file {folder / NOTES}")
-    return problems
+    return problems, ok_ocr
 
 
 def read_candidates(folder: Path) -> pd.DataFrame:
@@ -240,6 +370,19 @@ def union_passes(p1: pd.DataFrame, p2: pd.DataFrame) -> pd.DataFrame:
     m = m.assign(_o=m["source_id"].map({s: i for i, s in enumerate(STAGE_A_SOURCES)}).fillna(99)).sort_values(
         ["_o", "_key"], kind="stable")
     return m[UNION_COLUMNS].reset_index(drop=True)
+
+
+def add_ok_ocr_flags(union: pd.DataFrame, ok1: list[dict], ok2: list[dict]) -> pd.DataFrame:
+    """The union with `ok_ocr_pass1` / `ok_ocr_pass2` (Task 4c): `yes` when a row of that pass under the union row's
+    (source_id, normalised printed name) was accepted in the ok_ocr tier, `no` when the pass has the row otherwise,
+    empty when the pass does not have it."""
+    out = union.copy()
+    for suffix, ok in (("pass1", ok1), ("pass2", ok2)):
+        keys = {(r["source_id"], name_key(r["printed_name"])) for r in ok}
+        out[f"ok_ocr_{suffix}"] = [
+            "" if present != "yes" else ("yes" if (sid, name_key(n)) in keys else "no")
+            for sid, n, present in zip(out["source_id"], out["printed_name"], out[f"in_{suffix}"])]
+    return out
 
 
 def union_counts(p1: pd.DataFrame, p2: pd.DataFrame, union: pd.DataFrame) -> dict:

@@ -3,8 +3,9 @@
 Run: python -I src/04b_stage_a_union.py --run full
 Reads data/extraction/full/stageA_pass1/ and stageA_pass2/ (refused unless both pass zrh.stage_a.check_stage_a) and
 writes data/extraction/full/stageA_compare.csv: one row per (source_id, normalised printed_name) with each pass's list
-part, page, disease_id and proposed_id, `in_pass1`/`in_pass2` and `mapping_agree`. It prints the row counts per source
-per pass, the rows in one pass only, the mapping disagreements and the distinct mapped ids and proposals. The candidate
+part, page, disease_id and proposed_id, `in_pass1`/`in_pass2`, `mapping_agree`, and `ok_ocr_pass1`/`ok_ocr_pass2`
+(`yes` when that pass's row was accepted in the checker's ok_ocr tier, to be confirmed against the page image; Task 4c,
+ruling P2-R34). It prints the row counts per source per pass, the rows in one pass only, the mapping disagreements and the distinct mapped ids and proposals. The candidate
 set is NOT written here: the controller writes the synonym rows first (a commit of its own, manual 8.1).
 """
 import argparse
@@ -15,7 +16,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from zrh import REPO_ROOT  # noqa: E402
 from zrh.runs import run_paths  # noqa: E402
-from zrh.stage_a import STAGE_A_SOURCES, check_stage_a, read_candidates, union_counts, union_passes, union_warnings  # noqa: E402
+from zrh.stage_a import (STAGE_A_SOURCES, add_ok_ocr_flags, check_stage_a_detail, read_candidates,  # noqa: E402
+                          union_counts, union_passes, union_warnings)
 from zrh.xlsafe import safe_frame  # noqa: E402
 
 PASSES = ("stageA_pass1", "stageA_pass2")
@@ -25,12 +27,13 @@ def main(root: Path = REPO_ROOT, run: str | None = None) -> int:
     if run != "full":
         raise SystemExit(f"stage A is a full-run step: use --run full (got {run!r})")
     root, paths = Path(root), run_paths(root, "full")
-    problems = [f"{name}: {p}" for name in PASSES for p in check_stage_a(paths.pass_dir(name), root)]
+    checked = {name: check_stage_a_detail(paths.pass_dir(name), root) for name in PASSES}
+    problems = [f"{name}: {p}" for name in PASSES for p in checked[name][0]]
     if problems:
         raise SystemExit("a stage A pass fails its check (return the folder to the pass, never repair it by hand):\n"
                          + "\n".join(problems))
     p1, p2 = (read_candidates(paths.pass_dir(n)) for n in PASSES)
-    union = union_passes(p1, p2)
+    union = add_ok_ocr_flags(union_passes(p1, p2), checked[PASSES[0]][1], checked[PASSES[1]][1])
     paths.compare_dir.mkdir(parents=True, exist_ok=True)
     safe_frame(union).to_csv(paths.compare_dir / "stageA_compare.csv", index=False)
     c = union_counts(p1, p2, union)
