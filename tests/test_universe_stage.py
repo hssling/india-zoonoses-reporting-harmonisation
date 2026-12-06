@@ -57,6 +57,7 @@ CHANGED_PREFIXES = (
     "3. Check your files (last section) and finish.",
     "## Output files (write all three into {OUTPUT_DIR})",
     "1. `universe.csv` — header:",
+    "CSV files: UTF-8, comma-separated",
     "- `zoonotic_ref`, `endemicity`, `host_stratum`: only from the reference sources",
     "2. `notes.md` — plain text:",
     "3. `universe_sources.csv` — header:",
@@ -86,6 +87,11 @@ def test_stage_b_changed_blocks_differ_only_as_listed():
     assert role.replace("verbatim.", "verbatim" + dropped) in frozen
     universe = next(b for k, b in blocks.items() if k.startswith("- `zoonotic_ref`, `endemicity`"))
     assert universe.replace("(file 3)", "(file 6)") in frozen
+    csv_block = next(b for k, b in blocks.items() if k.startswith("CSV files: UTF-8, comma-separated"))
+    old = "Set every `extractor` cell to the name of the last folder of {OUTPUT_DIR} (`pass1` or `pass2`)."
+    new = ("Set every `extractor` cell to the name of your pass folder, `pass1` or `pass2` (the folder of {OUTPUT_DIR} "
+           "that follows `data/extraction/full/`).")
+    assert new in csv_block and csv_block.replace(new, old) in frozen  # ruling P2-R67, ADD-5 amendment
     check = next(b for k, b in blocks.items() if k.startswith("From the repository root"))
     assert check[:-1] + ". It validates every file first and then checks the quotes of the rows that passed " \
         "validation:" in frozen

@@ -2,9 +2,10 @@
 
 The controller fills the three placeholders `{DISEASES}`, `{SOURCE_TEXT_DIRS}` and `{OUTPUT_DIR}` by plain text
 replacement and gives everything below the line to the extractor. Nothing else is added: no examples, no other pass's
-output, no hints. `{DISEASES}` is a comma-separated list of `disease_id` values (the stage A candidate ids);
-`{SOURCE_TEXT_DIRS}` lists the `data_local/text/<source_id>/` folders supplied; `{OUTPUT_DIR}` is
-`data/extraction/full/pass1` or `data/extraction/full/pass2`. The same text is given unchanged to both passes. This
+output, no hints. `{DISEASES}` is a comma-separated list of `disease_id` values (the stage A candidate ids of one
+batch, addendum ADD-5); `{SOURCE_TEXT_DIRS}` lists the `data_local/text/<source_id>/` folders supplied; `{OUTPUT_DIR}`
+is the batch folder `data/extraction/full/pass1/stageB_batches/bNN` or `data/extraction/full/pass2/stageB_batches/bNN`
+(ADD-5). The same text is given unchanged to both passes. This
 step codes only the universe table (coding manual section 9) and the basis of its reference cells; the facts, the
 ratings and the State rows are coded later (plan Task 5) with `docs/EXTRACTION_PROMPT.md`. The text below the line is
 copied from `docs/EXTRACTION_PROMPT.md`; every sentence dropped or changed is listed in deviation addendum ADD-3,
@@ -61,7 +62,8 @@ the same task separately. Do not look for, open or read any other extraction: st
 
 CSV files: UTF-8, comma-separated, first line exactly the header shown, standard CSV quoting (a field containing a
 comma, a double quote or a line break is enclosed in double quotes, and a double quote inside it is doubled), no
-index column. Set every `extractor` cell to the name of the last folder of {OUTPUT_DIR} (`pass1` or `pass2`).
+index column. Set every `extractor` cell to the name of your pass folder, `pass1` or `pass2` (the folder of {OUTPUT_DIR} that
+follows `data/extraction/full/`).
 
 1. `universe.csv` — header:
 
