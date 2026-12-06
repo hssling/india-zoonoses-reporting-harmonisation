@@ -2,9 +2,9 @@
 
 Run ONCE with a throwaway venv that has `krippendorff` installed (it is not a
 project dependency):
-    python -m venv C:/Users/hssli/AppData/Local/Temp/kvenv
-    C:/Users/hssli/AppData/Local/Temp/kvenv/Scripts/pip install krippendorff
-    C:/Users/hssli/AppData/Local/Temp/kvenv/Scripts/python tests/fixtures/make_alpha_reference.py
+    python -m venv <venv>
+    <venv>/Scripts/pip install krippendorff        (Linux/macOS: <venv>/bin/pip)
+    <venv>/Scripts/python tests/fixtures/make_alpha_reference.py
 
 Dataset: 200 units, 2-3 coders, 5 ordered categories (c0<...<c4), 10% of
 individual codes missing, seed 20261206.

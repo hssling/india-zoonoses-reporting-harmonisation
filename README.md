@@ -5,12 +5,17 @@ Code and derived outputs for a study by Siddalingaiah H S.
 **Status:** in preparation. The analysis plan (`docs/ANALYSIS_PLAN.md`) is a draft, v1.0-rc; it is frozen as v1.0
 after the coding-manual pilot and released here, with `docs/SEARCH_PROTOCOL.md`, before any dimension rating of the
 full universe or any State search. That release carries a Zenodo DOI and serves as the pre-registration. Later
-changes are logged in `docs/DEVIATIONS.md`. Code and outputs follow in later releases.
+changes are logged in `docs/DEVIATIONS.md`. This repository already holds the extraction and reliability code, the
+coding-manual pilot (both AI passes, the adjudicated tables, the reliability and author-agreement outputs) and
+`docs/PILOT_REPORT.md`; the full extraction and the analyses follow in later releases.
 
 ## Data
 
-Published Indian human and animal disease-reporting instruments (Acts, Schedules, surveillance manuals, programme guidelines) and international benchmark lists (WOAH, WHO IHR, EU, US). Unit-level survey files are not redistributed; obtain them from the original provider.
-Only code and aggregate outputs are kept here.
+The sources are published Indian human and animal disease-reporting instruments (Acts, Schedules, case-definition
+sets, surveillance manuals, programme guidelines) and international benchmark lists (WOAH, WHO IHR, EU, US). The
+source documents themselves are not redistributed: `data/source_register.csv` identifies each one by URL, access
+date, SHA-256 hash of the archived file and, where one exists, a Wayback archive link. The repository keeps code,
+the extraction tables (with short verbatim quotes and page numbers) and aggregate outputs.
 
 ## Layout
 
