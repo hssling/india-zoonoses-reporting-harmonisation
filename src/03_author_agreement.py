@@ -1,7 +1,18 @@
-"""Author adjudication of the pilot: author-vs-AI agreement on the blind sample and the adjudicated tables.
+"""Author adjudication: author-vs-AI agreement on the blind sample and the adjudicated tables.
 
-Run: python -I src/03_author_agreement.py --pilot [--table facts|ratings|universe] [--recheck]
-(default: all three tables; --recheck applies the author's re-check to the ratings, see below)
+Run: python -I src/03_author_agreement.py --run {pilot,full} [--table facts|ratings|universe] [--recheck]
+(`--pilot` = `--run pilot`; default: all three tables; --recheck applies the author's re-check to the ratings, see
+below). Paths per run: zrh.runs.run_paths.
+
+Full run (Phase 2): reads the passes under every check (strict, batch check as 02_compare_passes.py), the returned
+blind workbook data_local/author/full/<table>_blind.xlsx and the returned disagreement workbook
+<table>_disagreements.xlsx (released by 02c_release_disagreements.py; refused if the release log has no
+disagreements_written line for it), logs `disagreements_returned` (once per returned version), and writes
+data/extraction/full/adjudicated/<table>.csv and outputs/full/author_agreement_<table>.json with
+`blinding_documented` (zrh.runs.blinding_documented: the log shows the blind file returned before the disagreements
+were released, unchanged since, every blind entry author_direct). Any flag below stops a full run.
+
+Pilot (released, v0.1.x):
 
 Reads both passes (data/extraction/pilot/pass1|pass2/<table>.csv, under the same validation and quote checks as
 02_compare_passes.py) and the filled author workbook data_local/author/<table>_author_check.xlsx (read only).
@@ -41,12 +52,16 @@ import pandas as pd  # noqa: E402
 
 from zrh import REPO_ROOT  # noqa: E402
 from zrh.adjudication import (ENTRY_PROVENANCE, adjudicate, apply_recheck, author_agreement,  # noqa: E402
-                              ocr_unconfirmed, rating_fact_mismatches)
+                              full_entry_provenance, ocr_unconfirmed, rating_fact_mismatches)
 from zrh.governing import governing_issues  # noqa: E402
-from zrh.passcheck import load_checked_pass, read_register  # noqa: E402
+from zrh.passcheck import load_pass_pair, read_register  # noqa: E402
 from zrh.quotes import verify_facts  # noqa: E402
+from zrh.runs import (add_run_argument, blinding_documented, log_release, logged_file, release_events,  # noqa: E402
+                      resolve_run, run_paths)
 from zrh.schema import validate_table  # noqa: E402
-from zrh.workbook import read_author_workbook, read_ocr_confirmations, read_recheck_workbook  # noqa: E402
+from zrh.sources import sha256_file  # noqa: E402
+from zrh.workbook import (read_author_workbook, read_blind_workbook, read_disagreement_workbook,  # noqa: E402
+                          read_ocr_confirmations, read_recheck_workbook)
 
 TABLES = ("facts", "ratings", "universe")
 # The re-check workbook's decision_entry cells are blank; the author stated on 2026-12-06 that they entered the
@@ -58,10 +73,21 @@ RECHECK_BOOK = Path("data_local") / "author" / "recheck_author_check.xlsx"
 RECHECK_FORMAT_EDITS = Path("data") / "extraction" / "pilot" / "recheck_format_edits.csv"
 
 
-def apply_recheck_file(adj: pd.DataFrame, book: Path, provenance: str = RECHECK_PROVENANCE,
-                       entered: str = RECHECK_ENTERED, edits: Path | None = None) -> tuple[pd.DataFrame, dict]:
-    """The ratings with the re-check applied, and the metadata recorded in the JSON (book opened read only)."""
-    recheck = read_recheck_workbook(book, require_complete=False)  # decision_entry is blank by design (R69)
+def recheck_paths(paths) -> tuple[Path, Path]:
+    """(re-check workbook, format edits) of a run; pilot: RECHECK_BOOK and RECHECK_FORMAT_EDITS under the root."""
+    return paths.author_dir / RECHECK_BOOK.name, paths.run_dir / RECHECK_FORMAT_EDITS.name
+
+
+def apply_recheck_file(adj: pd.DataFrame, book: Path, provenance: str | None = RECHECK_PROVENANCE,
+                       entered: str | None = RECHECK_ENTERED, edits: Path | None = None) -> tuple[pd.DataFrame, dict]:
+    """The ratings with the re-check applied, and the metadata recorded in the JSON (book opened read only).
+
+    With provenance None (a full run) every author cell must be filled and the provenance is the workbook's own
+    `decision_entry` values; `entered` None is left out of the metadata."""
+    # pilot: decision_entry is blank by design, the provenance is supplied (R69)
+    recheck = read_recheck_workbook(book, require_complete=provenance is None)
+    if provenance is None:
+        provenance = "; ".join(sorted(set(recheck["decision_entry"])))
     out = apply_recheck(adj, recheck)
     kept = out.set_index(["disease_id", "dimension"])["rating"]
     changed = sum(kept[(r.disease_id, r.dimension)] != adj.set_index(["disease_id", "dimension"])["rating"][
@@ -69,6 +95,8 @@ def apply_recheck_file(adj: pd.DataFrame, book: Path, provenance: str = RECHECK_
     meta = {"workbook": Path(book).name, "n_ratings": len(recheck), "ratings_changed": int(changed),
             "entry_provenance": provenance, "entered": entered,
             "rows": [{"disease_id": r.disease_id, "dimension": r.dimension} for r in recheck.itertuples()]}
+    if entered is None:
+        del meta["entered"]
     if edits is not None and Path(edits).exists():
         fe = pd.read_csv(edits, dtype=str, keep_default_na=False)
         rechecked = {(r.disease_id, r.dimension) for r in recheck.itertuples()}
@@ -99,24 +127,50 @@ def _flags(root: Path, table: str, adj: pd.DataFrame, book: Path, out_dir: Path)
     return {}
 
 
-def main(root: Path = REPO_ROOT, tables=TABLES, pilot: bool = False, recheck: bool = False) -> int:
-    if not pilot:
-        raise SystemExit("only --pilot is implemented")
-    root = Path(root)
-    strict = not pilot
+def _released_disagreements(paths, table: str) -> Path:
+    """The full run's disagreement workbook, refused unless 02c released it (a disagreements_written line)."""
+    book = paths.author_dir / f"{table}_disagreements.xlsx"
+    released = [e for e in release_events(paths.release_log, table) if e["event"] == "disagreements_written"]
+    if not book.exists() or not any(logged_file(paths.release_log, e) == book.resolve() for e in released):
+        raise SystemExit(f"{table}: {book.name} was not released by 02c_release_disagreements.py (no "
+                         "disagreements_written line in the release log); return the blind workbook and run it")
+    return book
+
+
+def _log_returned(paths, table: str, book: Path) -> None:
+    """Log disagreements_returned once per returned version (sha256) of the disagreement workbook."""
+    sha = sha256_file(book)
+    if not any(e["event"] == "disagreements_returned" and e["sha256"] == sha
+               for e in release_events(paths.release_log, table)):
+        log_release(paths.release_log, table, "disagreements_returned", book)
+
+
+def main(root: Path = REPO_ROOT, tables=TABLES, run: str | None = None, pilot: bool = False,
+         recheck: bool = False) -> int:
+    run = resolve_run(run, pilot)
+    root, paths = Path(root), run_paths(root, run)
+    strict = run == "full"
     synonyms = pd.read_csv(root / "data" / "disease_synonyms.csv", dtype=str, keep_default_na=False)
-    out_dir = root / "data" / "extraction" / "pilot" / "adjudicated"
+    out_dir = paths.adjudicated_dir
     for table in sorted(tables, key=TABLES.index):  # facts before ratings: I7 reads the adjudicated facts
-        p1 = load_checked_pass(root, table, "pass1", strict=strict)
-        p2 = load_checked_pass(root, table, "pass2", strict=strict)
-        book = root / "data_local" / "author" / f"{table}_author_check.xlsx"
+        p1, p2 = load_pass_pair(root, table, run)
         try:
-            blind, dis = read_author_workbook(book, table)
+            if strict:
+                book = _released_disagreements(paths, table)  # also holds the OCR confirmations
+                blind = read_blind_workbook(paths.author_dir / f"{table}_blind.xlsx", table)
+                dis, _ = read_disagreement_workbook(book, table)
+            else:
+                book = paths.author_dir / f"{table}_author_check.xlsx"
+                blind, dis = read_author_workbook(book, table)
             agreement = author_agreement(blind, p1, p2, table)
             adj, decisions = adjudicate(p1, p2, dis, table)
             recheck_meta = None
             if recheck and table == "ratings":
-                adj, recheck_meta = apply_recheck_file(adj, root / RECHECK_BOOK, edits=root / RECHECK_FORMAT_EDITS)
+                rbook, redits = recheck_paths(paths)
+                if strict:  # the provenance is the workbook's own decision_entry, never the pilot's statement
+                    adj, recheck_meta = apply_recheck_file(adj, rbook, provenance=None, entered=None, edits=redits)
+                else:
+                    adj, recheck_meta = apply_recheck_file(adj, rbook, edits=redits)
             flags = _flags(root, table, adj, book, out_dir)
         except ValueError as e:
             raise SystemExit(f"{table}: {e}")
@@ -132,12 +186,17 @@ def main(root: Path = REPO_ROOT, tables=TABLES, pilot: bool = False, recheck: bo
         result = {"table": table, "entry_provenance": ENTRY_PROVENANCE,
                   "decision_entry_counts": {k: int(v) for k, v in entries.items()},
                   "blind_sample": agreement, "disagreements": decisions}
+        if strict:
+            _log_returned(paths, table, book)
+            documented = blinding_documented(paths.release_log, table)
+            result["entry_provenance"] = full_entry_provenance(documented)
+            result["blinding_documented"] = documented
         if recheck_meta:
             result["recheck"] = recheck_meta
         if flags:
             result["flags"] = flags
-        (root / "outputs").mkdir(parents=True, exist_ok=True)
-        (root / "outputs" / f"author_agreement_{table}.json").write_text(json.dumps(result, indent=2),
+        paths.outputs_dir.mkdir(parents=True, exist_ok=True)
+        (paths.outputs_dir / f"author_agreement_{table}.json").write_text(json.dumps(result, indent=2),
                                                                           encoding="utf-8")
         s1, s2 = agreement["author_vs_pass1"], agreement["author_vs_pass2"]
         print(f"{table}: {agreement['n_units']} blind units, author vs pass1 PA {s1['percent_agreement']}, "
@@ -147,10 +206,14 @@ def main(root: Path = REPO_ROOT, tables=TABLES, pilot: bool = False, recheck: bo
     return 0
 
 
-if __name__ == "__main__":
+def parse_args(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--pilot", action="store_true")
+    add_run_argument(ap)
     ap.add_argument("--table", choices=TABLES)
     ap.add_argument("--recheck", action="store_true", help="apply the author's re-check to the ratings (R69)")
-    a = ap.parse_args()
-    sys.exit(main(tables=(a.table,) if a.table else TABLES, pilot=a.pilot, recheck=a.recheck))
+    return ap.parse_args(argv)
+
+
+if __name__ == "__main__":
+    a = parse_args()
+    sys.exit(main(tables=(a.table,) if a.table else TABLES, run=a.run, recheck=a.recheck))

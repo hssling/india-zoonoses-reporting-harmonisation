@@ -404,3 +404,10 @@ checks print `FLAGGED` lines and do not stop the run; a full run stops on them.
 (close-out note) Rerun on 6 December 2026 after DEV-8 with the same commands: only
 `outputs/author_agreement_facts.json` changed (its `governing_source` flag list is now empty); the compare CSVs,
 the adjudicated tables, the reliability JSONs and the three author workbooks are unchanged.
+
+(Phase 2 note, 6 December 2026) The runners now take `--run pilot|full` (`--pilot` = `--run pilot`). Two cosmetic
+output rules changed: flag lists name a facts row by `csv_line` (its 1-based line in the CSV file, header = line 1)
+instead of a 0-based `row`, and an adjudicated universe `schedule_group` or `exclusion_reason` holding
+`not_classified` is written empty (manual 9.1). Rerun with the commands above (`--run pilot`, `--recheck` for
+`03_author_agreement.py`): every pilot output came out byte-identical, because the pilot flag lists are empty and no
+pilot universe cell holds `not_classified`; the author workbooks were not written (sha256 unchanged).

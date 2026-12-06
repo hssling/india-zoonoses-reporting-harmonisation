@@ -13,6 +13,7 @@ import pandas as pd
 
 from zrh.governing import governing_problems
 from zrh.quotes import verify_facts
+from zrh.runs import batch_problems, read_batch, run_paths
 from zrh.schema import (NOT_CLASSIFIED, TABLES, UNIVERSE_REFERENCED, UNIVERSE_SOURCES, validate_table)
 from zrh.workbook import UNIVERSE_COMPARED
 
@@ -82,8 +83,10 @@ def universe_sources_problems(out_dir: Path, universe: pd.DataFrame) -> list[str
     return [f"universe_sources.csv: no basis row for {d} {c}" for d, c in sorted(coded - have)]
 
 
-def load_checked_pass(root: Path, table: str, name: str, strict: bool = True, with_quote_check: bool = False):
-    """Read data/extraction/pilot/<name>/<table>.csv; stop (SystemExit) on any validation or quote problem.
+def load_checked_pass(root: Path, table: str, name: str, strict: bool = True, with_quote_check: bool = False,
+                      run: str = "pilot"):
+    """Read <table>.csv of pass `name` of `run` (pilot: data/extraction/pilot/<name>/, full: data/extraction/full/
+    <name>/; zrh.runs.run_paths); stop (SystemExit) on any validation or quote problem.
 
     Used by the pass comparison and the author-agreement step, so both read a pass under the same checks.
     Extraction-rule problems (rule_problems) stop the run when `strict`; with strict=False (the released pilot
@@ -92,7 +95,7 @@ def load_checked_pass(root: Path, table: str, name: str, strict: bool = True, wi
     so OCR-only quotes (`ok_ocr`) can be sent to the author for confirmation (manual 12.6; final review I5).
     """
     root = Path(root)
-    path = root / "data" / "extraction" / "pilot" / name / f"{table}.csv"
+    path = run_paths(root, run).pass_dir(name) / f"{table}.csv"
     if not path.exists():
         raise SystemExit(f"missing {path}")
     df = _read(path)
@@ -117,6 +120,31 @@ def load_checked_pass(root: Path, table: str, name: str, strict: bool = True, wi
             raise SystemExit("quote check failed (return these rows to the extracting pass):\n" + "\n".join(lines))
         quote_check.loc[checked.index] = checked["quote_check"]
     return (df, quote_check) if with_quote_check else df
+
+
+# Tables whose passes must hold exactly the diseases of their batch in a full run (the universe has its own check).
+BATCH_TABLES = ("facts", "ratings")
+
+
+def load_pass_pair(root: Path, table: str, run: str, with_quote_check: bool = False):
+    """Both passes of `run` under load_checked_pass (strict in a full run, flag-only on the released pilot, R65).
+
+    Full run, facts and ratings: each pass must hold exactly the disease_ids of its batch (`batch.txt` in its pass
+    folder); otherwise SystemExit naming each pass's missing and extra ids (Review Focus 1). Returns
+    (pass1, pass2), each as load_checked_pass returns it."""
+    strict = run == "full"
+    out = [load_checked_pass(root, table, name, strict=strict, with_quote_check=with_quote_check, run=run)
+           for name in ("pass1", "pass2")]
+    if strict and table in BATCH_TABLES:
+        paths = run_paths(root, run)
+        problems = []
+        for name, got in zip(("pass1", "pass2"), out):
+            df = got[0] if with_quote_check else got
+            problems.extend(batch_problems(read_batch(paths.pass_dir(name)), df["disease_id"], name))
+        if problems:
+            raise SystemExit(f"{table}: batch check failed (return the table to the pass, never compare the "
+                             "intersection):\n" + "\n".join(problems))
+    return tuple(out)
 
 
 def check_pass(out_dir: Path, root: Path) -> list[str]:

@@ -16,6 +16,16 @@ from zrh.workbook import (SET_UNIT_DIMENSIONS, TABLE_KEYS, UNIVERSE_COMPARED, bl
 
 ENTRY_PROVENANCE = ("author-attested judgements, tool-entered; entry session had access to AI pass values; "
                     "blinding not verifiable (R60)")
+# Full run (plan section 6, R60): blinded only if the release log documents it (zrh.runs.blinding_documented).
+FULL_PROVENANCE_BLINDED = ("author entries typed directly into the released workbooks (decision_entry = "
+                           "author_direct); the release log shows the blind workbook returned, unchanged since, "
+                           "before the disagreements were released: blinded (plan section 6, R60)")
+FULL_PROVENANCE_NOT_DOCUMENTED = ("blinding not documented by the release log (plan section 6, R60): reported as "
+                                  "author-attested, not as blinded")
+
+
+def full_entry_provenance(documented: bool) -> str:
+    return FULL_PROVENANCE_BLINDED if documented else FULL_PROVENANCE_NOT_DOCUMENTED
 
 
 def _keyed(df: pd.DataFrame, table: str) -> pd.DataFrame:
@@ -148,6 +158,9 @@ def _wide_universe(adj: pd.DataFrame, p1: pd.DataFrame, p2: pd.DataFrame) -> pd.
     rest = [c for c in TABLES["universe"] if c not in UNIVERSE_COMPARED and c != "disease_id"]
     other = pd.concat([p1, p2[~p2["disease_id"].isin(p1["disease_id"])]]).set_index("disease_id")[rest]
     out = wide.join(other).join(flag.rename("adjudication")).fillna("").reset_index()
+    for c in rest:  # manual 9.1: the adjudicated universe holds `not_classified` as an empty cell
+        if c != "extractor":
+            out[c] = out[c].where(out[c].astype(str).str.strip() != NOT_CLASSIFIED, "")
     out.loc[out["adjudication"] == "author", "extractor"] = "author"
     return out[TABLES["universe"] + ["adjudication"]].astype(str)
 

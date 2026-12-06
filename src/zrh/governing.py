@@ -39,7 +39,8 @@ def governing_issues(facts: pd.DataFrame, register: pd.DataFrame) -> list[dict]:
     jointly issued instrument supply other-side facts, and manual 2.2 lists such instruments on both sides at their
     rank (DEV-8; author ruling of 6 Dec 2026 on final review I3 (a)), so they pass on either side; a source listed
     for one side only is not jointly issued and may not supply the other side's facts. Rows the author adjudicated
-    `element_not_supported` are not facts (manual 13.4) and are skipped.
+    `element_not_supported` are not facts (manual 13.4) and are skipped. Each issue names the row by `csv_line`, its
+    line in the CSV file it was read from (1-based, header = line 1; a frame with a 0-based RangeIndex).
     """
     reg_side = dict(zip(register["source_id"], register["side"]))
     out = []
@@ -69,7 +70,8 @@ def governing_issues(facts: pd.DataFrame, register: pd.DataFrame) -> list[dict]:
                          f"{side} side (manual 2.2: superseded, draft, priority, State, benchmark or context "
                          "sources never supply facts)")
         if issue:
-            out.append({"row": int(i) if str(i).isdigit() else str(i), "disease_id": str(r["disease_id"]),
+            # csv_line: the row's line in its CSV file (1-based, header = line 1), not the 0-based frame index
+            out.append({"csv_line": int(i) + 2 if str(i).isdigit() else str(i), "disease_id": str(r["disease_id"]),
                         "side": side, "dimension": str(r["dimension"]), "element": el, "source_id": sid,
                         "pdf_page": str(r["pdf_page"]), "issue": issue})
     return out
@@ -77,6 +79,6 @@ def governing_issues(facts: pd.DataFrame, register: pd.DataFrame) -> list[dict]:
 
 def governing_problems(facts: pd.DataFrame, register: pd.DataFrame) -> list[str]:
     """governing_issues as messages, one per row."""
-    return [f"facts row {g['row']} ({g['disease_id']} {g['side']} dimension {g['dimension']} "
+    return [f"facts csv_line {g['csv_line']} ({g['disease_id']} {g['side']} dimension {g['dimension']} "
             f"{g['element'] or '-'}, {g['source_id']} p{g['pdf_page']}): {g['issue']}"
             for g in governing_issues(facts, register)]

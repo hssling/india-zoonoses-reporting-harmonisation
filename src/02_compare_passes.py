@@ -1,12 +1,22 @@
 """Compare the two independent AI extraction passes, compute reliability, build the author workbook.
 
-Run: python -I src/02_compare_passes.py --table {facts,ratings,state_matrix,universe} --pilot
+Run: python -I src/02_compare_passes.py --table {facts,ratings,state_matrix,universe} --run {pilot,full}
+(`--pilot` = `--run pilot`). Paths per run: zrh.runs.run_paths.
 
-Reads data/extraction/pilot/pass1|pass2/<table>.csv. Both passes are validated (and, for facts and
-state_matrix, every quote is checked against the cited PDF page) BEFORE comparing; any problem stops
+Pilot (released, v0.1.x): reads data/extraction/pilot/pass1|pass2/<table>.csv. Both passes are validated (and,
+for facts and state_matrix, every quote is checked against the cited PDF page) BEFORE comparing; any problem stops
 the run with the offending rows. Failed rows go back to the extracting pass, never hand-fixed.
 Writes data/extraction/compare_<table>.csv, outputs/reliability_<table>.json and
-data_local/author/<table>_author_check.xlsx (never overwritten once the author has filled it).
+data_local/author/<table>_author_check.xlsx (never overwritten once the author has filled it; after adjudication
+the pilot run therefore stops at that step, its compare CSV and reliability JSON already written).
+
+Full run (Phase 2): reads data/extraction/full/pass1|pass2/<table>.csv under every check (strict). For facts and
+ratings each pass must hold exactly the diseases of its batch (`batch.txt` in the pass folder, one disease_id per
+line, written by the controller): otherwise it stops and names each pass's missing and extra disease_ids, and never
+compares the intersection. Writes data/extraction/full/compare_<table>.csv, outputs/full/reliability_<table>.json
+and ONLY the blind workbook data_local/author/full/<table>_blind.xlsx (sheet `blind_sample`: key and pass 1's
+citation), logged as `blind_written` in data/extraction/full/author_release_log.csv. The disagreements and OCR
+quotes are released by 02c_release_disagreements.py once the blind workbook is returned (plan section 6, R60).
 
 The universe table is compared in long format, one cell per disease_id x classification column (ruling R51).
 Krippendorff's alpha is nominal everywhere, plus ordinal for ratings, dimension-4 timeframe facts and universe
@@ -29,84 +39,59 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-import pandas as pd  # noqa: E402
-
 from zrh import REPO_ROOT  # noqa: E402
-from zrh.passcheck import load_checked_pass  # noqa: E402
-from zrh.reliability import blind_sample, reliability_summary  # noqa: E402
+from zrh.passcheck import load_pass_pair  # noqa: E402
+from zrh.reliability import reliability_summary  # noqa: E402
+from zrh.runs import add_run_argument, log_release, resolve_run, run_paths  # noqa: E402
 from zrh.workbook import TABLE_KEYS as KEYS  # noqa: E402
-from zrh.workbook import (blank_universe_cells, blind_units, compare, long_universe, norm_value,  # noqa: E402
-                          ocr_rows, write_author_workbook)
+from zrh.workbook import (compare_passes, norm_value, release_frames, write_author_workbook,  # noqa: E402
+                          write_blind_workbook)
 from zrh.xlsafe import safe_frame  # noqa: E402
 
-STRATA = {"facts": ["dimension", "side"], "ratings": ["dimension"], "state_matrix": ["disease_id"],
-          "universe": ["column"]}
-DETAIL = {"facts": ["quote", "source_id", "pdf_page"], "ratings": ["rationale"],
-          "state_matrix": ["instrument", "instrument_date", "quote", "source_id", "pdf_page"],
-          "universe": []}
+
+def blind_path(paths, table: str) -> Path:
+    return paths.author_dir / f"{table}_blind.xlsx"
 
 
-def main(root: Path = REPO_ROOT, table: str = "facts", pilot: bool = False) -> int:
-    if not pilot:
-        raise SystemExit("only --pilot is implemented")
-    root = Path(root)
-    key, field = KEYS[table]
-    strict = not pilot
-    p1, qc1 = load_checked_pass(root, table, "pass1", strict=strict, with_quote_check=True)
-    p2, qc2 = load_checked_pass(root, table, "pass2", strict=strict, with_quote_check=True)
-    if table == "universe":
-        only = sorted(set(p1["disease_id"]) ^ set(p2["disease_id"]))
-        if only and strict:
-            raise SystemExit(f"universe: disease(s) in one pass only: {only}; return the universe table to the pass "
-                             "that omitted them")
-        p1, p2 = long_universe(p1), long_universe(p2)
-
-    cmp_ = compare(p1, p2, key, field)
-    n_both_blank = n_missing_key = None
-    if table == "universe":  # R58: both blank = nothing to compare; one blank = disagreement (kept)
-        both, missing_key = blank_universe_cells(cmp_, p1, p2)
-        n_both_blank, n_missing_key = int(both.sum()), int(missing_key.sum())
-        missing = sorted(set(cmp_["disease_id"]) - (set(p1["disease_id"]) & set(p2["disease_id"])))
-        if missing:
-            print(f"universe: disease(s) in one pass only: {missing}")
-        cmp_ = cmp_[~(both | missing_key)].reset_index(drop=True)
-    (root / "data" / "extraction").mkdir(parents=True, exist_ok=True)
-    safe_frame(cmp_).to_csv(root / "data" / "extraction" / f"compare_{table}.csv", index=False)
+def main(root: Path = REPO_ROOT, table: str = "facts", run: str | None = None, pilot: bool = False) -> int:
+    run = resolve_run(run, pilot)
+    root, paths = Path(root), run_paths(root, run)
+    strict = run == "full"
+    if strict and blind_path(paths, table).exists():
+        raise SystemExit(f"{blind_path(paths, table).name} exists: the release sequence of {table} has started "
+                         "(see the release log); not recomparing. Move it and its log lines first if a rebuild is "
+                         "really intended.")
+    (p1, qc1), (p2, qc2) = load_pass_pair(root, table, run, with_quote_check=True)
+    cmp_, p1, p2, n_both_blank, n_missing_key = compare_passes(p1, p2, table, strict)
+    paths.compare_dir.mkdir(parents=True, exist_ok=True)
+    safe_frame(cmp_).to_csv(paths.compare_dir / f"compare_{table}.csv", index=False)
 
     # reliability
     rel = reliability_summary(table, list(cmp_["pass1"].map(norm_value)), list(cmp_["pass2"].map(norm_value)),
                               cmp_, n_both_blank, n_missing_key)
-    (root / "outputs").mkdir(parents=True, exist_ok=True)
-    (root / "outputs" / f"reliability_{table}.json").write_text(json.dumps(rel, indent=2), encoding="utf-8")
+    paths.outputs_dir.mkdir(parents=True, exist_ok=True)
+    (paths.outputs_dir / f"reliability_{table}.json").write_text(json.dumps(rel, indent=2), encoding="utf-8")
 
-    # author workbook: disagreements with both passes' detail; blind sample from agreed cells only
-    detail = DETAIL[table]
-    d1 = p1[key + detail].rename(columns={c: f"{c}_pass1" for c in detail})
-    d2 = p2[key + detail].rename(columns={c: f"{c}_pass2" for c in detail})
-    full = cmp_.merge(d1, on=key, how="left").merge(d2, on=key, how="left").fillna("")
-    dis = full[~full["agree"]].drop(columns="agree").reset_index(drop=True)
-    agreed = full[full["agree"]].reset_index(drop=True)
-    if table == "facts":
-        cells = blind_units(full)  # R27: set units for dims 1, 3, 8, 10; cited = pass1 only (R18)
-    elif "source_id_pass1" in agreed.columns:
-        agreed["cited"] = agreed["source_id_pass1"] + " p" + agreed["pdf_page_pass1"]
-        cells = agreed[key + ["cited"]]
-    else:
-        agreed["cited"] = ""
-        cells = agreed[key + ["cited"]]
-    sample = blind_sample(cells, STRATA[table]) if len(cells) else cells
-    ocr = None
-    if table == "facts":  # I5: every OCR-only quote of either pass goes to the author for confirmation
-        ocr = pd.concat([ocr_rows(p1, qc1), ocr_rows(p2, qc2)], ignore_index=True)
-        ocr = ocr.drop_duplicates(["source_id", "pdf_page", "quote"]).reset_index(drop=True)
-    write_author_workbook(dis, sample, root / "data_local" / "author" / f"{table}_author_check.xlsx", ocr=ocr)
+    # author workbook(s): disagreements with both passes' detail; blind sample from agreed cells only
+    dis, sample, ocr = release_frames(cmp_, p1, p2, table, qc1, qc2)
+    if strict:  # the blind workbook alone; disagreements wait until it is returned (02c)
+        write_blind_workbook(sample, blind_path(paths, table))
+        log_release(paths.release_log, table, "blind_written", blind_path(paths, table))
+        print(f"{table}: {len(cmp_)} cells, {len(dis)} disagreements (not released), {len(sample)} blind-check "
+              f"cells written to {blind_path(paths, table).name}; {rel}")
+        return 0
+    write_author_workbook(dis, sample, paths.author_dir / f"{table}_author_check.xlsx", ocr=ocr)
     print(f"{table}: {len(cmp_)} cells, {len(dis)} disagreements, {len(sample)} blind-check cells; {rel}")
     return 0
 
 
-if __name__ == "__main__":
+def parse_args(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--table", required=True, choices=sorted(KEYS))
-    ap.add_argument("--pilot", action="store_true")
-    a = ap.parse_args()
-    sys.exit(main(table=a.table, pilot=a.pilot))
+    add_run_argument(ap)
+    return ap.parse_args(argv)
+
+
+if __name__ == "__main__":
+    a = parse_args()
+    sys.exit(main(table=a.table, run=a.run))

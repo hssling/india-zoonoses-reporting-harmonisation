@@ -132,4 +132,5 @@ def test_load_checked_pass_fails_closed_unless_pilot(tmp_path, capsys):
 
 def test_governing_problems_are_messages():
     (msg,) = governing_problems(pd.DataFrame([_fact("idsp_pform_casedef_2017")]), REGISTER)
-    assert msg.startswith("facts row 0 (d1 human dimension 4 -, idsp_pform_casedef_2017 p1)")
+    # the line of the row in its CSV file (1-based, header = line 1; Phase 2 Task 1), not the 0-based frame index
+    assert msg.startswith("facts csv_line 2 (d1 human dimension 4 -, idsp_pform_casedef_2017 p1)")

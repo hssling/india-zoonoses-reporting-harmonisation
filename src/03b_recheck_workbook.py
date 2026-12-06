@@ -1,6 +1,9 @@
 """Write the author re-check workbook for six adjudicated pilot ratings (ruling R67 (e); author decision, 6 Dec 2026).
 
-Run: python -I src/03b_recheck_workbook.py
+Run: python -I src/03b_recheck_workbook.py [--run {pilot,full}]   (default and `--pilot`: the pilot; ruling P2-R1)
+
+A full run reads data/extraction/full/ and writes data_local/author/full/recheck_author_check.xlsx instead
+(zrh.runs.run_paths); the six ratings below are the pilot's, so on full-run tables it stops unless they are there.
 
 Reads the adjudicated pilot tables (data/extraction/pilot/adjudicated/facts.csv, ratings.csv) and the two ratings
 passes, and writes a NEW workbook data_local/author/recheck_author_check.xlsx (sheet `recheck`, author cells
@@ -23,6 +26,7 @@ import pandas as pd  # noqa: E402
 
 from zrh import REPO_ROOT  # noqa: E402
 from zrh.adjudication import rating_fact_mismatches  # noqa: E402
+from zrh.runs import add_run_argument, run_paths  # noqa: E402
 from zrh.workbook import recheck_rows, write_recheck_workbook  # noqa: E402
 
 I7_ITEMS = (("scrub_typhus", "6"), ("rabies", "8"))
@@ -64,12 +68,17 @@ def reasons(facts: pd.DataFrame, ratings: pd.DataFrame) -> list[tuple[str, str, 
     return out
 
 
-def main(root: Path = REPO_ROOT, out: Path | None = None) -> int:
-    root = Path(root)
-    out = root / OUT if out is None else Path(out)
-    adj = root / "data" / "extraction" / "pilot" / "adjudicated"
+def default_out(root: Path, run: str = "pilot") -> Path:
+    """The re-check workbook of a run (pilot: <root>/OUT)."""
+    return run_paths(root, run).author_dir / OUT.name
+
+
+def main(root: Path = REPO_ROOT, out: Path | None = None, run: str = "pilot") -> int:
+    root, paths = Path(root), run_paths(root, run)
+    out = default_out(root, run) if out is None else Path(out)
+    adj = paths.adjudicated_dir
     facts, ratings = _read(adj / "facts.csv"), _read(adj / "ratings.csv")
-    passes = [_read(root / "data" / "extraction" / "pilot" / p / "ratings.csv") for p in ("pass1", "pass2")]
+    passes = [_read(paths.pass_dir(p) / "ratings.csv") for p in ("pass1", "pass2")]
     rows = recheck_rows(ratings, facts, *passes, reasons(facts, ratings))
     write_recheck_workbook(rows, out)
     print(f"wrote {out} ({len(rows)} rows): "
@@ -77,8 +86,14 @@ def main(root: Path = REPO_ROOT, out: Path | None = None) -> int:
     return 0
 
 
-if __name__ == "__main__":
+def parse_args(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", type=Path, help=f"default: <repo>/{OUT.as_posix()}")
-    a = ap.parse_args()
-    sys.exit(main(out=a.out))
+    ap.add_argument("--out", type=Path,
+                    help=f"default: <repo>/{OUT.as_posix()} (full run: data_local/author/full/{OUT.name})")
+    add_run_argument(ap, default="pilot")
+    return ap.parse_args(argv)
+
+
+if __name__ == "__main__":
+    a = parse_args()
+    sys.exit(main(out=a.out, run=a.run))
