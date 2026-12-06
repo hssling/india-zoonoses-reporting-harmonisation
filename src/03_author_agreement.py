@@ -182,6 +182,10 @@ def _apply_full_recheck(adj: pd.DataFrame, table: str, paths):
     if not books:
         raise ValueError(f"re-check workbook not found: {paths.recheck_book(1).name} (run 03b_recheck_workbook.py "
                          "--run full and return it filled)")
+    # Blankness first, for every cycle and whichever table is applied: a cycle still blank on the ratings sheet is
+    # refused naming the file before any cycle is logged as recheck_returned (Task 1 N-1).
+    for book in books:
+        read_recheck_workbook(book, require_complete=True)
     if table == "ratings":
         key, field = ["disease_id", "dimension"], "rating"
         rows, cycle = _merged_cycles(books, lambda b: read_recheck_workbook(b, require_complete=True), key)

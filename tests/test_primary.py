@@ -399,3 +399,12 @@ def test_n2_ratings_without_disease_id_named_no_traceback(tmp_path, ratings, uni
 def test_extractor_column_required(universe):
     with pytest.raises(ValueError, match="missing.*extractor"):
         flow_counts(universe.drop(columns=["extractor"]))
+
+
+def test_g1_check_alone_refuses_an_unknown_in_scope_value(universe, ratings):
+    """Task 3 N3: check_g1 does not rely on a caller having validated in_scope; anything but yes/no raises."""
+    for bad in ("", "not_classified", "maybe", "Yes"):
+        u = universe.copy()
+        u.loc[u["disease_id"] == "anthrax", "in_scope"] = bad
+        with pytest.raises(ValueError, match=r"anthrax.*in_scope"):
+            check_g1(ratings, u)

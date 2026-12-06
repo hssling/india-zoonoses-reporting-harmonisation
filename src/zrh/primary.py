@@ -170,6 +170,8 @@ def check_g1(ratings: pd.DataFrame, universe: pd.DataFrame) -> None:
     (e.g. benchmark_only_exotic, "counted in the flow diagram ... not audited", manual 9.2) have no ratings."""
     got = _rating_of(ratings)
     for _, u in universe.iterrows():
+        if u["in_scope"] not in ("yes", "no"):  # never rely on the caller having validated it (Task 3 N3)
+            raise ValueError(f"G1: {u['disease_id']}: in_scope {u['in_scope']!r} is neither yes nor no")
         if u["in_scope"] != "yes" or not _is_g1(u):
             continue
         for dim in range(1, 10):

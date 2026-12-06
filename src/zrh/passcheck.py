@@ -93,8 +93,13 @@ def universe_sources_problems(out_dir: Path, universe: pd.DataFrame, root: Path)
 
 
 # Any `<x>__<y>` token in a reference is a capture id, except a file name (`x__y.pdf`): an unknown base source or a
-# capture row that does not exist fails, so a typo cannot pass for free text.
-_CAPTURE_TOKEN = re.compile(r"(?<!\w)(\w+" + SEP + r"[\w-]*\w)(?![\w-])(?!\.[A-Za-z]{2,4}(?!\w))")
+# capture row that does not exist fails, so a typo cannot pass for free text. Only a real file extension exempts the
+# token; an id followed by any other `.<letters>` (`x__y.page`, `x__y.p3`) cannot be told from a capture id with a
+# stray suffix, so it is treated as a capture id (fail closed; Task 2 N2, Task 4a).
+FILE_EXTENSIONS = ("pdf", "html", "htm", "txt", "csv", "xlsx", "xls", "docx", "doc", "pptx", "png", "jpg", "jpeg",
+                   "json", "md", "zip", "xml", "tsv", "yaml", "yml", "py")
+_CAPTURE_TOKEN = re.compile(r"(?<!\w)(\w+" + SEP + r"[\w-]*\w)(?![\w-])(?!\.(?i:" + "|".join(FILE_EXTENSIONS)
+                            + r")(?!\w))")
 
 
 def capture_reference_problems(src: pd.DataFrame, root: Path) -> list[str]:
@@ -140,7 +145,12 @@ def cited_capture_ids(out_dir: Path) -> set[str]:
 def capture_file_problems(out_dir: Path, root: Path) -> list[str]:
     """When a pass cites any capture: validate_captures (raw file present, sha256 as recorded, text extract present)
     on the cited rows, and a cited id with no row is reported."""
-    cited = cited_capture_ids(out_dir)
+    return cited_capture_problems(cited_capture_ids(out_dir), root)
+
+
+def cited_capture_problems(cited, root: Path) -> list[str]:
+    """The capture-file check of `capture_file_problems` for an explicit set of cited capture ids."""
+    cited = set(cited)
     if not cited:
         return []
     caps = read_captures(root)
@@ -170,6 +180,12 @@ def load_checked_pass(root: Path, table: str, name: str, strict: bool = True, wi
     problems = [f"{name}: {p}" for p in validate_table(df, table, synonyms)]
     if problems:
         raise SystemExit("validation failed:\n" + "\n".join(problems))
+    # P2-R13: every capture a loaded table cites must be on disk as recorded (raw file, sha256, text), strict or not
+    if "source_id" in df.columns:
+        cap_problems = cited_capture_problems({v for v in df["source_id"] if SEP in v}, root)
+        if cap_problems:
+            raise SystemExit("capture check failed (a cited capture is missing or changed; re-capture it):\n"
+                             + "\n".join(f"{name}: {p}" for p in cap_problems))
     flagged = [f"{name}: {p}" for p in rule_problems(df, table, root)]
     if flagged and strict:
         raise SystemExit("extraction-rule check failed (return these rows to the extracting pass):\n"
@@ -204,6 +220,15 @@ def load_pass_pair(root: Path, table: str, run: str, with_quote_check: bool = Fa
     strict = run == "full"
     out = [load_checked_pass(root, table, name, strict=strict, with_quote_check=with_quote_check, run=run)
            for name in ("pass1", "pass2")]
+    if strict and table == "universe":  # the basis of every coded reference cell, as check_pass requires (P2-R13)
+        problems = []
+        for name, got in zip(("pass1", "pass2"), out):
+            df = got[0] if with_quote_check else got
+            folder = run_paths(root, run).pass_dir(name)
+            problems.extend(f"{name}: {p}" for p in universe_sources_problems(folder, df, root))
+        if problems:
+            raise SystemExit("universe_sources.csv check failed (return the file to the pass):\n"
+                             + "\n".join(problems))
     if strict and table in BATCH_TABLES:
         paths = run_paths(root, run)
         batch = run_batch(paths)
