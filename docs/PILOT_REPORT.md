@@ -411,3 +411,14 @@ instead of a 0-based `row`, and an adjudicated universe `schedule_group` or `exc
 `not_classified` is written empty (manual 9.1). Rerun with the commands above (`--run pilot`, `--recheck` for
 `03_author_agreement.py`): every pilot output came out byte-identical, because the pilot flag lists are empty and no
 pilot universe cell holds `not_classified`; the author workbooks were not written (sha256 unchanged).
+
+## 12. Animal-side text superseded (DEV-9)
+
+(addendum, 6 December 2026) The pilot's animal-side facts for rabies and brucellosis that cite the 2009 Act (12
+adjudicated rows, 6 per disease: dimension 1 `schedule`, dimension 2, dimension 3 `owner_or_public` and
+`practitioner`, dimension 4 and dimension 8 `unit`, from `pcicda_act_2009` / `pcicda_act_2009_gazette`) were coded
+from the 2009 Act as enacted. That text was superseded on 1 July 2026 by the Jan Vishwas (Amendment of Provisions)
+Act, 2026 (8 of 2026), Schedule serial 65, which substituted the Schedule and amended the reporting sections
+(S.O. 2531(E); `docs/DEVIATIONS.md` DEV-9). The pilot stands as the released test of the coding manual and its
+figures are not changed; no pilot data or output is edited. Rabies and brucellosis are in scope, so the full run
+recodes both from the amended Act.

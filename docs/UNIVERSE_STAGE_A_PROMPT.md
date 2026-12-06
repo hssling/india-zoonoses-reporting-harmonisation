@@ -3,7 +3,8 @@
 The controller fills the two placeholders `{SOURCE_TEXT_DIRS}` and `{OUTPUT_DIR}` by plain text replacement and
 gives everything below the line to the extractor. Nothing else is added: no examples, no other pass's output, no
 hints. This step only lists candidates; the universe table (in scope, zoonotic, endemicity, host stratum, list
-membership as an own entry) is coded later with `docs/EXTRACTION_PROMPT.md`. Added by deviation addendum ADD-2.
+membership as an own entry) is coded later with `docs/EXTRACTION_PROMPT.md`. Added by deviation addendum ADD-2;
+source table amended by deviation DEV-9 (before any stage A run).
 
 ---
 
@@ -37,7 +38,8 @@ The lists to read, one or more per source:
 | `idsp_pform_casedef_2024` | every disease and syndrome of the 2024 P-form set |
 | `idsp_lform_casedef_2024` | every disease of the 2024 L-form set |
 | `idsp_tot_manual_2020` | its P-form list, its L-form list, and its zoonotic-disease group |
-| `pcicda_act_2009_gazette` | the Schedule, every group |
+| `jan_vishwas_act_2026` | the Schedule substituted by serial 65, item (O), every group (a) to (m) |
+| `pcicda_act_2009_gazette` | the Schedule as enacted in 2009, every group (the historical version; read it too) |
 | `woah_tahc_ch1_3` | every disease, infection and infestation listed in chapter 1.3 |
 | `woah_aahc_ch1_3` | every disease listed in chapter 1.3 (find the chapter; read only its list) |
 | `who_ihr_2005_consolidated` | Annex 2 (every disease named in it) |

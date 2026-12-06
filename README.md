@@ -17,6 +17,11 @@ source documents themselves are not redistributed: `data/source_register.csv` id
 date, SHA-256 hash of the archived file and, where one exists, a Wayback archive link. The repository keeps code,
 the extraction tables (with short verbatim quotes and page numbers) and aggregate outputs.
 
+The governing animal-side text is the Prevention and Control of Infectious and Contagious Diseases in Animals Act,
+2009 (27 of 2009) as amended by the Jan Vishwas (Amendment of Provisions) Act, 2026 (8 of 2026), Schedule serial 65,
+in force from 1 July 2026; its substituted Schedule is the animal-side disease list. The 2009 text as enacted is kept
+as the historical version (`docs/DEVIATIONS.md`, DEV-9).
+
 ## Layout
 
 | Folder | Content |

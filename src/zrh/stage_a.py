@@ -1,6 +1,7 @@
-"""Stage A of the universe step: the candidate listing of the 13 lists (Phase 2 Task 4a, deviation addendum ADD-2).
+"""Stage A of the universe step: the candidate listing of the lists of 14 sources (Phase 2 Task 4a, deviation
+addendum ADD-2; the 14th source, the Schedule in force under Act 8 of 2026, added by deviation DEV-9).
 
-Both passes list every printed item of the 13 lists in `candidates.csv` (instruction: docs/UNIVERSE_STAGE_A_PROMPT.md).
+Both passes list every printed item of those lists in `candidates.csv` (instruction: docs/UNIVERSE_STAGE_A_PROMPT.md).
 `check_stage_a` is the pass's self-check and the union's gate: it fails closed, every problem names the csv line (header =
 line 1). `union_passes` merges the two passes into one row per (source_id, normalised printed name) for the controller,
 who writes the synonym rows (a commit of its own, manual 8.1); no candidate set is written here.
@@ -19,8 +20,9 @@ from zrh.quotes import _MAP
 
 STAGE_A_SOURCES = (
     "tiwari_2025_priority_zoonoses", "idsp_pform_casedef_2024", "idsp_lform_casedef_2024", "idsp_tot_manual_2020",
-    "pcicda_act_2009_gazette", "woah_tahc_ch1_3", "woah_aahc_ch1_3", "who_ihr_2005_consolidated", "eu_reg_2018_1882",
-    "eu_dir_2003_99", "eu_dec_2018_945", "cdc_nndss_nnc_2026", "usda_nlrad_2026")
+    "jan_vishwas_act_2026", "pcicda_act_2009_gazette", "woah_tahc_ch1_3", "woah_aahc_ch1_3",
+    "who_ihr_2005_consolidated", "eu_reg_2018_1882", "eu_dir_2003_99", "eu_dec_2018_945", "cdc_nndss_nnc_2026",
+    "usda_nlrad_2026")
 STAGE_A_COLUMNS = ["source_id", "list_part", "printed_name", "pdf_page", "disease_id", "proposed_id", "extractor"]
 STAGE_A_EXTRACTORS = ("stageA_pass1", "stageA_pass2")
 PROPOSED_ID = re.compile(r"[a-z0-9]+(_[a-z0-9]+)*")
@@ -144,7 +146,7 @@ def check_stage_a(folder: Path, root: Path) -> list[str]:
         if r["extractor"] != folder.name:
             problems.append(f"{tag}: extractor {r['extractor']!r} must be the folder name {folder.name!r}")
         if sid not in per_source:
-            problems.append(f"{tag}: source_id {sid!r} is not one of the 13 stage A sources")
+            problems.append(f"{tag}: source_id {sid!r} is not one of the {len(STAGE_A_SOURCES)} stage A sources")
         else:
             per_source[sid] += 1
         if not r["printed_name"].strip():

@@ -134,3 +134,17 @@ def test_governing_problems_are_messages():
     (msg,) = governing_problems(pd.DataFrame([_fact("idsp_pform_casedef_2017")]), REGISTER)
     # the line of the row in its CSV file (1-based, header = line 1; Phase 2 Task 1), not the 0-based frame index
     assert msg.startswith("facts csv_line 2 (d1 human dimension 4 -, idsp_pform_casedef_2017 p1)")
+
+
+def test_dev9_the_amending_act_governs_the_animal_side_at_rank_1():
+    """DEV-9 (author decision of 6 Dec 2026): Act 27 of 2009 as amended by Act 8 of 2026, serial 65, governs the
+    animal side; the amending Act is a rank-1 animal source beside the 2009 Act. The commencement notice, the 2014
+    s.2 notification and the India Code consolidation are registered but govern nothing."""
+    assert GOVERNING["animal"]["jan_vishwas_act_2026"] == 1
+    assert GOVERNING["animal"]["pcicda_act_2009_gazette"] == GOVERNING["animal"]["pcicda_act_2009"] == 1
+    assert "jan_vishwas_act_2026" not in GOVERNING["human"]
+    for sid in ("so_2531e_2026", "so_995e_2014", "indiacode_pcicda_2009_as_on_2026_07_01"):
+        assert sid in set(REGISTER["source_id"]) and not any(sid in g for g in GOVERNING.values())
+    assert _issues(_fact("jan_vishwas_act_2026", side="animal")) == []
+    (g,) = _issues(_fact("indiacode_pcicda_2009_as_on_2026_07_01", side="animal"))
+    assert "indiacode_pcicda_2009_as_on_2026_07_01" in g["issue"]

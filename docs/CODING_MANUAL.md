@@ -9,7 +9,12 @@ design spec `nexus_studies/docs/superpowers/specs/2026-12-06-zoonoses-reporting-
 with its date and whether results had been seen. Freeze edits (6 Dec 2026, before the freeze; no coding rule
 changed): the author's confirmations of plan item O6 recorded (2.3 M1, 6.2, 8.3, 9.4, 14; section 15), the universe
 `extractor` column and the note on IHIP list membership added (9.1, 13.3, 13.4). Post-freeze deviations (logged in
-`docs/DEVIATIONS.md`, marked "deviation DEV-n" where they occur; section 15): DEV-2 to DEV-5, DEV-7 and DEV-8.
+`docs/DEVIATIONS.md`, marked "deviation DEV-n" where they occur; section 15): DEV-2 to DEV-5, DEV-7, DEV-8 and
+DEV-9.
+
+Amended by DEV-9, 2026-12-06: the animal side is governed by Act 27 of 2009 as amended by the Jan Vishwas
+(Amendment of Provisions) Act, 2026 (8 of 2026), Schedule serial 65, in force from 1 July 2026 (author decision
+of 6 Dec 2026); sections 2.2, 3, 6.1, 8.3, 9.1, 9.2 and 15.
 
 This manual is the rulebook for the two independent AI extraction passes and for the author. Apply it literally.
 Where a rule below does not settle a case, do not improvise: record the value as not determinable (section 5,
@@ -69,7 +74,7 @@ Rank 1 is the strongest.
 
 | Rank | Kind | Human side | Animal side |
 |---|---|---|---|
-| 1 | Statute, its Schedule, or a statutory rule/notification under it | `epidemic_diseases_act_1897`, `epidemic_diseases_amendment_act_2020` (read together) | `pcicda_act_2009` and `pcicda_act_2009_gazette` (same Act; one source for every rule here); section-38 notifications when registered |
+| 1 | Statute, its Schedule, or a statutory rule/notification under it | `epidemic_diseases_act_1897`, `epidemic_diseases_amendment_act_2020` (read together) | `jan_vishwas_act_2026` (Act 8 of 2026, serial 65: the provisions and the Schedule it substitutes, inserts or amends; DEV-9); `pcicda_act_2009` and `pcicda_act_2009_gazette` (same Act; one source for every rule here; provisions serial 65 does not touch); section-38 notifications when registered |
 | 2 | National case-definition or reporting-list set | `idsp_pform_casedef_2024`, `idsp_lform_casedef_2024`, `ihip_casedef_manual` | NADRS / Bharat Pashudhan disease list or manual, when registered |
 | 3 | National disease manual, programme guideline or action plan | `ncdc_zdphi_manual_2025`, `napre_2021` | `dahd_glanders_action_plan_2025`, `napre_2021` (jointly issued, 2.1) |
 | 4 | National training manual | `idsp_tot_manual_2020` | none registered |
@@ -92,6 +97,18 @@ earlier version non-governing.
 sides at the rank of its "Kind", and is listed in both columns of the table above (`napre_2021`, issued by NCDC with
 DAHD: rank 3 on each side). On the side other than its register side it still supplies facts only from passages that
 assign a duty or procedure to that side's actors (2.1), and rule 2.4 A treats it as any other source of that rank.
+
+**The animal-side statute as amended (deviation DEV-9; author decision of 6 Dec 2026).** The animal-side legal text
+is Act 27 of 2009 as amended by the Jan Vishwas (Amendment of Provisions) Act, 2026 (8 of 2026), Schedule serial 65,
+in force from 1 July 2026 (`so_2531e_2026`, S.O. 2531(E)). The amending Act governs the animal side at rank 1, the
+rank the 2009 Act holds, and is listed in the animal column of the table above. For a provision that serial 65
+substitutes, inserts or amends, `jan_vishwas_act_2026` supplies the passage; for a provision serial 65 does not
+touch, the 2009 text supplies it (`pcicda_act_2009_gazette`, then `pcicda_act_2009`, as the citation copy rule
+says). The Schedule that decides `on_animal_schedule` (9.1) and the dimension-1 animal listing (6.1) is the Schedule
+substituted by serial 65, item (O). The Schedule and the sections of the 2009 Act as enacted, where serial 65
+replaced them, are the superseded version: they feed only the version timeline (A6). `so_2531e_2026` (commencement),
+`so_995e_2014` (a section-2 notification of 2014, history only) and `indiacode_pcicda_2009_as_on_2026_07_01` (India
+Code consolidated text, a finding aid) are registered but govern nothing.
 
 ### 2.3 Status of a side for a dimension
 
@@ -165,7 +182,7 @@ dimension rule.
 
 | n | key | definition | compatibility rule |
 |---|---|---|---|
-| 1 | listed | Whether the side names the disease as its own entry on its national list(s): human = current IDSP-IHIP P and L lists; animal = Schedule of the 2009 Act and any section-38 notification. Value = the lists naming it. | D1: aligned if both sides list it and neither side is restricted (6.1); partly_aligned if both list it and one or both sides are restricted; not_aligned if only one side lists it. |
+| 1 | listed | Whether the side names the disease as its own entry on its national list(s): human = current IDSP-IHIP P and L lists; animal = Schedule of the 2009 Act in force (substituted by Act 8 of 2026, serial 65(O); DEV-9) and any section-38 notification. Value = the lists naming it. | D1: aligned if both sides list it and neither side is restricted (6.1); partly_aligned if both list it and one or both sides are restricted; not_aligned if only one side lists it. |
 | 2 | legal_basis | The strongest legal footing of the side's reporting duty for the disease: statute naming it, statute covering it by its own words, or executive instrument only. | D2: aligned if both sides have the same code; partly_aligned if both are located with different codes; G4/G5 otherwise. |
 | 3 | who_reports | Who must originate a report of a case or outbreak (owner or public, practitioner, laboratory, institution) and the first recipient. | D3: compare reporter token sets; aligned if identical; partly_aligned if they share at least one token; not_aligned if they share none. Recipients are recorded, not rated. |
 | 4 | timeframe | Time limit for the first report of a single case (or of the side's reporting unit): immediate, 24h, weekly, longer_than_weekly, none. | D4: aligned if both sides fall in the same epidemiological week class (both immediate or 24h, or both weekly, or both longer_than_weekly); partly_aligned if one is immediate or 24h and the other weekly; not_aligned if either side has no timeframe (none) or one is longer_than_weekly and the other shorter. |
@@ -281,8 +298,10 @@ trailing spaces: validation reports them instead of trimming them.
 
 ### 6.1 Dimension 1 — `listed`
 - **Lists.** Human: the current IDSP-IHIP P list and L list (the national P- and L-form case-definition sets with the
-  most recent `version_date` among governing sources). Animal: the Schedule of the 2009 Act, plus section-38
-  notifications in force when registered.
+  most recent `version_date` among governing sources). Animal: the Schedule in force, i.e. the Schedule of the 2009
+  Act as substituted by Act 8 of 2026, serial 65, item (O) (`jan_vishwas_act_2026`; groups (a) to (m); deviation
+  DEV-9), plus section-38 notifications in force when registered. The Schedule as enacted in 2009 is not a list for
+  dimension 1 (2.2).
 - **Listing.** The disease must appear as its own entry (its own line or numbered item). A name that appears only as
   an example of a slot ("e.g.", "for example", "such as", "like", in brackets after a slot) is NOT a listing
   (controller ruling R12; sensitivity S2 counts such examples as listed). A syndrome entry (for example an
@@ -610,14 +629,14 @@ These decisions are fixed in `data/disease_synonyms.csv`. Coders must not merge 
 | Pair | Rule | Reason | Pre-specified sensitivity |
 |---|---|---|---|
 | `leishmaniosis` (animal Schedule) vs `kala_azar` (human visceral leishmaniasis) | Kept apart | The Schedule entry is the WOAH animal disease (dog-reservoir leishmaniosis); the human entry is visceral leishmaniasis, which in India is maintained human-to-sandfly-to-human. Merging would create a both-sides listing that does not describe one transmission system. | Yes: S6 merges them into one disease. |
-| `trypanosomosis` (cattle group) vs `surra` (Trypanosoma evansi, equine group) | Kept apart | The Schedule lists them as two entries in different host groups with different agents. | No: both are animal-side entries, so a merge cannot create or remove a human-animal match; it changes the animal-only count by at most one, which is stated in the text. |
+| `trypanosomosis` (cattle group) vs `surra` (Trypanosoma evansi, equine group) | Kept apart | The Schedule lists them as two entries in different host groups with different agents. | No: both are animal-side entries, so a merge cannot create or remove a human-animal match; it changes the animal-only count by at most one, which is stated in the text. Deviation DEV-9: the substituted Schedule (serial 65(O)) has no cattle-group "Trypanosomosis" entry; its multiple-species "Trypnosomiasis" entry (as printed) is mapped in the controller's synonym step, with its own DEVIATIONS entry if it changes counts. |
 | `meningitis` (ToT 2020 syndrome) vs `meningococcal_disease` (2024 P/L entry) | Kept apart | One is an all-cause syndrome, the other a named bacterial disease; a syndrome is not a disease listing (6.1). | No: neither is counted as a listing of any zoonosis. |
 | `ari_ili` (ToT 2020) vs `ili` (2024 P form) | Kept apart | Different syndrome definitions on different list versions; both are syndromes. | No: syndromes are never listings of influenza or any other zoonosis. |
 | ToT "Acute Hepatitis" -> `acute_viral_hepatitis` | Merged | The same P-form syndrome slot, renamed between list versions. | No: a syndrome, not a listing of hepatitis E or any other zoonosis. |
 | `avian_influenza` (Schedule: HPAI and LPAI in poultry) vs `influenza` (human L entry) vs `equine_influenza` (Schedule) | Kept apart | Host- and subtype-restricted animal entries are not the human influenza entry. A human-side listing of `avian_influenza` requires a human instrument that names avian, zoonotic or novel influenza A in humans. | Yes: S3 counts `avian_influenza` and `equine_influenza` as animal listings of `influenza`. |
 | `salmonellosis_abortusovis` (Schedule, sheep and goat group) vs `non_typhoidal_salmonellosis` (human L entry) | Kept apart | The Schedule entry is restricted to one host-adapted serovar of sheep; the human entry is non-typhoidal salmonellosis in general. | Yes: S3 counts the restricted animal entry as an animal listing of `non_typhoidal_salmonellosis`. |
 | `ovine_epididymitis` (Brucella ovis) vs `brucellosis` | Kept apart | Different agent and a separate Schedule entry; brucellosis has its own Schedule entry. | Yes: S3 counts it as an animal listing of `brucellosis` (this cannot change brucellosis's own animal-side status, which comes from its own entry). |
-| `bovine_tuberculosis` | Own id | The Schedule entry is bovine tuberculosis (Mycobacterium bovis); a human tuberculosis listing is a listing of bovine or zoonotic tuberculosis only if it names Mycobacterium bovis or zoonotic tuberculosis. | Yes, conditional: S6 merges it with a human tuberculosis listing if a national human tuberculosis notification instrument is in the register at the cut-off. |
+| `bovine_tuberculosis` | Own id | The Schedule entry is bovine tuberculosis (Mycobacterium bovis); a human tuberculosis listing is a listing of bovine or zoonotic tuberculosis only if it names Mycobacterium bovis or zoonotic tuberculosis. | Yes, conditional: S6 merges it with a human tuberculosis listing if a national human tuberculosis notification instrument is in the register at the cut-off. Deviation DEV-9: the substituted Schedule has no "bovine tuberculosis" entry; its multiple-species "Mycobacterium tuberculosis complex" entry is mapped in the controller's synonym step, with its own DEVIATIONS entry if it changes counts. |
 | Same-pathogen names across documents (`rabies`, `nipah_virus_disease`, `japanese_encephalitis`, `west_nile_fever`, `crimean_congo_haemorrhagic_fever`, `anthrax`, `leptospirosis`) | Merged | The same agent under different printed names (e.g. "Human Rabies", "Nipah virus encephalitis", "West Nile Virus"). | No. |
 
 S3 and S6 are pre-specified sensitivity analyses (section 14; S6 was proposed by the builder in manual v0, accepted
@@ -633,13 +652,14 @@ always uses the rule column.
 - `zoonotic_ref` — `woah=<yes|no|no_page>;taylor=<yes|no|not_checked>` (9.3).
 - `on_priority`, `on_idsp_p`, `on_idsp_l`, `on_animal_schedule` — `yes` or `no`. `on_priority`: named in the list of 10
   national priority zoonoses extracted verbatim from `tiwari_2025_priority_zoonoses`. `on_idsp_p` / `on_idsp_l`:
-  own entry on the current P / L list (6.1). `on_animal_schedule`: own entry on the Schedule or a section-38
-  notification in force. IHIP list membership has no column of its own: the current P and L lists are the IDSP-IHIP
+  own entry on the current P / L list (6.1). `on_animal_schedule`: own entry on the Schedule in force (the Schedule
+  substituted by Act 8 of 2026, serial 65(O); 6.1; deviation DEV-9) or a section-38 notification in force. IHIP list membership has no column of its own: the current P and L lists are the IDSP-IHIP
   lists (6.1), so `on_idsp_p` / `on_idsp_l` record it. They are read from the 2024 P- and L-form sets
   (`idsp_pform_casedef_2024`, `idsp_lform_casedef_2024`), which the IHIP portal index lists as its P-form and L-form
   publications; if `ihip_casedef_manual` is obtained and proves to be a later version of the same lists, it becomes
   the current list (2.2).
-- `schedule_group` — the Schedule group letter(s) as printed, `a` to `l`, joined by `+`; empty if not scheduled.
+- `schedule_group` — the Schedule group letter(s) as printed in the Schedule in force (serial 65(O); deviation
+  DEV-9), `a` to `m`, joined by `+`; empty if not scheduled.
 - `benchmark_flags` — `;`-separated, in this order, the benchmarks that list the disease: `woah` (WOAH Terrestrial or
   Aquatic Code ch. 1.3), `ihr` (IHR Annex 2), `eu_ah` (Reg. (EU) 2016/429 with Implementing Reg. (EU) 2018/1882),
   `eu_zoo` (Directive 2003/99/EC Annex I), `eu_hum` (Decision (EU) 2018/945), `us_nndss` (CDC nationally notifiable
@@ -667,7 +687,8 @@ always uses the rule column.
 ### 9.2 Who enters the universe (spec 4.1)
 A disease is in scope if it is zoonotic (9.3) AND named as its own entry in at least one of: (i) the 10 national
 priority zoonoses; (ii) the IDSP/IHIP P or L lists (current version, or the 2020 ToT manual lists) or the IDSP
-ToT manual's zoonotic-disease group; (iii) the Schedule of the 2009 Act or a section-38 notification.
+ToT manual's zoonotic-disease group; (iii) the Schedule of the 2009 Act in force (as substituted by Act 8 of 2026,
+serial 65(O); deviation DEV-9) or a section-38 notification.
 **Benchmark-only zoonoses** (listed by a benchmark but by no Indian instrument) enter the universe if they are
 `endemic` or `sporadic` in India (9.4); `exotic` benchmark-only zoonoses are counted in the flow diagram with
 `exclusion_reason = benchmark_only_exotic` and are not audited. For A2 the full EU and US lists are coded only as
@@ -899,4 +920,6 @@ in the header changed no coding rule. After the freeze, changes go to `docs/DEVI
 whether results had been seen and the commit that made it (ruling R63). Post-freeze changes made before any Phase 2
 cell was coded (6 Dec 2026; results seen: pilot only): DEV-2 (9.1 `benchmark_flags` = `none`), DEV-3 (9.1 marker
 `not_classified`), DEV-4 (13.4 author `not_classified`), DEV-5 (6.8 D8 same-platform test), DEV-7 (13.4 OCR
-confirmation sheet), DEV-8 (2.1, 2.2 jointly issued instruments govern both sides at their rank; author ruling).
+confirmation sheet), DEV-8 (2.1, 2.2 jointly issued instruments govern both sides at their rank; author ruling),
+DEV-9 (2.2, 3, 6.1, 8.3, 9.1, 9.2: the animal side is governed by Act 27 of 2009 as amended by Act 8 of 2026,
+serial 65, in force from 1 July 2026; author decision).

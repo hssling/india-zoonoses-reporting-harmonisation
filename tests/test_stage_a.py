@@ -1,6 +1,7 @@
 """Task 4a: the stage A candidate-listing checker and the union of the two passes (synthetic files under tmp_path)."""
 import csv
 import importlib.util
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -21,6 +22,10 @@ def _load(name, file):
 
 UNION = _load("union_4b", "04b_stage_a_union.py")
 CHECKER = _load("check_4a", "04a_check_stage_a.py")
+
+
+# The csv line of the first row after _good_rows(): header + one row per stage A source + 1.
+EXTRA_LINE = f"csv_line {len(STAGE_A_SOURCES) + 2}"
 
 
 def _row(sid, name="Anthrax", part="Schedule", page="1", did="anthrax", prop="", extractor="stageA_pass1"):
@@ -67,8 +72,10 @@ def _check(tmp_path, rows, name="stageA_pass1", notes=True):
 
 
 def test_constants():
-    assert len(STAGE_A_SOURCES) == 13 and STAGE_A_SOURCES[0] == "tiwari_2025_priority_zoonoses"
+    assert len(STAGE_A_SOURCES) == 14 and STAGE_A_SOURCES[0] == "tiwari_2025_priority_zoonoses"
     assert STAGE_A_SOURCES[-1] == "usda_nlrad_2026"
+    # DEV-9: the Schedule in force (Act 8 of 2026, serial 65(O)) first, then the 2009 Schedule as enacted (history)
+    assert STAGE_A_SOURCES[4:6] == ("jan_vishwas_act_2026", "pcicda_act_2009_gazette")
     assert STAGE_A_COLUMNS == ["source_id", "list_part", "printed_name", "pdf_page", "disease_id", "proposed_id",
                                "extractor"]
 
@@ -80,7 +87,7 @@ def test_ok_case(tmp_path):
 def test_name_not_on_page(tmp_path):
     rows = _good_rows() + [_row(STAGE_A_SOURCES[0], name="Smallpox", did="", prop="smallpox")]
     probs = _check(tmp_path, rows)
-    assert len(probs) == 1 and "csv_line 15" in probs[0] and "Smallpox" in probs[0]
+    assert len(probs) == 1 and EXTRA_LINE in probs[0] and "Smallpox" in probs[0]
 
 
 def test_matching_is_case_punctuation_and_whitespace_tolerant(tmp_path):
@@ -113,7 +120,7 @@ def test_ocr_page_is_accepted(tmp_path):
 def test_missing_page_file(tmp_path):
     rows = _good_rows() + [_row(STAGE_A_SOURCES[0], name="Rabies", page="7", did="rabies")]
     probs = _check(tmp_path, rows)
-    assert len(probs) == 1 and "csv_line 15" in probs[0] and "p007" in probs[0]
+    assert len(probs) == 1 and EXTRA_LINE in probs[0] and "p007" in probs[0]
 
 
 def test_bad_page_numbers(tmp_path):
@@ -137,17 +144,17 @@ def test_wrong_extractor(tmp_path):
 
 def test_unknown_source(tmp_path):
     probs = _check(tmp_path, _good_rows() + [_row("not_a_source")])
-    assert any("csv_line 15" in p and "not_a_source" in p for p in probs)
+    assert any(EXTRA_LINE in p and "not_a_source" in p for p in probs)
 
 
 def test_both_ids_filled(tmp_path):
     probs = _check(tmp_path, _good_rows() + [_row(STAGE_A_SOURCES[0], name="Rabies", did="rabies", prop="rabies")])
-    assert len(probs) == 1 and "csv_line 15" in probs[0] and "exactly one" in probs[0]
+    assert len(probs) == 1 and EXTRA_LINE in probs[0] and "exactly one" in probs[0]
 
 
 def test_neither_id_filled(tmp_path):
     probs = _check(tmp_path, _good_rows() + [_row(STAGE_A_SOURCES[0], name="Rabies", did="", prop="")])
-    assert len(probs) == 1 and "csv_line 15" in probs[0] and "exactly one" in probs[0]
+    assert len(probs) == 1 and EXTRA_LINE in probs[0] and "exactly one" in probs[0]
 
 
 def test_bad_proposed_id(tmp_path):
@@ -159,13 +166,13 @@ def test_bad_proposed_id(tmp_path):
 
 def test_disease_id_not_in_synonym_table(tmp_path):
     probs = _check(tmp_path, _good_rows() + [_row(STAGE_A_SOURCES[0], name="Rabies", did="no_such_id")])
-    assert any("csv_line 15" in p and "no_such_id" in p for p in probs)
+    assert any(EXTRA_LINE in p and "no_such_id" in p for p in probs)
 
 
 def test_disease_id_not_justified_by_the_synonym_table(tmp_path):
     # `Q fever` is on the page and q_fever is a real id, but the table maps `Rabies` only to rabies
     probs = _check(tmp_path, _good_rows() + [_row(STAGE_A_SOURCES[0], name="Rabies", did="q_fever")])
-    assert len(probs) == 1 and "csv_line 15" in probs[0] and "Rabies" in probs[0] and "synonym" in probs[0]
+    assert len(probs) == 1 and EXTRA_LINE in probs[0] and "Rabies" in probs[0] and "synonym" in probs[0]
     # a name that is not a name_variant at all
     probs = _check(tmp_path / "b", _good_rows() + [_row(STAGE_A_SOURCES[0], name="Coxiella", did="q_fever")])
     assert len(probs) == 1 and "synonym" in probs[0]
@@ -181,7 +188,7 @@ def test_missing_source_is_named(tmp_path):
 
 def test_duplicate_row(tmp_path):
     probs = _check(tmp_path, _good_rows() + [_row(STAGE_A_SOURCES[0])])
-    assert len(probs) == 1 and "csv_line 15" in probs[0] and "duplicate" in probs[0] and "csv_line 2" in probs[0]
+    assert len(probs) == 1 and EXTRA_LINE in probs[0] and "duplicate" in probs[0] and "csv_line 2" in probs[0]
     # the same name in another list part is a separate printed item
     assert _check(tmp_path / "b", _good_rows() + [_row(STAGE_A_SOURCES[0], part="Annex 2")]) == []
 
@@ -200,12 +207,12 @@ def test_header_notes_and_missing_files(tmp_path):
 
 def test_blank_name_and_short_row(tmp_path):
     probs = _check(tmp_path, _good_rows() + [_row(STAGE_A_SOURCES[0], name="  ", did="", prop="x")])
-    assert any("csv_line 15" in p and "printed_name" in p for p in probs)
+    assert any(EXTRA_LINE in p and "printed_name" in p for p in probs)
     root = _root(tmp_path / "s")
     _write(_folder(root), _good_rows())
     with open(_folder(root) / "candidates.csv", "a", encoding="utf-8") as fh:
         fh.write("only,three,cells\n")
-    assert any("csv_line 15" in p and "cells" in p for p in check_stage_a(_folder(root), root))
+    assert any(EXTRA_LINE in p and "cells" in p for p in check_stage_a(_folder(root), root))
 
 
 def test_script_prints_ok_and_exits_one_on_problems(tmp_path, capsys):
@@ -284,7 +291,7 @@ def test_name_with_no_letters_or_digits_is_a_problem(tmp_path):
     for bad in ("--", "...", "(", " . "):
         probs = _check(tmp_path / f"n{ord(bad[0])}", _good_rows() + [
             _row(STAGE_A_SOURCES[0], name=bad, did="", prop="x")])
-        assert len(probs) == 1 and "csv_line 15" in probs[0] and "no letters or digits" in probs[0], (bad, probs)
+        assert len(probs) == 1 and EXTRA_LINE in probs[0] and "no letters or digits" in probs[0], (bad, probs)
 
 
 def test_same_name_on_two_pages_of_one_list_part_is_not_a_duplicate(tmp_path):
@@ -343,3 +350,10 @@ def test_union_prints_a_warning_list(tmp_path, capsys):
     out = capsys.readouterr().out
     assert "WARNING" in out and "short one-word name" in out and "'Q'" in out
     assert "one pass only" in out and "Q fever" in out
+
+
+def test_prompt_source_table_equals_stage_a_sources_in_order():
+    """The source table of docs/UNIVERSE_STAGE_A_PROMPT.md and STAGE_A_SOURCES list the same ids in the same order."""
+    text = (SRC.parent / "docs" / "UNIVERSE_STAGE_A_PROMPT.md").read_text(encoding="utf-8")
+    ids = [m.group(1) for m in re.finditer(r"^\| `([a-z0-9_]+)` \|", text, flags=re.M)]
+    assert tuple(ids) == STAGE_A_SOURCES
