@@ -40,11 +40,18 @@ def universe_problems(df: pd.DataFrame) -> list[str]:
     return out
 
 
+def _dimension_order(v) -> tuple:
+    """Sort key that never raises: integer dimensions in number order, anything else after them as text."""
+    t = str(v).strip()
+    return (0, int(t), "") if t.isdigit() else (1, 0, str(v))
+
+
 def ratings_problems(df: pd.DataFrame) -> list[str]:
-    """Exactly one rating per disease x dimension 1-10 (manual 13.2; final review I2)."""
+    """Exactly one rating per disease x dimension 1-10 (manual 13.2; final review I2). The pass self-check calls it
+    on the rows that passed validation only (R67 a); the sort key tolerates any value all the same."""
     want = {str(d) for d in range(1, 11)}
-    return [f"ratings: {d} has {len(g)} rows, dimensions {sorted(g, key=int)}; write exactly 10 rows, one per "
-            "dimension 1-10 (manual 13.2)"
+    return [f"ratings: {d} has {len(g)} rows, dimensions {sorted(g, key=_dimension_order)}; write exactly 10 rows, "
+            "one per dimension 1-10 (manual 13.2)"
             for d, g in df.groupby("disease_id")["dimension"].agg(list).items()
             if len(g) != 10 or {str(x) for x in g} != want]
 
@@ -126,14 +133,18 @@ def check_pass(out_dir: Path, root: Path) -> list[str]:
         problems.extend(f"{table}: {p}" for p in table_problems)
         if any(p.startswith("columns mismatch") for p in table_problems):
             continue
-        if table in ("universe", "ratings"):
+        if table == "universe":
             problems.extend(rule_problems(df, table, root))
-            if table == "universe":
-                problems.extend(universe_sources_problems(out_dir, df))
+            problems.extend(universe_sources_problems(out_dir, df))
             continue
         if table == "state_matrix" and not len(df):
             continue
+        # rule checks and quote checks run only on the rows that passed validation on their own, so a malformed
+        # row (a non-integer pdf_page or dimension) is reported once and cannot crash the check (R31 iii; R67 a)
         good = [i for i in df.index if not validate_table(df.loc[[i]], table, synonyms)]
+        if table == "ratings":
+            problems.extend(rule_problems(df.loc[good], table, root))
+            continue
         problems.extend(f"{table}: {p}" for p in rule_problems(df.loc[good], table, root))
         rows = df.loc[good]
         rows = rows if table == "facts" else rows[rows["status"] != "not_located"]

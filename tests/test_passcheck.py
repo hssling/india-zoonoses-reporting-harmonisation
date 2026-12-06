@@ -56,3 +56,19 @@ def test_universe_sources_cover_every_coded_reference_cell(tmp_path):
     pd.DataFrame([{"disease_id": "d1", "field": "endemicity", "value": "endemic", "basis": "human leg",
                    "reference": "PMID 1", "note": ""}]).to_csv(out / "universe_sources.csv", index=False)
     assert check_pass(out, tmp_path) == []
+
+
+def test_malformed_ratings_dimension_is_reported_not_raised(tmp_path):
+    """Final re-review (R67 a): a ratings row with dimension 'x' gives a validation message; it must not crash the
+    self-check (R31 iii) nor hide the other tables' messages."""
+    out = _setup(tmp_path)
+    rows = [{"disease_id": "d1", "dimension": str(d), "rating": "aligned", "rationale": "H=x; A=x; rule=D",
+             "extractor": "pass1"} for d in range(1, 10)]
+    rows.append({"disease_id": "d1", "dimension": "x", "rating": "aligned", "rationale": "H=x; A=x; rule=D",
+                 "extractor": "pass1"})
+    pd.DataFrame(rows, columns=TABLES["ratings"]).to_csv(out / "ratings.csv", index=False)
+    pd.DataFrame([_row(pdf_page="x")], columns=TABLES["facts"]).to_csv(out / "facts.csv", index=False)
+    probs = check_pass(out, tmp_path)
+    assert any(p.startswith("ratings:") and "dimension" in p and "'x'" in p for p in probs), probs
+    assert any(p.startswith("ratings:") and "d1" in p and "manual 13.2" in p for p in probs), probs
+    assert any(p.startswith("facts:") and "pdf_page" in p for p in probs), probs
