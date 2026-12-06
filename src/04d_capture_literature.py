@@ -9,17 +9,19 @@ Run from the repository root:
 --exclude <file>  disease_ids to leave out, one per line (the controller's `no_target` ids)
 --write-queries   add a default-terms row to data/literature_queries.csv for each id that has none (an existing row
                   is never changed), then stop; the controller edits the terms and commits the file before any search
---dry-run         syntax check of the STORED rows (ruling P2-R53): per id, PubMed's total count, its query
-                  translation, warnings and errors (esearch only, retmax 0; no record is read); refuses an id with no
-                  stored row or a row off the template; exit 1 if PubMed drops a term; writes nothing
+--dry-run         syntax check of the STORED rows (ruling P2-R53): per id, PubMed's whole-window count and the 11
+                  per-year counts (ruling P2-R55), with the query translation, warnings and errors (esearch only,
+                  retmax 0; no record is read); refuses an id with no stored row or a row off the template; exit 1 if
+                  PubMed drops a term in any search; writes nothing
 
 A capture run needs a query row for every id, each `query` equal to the template applied to its `terms`, and (in a
 git checkout) data/literature_queries.csv committed with no uncommitted change. A `captured` row is never searched
 again; a `failed` one is retried. Rows go to data/reference_captures.csv after every disease (zrh.capture columns;
 other rows kept as they are); do not run this while src/04_capture_reference.py is writing that file. E-utilities
-requests carry tool=zrh_study12 and no e-mail address or other personal detail, at most 3 a second. A capture whose
-esearch or efetch fails, whose efetch falls short, or whose terms PubMed drops is `failed` (zrh.literature) and is
-retried on the next run.
+requests carry tool=zrh_study12 and no e-mail address or other personal detail, at most 3 a second across all
+diseases. Each disease is searched by publication year 2016-2026, at most 100 records a year (ruling P2-R55;
+zrh.literature). A capture any of whose searches or fetches fails, whose efetch falls short, or whose terms PubMed
+drops is `failed` and is retried on the next run.
 """
 import argparse
 import subprocess
@@ -64,7 +66,7 @@ def parse_args(argv=None):
     ap.add_argument("--exclude", help="file of disease_ids to leave out (the no_target ids)")
     mode = ap.add_mutually_exclusive_group()
     mode.add_argument("--write-queries", action="store_true", help="create missing query rows, then stop")
-    mode.add_argument("--dry-run", action="store_true", help="print queries and counts only; write nothing")
+    mode.add_argument("--dry-run", action="store_true", help="print per-year counts only; write nothing")
     return ap.parse_args(argv)
 
 
@@ -111,20 +113,26 @@ def main(argv=None, root: Path = REPO_ROOT, fetcher=None, throttle=None, today=N
             return _fail("\n".join(problems))
         bad = 0
         for d in ids:
-            query = by_id[d]["query"]
-            params = dict(L.esearch_params(query), retmax="0", usehistory="n")
+            terms, query = by_id[d]["terms"], by_id[d]["query"]
             try:
-                es, _ = L.esearch(query, fetch, throttle, params)
+                window, years, _ = L.count_searches(terms, fetch, throttle, 0)
             except Exception as exc:
                 bad += 1
                 print(f"{d}: FAILED {type(exc).__name__}: {exc}\n  query: {query}")
                 continue
-            print(f"{d}: count {es['count']}\n  query: {query}\n  query translation: {es['translation']}\n"
-                  f"  warnings: {' | '.join(es['warnings']) or 'none'}\n"
-                  f"  errors: {' | '.join(es['errors']) or 'none'}")
-            if es["dropped"]:
+            per_year = "; ".join(f"{y}: {years[y]['count']}" for y in L.YEARS)
+            print(f"{d}: count {window['count']}\n  query: {query}\n  per-year counts: {per_year}\n"
+                  f"  query translation: {window['translation']}\n"
+                  f"  warnings: {' | '.join(window['warnings']) or 'none'}\n"
+                  f"  errors: {' | '.join(window['errors']) or 'none'}")
+            for y in L.YEARS:
+                es = years[y]
+                print(f"  {y}: count {es['count']} | query translation: {es['translation']} | warnings: "
+                      f"{' | '.join(es['warnings']) or 'none'} | errors: {' | '.join(es['errors']) or 'none'}")
+            dropped = L.dropped_terms(window, years)
+            if dropped:
                 bad += 1
-                print(f"  TERM DROPPED: {' | '.join(es['dropped'])} (edit the terms before committing)")
+                print(f"  TERM DROPPED: {' | '.join(dropped)} (edit the terms before committing)")
         print(f"dry run: {len(ids)} id(s), {bad} with a dropped term or a failed search; nothing written")
         return 1 if bad else 0
 
@@ -146,7 +154,7 @@ def main(argv=None, root: Path = REPO_ROOT, fetcher=None, throttle=None, today=N
         cid = C.capture_id(L.SOURCE_ID, d)
         if status.get(cid) == "captured":
             continue
-        rows.append(L.capture_disease(d, by_id[d]["query"], root, fetcher=fetch, throttle=throttle, today=today))
+        rows.append(L.capture_disease(d, by_id[d]["terms"], root, fetcher=fetch, throttle=throttle, today=today))
         captures = L.merge_rows(captures, rows[-1:])
         captures_path.parent.mkdir(parents=True, exist_ok=True)
         captures.to_csv(captures_path, index=False)

@@ -5,22 +5,26 @@ pre-registered query returns: `(<terms>) AND (India[mh] OR India[tiab]) AND ("20
 `terms` come from data/literature_queries.csv (`disease_id,terms,query`), written with default terms by
 `write_queries` (never overwriting a row) and edited by the controller before the file is committed and searched.
 
-Search: NCBI E-utilities esearch (usehistory, publication-date order, at most 1000 ids; the total count recorded),
-then efetch of the abstracts as XML, at most 3 requests a second, with `tool=zrh_study12` and no e-mail address or
-other personal detail, under a fixed User-Agent that names the tool only.
+Search (ruling P2-R55, stratified by year so that the endemic class, reports in 3 or more calendar years, can be
+shown): per disease one esearch over the whole window (count only) and one per publication year 2016-2026 with the
+same terms and India filter and `"YYYY/01/01"[dp] : "YYYY/12/31"[dp]`; each year's count, QueryTranslation, warnings
+and errors are kept; then one efetch per year of the abstracts (XML) of at most 100 records, the highest PMIDs of the
+year. At most 3 requests a second across everything, with `tool=zrh_study12` and no e-mail address or other personal
+detail, under a fixed User-Agent that names the tool only.
 
-Capture: the efetch XML (the esearch XML when there are no hits) is saved as data_raw/captures/<capture_id>.xml (the
-esearch answer also as <capture_id>.esearch.xml), and its records as text pages data_local/text/<capture_id>/pNNN.txt,
-25 records a page, sorted by PMID descending, each record its `PMID`, `year`, `title`, `journal` and `abstract`
-lines. Page 1 starts with a header line giving the query, the search date, the total count (and, above the cap,
-that only the first 1000 were captured), PubMed's query translation and its warnings and errors. A query with no hits
-is still captured (header only), so "no report" is evidenced.
+Capture: every E-utilities answer, verbatim as escaped text with its request, in one file
+data_raw/captures/<capture_id>.xml; text pages data_local/text/<capture_id>/pNNN.txt of 25 records, grouped by year
+(2016 first; within a year PMID descending; a year with no hits is the line `YYYY: 0 records`), each record its
+`PMID`, `year`, `title`, `journal` and `abstract` lines. Page 1 starts with the header: the query template with the
+stored terms, the search date, the 11 per-year counts, the whole-window count, and each search's query translation,
+warnings and errors. A disease with no hits is still captured (header and year lines only), so "no report" is
+evidenced.
 
-Fail closed (review I1, I2; ruling P2-R54): the row is `failed`, nothing is saved, and a re-run retries it, when
-esearch or efetch fails or answers with an error, when efetch returns a number of records other than min(count, cap),
-or when PubMed reports a term as not found or ignored (any ErrorList item; a PhraseIgnored or QuotedPhraseNotFound
-warning): a capture then holds the query PubMed ran only when that is the query as written. No network access happens
-in this module unless the default fetcher is used.
+Fail closed (review I1, I2; rulings P2-R54, P2-R55): the whole row is `failed`, nothing is saved, and a re-run
+retries it, when any search or fetch fails or answers with an error, when a year's efetch does not return exactly the
+PMIDs asked for, or when PubMed reports a term as not found or ignored in any search (any ErrorList item; a
+PhraseIgnored or QuotedPhraseNotFound warning). No network access happens in this module unless the default fetcher
+is used.
 """
 from __future__ import annotations
 
@@ -28,6 +32,7 @@ import datetime
 import re
 import time
 import xml.etree.ElementTree as ET
+from xml.sax.saxutils import escape, quoteattr
 from pathlib import Path
 from urllib.parse import quote_plus
 
@@ -43,7 +48,11 @@ QUERIES_CSV = Path("data") / "literature_queries.csv"
 EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
 TOOL = "zrh_study12"
 USER_AGENT = TOOL  # names the tool only: no e-mail address, no person, no institution
-RETMAX_CAP = 1000
+# Ruling P2-R55: one search per publication year, at most YEAR_CAP records a year (the highest PMIDs among the
+# first ID_POOL ids esearch returns).
+YEARS = tuple(range(2016, 2027))
+YEAR_CAP = 100
+ID_POOL = 10000
 PAGE_RECORDS = 25
 MAX_PER_SECOND = 3
 EXPECT = C.LITERATURE_EXPECT  # "xml"
@@ -58,8 +67,16 @@ FOOTNOTE_MARKS = "†‡*^¹²³⁰⁴⁵⁶⁷⁸⁹"
 # ---------------------------------------------------------------- queries
 
 def build_query(terms: str) -> str:
-    """The pre-registered query for one disease's search terms (PubMed syntax)."""
+    """The pre-registered whole-window query for one disease's search terms (PubMed syntax); the stored `query`."""
     return QUERY_TEMPLATE.format(terms=terms)
+
+
+YEAR_TEMPLATE = '({terms}) AND (India[mh] OR India[tiab]) AND ("{year}/01/01"[dp] : "{year}/12/31"[dp])'
+
+
+def year_query(terms: str, year) -> str:
+    """The query of one publication year (ruling P2-R55): the same terms and India filter, [dp] = that year."""
+    return YEAR_TEMPLATE.format(terms=terms, year=year)
 
 
 def _clean_name(name: str) -> str:
@@ -164,14 +181,14 @@ def http_get(url: str, params: dict) -> bytes:
     return resp.content
 
 
-def esearch_params(query: str) -> dict:
-    return {"db": "pubmed", "term": query, "usehistory": "y", "retmax": str(RETMAX_CAP), "sort": "pub_date",
-            "tool": TOOL}
+def esearch_params(query: str, retmax: int = ID_POOL) -> dict:
+    """One esearch: the ids only (no history), at most `retmax` of them; retmax 0 gives the count alone."""
+    return {"db": "pubmed", "term": query, "retmax": str(retmax), "tool": TOOL}
 
 
-def efetch_params(webenv: str, query_key: str, retmax: int) -> dict:
-    return {"db": "pubmed", "query_key": query_key, "WebEnv": webenv, "retstart": "0", "retmax": str(retmax),
-            "rettype": "abstract", "retmode": "xml", "tool": TOOL}
+def efetch_params(pmids) -> dict:
+    """One efetch of the abstracts of the given PMIDs, as XML."""
+    return {"db": "pubmed", "id": ",".join(pmids), "rettype": "abstract", "retmode": "xml", "tool": TOOL}
 
 
 def _xml(data: bytes):
@@ -260,30 +277,61 @@ def _pmid_key(rec: dict):
     return (1, int(p)) if p.isdigit() else (0, 0)
 
 
-def header_line(query: str, search_date: str, es: dict, captured: int) -> str:
-    """Page 1's header: the query as written, the search date, the total count (and the cap), and the query PubMed
-    ran (QueryTranslation) with its warnings and errors (review I2)."""
-    count = es["count"]
-    line = f"PubMed query: {query} | search date: {search_date} | total count: {count}"
-    if count > RETMAX_CAP:
-        line += (f" | captured: the first {captured} of {count} records (cap {RETMAX_CAP}; PubMed publication-date "
-                 "order)")
-    line += f" | query translation: {es['translation']}"
+def newest(ids, n: int = YEAR_CAP) -> list[str]:
+    """The `n` highest PMIDs, highest first (ruling P2-R55: newest PMIDs first within a year)."""
+    return sorted(set(ids), key=lambda p: (1, int(p)) if p.isdigit() else (0, 0), reverse=True)[:n]
+
+
+def _messages(es: dict) -> str:
+    out = f"query translation: {es['translation']}"
     if es["warnings"]:
-        line += " | PubMed warnings: " + "; ".join(es["warnings"])
+        out += " | PubMed warnings: " + "; ".join(es["warnings"])
     if es["errors"]:
-        line += " | PubMed errors: " + "; ".join(es["errors"])
-    return line
+        out += " | PubMed errors: " + "; ".join(es["errors"])
+    return out
 
 
-def text_pages(query: str, search_date: str, es: dict, records: list[dict]) -> list[str]:
-    """The text pages of one capture: records sorted by PMID descending, PAGE_RECORDS a page; page 1 starts with the
-    header line. No records: one page with the header only."""
-    head = header_line(query, search_date, es, len(records))
-    recs = sorted(records, key=_pmid_key, reverse=True)
-    blocks = ["\n".join(f"{f}: {r[f]}" for f in RECORD_FIELDS) for r in recs]
-    pages = [blocks[i:i + PAGE_RECORDS] for i in range(0, len(blocks), PAGE_RECORDS)] or [[]]
-    return ["\n\n".join(([head] if i == 0 else []) + page) + "\n" for i, page in enumerate(pages)]
+def header_lines(terms: str, search_date: str, window: dict, years: dict[int, dict]) -> list[str]:
+    """Page 1's header (ruling P2-R55; review I2): the query template with the stored terms, the search date, the 11
+    per-year counts, the whole-window count, and each search's PubMed query translation, warnings and errors."""
+    counts = "; ".join(f"{y}: {years[y]['count']}" for y in YEARS)
+    out = [f"PubMed query: {year_query(terms, 'YYYY')} for YYYY = {YEARS[0]} to {YEARS[-1]}, one search per year | "
+           f"search date: {search_date}",
+           f"per-year counts: {counts} | at most {YEAR_CAP} records a year, highest PMIDs first",
+           f"whole window {YEARS[0]}-{YEARS[-1]}: count {window['count']} | {_messages(window)}"]
+    for y in YEARS:
+        es = years[y]
+        line = f"{y}: count {es['count']} | {_messages(es)}"
+        if es["count"] > ID_POOL:
+            line += f" | the {YEAR_CAP} highest PMIDs were chosen among the first {ID_POOL} ids PubMed returned"
+        out.append(line)
+    return out
+
+
+def text_pages(terms: str, search_date: str, window: dict, years: dict[int, dict],
+               records: dict[int, list[dict]]) -> list[str]:
+    """The text pages of one capture: years in order 2016-2026, each year's records sorted by PMID descending,
+    PAGE_RECORDS records a page; a year starts with a line `YYYY: n records (of count)` (`YYYY: 0 records` when it has
+    none) and a year that runs on to the next page repeats `YYYY (continued)`. Page 1 starts with the header."""
+    pages: list[list[str]] = [["\n".join(header_lines(terms, search_date, window, years))]]
+    n_on_page = 0
+    for y in YEARS:
+        recs = sorted(records.get(y, []), key=_pmid_key, reverse=True)
+        count = years[y]["count"]
+        if not recs:
+            pages[-1].append(f"{y}: 0 records")
+            continue
+        if n_on_page == PAGE_RECORDS:  # a year's heading never ends a page
+            pages.append([])
+            n_on_page = 0
+        pages[-1].append(f"{y}: {len(recs)} records (of {count})")
+        for r in recs:
+            if n_on_page == PAGE_RECORDS:
+                pages.append([f"{y} (continued)"])
+                n_on_page = 0
+            pages[-1].append("\n".join(f"{f}: {r[f]}" for f in RECORD_FIELDS))
+            n_on_page += 1
+    return ["\n\n".join(p) + "\n" for p in pages]
 
 
 # ---------------------------------------------------------------- capture
@@ -300,75 +348,112 @@ def _row(disease_id: str, query: str, search_date: str, **kw) -> dict:
     return row
 
 
-def pubmed_messages(es: dict) -> str:
-    """The query translation, warnings and errors of an esearch answer, for a capture note."""
-    out = f"query translation: {es['translation']}"
-    if es["warnings"]:
-        out += "; PubMed warnings: " + " | ".join(es["warnings"])
-    if es["errors"]:
-        out += "; PubMed errors: " + " | ".join(es["errors"])
-    return out
-
-
-def esearch(query: str, fetcher, throttle: Throttle, params: dict | None = None) -> tuple[dict, bytes]:
+def esearch(query: str, fetcher, throttle: Throttle, retmax: int = ID_POOL) -> tuple[dict, bytes]:
     throttle.wait()
-    raw = fetcher(EUTILS + "esearch.fcgi", params or esearch_params(query))
+    raw = fetcher(EUTILS + "esearch.fcgi", esearch_params(query, retmax))
     return parse_esearch(raw), raw
 
 
-def capture_disease(disease_id: str, query: str, root: Path, fetcher=None, throttle: Throttle | None = None,
+def count_searches(terms: str, fetcher, throttle: Throttle, retmax: int = 0) -> tuple[dict, dict[int, dict], list]:
+    """The whole-window esearch and one per year (count only when retmax is 0). Returns (window, {year: result},
+    raw answers as (label, request params, bytes)). Raises on a failed search."""
+    raw = []
+    window, b = esearch(build_query(terms), fetcher, throttle, 0)
+    raw.append(("esearch window", esearch_params(build_query(terms), 0), b))
+    years = {}
+    for y in YEARS:
+        q = year_query(terms, y)
+        try:
+            years[y], b = esearch(q, fetcher, throttle, retmax)
+        except Exception as exc:
+            raise ValueError(f"{y} esearch: {type(exc).__name__}: {exc}") from exc
+        raw.append((f"esearch {y}", esearch_params(q, retmax), b))
+    return window, years, raw
+
+
+def dropped_terms(window: dict, years: dict[int, dict]) -> list[str]:
+    """Every message that PubMed did not use a term, in the whole-window search or any year's (review I2)."""
+    return ([f"window: {m}" for m in window["dropped"]]
+            + [f"{y}: {m}" for y in YEARS for m in years[y]["dropped"]])
+
+
+def archive_xml(cid: str, search_date: str, raw: list) -> bytes:
+    """One XML file holding every E-utilities answer of the capture verbatim (as escaped text), with its request."""
+    parts = [f'<?xml version="1.0" encoding="UTF-8"?>\n<zrh_literature_capture capture_id={quoteattr(cid)} '
+             f'search_date={quoteattr(search_date)} tool={quoteattr(TOOL)}>']
+    for label, params, data in raw:
+        req = "&".join(f"{k}={v}" for k, v in params.items())
+        parts.append(f"<answer label={quoteattr(label)} request={quoteattr(req)}>"
+                     f"{escape(data.decode('utf-8', errors='replace'))}</answer>")
+    parts.append("</zrh_literature_capture>\n")
+    return "\n".join(parts).encode("utf-8")
+
+
+def capture_disease(disease_id: str, terms: str, root: Path, fetcher=None, throttle: Throttle | None = None,
                     today: datetime.date | None = None) -> dict:
-    """Search and capture one disease; returns its capture row (status `captured` or `failed`, never raises). A
-    failed row writes no file (review I1, I2)."""
+    """Search and capture one disease, stratified by publication year (ruling P2-R55); returns its capture row
+    (status `captured` or `failed`, never raises). A failure in any search or fetch, a short fetch, or a term PubMed
+    dropped in any search makes the whole row `failed` and nothing is written (review I1, I2)."""
     root = Path(root)
     fetcher, throttle = fetcher or http_get, throttle or Throttle()
     search_date = (today or datetime.date.today()).isoformat()
+    query = build_query(terms)
     cid = C.capture_id(SOURCE_ID, disease_id)
 
     def failed(why: str) -> dict:
         return _row(disease_id, query, search_date, status="failed", note=why)
 
     try:
-        es, es_raw = esearch(query, fetcher, throttle)
+        window, years, raw = count_searches(terms, fetcher, throttle, ID_POOL)
     except Exception as exc:
         return failed(f"esearch: {type(exc).__name__}: {exc}")
-    if es["dropped"]:
-        return failed("term dropped: " + " | ".join(es["dropped"]) + "; " + pubmed_messages(es)
+    dropped = dropped_terms(window, years)
+    if dropped:
+        return failed("term dropped: " + " | ".join(dropped) + f"; window {_messages(window)}"
                       + "; edit the terms in data/literature_queries.csv")
-    expected = min(es["count"], RETMAX_CAP)
-    ef_raw, records = None, []
-    if expected:
+    records: dict[int, list[dict]] = {}
+    for y in YEARS:
+        got = len(set(years[y]["ids"]))
+        if got != min(years[y]["count"], ID_POOL):
+            return failed(f"{y}: esearch gave {got} ids for a count of {years[y]['count']} (short id list)")
+        want = newest(years[y]["ids"])
+        if not want:
+            continue
+        params = efetch_params(want)
         try:
-            if not es["webenv"] or not es["query_key"]:
-                raise ValueError("esearch answer has no WebEnv/QueryKey (usehistory)")
             throttle.wait()
-            ef_raw = fetcher(EUTILS + "efetch.fcgi", efetch_params(es["webenv"], es["query_key"], expected))
-            records = parse_efetch(ef_raw)
+            data = fetcher(EUTILS + "efetch.fcgi", params)
+            recs = parse_efetch(data)
         except Exception as exc:
-            return failed(f"efetch: {type(exc).__name__}: {exc}; total count {es['count']}; " + pubmed_messages(es))
-        if len(records) != expected:
-            return failed(f"efetch returned {len(records)} records for {expected} ids (short fetch); total count "
-                          f"{es['count']}; " + pubmed_messages(es))
+            return failed(f"{y} efetch: {type(exc).__name__}: {exc}")
+        if sorted(r["PMID"] for r in recs) != sorted(want):
+            return failed(f"{y} efetch returned {len(recs)} records for {len(want)} ids (short or wrong fetch)")
+        raw.append((f"efetch {y}", params, data))
+        records[y] = recs
     dest_dir = root / C.CAPTURE_DIR
     dest_dir.mkdir(parents=True, exist_ok=True)
     dest = dest_dir / f"{cid}.{EXPECT}"
-    dest.write_bytes(ef_raw if ef_raw is not None else es_raw)
-    (dest_dir / f"{cid}.esearch.xml").write_bytes(es_raw)
+    dest.write_bytes(archive_xml(cid, search_date, raw))
     tdir = root / C.TEXT_DIR / cid
     tdir.mkdir(parents=True, exist_ok=True)
     for old in tdir.glob("p*.txt"):  # stale pages, if any
         old.unlink()
-    pages = text_pages(query, search_date, es, records)
+    pages = text_pages(terms, search_date, window, years, records)
     for i, page in enumerate(pages, start=1):
         (tdir / f"p{i:03d}.txt").write_text(page, encoding="utf-8")
-    note = (f"E-utilities esearch+efetch (tool={TOOL}); total count {es['count']}; {len(records)} records in "
-            f"{len(pages)} text page(s) of {PAGE_RECORDS}")
-    if es["count"] == 0:
-        note += "; no hits: header-only capture (evidence of no report)"
-    if es["count"] > RETMAX_CAP:
-        note += (f"; count above the cap of {RETMAX_CAP}: only the first {RETMAX_CAP} in PubMed publication-date "
-                 "order were captured")
-    note += "; " + pubmed_messages(es)
+    n = sum(len(v) for v in records.values())
+    capped = [str(y) for y in YEARS if years[y]["count"] > YEAR_CAP]
+    note = (f"E-utilities esearch+efetch by year (tool={TOOL}); per-year counts "
+            + "; ".join(f"{y}: {years[y]['count']}" for y in YEARS)
+            + f"; whole window {window['count']}; {n} records in {len(pages)} text page(s) of {PAGE_RECORDS}")
+    if not n:
+        note += "; no hits in any year: header-only capture (evidence of no report)"
+    if capped:
+        note += f"; years above the cap of {YEAR_CAP} (highest PMIDs captured): {', '.join(capped)}"
+    warned = [f"{y}: {w}" for y in YEARS for w in years[y]["warnings"]] + [f"window: {w}" for w in window["warnings"]]
+    if warned:
+        note += "; PubMed warnings: " + " | ".join(warned)
+    note += f"; window query translation: {window['translation']}"
     return _row(disease_id, query, search_date, local_file=dest.resolve().relative_to(root.resolve()).as_posix(),
                 sha256=S.sha256_file(dest), status="captured", note=note)
 
