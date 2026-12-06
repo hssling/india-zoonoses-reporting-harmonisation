@@ -32,4 +32,4 @@ Code: MIT (`LICENSE`). Derived aggregate outputs: CC BY 4.0 (`LICENSE-DATA`).
 
 ## Citation
 
-See `CITATION.cff`. Pre-registration release v0.1.0 (analysis plan v1.0, coding manual v1, pilot): doi:[10.5281/zenodo.24887574](https://doi.org/10.5281/zenodo.24887574). All versions: doi:[10.5281/zenodo.24887573](https://doi.org/10.5281/zenodo.24887573).
+See `CITATION.cff`. Pre-registration release v0.1.0 (analysis plan v1.0, coding manual v1, pilot): doi:[10.5281/zenodo.24887574](https://doi.org/10.5281/zenodo.24887574). All versions: doi:[10.5281/zenodo.24887573](https://doi.org/10.5281/zenodo.24887573). v0.1.1 (6 Dec 2026) corrects the pilot facts reliability (Krippendorff's alpha 0.761, not 0.865: cells coded in one pass only now count as disagreements) and adds the post-freeze checks and author rulings logged in `docs/DEVIATIONS.md` (DEV-1 to DEV-8); the frozen analysis plan and `src/zrh/rule.py` are unchanged.
