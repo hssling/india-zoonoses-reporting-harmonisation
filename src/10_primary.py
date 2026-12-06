@@ -4,7 +4,7 @@ Run: python -I src/10_primary.py --run {pilot,full} [--root <repo root>]
 
 Reads <run>/adjudicated/universe.csv and ratings.csv (zrh.runs.run_paths) and writes, under the run's outputs
 folder (pilot: outputs/, full: outputs/full/): p1_flow.json, p1_crosswalk.csv, p2_coverage.json, p3_heatmap.csv,
-p3_counts.csv (G2 applied for P3). Everything is computed before anything is written: a universe that is not fully
+p3_counts.csv, p3_g2_diseases.csv (G2 applied for P3). Everything is computed before anything is written: a universe that is not fully
 classified (the released pilot's is partly blank) stops the run with the `not_classified` message and no file is
 written.
 """
@@ -18,7 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pandas as pd  # noqa: E402
 
 from zrh import REPO_ROOT  # noqa: E402
-from zrh.primary import (apply_g2, check_g1, coverage, crosswalk, flow_counts, heatmap)  # noqa: E402
+from zrh.primary import (apply_g2, check_g1, coverage, crosswalk, flow_counts, g2_table, heatmap)  # noqa: E402
 from zrh.runs import add_run_argument, run_paths  # noqa: E402
 
 
@@ -45,8 +45,9 @@ def compute(universe: pd.DataFrame, ratings: pd.DataFrame) -> dict:
     flow["n_ratings_dropped_out_of_scope"] = int((~keep).sum())
     ratings = ratings[keep].reset_index(drop=True)
     check_g1(ratings, universe)
-    mat, counts = heatmap(apply_g2(ratings, universe))
-    return {"flow": flow, "crosswalk": cw, "coverage": cov, "heatmap": mat, "counts": counts}
+    g2 = apply_g2(ratings, universe)
+    mat, counts = heatmap(g2)
+    return {"g2": g2_table(g2), "flow": flow, "crosswalk": cw, "coverage": cov, "heatmap": mat, "counts": counts}
 
 
 def main(argv=None) -> int:
@@ -68,6 +69,7 @@ def main(argv=None) -> int:
     (out / "p2_coverage.json").write_text(json.dumps(res["coverage"], indent=2) + "\n", encoding="utf-8")
     res["heatmap"].to_csv(out / "p3_heatmap.csv")
     res["counts"].to_csv(out / "p3_counts.csv")
+    res["g2"].to_csv(out / "p3_g2_diseases.csv", index=False)
     print(f"wrote P1-P3 to {out}")
     return 0
 

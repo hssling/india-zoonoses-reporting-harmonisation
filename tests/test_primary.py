@@ -9,7 +9,7 @@ import pandas as pd
 import pytest
 
 from zrh import REPO_ROOT
-from zrh.primary import (apply_g2, check_g1, coverage, crosswalk, flow_counts, heatmap)
+from zrh.primary import (apply_g2, check_g1, coverage, crosswalk, flow_counts, g2_table, heatmap)
 
 FIX = Path(__file__).parent / "fixtures" / "primary"
 
@@ -32,6 +32,7 @@ def test_flow_counts(universe):
     assert flow_counts(universe) == {
         "candidates_by_list": {"on_priority": 2, "on_idsp_p": 3, "on_idsp_l": 1, "on_animal_schedule": 4,
                                "benchmark_only": 1},
+        "candidates_other_route": 0,
         "n_candidates": 6,
         "excluded": {"not_zoonotic": 1, "syndrome_or_slot": 0, "benchmark_only_exotic": 0},
         "n_in_scope": 5,
@@ -194,7 +195,7 @@ def test_runner_writes_outputs_on_fixture(tmp_path):
     assert res.returncode == 0, res.stderr
     out = root / "outputs" / "full"
     assert sorted(p.name for p in out.iterdir()) == ["p1_crosswalk.csv", "p1_flow.json", "p2_coverage.json",
-                                                      "p3_counts.csv", "p3_heatmap.csv"]
+                                                      "p3_counts.csv", "p3_g2_diseases.csv", "p3_heatmap.csv"]
     assert json.loads((out / "p1_flow.json").read_text())["n_in_scope"] == 5
     assert json.loads((out / "p2_coverage.json").read_text())["priority"]["n_in_scope"] == 2
     assert not (root / "outputs" / "p1_flow.json").exists()
@@ -229,3 +230,133 @@ def test_runner_fails_for_in_scope_disease_without_ratings(tmp_path, ratings):
     res = _run(root)
     assert res.returncode != 0 and "anthrax" in res.stderr
     assert not (root / "outputs").exists()
+
+
+# ---------------------------------------------------------------- fix round 1
+
+def _set(df, disease, col, val, dim=None):
+    m = df["disease_id"] == disease
+    if dim is not None:
+        m &= df["dimension"] == str(dim)
+    df.loc[m, col] = val
+    return df
+
+
+@pytest.mark.parametrize("val", ["", "not_classified", "wildlife_vector", " wildlife_vector_only"])
+def test_c1_host_stratum_refused_everywhere(universe, ratings, val):
+    u = _set(universe.copy(), "scrub_typhus", "host_stratum", val)
+    for fn in (lambda: flow_counts(u), lambda: coverage(u), lambda: crosswalk(u), lambda: apply_g2(ratings, u)):
+        with pytest.raises(ValueError, match=r"scrub_typhus.*host_stratum"):
+            fn()
+
+
+def test_c1_host_stratum_out_of_scope_row_not_checked(universe):
+    u = _set(universe.copy(), "bluetongue", "host_stratum", "")
+    flow_counts(u)
+
+
+def test_c1_apply_g2_refuses_bad_animal_list(universe, ratings):
+    u = _set(universe.copy(), "scrub_typhus", "on_animal_schedule", "")
+    with pytest.raises(ValueError, match="scrub_typhus"):
+        apply_g2(ratings, u)
+
+
+def test_c1_runner_writes_nothing(tmp_path, ratings, universe):
+    root = tmp_path / "repo"
+    adj = root / "data" / "extraction" / "full" / "adjudicated"
+    adj.mkdir(parents=True)
+    _set(universe.copy(), "scrub_typhus", "host_stratum", "not_classified").to_csv(adj / "universe.csv", index=False)
+    ratings.to_csv(adj / "ratings.csv", index=False)
+    res = subprocess.run([sys.executable, "-I", str(REPO_ROOT / "src" / "10_primary.py"), "--run", "full",
+                          "--root", str(root)], capture_output=True, text=True)
+    assert res.returncode != 0 and "scrub_typhus" in res.stderr and "host_stratum" in res.stderr
+    assert not (root / "outputs").exists()
+
+
+@pytest.mark.parametrize("disease,val", [("rabies", ""), ("q_fever", "nonee"), ("q_fever", ""),
+                                         ("rabies", "ihr;woah"), ("bluetongue", "not_classified")])
+def test_i1_benchmark_flags_checked_on_every_row(universe, disease, val):
+    u = _set(universe.copy(), disease, "benchmark_flags", val)
+    for fn in (flow_counts, crosswalk, coverage):
+        with pytest.raises(ValueError, match=rf"{disease}.*benchmark_flags"):
+            fn(u)
+
+
+def test_minor1_empty_priority_subset_gives_null_shares(universe):
+    u = universe.copy()
+    u["on_priority"] = "no"
+    p = coverage(u)["priority"]
+    assert p["n_in_scope"] == 0
+    assert all(p[k] == {"n": 0, "share": None} for k in ("both", "human_only", "animal_only", "neither"))
+    json.dumps(p)
+
+
+def test_minor2_g1_missing_cell_is_violation(universe, ratings):
+    r = ratings[~((ratings["disease_id"] == "q_fever") & (ratings["dimension"] == "3"))]
+    with pytest.raises(ValueError, match=r"q_fever.*dimension 3.*no rating row"):
+        check_g1(r, universe)
+
+
+def test_minor3_g2_disease_without_rows_raises(universe, ratings):
+    with pytest.raises(ValueError, match="scrub_typhus.*no ratings rows"):
+        apply_g2(ratings[ratings["disease_id"] != "scrub_typhus"], universe)
+
+
+def test_minor4_named_errors(universe, ratings):
+    with pytest.raises(ValueError, match="universe.*missing.*exclusion_reason"):
+        flow_counts(universe.drop(columns=["exclusion_reason"]))
+    with pytest.raises(ValueError, match="ratings.*missing.*rationale"):
+        apply_g2(ratings.drop(columns=["rationale"]), universe)
+    bad = ratings.copy()
+    bad.loc[bad.index[0], "dimension"] = "x"
+    with pytest.raises(ValueError, match=r"scrub_typhus.*dimension 'x'"):
+        heatmap(bad)
+    dup = pd.concat([ratings, ratings[(ratings["disease_id"] == "rabies") & (ratings["dimension"] == "2")]])
+    with pytest.raises(ValueError, match=r"duplicate.*rabies.*2"):
+        heatmap(dup)
+
+
+def test_minor4_runner_missing_column_named_no_traceback(tmp_path, ratings, universe):
+    root = tmp_path / "repo"
+    adj = root / "data" / "extraction" / "full" / "adjudicated"
+    adj.mkdir(parents=True)
+    universe.drop(columns=["host_stratum"]).to_csv(adj / "universe.csv", index=False)
+    ratings.to_csv(adj / "ratings.csv", index=False)
+    res = subprocess.run([sys.executable, "-I", str(REPO_ROOT / "src" / "10_primary.py"), "--run", "full",
+                          "--root", str(root)], capture_output=True, text=True)
+    assert res.returncode != 0 and "host_stratum" in res.stderr and "Traceback" not in res.stderr
+    assert not (root / "outputs").exists()
+
+
+def test_minor5_other_route_reconciles(universe):
+    extra = pd.DataFrame([{**{c: "" for c in universe.columns}, "disease_id": "tot_only", "on_priority": "no",
+                           "on_idsp_p": "no", "on_idsp_l": "no", "on_animal_schedule": "no",
+                           "benchmark_flags": "none", "endemicity": "endemic", "host_stratum": "domestic",
+                           "in_scope": "yes", "extractor": "adjudicated"}])
+    u = pd.concat([universe, extra], ignore_index=True)
+    f = flow_counts(u)
+    assert f["candidates_other_route"] == 1
+    listed = ((u[["on_priority", "on_idsp_p", "on_idsp_l", "on_animal_schedule"]] == "yes").any(axis=1))
+    bench = (~listed) & (u["benchmark_flags"] != "none")
+    assert listed.sum() + bench.sum() + f["candidates_other_route"] == f["n_candidates"] == 7
+
+
+def test_minor6_g2_table(universe, ratings):
+    t = g2_table(apply_g2(ratings, universe))
+    assert list(t.columns) == ["disease_id", "g2_applied", "reason"]
+    assert t.set_index("disease_id")["g2_applied"].to_dict() == {
+        "anthrax": False, "brucellosis": False, "q_fever": False, "rabies": False, "scrub_typhus": True}
+    assert "wildlife_vector_only" in t.set_index("disease_id").loc["scrub_typhus", "reason"]
+
+
+def test_minor6_runner_writes_g2_diseases(tmp_path):
+    root = tmp_path / "repo"
+    adj = root / "data" / "extraction" / "full" / "adjudicated"
+    adj.mkdir(parents=True)
+    shutil.copy(FIX / "universe.csv", adj / "universe.csv")
+    shutil.copy(FIX / "ratings.csv", adj / "ratings.csv")
+    res = subprocess.run([sys.executable, "-I", str(REPO_ROOT / "src" / "10_primary.py"), "--run", "full",
+                          "--root", str(root)], capture_output=True, text=True)
+    assert res.returncode == 0, res.stderr
+    g = pd.read_csv(root / "outputs" / "full" / "p3_g2_diseases.csv", dtype=str, keep_default_na=False)
+    assert g[g["g2_applied"] == "True"]["disease_id"].tolist() == ["scrub_typhus"]
