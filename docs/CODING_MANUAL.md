@@ -87,7 +87,10 @@ enacted and in force by the cut-off); the priority paper `tiwari_2025_priority_z
 and 9 only); context sources such as `us_ohzdp_2019`.
 
 Citation copy rule (controller ruling R8): when both `pcicda_act_2009_gazette` and `pcicda_act_2009` have text
-extracts, cite the Gazette copy; otherwise cite the copy whose text you have.
+extracts, cite the Gazette copy; otherwise cite the copy whose text you have. OCR text is not a text extract under
+this rule (ruling P2-R30): while `pcicda_act_2009_gazette` has OCR text only, a provision serial 65 does not touch is
+quoted from `pcicda_act_2009`, and the Gazette OCR serves only the stage A historical Schedule and the verification
+of the India Code text.
 
 When a new source is registered, its rank follows the "Kind" column; a later version of an instrument makes the
 earlier version non-governing (except as the DEV-9 paragraph below provides for amended Acts).

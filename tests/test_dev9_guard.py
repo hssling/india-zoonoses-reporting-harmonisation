@@ -126,3 +126,19 @@ def test_the_data_file_is_utf8_csv_with_one_header():
     with open(A.REPLACED_WORDS, encoding="utf-8", newline="") as fh:
         rows = list(csv.reader(fh))
     assert rows[0] == ["item", "provision", "replaced_words", "match_text"] and len(rows) == 9
+
+
+def test_p2_r30_ocr_text_is_not_a_text_extract_under_r8(tmp_path):
+    """Ruling P2-R30: while the 2009 Gazette copy has no native text (OCR only), the PRS copy is the quotation copy,
+    so an animal fact citing the Gazette copy is an issue; once native text exists, R8 prefers the Gazette copy."""
+    fact = _fact("pcicda_act_2009_gazette", quote="every owner shall vaccinate the animal")
+    gdir = tmp_path / "pcicda_act_2009_gazette"
+    gdir.mkdir()
+    (gdir / "p001.txt").write_text(" \n", encoding="utf-8")
+    (gdir / "p001.ocr.txt").write_text("every owner shall vaccinate the animal", encoding="utf-8")
+    (g,) = A.dev9_issues(pd.DataFrame([fact]), text_dir=tmp_path)
+    assert "P2-R30" in g["issue"] and "pcicda_act_2009" in g["issue"]
+    assert A.dev9_issues(pd.DataFrame([_fact("pcicda_act_2009", quote=fact["quote"])]), text_dir=tmp_path) == []
+    (gdir / "p001.txt").write_text("every owner shall vaccinate the animal", encoding="utf-8")
+    assert A.dev9_issues(pd.DataFrame([fact]), text_dir=tmp_path) == []
+    assert "P2-R30" in (REPO / "docs" / "CODING_MANUAL.md").read_text(encoding="utf-8")

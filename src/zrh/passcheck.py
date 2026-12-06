@@ -64,9 +64,11 @@ def ratings_problems(df: pd.DataFrame) -> list[str]:
 def rule_problems(df: pd.DataFrame, table: str, root: Path) -> list[str]:
     """Extraction-rule problems beyond the schema (v0.1.1): facts whose source does not govern the row's side (I3);
     universe cells neither coded nor marked (I1); ratings not one per disease x dimension (I2); animal facts quoting
-    words serial 65 replaced, or schedule rows not citing the substituted Schedule (DEV-9; zrh.amended_act)."""
+    words serial 65 replaced, schedule rows not citing the substituted Schedule, or facts citing the OCR-only 2009
+    Gazette copy (DEV-9; P2-R30; zrh.amended_act)."""
     if table == "facts" and len(df):
-        return governing_problems(df, read_register(root), read_captures(root)) + dev9_problems(df)
+        return (governing_problems(df, read_register(root), read_captures(root))
+                + dev9_problems(df, text_dir=Path(root) / "data_local" / "text"))
     if table == "universe":
         return universe_problems(df)
     if table == "ratings":

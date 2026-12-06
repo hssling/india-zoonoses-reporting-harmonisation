@@ -153,4 +153,7 @@ def test_dev9_the_amending_act_governs_the_animal_side_at_rank_1():
     (g,) = _issues(_fact("so_2531e_2026", side="animal"))
     assert "so_2531e_2026" in g["issue"]
     notes = dict(zip(REGISTER["source_id"], REGISTER["notes"]))["indiacode_pcicda_2009_as_on_2026_07_01"]
-    assert "citation copy for amended provisions (author decision 6 Dec 2026)" in notes
+    # ruling P2-R31: the notes name the citation copy and its authority; "NOT governing" is gone
+    assert notes.startswith("Consolidated text; citation copy for amended provisions under DEV-9 decision (3); its "
+                            "authority comes from the 2009 Gazette and the Act 8 of 2026 Gazette")
+    assert "not governing" not in notes.lower()
