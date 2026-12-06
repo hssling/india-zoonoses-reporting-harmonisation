@@ -31,11 +31,19 @@ def _read(path: Path) -> pd.DataFrame:
 def compute(universe: pd.DataFrame, ratings: pd.DataFrame) -> dict:
     flow = flow_counts(universe)  # raises on an unclassified universe, before anything else
     cw, cov = crosswalk(universe), coverage(universe)
+    # Plan: "Out-of-scope rows are dropped" (P2-R17): ratings of out-of-scope diseases are dropped and counted
+    # (p1_flow.json `n_ratings_dropped_out_of_scope`); a ratings disease absent from the universe, or an in-scope
+    # disease without ratings, fails closed.
     in_scope = set(universe.loc[universe["in_scope"] == "yes", "disease_id"])
+    known = set(universe["disease_id"])
     have = set(ratings["disease_id"])
-    if have != in_scope:
-        raise ValueError(f"ratings and in-scope universe differ: only in ratings {sorted(have - in_scope)}; "
-                         f"only in universe {sorted(in_scope - have)}")
+    if have - known:
+        raise ValueError(f"ratings for disease(s) not in the universe: {sorted(have - known)}")
+    if in_scope - have:
+        raise ValueError(f"in-scope disease(s) with no ratings rows: {sorted(in_scope - have)}")
+    keep = ratings["disease_id"].isin(in_scope)
+    flow["n_ratings_dropped_out_of_scope"] = int((~keep).sum())
+    ratings = ratings[keep].reset_index(drop=True)
     check_g1(ratings, universe)
     mat, counts = heatmap(apply_g2(ratings, universe))
     return {"flow": flow, "crosswalk": cw, "coverage": cov, "heatmap": mat, "counts": counts}

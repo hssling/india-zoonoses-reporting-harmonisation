@@ -196,4 +196,36 @@ def test_runner_writes_outputs_on_fixture(tmp_path):
     assert sorted(p.name for p in out.iterdir()) == ["p1_crosswalk.csv", "p1_flow.json", "p2_coverage.json",
                                                       "p3_counts.csv", "p3_heatmap.csv"]
     assert json.loads((out / "p1_flow.json").read_text())["n_in_scope"] == 5
+    assert json.loads((out / "p2_coverage.json").read_text())["priority"]["n_in_scope"] == 2
     assert not (root / "outputs" / "p1_flow.json").exists()
+
+
+def _root(tmp_path, ratings):
+    adj = tmp_path / "repo" / "data" / "extraction" / "full" / "adjudicated"
+    adj.mkdir(parents=True)
+    shutil.copy(FIX / "universe.csv", adj / "universe.csv")
+    ratings.to_csv(adj / "ratings.csv", index=False)
+    return tmp_path / "repo"
+
+
+def _run(root):
+    return subprocess.run([sys.executable, "-I", str(REPO_ROOT / "src" / "10_primary.py"), "--run", "full",
+                           "--root", str(root)], capture_output=True, text=True)
+
+
+def test_runner_drops_out_of_scope_ratings_and_counts(tmp_path, ratings):
+    extra = pd.DataFrame([["bluetongue", str(d), "aligned", "H=x; A=y; rule=D1", "adjudicated", "agreed"]
+                          for d in range(1, 11)], columns=ratings.columns)
+    root = _root(tmp_path, pd.concat([ratings, extra], ignore_index=True))
+    res = _run(root)
+    assert res.returncode == 0, res.stderr
+    out = root / "outputs" / "full"
+    assert json.loads((out / "p1_flow.json").read_text())["n_ratings_dropped_out_of_scope"] == 10
+    assert "bluetongue" not in (out / "p3_heatmap.csv").read_text()
+
+
+def test_runner_fails_for_in_scope_disease_without_ratings(tmp_path, ratings):
+    root = _root(tmp_path, ratings[ratings["disease_id"] != "anthrax"])
+    res = _run(root)
+    assert res.returncode != 0 and "anthrax" in res.stderr
+    assert not (root / "outputs").exists()
