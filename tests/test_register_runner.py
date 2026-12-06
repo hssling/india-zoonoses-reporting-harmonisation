@@ -223,3 +223,62 @@ def test_runner_leaves_a_portal_row_alone(tmp_path, monkeypatch):
     assert R.main(tmp_path) == 0 and calls == []
     row = _read(tmp_path).iloc[0]
     assert row["fetch_method"] == "portal" and row["local_file"] == "" and row["sha256"] == ""
+
+
+# ---- Task 4b (ruling P2-R25): --only <source_id,...> fetches, archives and writes only the named rows ----
+
+HAND_HEADER = ",".join(S.REGISTER_COLUMNS) + "\r\n"
+# A hand-written row: needless quotes and an empty wayback_url, which a full run would retry; CRLF as on Windows.
+HAND_ROW = ('s1,T,O,human,India,2020,http://x/s1.pdf,2026-11-01,script,,,,,,,,,,"hand, quoted note"\r\n'
+            'q1,T,O,human,India,2020,http://x/q1.pdf,,author,,,,,,,,,,"Quoted needlessly"\r\n')
+
+
+def _hand_register(root):
+    (root / "data").mkdir(parents=True, exist_ok=True)
+    p = root / "data" / "source_register.csv"
+    p.write_bytes((HAND_HEADER + HAND_ROW).encode("utf-8"))
+    return p
+
+
+def test_only_writes_the_named_rows_and_keeps_every_other_row_byte_identical(tmp_path, monkeypatch):
+    calls = []
+    monkeypatch.setattr(S, "_download", lambda url: calls.append(("get", url)) or b"%PDF-1.4 new")
+    monkeypatch.setattr(S, "wayback_save", lambda url: calls.append(("wb", url)) or "https://web.archive.org/snap")
+    monkeypatch.setattr(S, "extract_text", lambda *a, **k: 1)
+    _seed(tmp_path, "s1", "q1", "n1")
+    reg = _hand_register(tmp_path)
+    assert R.main(tmp_path, only=["n1"]) == 0
+    raw = reg.read_bytes().decode("utf-8")
+    assert raw.startswith(HAND_HEADER + HAND_ROW)  # header and untouched rows: same bytes, same order
+    new = raw[len(HAND_HEADER + HAND_ROW):]
+    assert new.startswith("n1,") and new.endswith("\r\n") and new.count("\r\n") == 1  # appended, file's line ending
+    assert calls == [("get", "http://x/n1.pdf"), ("wb", "http://x/n1.pdf")]  # nothing fetched for s1 or q1
+    row = _read(tmp_path).set_index("source_id").loc["n1"]
+    assert row["sha256"] == S.sha256_file(tmp_path / "data_raw" / "sources" / "n1.pdf")
+    assert row["local_file"] == "data_raw/sources/n1.pdf" and row["access_date"]
+
+
+def test_only_rewrites_an_existing_named_row_in_place(tmp_path, monkeypatch):
+    _patch(monkeypatch)
+    _seed(tmp_path, "s1", "q1")
+    reg = _hand_register(tmp_path)
+    assert R.main(tmp_path, only=["s1"]) == 0
+    lines = reg.read_bytes().decode("utf-8").split("\r\n")
+    assert lines[0] + "\r\n" == HAND_HEADER
+    assert lines[1].startswith("s1,") and "data_raw/sources/s1.pdf" in lines[1]
+    assert lines[2] + "\r\n" == HAND_ROW.split("\r\n")[1] + "\r\n"  # the other row keeps its bytes
+
+
+def test_only_refuses_an_id_that_is_not_in_the_seed(tmp_path, monkeypatch, capsys):
+    _patch(monkeypatch)
+    _seed(tmp_path, "s1")
+    reg = _hand_register(tmp_path)
+    before = reg.read_bytes()
+    assert R.main(tmp_path, only=["nope"]) != 0
+    assert reg.read_bytes() == before
+    assert "nope" in capsys.readouterr().err
+
+
+def test_only_is_parsed_from_the_command_line():
+    assert R.parse_args(["--only", "a1, b2"]).only == ["a1", "b2"]
+    assert R.parse_args([]).only is None

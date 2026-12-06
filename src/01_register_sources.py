@@ -10,9 +10,15 @@ Register provenance is never overwritten on a re-run (final review I4): only `ti
 data_raw/author_downloads/) and is not fetched or ingested again. `access_date` is set only when a file is
 newly archived or the cell is empty. A changed archive is never overwritten.
 
-Run: python -I src/01_register_sources.py
+`--only <source_id,...>` (Task 4b, ruling P2-R25) fetches, archives and writes only the named seed rows: every other
+register row keeps its exact bytes (a full run re-serialises the file and may retry failed Wayback snapshots).
+
+Run: python -I src/01_register_sources.py [--only <source_id,...>]
 """
+import argparse
+import csv
 import datetime
+import io
 import sys
 from pathlib import Path
 
@@ -46,7 +52,46 @@ def _with_block(path: Path, block: str) -> str:
     return text.rstrip("\n") + "\n\n" + block + "\n"
 
 
-def main(root: Path = REPO_ROOT) -> int:
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    ap = argparse.ArgumentParser(description="Register, archive and text-extract the study's sources.")
+    ap.add_argument("--only", type=lambda v: [s.strip() for s in v.split(",") if s.strip()], default=None,
+                    help="comma-separated source_ids: process and write only these seed rows")
+    return ap.parse_args(argv)
+
+
+def _raw_records(text: str) -> tuple[str, dict[str, str], str]:
+    """(header text, {source_id: raw record text incl. its line ending}, line ending) of a register file."""
+    lines = text.splitlines(keepends=True)
+    eol = "\r\n" if lines and lines[0].endswith("\r\n") else "\n"
+    reader = csv.reader(io.StringIO(text, newline=""))
+    header, records, prev = "", {}, 0
+    for cells in reader:
+        raw = "".join(lines[prev:reader.line_num])
+        prev = reader.line_num
+        if not header:
+            header = raw
+        elif any(c.strip() for c in cells):
+            records[cells[0]] = raw
+    return header, records, eol
+
+
+def _write_only(path: Path, out: pd.DataFrame, only: set[str]) -> None:
+    """Write the register keeping the exact bytes of every row not in `only`; named rows are re-serialised (in
+    place if they exist, appended otherwise) with the file's own line ending."""
+    header, raw, eol = _raw_records(path.read_bytes().decode("utf-8"))
+    parts = [header]
+    for rec in out.to_dict("records"):
+        sid = rec["source_id"]
+        if sid in only or sid not in raw:
+            parts.append(pd.DataFrame([rec], columns=S.REGISTER_COLUMNS).to_csv(index=False, header=False,
+                                                                                lineterminator=eol))
+        else:
+            parts.append(raw[sid] if raw[sid].endswith("\n") else raw[sid] + eol)
+    with open(path, "w", encoding="utf-8", newline="") as fh:
+        fh.write("".join(parts))
+
+
+def main(root: Path = REPO_ROOT, only: list[str] | None = None) -> int:
     SEED = root / "data" / "source_seed.csv"
     REGISTER = root / "data" / "source_register.csv"
     SOURCES_DIR = root / "data_raw" / "sources"
@@ -66,6 +111,12 @@ def main(root: Path = REPO_ROOT) -> int:
     if "source_id" not in seed.columns:
         print("ERROR: seed file has no source_id column", file=sys.stderr)
         return 1
+    if only is not None:
+        unknown = sorted(set(only) - set(seed["source_id"].str.strip()))
+        if unknown or not only:
+            print(f"ERROR: --only names source_id(s) not in the seed: {unknown or '(none given)'}", file=sys.stderr)
+            return 1
+        seed = seed[seed["source_id"].str.strip().isin(only)]
     if REGISTER.exists():
         reg = read_csv(REGISTER)
     else:
@@ -142,7 +193,10 @@ def main(root: Path = REPO_ROOT) -> int:
 
     out = pd.DataFrame([records[i] for i in order], columns=S.REGISTER_COLUMNS)
     REGISTER.parent.mkdir(parents=True, exist_ok=True)
-    out.to_csv(REGISTER, index=False)
+    if only is not None and REGISTER.exists():
+        _write_only(REGISTER, out, set(only))
+    else:
+        out.to_csv(REGISTER, index=False)
 
     # A row whose notes start `RESOLVED:` (author ruling recorded in the notes) needs no download (R68).
     missing = out[(out["fetch_method"] == "author") & (out["local_file"] == "")
@@ -166,4 +220,4 @@ def main(root: Path = REPO_ROOT) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(only=parse_args().only))
