@@ -32,7 +32,7 @@ register provenance on a re-run and `validate_register` flags a `local_file` wit
 b27b5ad); the rule file is pinned as the working file too, with the constants it depends on (I6; 2a170ac), and is
 re-hashed at run time by `zrh.rulecheck` before Table 1 is written.
 
-Phase 2 Task 2 adds per-disease reference captures (`zrh.capture`, `src/04_capture_reference.py`; capture id `<source_id>__<disease_id>`, which the fact and `universe_sources.csv` checks resolve to the base source's side and rank). It changes no coding rule, no statistic and no pilot output (489142c).
+Phase 2 Task 2 adds per-disease reference captures (`zrh.capture`, `src/04_capture_reference.py`; capture id `<source_id>__<disease_id>`, which the fact and `universe_sources.csv` checks resolve to the base source's side and rank). It changes no coding rule, no statistic and no pilot output (489142c). Fix round 1 (050a9fd) enforces captures where they are cited: status `captured`, the fact's disease equal to the capture's, raw file sha256 and text extract checked by the pass check, and the author-agreement governing check reads the captures too.
 
 ## Addenda
 
