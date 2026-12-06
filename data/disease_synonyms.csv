@@ -222,3 +222,501 @@ ebola_virus_disease,Ebola,idsp_lform_casedef_2024
 yellow_fever,Yellow Fever,idsp_lform_casedef_2024
 mers,MERS CoV,idsp_lform_casedef_2024
 marburg_virus_disease,Marburg Virus Disease,idsp_lform_casedef_2024
+abalone_herpesvirus_infection,Infection with abalone herpesvirus,woah_aahc_ch1_3
+abalone_herpesvirus_infection,Infection with abalone herpesvirus†,usda_nlrad_2026
+abalone_herpesvirus_infection,lnfection with abalone herpesvirus.,jan_vishwas_act_2026
+acarapisosis,Acarapisosis of honey bees (infestation with Acarapis woodi),usda_nlrad_2026
+acarapisosis,Infestation of honey bees with Acarapis woodi,woah_tahc_ch1_3
+acute_flaccid_paralysis,Acute Flaccid Paralysis < 15 Years of Age,idsp_tot_manual_2020
+acute_hepatopancreatic_necrosis_disease,Acute hepatopancreatic necrosis disease,woah_aahc_ch1_3
+acute_hepatopancreatic_necrosis_disease,Acute hepatopancreatic necrosis disease† (Vibrio parahaemolyticus pVA-1 plasmid),usda_nlrad_2026
+acute_hepatopancreatic_necrosis_disease,Acute hepatopancreatic necrosis syndrome (AHPNS).,jan_vishwas_act_2026
+acute_viral_hepatitis,Viral Hepatitis,idsp_tot_manual_2020
+acute_viral_necrosis,Acute viral necrosis (in scallops).,jan_vishwas_act_2026
+aeromonas_hydrophila_infection,Infection with Aeromonas hydrophila.,jan_vishwas_act_2026
+african_horse_sickness,Infection with African horse sickness virus,woah_tahc_ch1_3
+african_swine_fever,Infection with African swine fever virus,woah_tahc_ch1_3
+akabane_disease,Akabane virus,usda_nlrad_2026
+akoya_oyster_disease,Akoya oyster disease.,jan_vishwas_act_2026
+american_foulbrood,American foulbrood,eu_reg_2018_1882
+american_foulbrood,American foulbrood of honey bees (infection with Paenibacillus larvae),usda_nlrad_2026
+american_foulbrood,Infection of honey bees with Paenibacillus larvae (American foulbrood),woah_tahc_ch1_3
+anaplasmosis,Anaplasmosis,cdc_nndss_nnc_2026
+anisakiasis,anisakiasis and agents thereof,eu_dir_2003_99
+anthrax,Anthrax (Bacillus anthracis),usda_nlrad_2026
+anthrax,Anthrax¹,cdc_nndss_nnc_2026
+anthrax,cutaneous anthrax,cdc_nndss_nnc_2026
+anthrax,ingestion anthrax,cdc_nndss_nnc_2026
+anthrax,inhalation anthrax,cdc_nndss_nnc_2026
+anthrax,injection anthrax,cdc_nndss_nnc_2026
+antimicrobial_resistance,Antimicrobial resistance,eu_dec_2018_945
+arboviral_diseases,Arboviral diseases,cdc_nndss_nnc_2026
+arboviral_diseases,viruses transmitted by arthropods,eu_dir_2003_99
+argentine_haemorrhagic_fever,Junín (Argentine),cdc_nndss_nnc_2026
+argulus_infestation,Infestation with Argulus spp.,jan_vishwas_act_2026
+ari_ili,Acute Respiratory Infection (ARI) / Influenza Like Illness (ILI),idsp_tot_manual_2020
+aujeszkys_disease,Infection with Aujeszky's disease virus,eu_reg_2018_1882
+aujeszkys_disease,Infection with Aujeszky's disease virus,woah_tahc_ch1_3
+aujeszkys_disease,Pseudorabies* (Aujeszky’s disease),usda_nlrad_2026
+avian_chlamydiosis,Avian chlamydiosis (Chlamydia psittaci),usda_nlrad_2026
+avian_chlamydiosis,Psittacosis,cdc_nndss_nnc_2026
+avian_chlamydiosis,psittacosis and agents thereof,eu_dir_2003_99
+avian_influenza,Avian influenza† (including any influenza A in poultry; highly pathogenic avian influenza in any species; or potential human infection with avian influenza),usda_nlrad_2026
+avian_influenza,Highly pathogenic avian influenza,eu_reg_2018_1882
+avian_influenza,Human influenza caused by a new subtype,who_ihr_2005_consolidated
+avian_influenza,"Infection of birds other than poultry, including wild birds, with influenza A viruses of high pathogenicity",woah_tahc_ch1_3
+avian_influenza,Infection of domestic and captive wild birds with low pathogenicity avian influenza viruses having proven natural transmission to humans associated with severe consequences,woah_tahc_ch1_3
+avian_influenza,Infection with high pathogenicity avian influenza viruses,woah_tahc_ch1_3
+avian_influenza,Infection with low pathogenic avian influenza viruses,eu_reg_2018_1882
+avian_influenza,Influenza A/H5N1,eu_dec_2018_945
+avian_influenza,Novel influenza A virus infection,cdc_nndss_nnc_2026
+avian_influenza,zoonotic influenza (zoonotic influenza A viruses),tiwari_2025_priority_zoonoses
+avian_mycoplasmosis_m_gallisepticum,Avian mycoplasmosis (Mycoplasma gallisepticum and M. meleagridis),eu_reg_2018_1882
+avian_mycoplasmosis_m_gallisepticum,Avian mycoplasmosis (Mycoplasma gallisepticum),usda_nlrad_2026
+avian_mycoplasmosis_m_gallisepticum,Infection with Mycoplasma gallisepticum (Avian mycoplasmosis),woah_tahc_ch1_3
+avian_mycoplasmosis_m_synoviae,Avian mycoplasmosis (Mycoplasma synoviae),usda_nlrad_2026
+avian_mycoplasmosis_m_synoviae,Infection with Mycoplasma synoviae (Avian mycoplasmosis),woah_tahc_ch1_3
+babesiosis,Babesiosis,cdc_nndss_nnc_2026
+batrachochytrium_dendrobatidis_infection,Infection with Batrachochytrium dendrobatidis,woah_aahc_ch1_3
+batrachochytrium_dendrobatidis_infection,Infection with Batrachochytrium dendrobatidis (Bd),usda_nlrad_2026
+batrachochytrium_dendrobatidis_infection,Infection with Batrachochytrium dendrobatidis.,jan_vishwas_act_2026
+batrachochytrium_salamandrivorans_infection,Infection with Batrachochytrium salamandrivorans,eu_reg_2018_1882
+batrachochytrium_salamandrivorans_infection,Infection with Batrachochytrium salamandrivorans,woah_aahc_ch1_3
+batrachochytrium_salamandrivorans_infection,Infection with Batrachochytrium salamandrivorans† (Bsal),usda_nlrad_2026
+bluetongue,Bluetongue (Serotype 8),usda_nlrad_2026
+bluetongue,Bluetongue (Serotypes other than 8),usda_nlrad_2026
+bluetongue,Infection with bluetongue virus,woah_tahc_ch1_3
+bluetongue,Infection with bluetongue virus (serotypes 1-24),eu_reg_2018_1882
+bolivian_haemorrhagic_fever,Machupo (Bolivian),cdc_nndss_nnc_2026
+bonamia_ostreae_infection,Infection with Bomania ostreae.,jan_vishwas_act_2026
+borreliosis,borreliosis and agents thereof,eu_dir_2003_99
+botulism,Botulism,cdc_nndss_nnc_2026
+botulism,Botulism,eu_dec_2018_945
+botulism,botulism and agents thereof,eu_dir_2003_99
+bovine_anaplasmosis,"Anaplasmosis (Anaplasma marginale, A. centrale)",usda_nlrad_2026
+bovine_babesiosis,"Bovine babesiosis† (Babesia bovis, B. bigemina, B. divergens)",usda_nlrad_2026
+bovine_genital_campylobacteriosis,Bovine genital campylobacteriosis (Campylobacter fetus venerealis),usda_nlrad_2026
+bovine_mycoplasmosis,Mycoplasmosis,jan_vishwas_act_2026
+bovine_spongiform_encephalopathy,Bovine spongiform encephalopathy† (BSE),usda_nlrad_2026
+bovine_tuberculosis,Infection with Mycobacterium tuberculosis complex,woah_tahc_ch1_3
+bovine_tuberculosis,"Infection with Mycobacterium tuberculosis complex (M. bovis, M. caprae, M. tuberculosis)",eu_reg_2018_1882
+bovine_tuberculosis,"Mycobacterium tuberculosis complex* (M. bovis, M. caprae, M. tuberculosis)",usda_nlrad_2026
+bovine_tuberculosis,Mycobacterium tuberculosis complex.,jan_vishwas_act_2026
+bovine_tuberculosis,tuberculosis due to Mycobacterium bovis,eu_dir_2003_99
+bovine_viral_diarrhoea,"Bovine viral diarrhea (BVD, mucosal disease)",usda_nlrad_2026
+brazilian_haemorrhagic_fever,Sabia- associated (Brazilian),cdc_nndss_nnc_2026
+brucellosis,"Brucellosis* (Brucella abortus, B. melitensis, B. suis)",usda_nlrad_2026
+brucellosis,"Infection with Brucella abortus, B. melitensis, B. suis",eu_reg_2018_1882
+brucellosis,"Infection with Brucella abortus, Brucella melitensis and Brucella suis",woah_tahc_ch1_3
+brucellosis,brucellosis and agents thereof,eu_dir_2003_99
+calicivirus_infection,calicivirus,eu_dir_2003_99
+california_encephalitis_virus_disease,California encephalitis virus disease,cdc_nndss_nnc_2026
+california_serogroup_virus_disease,"California serogroup virus disease, neuroinvasive and non-neuroinvasive (Calif. Serogroup)",cdc_nndss_nnc_2026
+caligus_infestation,Infestation with Caligus spp.,jan_vishwas_act_2026
+camelpox,Camel pox.,jan_vishwas_act_2026
+camelpox,Camel pox†,usda_nlrad_2026
+campylobacteriosis,Campylobacter enteritis,eu_dec_2018_945
+campylobacteriosis,Campylobacteriosis,cdc_nndss_nnc_2026
+campylobacteriosis,campylobacteriosis and agents thereof,eu_dir_2003_99
+cancer,Cancer,cdc_nndss_nnc_2026
+cancer,Cancer⁴,cdc_nndss_nnc_2026
+candida_auris,"Candida auris, clinical",cdc_nndss_nnc_2026
+candida_auris_screening,"Candida auris, screening",cdc_nndss_nnc_2026
+caprine_arthritis_encephalitis,Caprine arthritis/encephalitis (CAE),usda_nlrad_2026
+carbapenemase_producing_organisms,"Carbapenemase-Producing Organisms (CPO), clinical",cdc_nndss_nnc_2026
+carbapenemase_producing_organisms_screening,"Carbapenemase-Producing Organisms (CPO), screening",cdc_nndss_nnc_2026
+chancroid,Chancroid,cdc_nndss_nnc_2026
+chapare_haemorrhagic_fever,Chapare virus,cdc_nndss_nnc_2026
+chickenpox,Varicella,cdc_nndss_nnc_2026
+chikungunya,Chikungunya virus disease,cdc_nndss_nnc_2026
+chikungunya,Chikungunya virus disease,eu_dec_2018_945
+chlamydia_trachomatis_infection,Chlamydia trachomatis infection,cdc_nndss_nnc_2026
+chlamydia_trachomatis_infection,Chlamydial infection,eu_dec_2018_945
+chlamydia_trachomatis_infection,"Chlamydial infection, including Chlamydial lymphogranuloma (venereum) (LGV)",eu_dec_2018_945
+cholera,Vibrio cholerae infection (cholera),cdc_nndss_nnc_2026
+chronic_wasting_disease,Chronic wasting disease* (CWD),usda_nlrad_2026
+classical_swine_fever,Classical swine fever† (hog cholera),usda_nlrad_2026
+classical_swine_fever,Infection with classical swine fever virus,woah_tahc_ch1_3
+coccidioidomycosis,Coccidioidomycosis,cdc_nndss_nnc_2026
+coccidioidomycosis,Coccidioidomycosis⁵,cdc_nndss_nnc_2026
+congenital_oropouche_virus_disease,"Oropouche, congenital",cdc_nndss_nnc_2026
+congenital_rubella_syndrome,Congenital rubella syndrome,eu_dec_2018_945
+congenital_rubella_syndrome,"Rubella, congenital syndrome",cdc_nndss_nnc_2026
+congenital_syphilis,Congenital syphilis,eu_dec_2018_945
+congenital_syphilis,"Syphilis, congenital",cdc_nndss_nnc_2026
+congenital_toxoplasmosis,Congenital toxoplasmosis,eu_dec_2018_945
+congenital_zika_virus_disease,Congenital Zika virus disease,eu_dec_2018_945
+congenital_zika_virus_disease,"Zika virus disease,congenital",cdc_nndss_nnc_2026
+contagious_agalactia,"Contagious agalactia (Mycoplasma agalactiae, M. capricolum capricolum, M. putrefaciens, M. mycoides capri, M. mycoides mycoides LC)",usda_nlrad_2026
+contagious_bovine_pleuropneumonia,Contagious bovine pleuropneumonia† (Mycoplasma mycoides mycoides),usda_nlrad_2026
+contagious_bovine_pleuropneumonia,Infection with Mycoplasma mycoides subsp. mycoides SC (Contagious bovine pleuropneumonia),eu_reg_2018_1882
+contagious_bovine_pleuropneumonia,Infection with Mycoplasmamycoides subsp. mycoides SC (Contagious bovine pleuropneumonia),woah_tahc_ch1_3
+contagious_caprine_pleuropneumonia,Contagious caprine pleuropneumonia† (Mycoplasma capricolum capripneumoniae),usda_nlrad_2026
+contagious_equine_metritis,"Contagious equine metritis† (CEM, Taylorella equigenitalis)",usda_nlrad_2026
+covid_19,SARS-CoV-2^,usda_nlrad_2026
+covid_19_paediatric_mortality,COVID-19-associated pediatric mortality,cdc_nndss_nnc_2026
+crayfish_plague,Infection with Aphanomyces astaci (crayfish plague),usda_nlrad_2026
+crayfish_plague,Infection with Aphanomyces astaci (crayfish plague),woah_aahc_ch1_3
+creutzfeldt_jakob_disease,Creutzfeldt-Jakob disease,eu_dec_2018_945
+crimean_congo_haemorrhagic_fever,Crimean Congo hemorrhagic fever,woah_tahc_ch1_3
+crimean_congo_haemorrhagic_fever,Crimean Congo hemorrhagic fever†,usda_nlrad_2026
+crimean_congo_haemorrhagic_fever,Crimean-Congo,cdc_nndss_nnc_2026
+crimean_congo_haemorrhagic_fever,Crimean-Congo hemorrhagic fever,tiwari_2025_priority_zoonoses
+cronobacter_invasive_infection,"Cronobacter invasive infection, infants",cdc_nndss_nnc_2026
+cryptosporidiosis,Cryptosporidiosis,cdc_nndss_nnc_2026
+cryptosporidiosis,Cryptosporidiosis,eu_dec_2018_945
+cryptosporidiosis,cryptosporidiosis and agents thereof,eu_dir_2003_99
+cyclosporiasis,Cyclosporiasis,cdc_nndss_nnc_2026
+cysticercosis,cysticercosis and agents thereof,eu_dir_2003_99
+dactylogyrus_infestation,Infestation with Dactylogyrus spp.,jan_vishwas_act_2026
+decapod_iridescent_virus_1_infection,Infection with decapod iridescent virus 1,woah_aahc_ch1_3
+decapod_iridescent_virus_1_infection,Infection with decapod iridescent virus† (DIV1),usda_nlrad_2026
+deformed_wing_virus_variant_c,"Deformed wing virus, variant C (DWV-C)",usda_nlrad_2026
+dengue,Dengue / DHF / DSS,idsp_tot_manual_2020
+dengue,Dengue virus infections,cdc_nndss_nnc_2026
+dengue,Dengue virus infections⁶,cdc_nndss_nnc_2026
+dengue,dengue fever,tiwari_2025_priority_zoonoses
+dengue,dengue fever,who_ihr_2005_consolidated
+dengue,severe dengue,cdc_nndss_nnc_2026
+dog_bite,Dog bite,idsp_tot_manual_2020
+dourine,Dourine† (Trypanosoma equiperdum),usda_nlrad_2026
+duck_virus_hepatitis,Duck virus hepatitis† (domestic poultry),usda_nlrad_2026
+dysentery,Bacillary Dysentery,idsp_tot_manual_2020
+eastern_equine_encephalomyelitis,"Eastern equine encephalitis virus disease, neuroinvasive and non-neuroinvasive",cdc_nndss_nnc_2026
+eastern_equine_encephalomyelitis,Eastern equine encephalomyelitis,usda_nlrad_2026
+eastern_equine_encephalomyelitis,Equine encephalomyelitis (Eastern and Western),eu_reg_2018_1882
+ebola_virus_disease,Ebola virus disease,eu_reg_2018_1882
+echinococcosis,Echinococcosis,eu_dec_2018_945
+echinococcosis,Echinococcosis/hydatidosis/granulosis/ multiloculosis,jan_vishwas_act_2026
+echinococcosis,Echinococcosis/hydatidosis/granulosis/multiloculosis.,jan_vishwas_act_2026
+echinococcosis,Echinococcus granulosus (Hydatidosis),usda_nlrad_2026
+echinococcosis,Echinococcus multilocularis (Alveolar echinococcosis),usda_nlrad_2026
+echinococcosis,Infection with Echinococcus granulosus,woah_tahc_ch1_3
+echinococcosis,Infection with Echinococcus multilocularis,woah_tahc_ch1_3
+echinococcosis,Infestation with Echinococcus multilocularis,eu_reg_2018_1882
+echinococcosis,echinococcosis and agents thereof,eu_dir_2003_99
+edwardsiella_tarda_infection,lnfection with Edwardsiella tarda.,jan_vishwas_act_2026
+ehrlichiosis,Ehrlichiosis,cdc_nndss_nnc_2026
+enteric_fever,Salmonella enterica Typhi (S. Typhi) infection,cdc_nndss_nnc_2026
+enteric_fever,"Salmonella enterica serotypes Paratyphi A, B (tartrate negative) and C (S. Paratyphi infection)",cdc_nndss_nnc_2026
+enteric_fever,Typhoid Fever,idsp_tot_manual_2020
+enteric_fever,Typhoid and paratyphoid fevers,eu_dec_2018_945
+enteric_septicaemia_of_catfish,Enteric septicaemia of catfish.,jan_vishwas_act_2026
+enterocytozoon_hepatopenaei_infection,Infection with Enterocytozoon hepatopenaei^ (EHP),usda_nlrad_2026
+enzootic_abortion_of_ewes,"Enzootic abortion of ewes (ovine chlamydiosis, Chlamydophila abortus)",usda_nlrad_2026
+enzootic_abortion_of_ewes,"Infection with Chlamydia abortus (Enzootic abortion of ewes, ovine chlamydiosis)",woah_tahc_ch1_3
+enzootic_bovine_leucosis,Enzootic bovine leucosis (BLV),usda_nlrad_2026
+enzootic_bovine_leucosis,Enzootic bovine leukosis,eu_reg_2018_1882
+enzootic_bovine_leucosis,Enzootic bovine leukosis,woah_tahc_ch1_3
+epizootic_haematopoietic_necrosis,Infection with epizootic haematopoietic necrosis virus,woah_aahc_ch1_3
+epizootic_haematopoietic_necrosis,Infection with epizootic hematopoietic necrosis virus† (EHN),usda_nlrad_2026
+epizootic_haemorrhagic_disease,Epizootic hemorrhagic disease (EHD),usda_nlrad_2026
+epizootic_haemorrhagic_disease,Epizootice heamorrhagic disease virus.,jan_vishwas_act_2026
+epizootic_haemorrhagic_disease,Infection with epizootic haemorrhagic disease virus,eu_reg_2018_1882
+epizootic_haemorrhagic_disease,Infection with epizootic hemorrhagic disease virus,woah_tahc_ch1_3
+epizootic_ulcerative_syndrome,Epizootic ulcerative syndrome (EUS).,jan_vishwas_act_2026
+epizootic_ulcerative_syndrome,Infection with Aphanomyces invadans (epizootic ulcerative syndrome – EUS),usda_nlrad_2026
+epizootic_ulcerative_syndrome,Infection with Aphanomyces invadans (epizootic ulcerative syndrome),woah_aahc_ch1_3
+equine_infectious_anaemia,Equine infectious anemia* (EIA),usda_nlrad_2026
+equine_influenza,Equine influenza (virus type A),usda_nlrad_2026
+equine_influenza,Infection with equine influenza virus,woah_tahc_ch1_3
+equine_piroplasmosis,"Equine piroplasmosis* (babesiosis, Theileria equi, Babesia caballi)",usda_nlrad_2026
+equine_rhinopneumonitis,Equine rhinopneumonitis EHV-1 (non-EHM),usda_nlrad_2026
+equine_rhinopneumonitis,Equine rhinopneumonitis/ equine herpesvirus-1 myeloencephalopathy (EHV1-EHM),usda_nlrad_2026
+equine_rhinopneumonitis,Infection with equid herpesvirus-1 (Equine rhinopneumonitis),woah_tahc_ch1_3
+equine_viral_arteritis,Equine viral arteritis (EVA),usda_nlrad_2026
+equine_viral_arteritis,Infection with equine arteritis virus,eu_reg_2018_1882
+equine_viral_arteritis,Infection with equine arteritis virus,woah_tahc_ch1_3
+european_foulbrood,European foulbrood of honey bees (infection with Melissococcus plutonius),usda_nlrad_2026
+european_foulbrood,Infection of honey bees with Melissococcus plutonius (European foulbrood),woah_tahc_ch1_3
+fever_of_unknown_origin,Fever of Unknown Origin (PUO),idsp_tot_manual_2020
+flavobacterium_columnare_infection,Infection with Flavobacterium columnare.,jan_vishwas_act_2026
+foodborne_disease_outbreaks,Foodborne disease outbreaks,cdc_nndss_nnc_2026
+foodborne_disease_outbreaks,Foodborne disease outbreaks⁷,cdc_nndss_nnc_2026
+foot_and_mouth_disease,Foot and mouth disease,eu_reg_2018_1882
+foot_and_mouth_disease,Foot and mouth disease.,jan_vishwas_act_2026
+foot_and_mouth_disease,Foot-and-mouth disease† (FMD),usda_nlrad_2026
+foot_and_mouth_disease,Infection with foot and mouth disease virus,woah_tahc_ch1_3
+fowl_typhoid,Fowl typhoid† (Salmonella enterica – Gallinarum),usda_nlrad_2026
+gaffkemia,Gaffkemia.,jan_vishwas_act_2026
+giardiasis,Giardiasis,cdc_nndss_nnc_2026
+giardiasis,Giardiasis (lambliasis),eu_dec_2018_945
+glanders,Glanders† (Burkholderia mallei),usda_nlrad_2026
+glanders,Infection with Burkholderia mallei (Glanders),eu_reg_2018_1882
+glanders,Infection with Burkholderia mallei (Glanders),woah_tahc_ch1_3
+gonorrhoea,Gonococcal infection,eu_dec_2018_945
+gonorrhoea,Gonorrhea,cdc_nndss_nnc_2026
+grouper_iridoviral_disease,Grouper iridoviral disease.,jan_vishwas_act_2026
+gyrodactylosis,Infection with Gyrodactylus salaris,woah_aahc_ch1_3
+gyrodactylosis,Infection with Gyrodactylus salaris†,usda_nlrad_2026
+haemolytic_uraemic_syndrome,Haemolytic-uraemic syndrome (HUS),eu_dec_2018_945
+haemolytic_uraemic_syndrome,"Hemolytic uremic syndrome, post-diarrheal",cdc_nndss_nnc_2026
+haemorrhagic_septicaemia,"Hemorrhagic septicemia† (Pasteurella multocida, serotypes B/Asian or E/African)",usda_nlrad_2026
+hantavirus_pulmonary_syndrome,Hantavirus pulmonary syndrome,cdc_nndss_nnc_2026
+haplosporidium_nelsoni_infection,Infection with Haplosporidian nelsoni (Hp),usda_nlrad_2026
+hendra_virus_disease,Hendra†,usda_nlrad_2026
+hepatitis_a,Acute hepatitis A,eu_dec_2018_945
+hepatitis_a,"Hepatitis A, acute",cdc_nndss_nnc_2026
+hepatitis_a,Viral Hepatitis A,idsp_tot_manual_2020
+hepatitis_a,hepatitis A virus,eu_dir_2003_99
+hepatitis_b,Hepatitis B,eu_dec_2018_945
+hepatitis_b,"Hepatitis B, acute",cdc_nndss_nnc_2026
+hepatitis_b,"Hepatitis B, chronic",cdc_nndss_nnc_2026
+hepatitis_c,Hepatitis C,eu_dec_2018_945
+hepatitis_c,"Hepatitis C, acute",cdc_nndss_nnc_2026
+hepatitis_c,"Hepatitis C, chronic",cdc_nndss_nnc_2026
+hepatitis_e,Viral Hepatitis E,idsp_tot_manual_2020
+hepatopancreatic_parvovirus_infection,Hepatopancreatic parvovirus.,jan_vishwas_act_2026
+hiv_infection,HIV infection,cdc_nndss_nnc_2026
+hiv_infection,Human immunodeficiency virus (HIV) infection and Acquired immunodeficiency syndrome (AIDS),eu_dec_2018_945
+ichthyophthirius_multifiliis_infection,Infection with Ichthyophthirius multifilis.,jan_vishwas_act_2026
+infectious_bovine_rhinotracheitis,Infectious bovine rhinotracheitis/infectious pustular vulvovaginitis (IBR/IPV),usda_nlrad_2026
+infectious_haematopoietic_necrosis,Infection with infectious haematopoietic necrosis virus,woah_aahc_ch1_3
+infectious_haematopoietic_necrosis,Infection with infectious hematopoietic necrosis virus (IHN),usda_nlrad_2026
+infectious_hypodermal_and_haematopoietic_necrosis,Infection with infectious hypodermal and haematopoietic necrosis virus,woah_aahc_ch1_3
+infectious_hypodermal_and_haematopoietic_necrosis,Infection with infectious hypodermal and hematopoietic necrosis virus† (IHHN),usda_nlrad_2026
+infectious_hypodermal_and_haematopoietic_necrosis,Infectious hypodermal and haematopoietic necrosis (IHHN).,jan_vishwas_act_2026
+infectious_myonecrosis,Infection with infectious myonecrosis virus,woah_aahc_ch1_3
+infectious_myonecrosis,Infection with infectious myonecrosis virus† (IMN),usda_nlrad_2026
+infectious_myonecrosis,Infectious myonecrosis (IMN).,jan_vishwas_act_2026
+infectious_pancreatic_necrosis,Infectious pancreatic necrosis (cold water).,jan_vishwas_act_2026
+infectious_salmon_anaemia,Infection with HPR-deleted infectious salmon anaemia virus,eu_reg_2018_1882
+infectious_salmon_anaemia,Infection with HPR-deleted or HPR0 infectious salmon anaemia virus,woah_aahc_ch1_3
+infectious_salmon_anaemia,Infection with HPR-deleted or HPR0 infectious salmon anemia* (ISA),usda_nlrad_2026
+infectious_spleen_and_kidney_necrosis,infectious spleen and kidney necrosis virus [ISKNV],usda_nlrad_2026
+influenza,influenza virus,eu_dir_2003_99
+influenza_paediatric_mortality,"Influenza-associated mortality, pediatric",cdc_nndss_nnc_2026
+invasive_haemophilus_influenzae_disease,"Haemophilus influenzae infection, invasive disease",eu_dec_2018_945
+invasive_haemophilus_influenzae_disease,"Haemophilus influenzae, invasive disease",cdc_nndss_nnc_2026
+invasive_pneumococcal_disease,Invasive pneumococcal disease (IPD),cdc_nndss_nnc_2026
+invasive_pneumococcal_disease,"Streptococcus pneumoniae infection, invasive disease",eu_dec_2018_945
+jamestown_canyon_virus_disease,"Jamestown Canyon virus disease, neuroinvasive and non- neuroinvasive",cdc_nndss_nnc_2026
+keystone_virus_disease,Keystone virus disease,cdc_nndss_nnc_2026
+koi_herpesvirus_disease,Infection with koi herpesvirus,woah_aahc_ch1_3
+koi_herpesvirus_disease,Infection with koi herpesvirus disease,usda_nlrad_2026
+koi_herpesvirus_disease,Koi herpes virus disease,eu_reg_2018_1882
+koi_herpesvirus_disease,Koi herpesvirus disease (KHV).,jan_vishwas_act_2026
+la_crosse_virus_disease,"La Crosse virus disease, neuroinvasive and non-neuroinvasive",cdc_nndss_nnc_2026
+lassa_fever,Lassa,who_ihr_2005_consolidated
+lassa_fever,Lassa virus,cdc_nndss_nnc_2026
+lead_in_blood,Lead in blood,cdc_nndss_nnc_2026
+legionellosis,Legionellosis,cdc_nndss_nnc_2026
+legionellosis,Legionnaires' disease,eu_dec_2018_945
+leishmaniosis,Leishmaniasis,jan_vishwas_act_2026
+leishmaniosis,Leishmaniasis,usda_nlrad_2026
+leprosy,Leprosy (Hansen’s disease),cdc_nndss_nnc_2026
+leptospirosis,leptospirosis and agents thereof,eu_dir_2003_99
+lernaea_infestation,Infestation with Lernaea spp.,jan_vishwas_act_2026
+listeriosis,Listeriosis,cdc_nndss_nnc_2026
+listeriosis,Listeriosis,eu_dec_2018_945
+listeriosis,listeriosis and agents thereof,eu_dir_2003_99
+loose_shell_syndrome,Loose shell syndrome.,jan_vishwas_act_2026
+lujo_haemorrhagic_fever,Lujo virus,cdc_nndss_nnc_2026
+lumpy_skin_disease,Infection with lumpy skin disease virus,eu_reg_2018_1882
+lumpy_skin_disease,Infection with lumpy skin disease virus,woah_tahc_ch1_3
+lyme_disease,Lyme disease,cdc_nndss_nnc_2026
+lyme_disease,Lyme disease⁸,cdc_nndss_nnc_2026
+lyme_disease,Lyme neuroborreliosis,eu_dec_2018_945
+lymphogranuloma_venereum,Chlamydial lymphogranuloma (venereum) (LGV),eu_dec_2018_945
+maedi_visna,Maedi-visna/ovine progressive pneumonia,usda_nlrad_2026
+mange,"Mange (Sarcoptes scabiei var ovis, Chorioptes bovis, Psoroptes ovis, Psoroptes cuniculi, Psoregates ovis)",usda_nlrad_2026
+marburg_virus_disease,Marburg,who_ihr_2005_consolidated
+marburg_virus_disease,Marburg virus,cdc_nndss_nnc_2026
+marteilia_refringens_infection,Infection with Marteilia regringens.,jan_vishwas_act_2026
+marteilioides_chungmuensis_infection,Infection with Marteilioides chungmuensis.,jan_vishwas_act_2026
+marteilioides_chungmuensis_infection,Infection with Marteilioides chungmuensis^,usda_nlrad_2026
+melioidosis,Melioidosis,cdc_nndss_nnc_2026
+melioidosis,Melioidosis† (Burkholderia pseudomallei),usda_nlrad_2026
+meningococcal_disease,Meningococcal disease (Neisseria meningitidis),cdc_nndss_nnc_2026
+meningococcal_disease,"Meningococcal infection, invasive disease",eu_dec_2018_945
+meningococcal_disease,meningococcal disease,who_ihr_2005_consolidated
+mers,Infection of dromedary camels with Middle East respiratory syndrome coronavirus,woah_tahc_ch1_3
+mers,Infection of dromedary camels with Middle East respiratory syndrome coronavirus†,usda_nlrad_2026
+mers,Middle East respiratory syndrome coronavirus.,jan_vishwas_act_2026
+milky_haemolymph_disease_of_spiny_lobster,Milky haemolymph disease of spiny lobster (Panulirus spp.).,jan_vishwas_act_2026
+monodon_slow_growth_syndrome,Monodon slow growth syndrome.,jan_vishwas_act_2026
+mpox,Mpox,cdc_nndss_nnc_2026
+myxobolus_infection,Infection with Myxobolus spp.,jan_vishwas_act_2026
+necrotising_hepatopancreatitis,Infection with Hepatobacter penaei (necrotising hepatopancreatitis),woah_aahc_ch1_3
+necrotising_hepatopancreatitis,Infection with Hepatobacter penaei (necrotizing hepatopancreatitis)† (NHP),usda_nlrad_2026
+necrotising_hepatopancreatitis,Necrotising hepatopancreatitis (NHP).,jan_vishwas_act_2026
+new_world_screwworm,New World screwworm† (Cochliomyia hominivorax),usda_nlrad_2026
+newcastle_disease,Infection with Newcastle disease virus,eu_reg_2018_1882
+newcastle_disease,Infection with Newcastle disease virus,woah_tahc_ch1_3
+newcastle_disease,Newcastle disease† (domestic poultry),usda_nlrad_2026
+nipah_virus_disease,Nipah Virus infection.,jan_vishwas_act_2026
+nipah_virus_disease,Nipah virus†,usda_nlrad_2026
+non_typhoidal_salmonellosis,Salmonella enteritis,eu_dec_2018_945
+non_typhoidal_salmonellosis,Salmonellosis (excluding S. Typhi infection and S. Paratyphi infection),cdc_nndss_nnc_2026
+non_typhoidal_salmonellosis,salmonellosis and agents thereof,eu_dir_2003_99
+nosocomial_infections,Nosocomial infections,eu_dec_2018_945
+old_world_screwworm,Old World screwworm† (Chrysomya bezziana),usda_nlrad_2026
+old_world_screwworm,Old world screwworm (Chrysomyabezziana).,jan_vishwas_act_2026
+oropouche_virus_disease,Oropouche,cdc_nndss_nnc_2026
+oropouche_virus_disease,"Oropouche, non-congenital",cdc_nndss_nnc_2026
+ostreid_herpesvirus_infection,Infection with Ostreid herpsesvirus-1^,usda_nlrad_2026
+ostreid_herpesvirus_infection,Infection with ostreid herpes virus.,jan_vishwas_act_2026
+ovine_epididymitis,Ovine epididymitis (Brucella ovis infection),usda_nlrad_2026
+paratuberculosis,"Paratuberculosis (Johne’s disease, Mycobacterium avium paratuberculosis)",usda_nlrad_2026
+perinatal_hepatitis_b,"Hepatitis B, perinatal infection",cdc_nndss_nnc_2026
+perinatal_hepatitis_c,"Hepatitis C, perinatal infection",cdc_nndss_nnc_2026
+peste_des_petits_ruminants,Infection with peste des petits ruminants virus,eu_reg_2018_1882
+peste_des_petits_ruminants,Infection with peste des petits ruminants virus,woah_tahc_ch1_3
+pesticide_related_illness,"Pesticide-related illness, acute (non-occupational and occupational)",cdc_nndss_nnc_2026
+pigeon_fever,"Pigeon fever (Corynebacterium pseudotuberculosis, ulcerative lymphangitis)",usda_nlrad_2026
+plague,Pneumonic plague,who_ihr_2005_consolidated
+pneumonia,Pneumonia,idsp_tot_manual_2020
+poliomyelitis,Acute poliomyelitis,eu_dec_2018_945
+poliomyelitis,Paralytic poliomyelitis,cdc_nndss_nnc_2026
+poliomyelitis,Poliomyelitis due to polioviruses,who_ihr_2005_consolidated
+poliomyelitis,"Poliovirus infection, nonparalytic",cdc_nndss_nnc_2026
+porcine_cysticercosis,Infection with Taenia solium (Porcine cysticercosis),usda_nlrad_2026
+porcine_cysticercosis,Infection with Taenia solium (Porcine cysticercosis),woah_tahc_ch1_3
+porcine_reproductive_and_respiratory_syndrome,Infection with porcine reproductive and respiratory syndrome virus,eu_reg_2018_1882
+porcine_reproductive_and_respiratory_syndrome,Infection with porcine reproductive and respiratory syndrome virus,woah_tahc_ch1_3
+porcine_reproductive_and_respiratory_syndrome,Porcine reproductive and respiratory syndrome (PRRS),usda_nlrad_2026
+powassan_virus_disease,"Powassan virus disease (Powassan), neuroinvasive and non- neuroinvasive",cdc_nndss_nnc_2026
+pullorum_disease,"Infection with Salmonella Pullorum, S. Gallinarum, S. arizonae",eu_reg_2018_1882
+pullorum_disease,Pullorum disease (Salmonella enterica – Pullorum),usda_nlrad_2026
+q_fever,Q Fever (acute and chronic),cdc_nndss_nnc_2026
+q_fever,Q fever (Coxiella burnetti),usda_nlrad_2026
+rabbit_haemorrhagic_disease,Rabbit hemorrhagic disease†,usda_nlrad_2026
+rabies,Infection with rabies virus,eu_reg_2018_1882
+rabies,Infection with rabies virus,woah_tahc_ch1_3
+rabies,"Rabies, animal",cdc_nndss_nnc_2026
+rabies,"Rabies, human",cdc_nndss_nnc_2026
+ranavirus_infection,Infection with Ranavirus (Ranavirus species),usda_nlrad_2026
+ranavirus_infection,Infection with Ranavirus species.,woah_aahc_ch1_3
+ranavirus_infection,Infection with Ranavirus.,jan_vishwas_act_2026
+red_sea_bream_iridoviral_disease,Infection with Megalocytivirus pagrus 1,woah_aahc_ch1_3
+red_sea_bream_iridoviral_disease,"Infection with Megalocytivirus pagrus 1 (infectious spleen and kidney necrosis virus [ISKNV], turbot reddish body iridovirus [TRBIV]†, red sea bream iridovirus [RSIV]†)",usda_nlrad_2026
+red_sea_bream_iridoviral_disease,Red seabream iridoviral disease (RSID).,jan_vishwas_act_2026
+red_sea_bream_iridoviral_disease,red sea bream iridovirus [RSIV]†,usda_nlrad_2026
+rift_valley_fever,Infection with Rift Valley fever virus,eu_reg_2018_1882
+rift_valley_fever,Infection with Rift Valley fever virus,woah_tahc_ch1_3
+rift_valley_fever,Rift Valley fever virus,cdc_nndss_nnc_2026
+rinderpest,Infection with rinderpest virus,eu_reg_2018_1882
+rinderpest,Infection with rinderpest virus,woah_tahc_ch1_3
+salmonellosis_abortusovis,Salmonellosis (Salmonella abortusovis),usda_nlrad_2026
+salmonid_alphavirus_infection,Infection with salmonid alphavirus,woah_aahc_ch1_3
+salmonid_alphavirus_infection,Infection with salmonid alphavirus† (SAV),usda_nlrad_2026
+saprolegnia_parasitica_infection,Infection with Saprolegnia parasitica.,jan_vishwas_act_2026
+sars,SARS-associated coronavirus,cdc_nndss_nnc_2026
+sars,Severe acute respiratory syndrome (SARS),eu_dec_2018_945
+sars,Severe acute respiratory syndrome (SARS),who_ihr_2005_consolidated
+schmallenberg_virus_infection,Schmallenberg virus,usda_nlrad_2026
+shiga_toxin_producing_e_coli_infection,"Escherichia coli, Shiga toxin-producing (STEC)",cdc_nndss_nnc_2026
+shiga_toxin_producing_e_coli_infection,Shiga toxin/verocytotoxin-producing E. coli infection (STEC/VTEC),eu_dec_2018_945
+shiga_toxin_producing_e_coli_infection,"Shiga toxin/verocytotoxin-producing E. coli infection (STEC/VTEC), including Haemolytic-uraemic syndrome (HUS)",eu_dec_2018_945
+shiga_toxin_producing_e_coli_infection,verotoxigenic Escherichia coli,eu_dir_2003_99
+shigellosis,Shigella Dysentery,idsp_tot_manual_2020
+silicosis,Silicosis,cdc_nndss_nnc_2026
+simbu_serogroup_orthobunyavirus_infection,"Infection with orthobunyaviruses, Simbu serogroup† (Akabane virus, Schmallenberg virus)",usda_nlrad_2026
+slot_any_other,Other (Specify),idsp_tot_manual_2020
+slot_national_or_regional_concern,Other diseases that are of special national or regional concern,who_ihr_2005_consolidated
+slot_other_zoonoses,Other zoonoses and zoonotic agents,eu_dir_2003_99
+slot_state_specific_disease,Any other State Specific Disease (Specify),idsp_tot_manual_2020
+slot_unusual_syndromes,Unusual Syndromes NOT Captured Above (Specify clinical diagnosis),idsp_tot_manual_2020
+slow_bee_paralysis_virus,Slow bee paralysis virus (SBPV),usda_nlrad_2026
+small_hive_beetle_infestation,Infestation with Aethina tumida (Small hive beetle),eu_reg_2018_1882
+small_hive_beetle_infestation,Infestation with Aethina tumida (Small hive beetle).,woah_tahc_ch1_3
+small_hive_beetle_infestation,Small hive beetle infestation (Aethina tumida),usda_nlrad_2026
+smallpox,Smallpox,cdc_nndss_nnc_2026
+smallpox,Smallpox,eu_dec_2018_945
+smallpox,Smallpox,who_ihr_2005_consolidated
+snake_bite,Snake bite,idsp_tot_manual_2020
+snowshoe_hare_virus_disease,Snowshoe hare virus disease,cdc_nndss_nnc_2026
+soft_shell_syndrome,Soft shell syndrome.,jan_vishwas_act_2026
+spherical_baculovirosis,Monodon baculovirus.,jan_vishwas_act_2026
+spotted_fever_rickettsiosis,"Rickettsiosis, Spotted Fever",cdc_nndss_nnc_2026
+spring_viraemia_of_carp,Infection with spring viraemia of carp virus,woah_aahc_ch1_3
+spring_viraemia_of_carp,Infection with spring viremia of carp virus* (SVC),usda_nlrad_2026
+spring_viraemia_of_carp,Spring viraemia of carp (SVC).,jan_vishwas_act_2026
+st_louis_encephalitis,"St. Louis encephalitis virus disease, neuroinvasive and non- neuroinvasive",cdc_nndss_nnc_2026
+staphylococcus_aureus_infection,Staphylococcus aureus infection,cdc_nndss_nnc_2026
+staphylococcus_aureus_visa,Vancomycin-intermediate (VISA),cdc_nndss_nnc_2026
+staphylococcus_aureus_vrsa,Vancomycin-resistant (VRSA),cdc_nndss_nnc_2026
+strangles,Strangles (Streptococcus equi equi),usda_nlrad_2026
+streptococcal_toxic_shock_syndrome,Streptococcal toxic-shock syndrome (STSS),cdc_nndss_nnc_2026
+streptococcus_iniae_infection,Infection with Streptococus iniae in Tilapia.,jan_vishwas_act_2026
+surra,Surra† (Trypanosoma evansi),usda_nlrad_2026
+syphilis,Syphilis,cdc_nndss_nnc_2026
+syphilis,Syphilis,eu_dec_2018_945
+syphilis,"Syphilis, early non-primary non-secondary",cdc_nndss_nnc_2026
+syphilis,"Syphilis, primary",cdc_nndss_nnc_2026
+syphilis,"Syphilis, secondary",cdc_nndss_nnc_2026
+syphilis,"Syphilis, unknown duration or late",cdc_nndss_nnc_2026
+taura_syndrome,Infection with Taura syndrome virus,eu_reg_2018_1882
+taura_syndrome,Infection with Taura syndrome virus,woah_aahc_ch1_3
+taura_syndrome,Infection with Taura syndrome virus† (TS),usda_nlrad_2026
+taura_syndrome,Taura syndrome (TS).,jan_vishwas_act_2026
+tetanus,Tetanus,cdc_nndss_nnc_2026
+tetanus,Tetanus,eu_dec_2018_945
+theileriosis,"Infection with Theileria annulata, Theileria orientalis and Theileria parva",woah_tahc_ch1_3
+theileriosis,"Infection with Theileria lestoquardi, T. luwenshuni or T. uilenbergi",usda_nlrad_2026
+theileriosis,"Theileriosis (Theileria annulata, T. orientalis, T. parva)",usda_nlrad_2026
+tick_borne_encephalitis,Tick-borne viral encephalitis,eu_dec_2018_945
+tilapia_lake_virus_infection,Infection with tilapia Lake Virus* (TiLV),usda_nlrad_2026
+tilapia_lake_virus_infection,Infection with tilapia lake virus,woah_aahc_ch1_3
+toxic_shock_syndrome,Toxic-shock syndrome (non-Streptococcus),cdc_nndss_nnc_2026
+toxoplasmosis,toxoplasmosis and agents thereof,eu_dir_2003_99
+transmissible_gastroenteritis,Transmissible gastroenteritis (TGE),usda_nlrad_2026
+trichinellosis,Infection with Trichinella spp.,woah_tahc_ch1_3
+trichinellosis,Trichinellosis (Trichinella spp.),usda_nlrad_2026
+trichinellosis,Trichinellosis (Trichinosis),cdc_nndss_nnc_2026
+trichinellosis,trichinellosis and agents thereof,eu_dir_2003_99
+trichomonosis,Trichomoniasis,usda_nlrad_2026
+trivittatus_virus_disease,Trivittatus virus disease,cdc_nndss_nnc_2026
+tropilaelaps_infestation,Infestation of honey bees with Tropilaelaps spp.,woah_tahc_ch1_3
+tropilaelaps_infestation,Infestation with Tropilaelaps spp.,eu_reg_2018_1882
+tropilaelaps_infestation,Tropilaelaps infestation of honey bees† (infestation with Tropilaelaps spp.),usda_nlrad_2026
+trypanosomosis,"Infection with Trypanosoma brucei, Trypanosoma congolense, Trypanosoma simiae and Trypanosoma vivax",woah_tahc_ch1_3
+trypanosomosis,"Trypanosomosis† (tsetse-transmitted) (Trypanosoma congolense, T. vivax, T. brucei, T. simiae)",usda_nlrad_2026
+trypanosomosis,Trypnosomiasis,jan_vishwas_act_2026
+tuberculosis,Tuberculosis,cdc_nndss_nnc_2026
+tuberculosis,Tuberculosis,eu_dec_2018_945
+tuberculosis_other_than_m_bovis,tuberculosis other than in point A,eu_dir_2003_99
+tularemia,Tularaemia,eu_dec_2018_945
+tularemia,Tularemia (Francisella tularensis),usda_nlrad_2026
+turbot_reddish_body_iridovirus_infection,turbot reddish body iridovirus [TRBIV]†,usda_nlrad_2026
+turkey_rhinotracheitis,Avian metapneumovirus (domestic poultry),usda_nlrad_2026
+undiagnosed_haemorrhagic_fevers,Undiagnosed haemorrhagic fevers,idsp_tot_manual_2020
+varroosis,Infestation of honey bees with Varroa spp. (Varroosis),woah_tahc_ch1_3
+varroosis,Infestation with Varroa spp. (Varroosis),eu_reg_2018_1882
+varroosis,Varroosis of honey bees (infestation with Varroa spp.),usda_nlrad_2026
+venezuelan_equine_encephalomyelitis,Venezuelan Equine encephalomyelitis† (VEE),usda_nlrad_2026
+venezuelan_haemorrhagic_fever,Guanarito,cdc_nndss_nnc_2026
+vibrio_anguillarum_infection,Infection with Vibrio anguillarum.,jan_vishwas_act_2026
+vibriosis,Vibriosis,cdc_nndss_nnc_2026
+vibriosis,vibriosis and agents thereof,eu_dir_2003_99
+viral_encephalopathy_and_retinopathy,Viral encephalopathy and retinopathy.,jan_vishwas_act_2026
+viral_haemorrhagic_fevers,Viral haemorrhagic fevers,who_ihr_2005_consolidated
+viral_haemorrhagic_fevers,"Viral haemorrhagic fevers (Ebola, Lassa, Marburg)",who_ihr_2005_consolidated
+viral_haemorrhagic_fevers,Viral haemorrhagic fevers (VHF),eu_dec_2018_945
+viral_haemorrhagic_fevers,Viral hemorrhagic fevers,cdc_nndss_nnc_2026
+viral_haemorrhagic_fevers,Viral hemorrhagic fevers²,cdc_nndss_nnc_2026
+viral_haemorrhagic_septicaemia,Infection with viral haemorrhagic septicaemia virus.,woah_aahc_ch1_3
+viral_haemorrhagic_septicaemia,Infection with viral hemorrhagic septicemia virus (VHS),usda_nlrad_2026
+viral_haemorrhagic_septicaemia,Viral haemorrhagic septicaemia (VHS).,jan_vishwas_act_2026
+waterborne_disease_outbreaks,Waterborne disease outbreaks,cdc_nndss_nnc_2026
+welders_anthrax,welder’s anthrax,cdc_nndss_nnc_2026
+west_nile_fever,West Nile fever/virus,usda_nlrad_2026
+west_nile_fever,"West Nile virus disease, neuroinvasive and non-neuroinvasive",cdc_nndss_nnc_2026
+west_nile_fever,West Nile virus infection,eu_dec_2018_945
+western_equine_encephalomyelitis,Equine encephalomyelitis (Westem).,jan_vishwas_act_2026
+western_equine_encephalomyelitis,Western Equine encephalomyelitis† (WEE),usda_nlrad_2026
+western_equine_encephalomyelitis,"Western equine encephalitis virus disease, neuroinvasive and non-neuroinvasive",cdc_nndss_nnc_2026
+white_spot_disease,Infection with white spot syndrome virus,eu_reg_2018_1882
+white_spot_disease,Infection with white spot syndrome virus,woah_aahc_ch1_3
+white_spot_disease,Infection with white spot syndrome virus (WSSV),usda_nlrad_2026
+white_spot_disease,White spot disease (WSD).,jan_vishwas_act_2026
+white_tail_disease,Infection with Macrobrachium rosenbergii nodavirus (white tail disease),woah_aahc_ch1_3
+white_tail_disease,Infection with Macrobrachium rosenbergii nodavirus† (white tail disease),usda_nlrad_2026
+white_tail_disease,White tail disease (MrNV).,jan_vishwas_act_2026
+yellowhead_disease,Infection with yellow head virus,eu_reg_2018_1882
+yellowhead_disease,Infection with yellow head virus genotype 1.,woah_aahc_ch1_3
+yellowhead_disease,Infection with yellow head virus genotype1† (yellow head),usda_nlrad_2026
+yellowhead_disease,Yellowhead disease (YHD).,jan_vishwas_act_2026
+yersiniosis,Enteritis due to Yersinia enterocolitica or Yersinia pseudotuberculosis,eu_dec_2018_945
+yersiniosis,yersiniosis and agents thereof,eu_dir_2003_99
+zika_virus_disease,"Zika virus disease,non-congenital",cdc_nndss_nnc_2026
