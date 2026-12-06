@@ -1,43 +1,7 @@
-# Author downloads still needed
+# Author downloads and remaining manual checks
 
-Save each file in browser, named exactly as shown, under `data_raw/author_downloads/`.
+No additional author download is required to freeze the current analysis. The latest official IHIP case-definition publications located in the portal index are P form (fileid 38) and L form (fileid 39), both titled 2024. No later P/L edition was located in searches of official IDSP/IHIP sources through 6 Dec 2026. The project already contains 2024 P- and L-form copies.
 
-- `epidemic_diseases_act_1897` - The Epidemic Diseases Act, 1897 (Act No. 3 of 1897), consolidated text as amended
-  - URL: https://www.indiacode.nic.in/handle/123456789/2326
-  - Save as: `data_raw/author_downloads/epidemic_diseases_act_1897.pdf`
-- `ihip_casedef_manual` - IHIP case-definition manual(s) for S/P/L forms (current version)
-  - URL: https://ihip.mohfw.gov.in/idsp/download?fileid=38
-  - Save as: `data_raw/author_downloads/ihip_casedef_manual.pdf`
-- `dahd_draft_amendment_bill_2025` - Draft: The Prevention and Control of Infectious and Contagious Diseases in Animals (Amendment) Bill, 2025
-  - URL: https://dahd.gov.in/sites/default/files/2025-12/DraftBillPCICDAAct.pdf
-  - Save as: `data_raw/author_downloads/dahd_draft_amendment_bill_2025.pdf`
-- `tiwari_2025_priority_zoonoses` - Tiwari S, Roy I, Daptardar M, Singh R, et al. Transforming One Health in India: National Multisectoral Mixed Method Study on Prioritization of Zoonotic Diseases. JMIR Public Health Surveill 2025;11:e77850. doi:10.2196/77850. PMID 41429420; PMCID PMC12770923
-  - URL: https://publichealth.jmir.org/2025/1/e77850/PDF
-  - Save as: `data_raw/author_downloads/tiwari_2025_priority_zoonoses.pdf`
-- `rs_uq3470_2025_rabies` - Rajya Sabha Unstarred Question No. 3470, answered 1 April 2025: National Rabies Control Programme
-  - URL: https://rsdebate.nic.in/bitstream/123456789/756590/1/PQ_267_01042025_U3470_p377_p378.pdf
-  - Save as: `data_raw/author_downloads/rs_uq3470_2025_rabies.pdf`
-- `woah_tahc_ch1_3` - WOAH Terrestrial Animal Health Code, Chapter 1.3: Diseases, infections and infestations listed by WOAH (online edition current at access; re-check at cut-off 2026-12-31)
-  - URL: https://www.woah.org/en/what-we-do/standards/codes-and-manuals/terrestrial-code-online-access/
-  - Save as: `data_raw/author_downloads/woah_tahc_ch1_3.pdf`
-- `woah_aahc_ch1_3` - WOAH Aquatic Animal Health Code, Chapter 1.3: Diseases listed by WOAH (online edition current at access; re-check at cut-off 2026-12-31)
-  - URL: https://www.woah.org/en/what-we-do/standards/codes-and-manuals/
-  - Save as: `data_raw/author_downloads/woah_aahc_ch1_3.pdf`
-- `eu_reg_2016_429` - Regulation (EU) 2016/429 of the European Parliament and of the Council of 9 March 2016 on transmissible animal diseases (Animal Health Law)
-  - URL: https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32016R0429
-  - Save as: `data_raw/author_downloads/eu_reg_2016_429.pdf`
-- `eu_reg_2018_1882` - Commission Implementing Regulation (EU) 2018/1882 of 3 December 2018 on the application of certain disease prevention and control rules to categories of listed diseases
-  - URL: https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32018R1882
-  - Save as: `data_raw/author_downloads/eu_reg_2018_1882.pdf`
-- `eu_dir_2003_99` - Directive 2003/99/EC of the European Parliament and of the Council of 17 November 2003 on the monitoring of zoonoses and zoonotic agents (Annex I)
-  - URL: https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32003L0099
-  - Save as: `data_raw/author_downloads/eu_dir_2003_99.pdf`
-- `eu_dec_2018_945` - Commission Implementing Decision (EU) 2018/945 of 22 June 2018 on the communicable diseases and related special health issues to be covered by epidemiological surveillance as well as relevant case definitions
-  - URL: https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32018D0945
-  - Save as: `data_raw/author_downloads/eu_dec_2018_945.pdf`
-- `us_ohzdp_2019` - Prioritizing Zoonotic Diseases for Multisectoral, One Health Collaboration in the United States: Workshop Summary (US One Health Zoonotic Disease Prioritization report)
-  - URL: https://www.cdc.gov/one-health/media/pdfs/us-ohzdp-report-508.pdf
-  - Save as: `data_raw/author_downloads/us_ohzdp_2019.pdf`
-- `pcicda_act_2009_gazette` - The Gazette of India, Extraordinary, Part II, Section 1, 20 March 2009: The Prevention and Control of Infectious and Contagious Diseases in Animals Act, 2009 (No. 27 of 2009)
-  - URL: https://www.indiacode.nic.in/bitstream/123456789/11330/1/gazette_20-03-09_convert.pdf
-  - Save as: `data_raw/author_downloads/pcicda_act_2009_gazette.pdf`
+The current-status check remains open only if an archived official binary and hash comparison are required. Scripted retrieval of the IHIP file links returned 404 on 6 Dec 2026, so the live portal's present status could not be confirmed from a downloaded file. IHIP reporting activity in 2025–26 does not establish that case definitions were revised or unchanged.
+
+- Optional verification for `ihip_casedef_manual`: open the official IHIP P-form link (https://ihip.mohfw.gov.in/idsp/download?fileid=38) and L-form link (https://ihip.mohfw.gov.in/idsp/download?fileid=39) in a browser, download if available, record the version printed in each file, and compare with `data_raw/sources/idsp_pform_casedef_2024.pdf` and `data_raw/sources/idsp_lform_casedef_2024.pdf` by hash/content.
