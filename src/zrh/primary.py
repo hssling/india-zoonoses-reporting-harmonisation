@@ -1,0 +1,205 @@
+"""Primary analyses P1-P3 (analysis plan section 6): flow and crosswalk, list coverage, dimension heat map.
+
+Pure functions on the adjudicated universe and ratings tables (strings, blank = not yet classified; manual 9.1).
+Nothing here computes a p-value or an interval (plan R42).
+
+G1 (manual 5) is applied by the extractors at coding time: "If neither side lists the disease (dimension 1 status
+absent on both sides), dimensions 1-9 are `not_applicable`", with rule=G1 in the rationale. So this module does
+not recompute it: `check_g1` validates that every disease listed on neither side carries `not_applicable` on
+dimensions 1-9 (dimension 10 exempt, R30) and fails closed naming the cell. G2 is "applied in code, not by the
+extractors": `apply_g2` does it.
+"""
+from __future__ import annotations
+
+import pandas as pd
+
+from zrh.schema import DIMENSIONS, NO_BENCHMARK, NOT_CLASSIFIED, RATINGS
+
+LIST_COLUMNS = ("on_priority", "on_idsp_p", "on_idsp_l", "on_animal_schedule")
+EXCLUSION_REASONS = ("not_zoonotic", "syndrome_or_slot", "benchmark_only_exotic")
+CROSSWALK_COLUMNS = ["disease_id", *LIST_COLUMNS, "benchmark_flags", "in_scope", "exclusion_reason"]
+CATEGORIES = ("both", "human_only", "animal_only", "neither")
+DIMS = tuple(DIMENSIONS)  # 1..10
+HEATMAP_CODES = RATINGS   # the five codes, each its own column; not_determinable is never merged
+
+
+def _blank(v: str) -> bool:
+    return str(v).strip() in ("", NOT_CLASSIFIED)
+
+
+def _unclassified(universe: pd.DataFrame, rows: pd.Series, column: str, allowed: tuple[str, ...]) -> list[str]:
+    return [f"{r.disease_id}.{column}={getattr(r, column)!r}" for r in universe[rows].itertuples()
+            if getattr(r, column) not in allowed]
+
+
+def _check_universe(universe: pd.DataFrame) -> None:
+    """Refuse a universe that is not fully classified (blank or `not_classified`) or has a bad exclusion."""
+    bad = _unclassified(universe, universe.index.to_series().notna(), "in_scope", ("yes", "no"))
+    if bad:
+        raise ValueError(f"not_classified: {len(bad)} row(s) have no in_scope classification, e.g. {bad[:5]}; "
+                         "the primary analyses run only on a fully classified universe")
+    for col in ("on_priority", "on_idsp_p", "on_idsp_l", "on_animal_schedule"):
+        bad = _unclassified(universe, universe.index.to_series().notna(), col, ("yes", "no"))
+        if bad:
+            raise ValueError(f"not_classified: {col} is not yes/no for {bad[:5]}")
+    out = universe["in_scope"] == "no"
+    bad = [f"{r.disease_id}.exclusion_reason={r.exclusion_reason!r}" for r in universe[out].itertuples()
+           if r.exclusion_reason not in EXCLUSION_REASONS]
+    bad += [f"{r.disease_id}.exclusion_reason={r.exclusion_reason!r} (in scope: must be empty)"
+            for r in universe[~out].itertuples() if r.exclusion_reason != ""]
+    if bad:
+        raise ValueError(f"exclusion_reason invalid (one of {', '.join(EXCLUSION_REASONS)} when out of scope, "
+                         f"empty when in scope): {bad[:5]}")
+    if universe["disease_id"].duplicated().any():
+        raise ValueError(f"duplicate disease_id: {sorted(universe['disease_id'][universe['disease_id'].duplicated()])}")
+
+
+def _yes(universe: pd.DataFrame, col: str) -> pd.Series:
+    return universe[col] == "yes"
+
+
+def _human(universe: pd.DataFrame) -> pd.Series:
+    return _yes(universe, "on_idsp_p") | _yes(universe, "on_idsp_l")
+
+
+def _no_indian_list(universe: pd.DataFrame) -> pd.Series:
+    return ~(_yes(universe, "on_priority") | _human(universe) | _yes(universe, "on_animal_schedule"))
+
+
+def flow_counts(universe: pd.DataFrame) -> dict:
+    """P1 flow counts. `benchmark_only` = candidates on no Indian list (priority, IDSP, Schedule) that a benchmark
+    lists (benchmark_flags other than `none`)."""
+    _check_universe(universe)
+    no_ind = _no_indian_list(universe)
+    pending = [r.disease_id for r in universe[no_ind].itertuples() if _blank(r.benchmark_flags)]
+    if pending:
+        raise ValueError(f"not_classified: benchmark_flags blank for {pending[:5]} (listed on no Indian list)")
+    bench = no_ind & (universe["benchmark_flags"] != NO_BENCHMARK)
+    return {
+        "candidates_by_list": {**{c: int(_yes(universe, c).sum()) for c in
+                                   ("on_priority", "on_idsp_p", "on_idsp_l", "on_animal_schedule")},
+                               "benchmark_only": int(bench.sum())},
+        "n_candidates": int(universe["disease_id"].nunique()),
+        "excluded": {k: int(((universe["in_scope"] == "no") & (universe["exclusion_reason"] == k)).sum())
+                     for k in EXCLUSION_REASONS},
+        "n_in_scope": int((universe["in_scope"] == "yes").sum()),
+    }
+
+
+def crosswalk(universe: pd.DataFrame) -> pd.DataFrame:
+    """P1 crosswalk: one row per candidate with the list columns, benchmark_flags, in_scope, exclusion_reason."""
+    _check_universe(universe)
+    return universe[CROSSWALK_COLUMNS].reset_index(drop=True)
+
+
+def _block(u: pd.DataFrame) -> dict:
+    h, a = _human(u), _yes(u, "on_animal_schedule")
+    n = len(u)
+    cats = {"both": h & a, "human_only": h & ~a, "animal_only": ~h & a, "neither": ~h & ~a}
+    return {"n_in_scope": n, **{k: {"n": int(m.sum()), "share": round(float(m.sum()) / n, 4) if n else None}
+                                 for k, m in cats.items()}}
+
+
+def coverage(universe: pd.DataFrame) -> dict:
+    """P2 over in_scope == yes only. Human side = on_idsp_p or on_idsp_l; animal side = on_animal_schedule. The
+    `priority` block is the same split over in-scope diseases with on_priority == yes, its shares taken over that
+    subset's own size (`n_in_scope` there is the subset size). No intervals."""
+    _check_universe(universe)
+    ins = universe[universe["in_scope"] == "yes"]
+    return {"all": _block(ins), "priority": _block(ins[ins["on_priority"] == "yes"])}
+
+
+# ---------------------------------------------------------------- ratings
+
+def _is_g1(u: pd.Series) -> bool:
+    """Dimension 1 status absent on both sides: listed on neither the IDSP lists nor the Schedule."""
+    return u["on_idsp_p"] == "no" and u["on_idsp_l"] == "no" and u["on_animal_schedule"] == "no"
+
+
+def _rating_of(ratings: pd.DataFrame) -> dict[tuple[str, int], str]:
+    return {(r.disease_id, int(r.dimension)): r.rating for r in ratings.itertuples()}
+
+
+def check_g1(ratings: pd.DataFrame, universe: pd.DataFrame) -> None:
+    """Fail closed if a disease listed on neither side lacks `not_applicable` on dimensions 1-9 (manual 5, G1:
+    "dimensions 1-9 are `not_applicable`"; dimension 10 exempt, R30). Names the cell. Never recomputes."""
+    got = _rating_of(ratings)
+    for _, u in universe.iterrows():
+        if not _is_g1(u):
+            continue
+        for dim in range(1, 10):
+            r = got.get((u["disease_id"], dim))
+            if r is not None and r != "not_applicable":
+                raise ValueError(f"G1 violated: {u['disease_id']} is listed on neither side, so dimension {dim} "
+                                 f"must be not_applicable (manual 5, G1) but is {r!r}")
+
+
+_D9_MAP = {"conforms": "aligned", "partly": "partly_aligned", "does_not": "not_aligned",
+           "undetermined": "not_determinable"}
+
+
+def _h_conf(rationale: str, disease: str, dim: int, allowed: tuple[str, ...]) -> str:
+    """The `H_conf=` token of a rationale ("Rationale items are separated by a semicolon followed by a space",
+    manual 13.2). Fail closed, naming the disease and dimension, if it is missing, repeated or not allowed."""
+    toks = [i[len("H_conf="):] for i in str(rationale).split("; ") if i.startswith("H_conf=")]
+    if len(toks) != 1 or toks[0] not in allowed:
+        raise ValueError(f"G2: {disease} dimension {dim}: rationale needs exactly one H_conf= token, one of "
+                         f"{', '.join(allowed)}; found {toks or 'none'}")
+    return toks[0]
+
+
+def apply_g2(ratings: pd.DataFrame, universe: pd.DataFrame) -> pd.DataFrame:
+    """Manual G2: "If the universe table classifies the disease `wildlife_vector_only` and the animal side does
+    not list it, dimensions 1-8 are set to `not_applicable` in the primary analysis ..., and dimensions 9-10 are
+    recomputed from the human side alone with rules D9/D10."
+
+    D9 (6.9, human side alone): conforms = aligned, partly = partly_aligned, does_not = not_aligned (undetermined
+    = not_determinable, "any side undetermined"). A disease listed on neither side keeps its G1 dimension 9
+    ("G1 still applies first"). D10 (6.10) from the human side alone: skipped = not_applicable ("both sides
+    skipped"); undetermined = not_determinable; conforms = aligned; does_not = not_aligned; partly = partly_aligned.
+    Reads `H_conf=` exactly as written in the rationale. Returns a copy with `g2_applied`; the input is unchanged."""
+    out = ratings.copy(deep=True)
+    out["g2_applied"] = False
+    d10_map = {**_D9_MAP, "skipped": "not_applicable"}
+    for _, u in universe.iterrows():
+        if u["host_stratum"] != "wildlife_vector_only" or u["on_animal_schedule"] != "no":
+            continue
+        d = u["disease_id"]
+        rows = out["disease_id"] == d
+        if not rows.any():
+            continue
+        dim = out["dimension"].astype(int)
+        out.loc[rows, "g2_applied"] = True
+        out.loc[rows & dim.between(1, 8), "rating"] = "not_applicable"
+        if not _is_g1(u):
+            for i in out.index[rows & (dim == 9)]:
+                tok = _h_conf(out.at[i, "rationale"], d, 9, tuple(_D9_MAP))
+                out.at[i, "rating"] = _D9_MAP[tok]
+        for i in out.index[rows & (dim == 10)]:
+            tok = _h_conf(out.at[i, "rationale"], d, 10, tuple(d10_map))
+            out.at[i, "rating"] = d10_map[tok]
+    return out
+
+
+def heatmap(ratings: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """P3: (disease x dimension 1-10 matrix of rating codes, per-dimension counts of the five codes). Refuses a
+    disease without exactly one valid rating on each dimension. `not_determinable` and `not_applicable` are
+    their own columns, never merged."""
+    got = _rating_of(ratings)
+    diseases = sorted(ratings["disease_id"].unique())
+    rows = {}
+    for d in diseases:
+        row = {}
+        for dim in DIMS:
+            r = got.get((d, dim))
+            if r not in HEATMAP_CODES:
+                raise ValueError(f"heat map: {d} dimension {dim} has no valid rating (got {r!r})")
+            row[dim] = r
+        rows[d] = row
+    if len(ratings) != len(diseases) * len(DIMS):
+        raise ValueError("heat map: duplicate or extra rating rows")
+    mat = pd.DataFrame.from_dict(rows, orient="index", columns=list(DIMS))
+    mat.index.name = "disease_id"
+    counts = pd.DataFrame({c: (mat == c).sum() for c in HEATMAP_CODES})
+    counts.index.name = "dimension"
+    return mat, counts

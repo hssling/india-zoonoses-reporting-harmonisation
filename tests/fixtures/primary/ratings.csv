@@ -1,0 +1,51 @@
+disease_id,dimension,rating,rationale,extractor,adjudication
+scrub_typhus,1,not_aligned,H=x; A=absent; rule=G4,adjudicated,agreed
+scrub_typhus,2,not_aligned,H=x; A=absent; rule=G4,adjudicated,agreed
+scrub_typhus,3,not_aligned,H=x; A=absent; rule=G4,adjudicated,agreed
+scrub_typhus,4,not_aligned,H=x; A=absent; rule=G4,adjudicated,agreed
+scrub_typhus,5,not_aligned,H=x; A=absent; rule=G4,adjudicated,agreed
+scrub_typhus,6,not_aligned,H=x; A=absent; rule=G4,adjudicated,agreed
+scrub_typhus,7,not_aligned,H=x; A=absent; rule=G4,adjudicated,agreed
+scrub_typhus,8,not_aligned,H=x; A=absent; rule=G4,adjudicated,agreed
+scrub_typhus,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=partly; A_conf=does_not,adjudicated,agreed
+scrub_typhus,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,adjudicated,agreed
+brucellosis,1,aligned,H=x; A=y; rule=D1,adjudicated,agreed
+brucellosis,2,partly_aligned,H=x; A=y; rule=D2,adjudicated,agreed
+brucellosis,3,not_determinable,H=x; A=y; rule=D3,adjudicated,agreed
+brucellosis,4,not_aligned,H=x; A=y; rule=D4,adjudicated,agreed
+brucellosis,5,aligned,H=x; A=y; rule=D5,adjudicated,agreed
+brucellosis,6,partly_aligned,H=x; A=y; rule=D6,adjudicated,agreed
+brucellosis,7,aligned,H=x; A=y; rule=D7,adjudicated,agreed
+brucellosis,8,aligned,H=x; A=y; rule=D8,adjudicated,agreed
+brucellosis,9,aligned,H=x; A=y; rule=D9,adjudicated,agreed
+brucellosis,10,partly_aligned,H=x; A=y; rule=D10,adjudicated,agreed
+q_fever,1,not_applicable,H=absent; A=absent; rule=G1,adjudicated,agreed
+q_fever,2,not_applicable,H=absent; A=absent; rule=G1,adjudicated,agreed
+q_fever,3,not_applicable,H=absent; A=absent; rule=G1,adjudicated,agreed
+q_fever,4,not_applicable,H=absent; A=absent; rule=G1,adjudicated,agreed
+q_fever,5,not_applicable,H=absent; A=absent; rule=G1,adjudicated,agreed
+q_fever,6,not_applicable,H=absent; A=absent; rule=G1,adjudicated,agreed
+q_fever,7,not_applicable,H=absent; A=absent; rule=G1,adjudicated,agreed
+q_fever,8,not_applicable,H=absent; A=absent; rule=G1,adjudicated,agreed
+q_fever,9,not_applicable,H=absent; A=absent; rule=G1,adjudicated,agreed
+q_fever,10,not_aligned,H=absent; A=absent; rule=D10; H_conf=does_not; A_conf=does_not,adjudicated,agreed
+rabies,1,aligned,H=x; A=y; rule=D1,adjudicated,agreed
+rabies,2,aligned,H=x; A=y; rule=D2,adjudicated,agreed
+rabies,3,aligned,H=x; A=y; rule=D3,adjudicated,agreed
+rabies,4,aligned,H=x; A=y; rule=D4,adjudicated,agreed
+rabies,5,aligned,H=x; A=y; rule=D5,adjudicated,agreed
+rabies,6,aligned,H=x; A=y; rule=D6,adjudicated,agreed
+rabies,7,aligned,H=x; A=y; rule=D7,adjudicated,agreed
+rabies,8,aligned,H=x; A=y; rule=D8,adjudicated,agreed
+rabies,9,aligned,H=x; A=y; rule=D9,adjudicated,agreed
+rabies,10,aligned,H=x; A=y; rule=D10,adjudicated,agreed
+anthrax,9,aligned,H=x; A=y; rule=D9,adjudicated,agreed
+anthrax,10,aligned,H=x; A=y; rule=D10,adjudicated,agreed
+anthrax,1,not_aligned,H=absent; A=y; rule=G4,adjudicated,agreed
+anthrax,2,not_aligned,H=absent; A=y; rule=G4,adjudicated,agreed
+anthrax,3,not_aligned,H=absent; A=y; rule=G4,adjudicated,agreed
+anthrax,4,not_aligned,H=absent; A=y; rule=G4,adjudicated,agreed
+anthrax,5,not_aligned,H=absent; A=y; rule=G4,adjudicated,agreed
+anthrax,6,not_aligned,H=absent; A=y; rule=G4,adjudicated,agreed
+anthrax,7,not_aligned,H=absent; A=y; rule=G4,adjudicated,agreed
+anthrax,8,not_aligned,H=absent; A=y; rule=G4,adjudicated,agreed

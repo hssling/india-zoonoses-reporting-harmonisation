@@ -1,0 +1,199 @@
+"""Primary analyses P1-P3 on the tiny fixture (tests/fixtures/primary)."""
+import json
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import pandas as pd
+import pytest
+
+from zrh import REPO_ROOT
+from zrh.primary import (apply_g2, check_g1, coverage, crosswalk, flow_counts, heatmap)
+
+FIX = Path(__file__).parent / "fixtures" / "primary"
+
+
+def _read(name):
+    return pd.read_csv(FIX / name, dtype=str, keep_default_na=False)
+
+
+@pytest.fixture
+def universe():
+    return _read("universe.csv")
+
+
+@pytest.fixture
+def ratings():
+    return _read("ratings.csv")
+
+
+def test_flow_counts(universe):
+    assert flow_counts(universe) == {
+        "candidates_by_list": {"on_priority": 2, "on_idsp_p": 3, "on_idsp_l": 1, "on_animal_schedule": 4,
+                               "benchmark_only": 1},
+        "n_candidates": 6,
+        "excluded": {"not_zoonotic": 1, "syndrome_or_slot": 0, "benchmark_only_exotic": 0},
+        "n_in_scope": 5,
+    }
+
+
+def test_flow_refuses_not_classified(universe):
+    u = universe.copy()
+    u.loc[u["disease_id"] == "anthrax", "in_scope"] = ""
+    with pytest.raises(ValueError, match=r"not_classified.*anthrax.*in_scope"):
+        flow_counts(u)
+    u.loc[u["disease_id"] == "anthrax", "in_scope"] = "not_classified"
+    with pytest.raises(ValueError, match="not_classified"):
+        flow_counts(u)
+
+
+def test_flow_refuses_bad_exclusion_reason(universe):
+    u = universe.copy()
+    u.loc[u["disease_id"] == "bluetongue", "exclusion_reason"] = ""
+    with pytest.raises(ValueError, match="bluetongue.*exclusion_reason"):
+        flow_counts(u)
+    u.loc[u["disease_id"] == "bluetongue", "exclusion_reason"] = "other"
+    with pytest.raises(ValueError, match="bluetongue.*exclusion_reason"):
+        flow_counts(u)
+
+
+def test_crosswalk(universe):
+    x = crosswalk(universe)
+    assert len(x) == 6 and list(x.columns) == [
+        "disease_id", "on_priority", "on_idsp_p", "on_idsp_l", "on_animal_schedule", "benchmark_flags",
+        "in_scope", "exclusion_reason"]
+
+
+def test_coverage_categories_and_denominator(universe):
+    c = coverage(universe)["all"]
+    assert c["n_in_scope"] == 5
+    assert c["both"] == {"n": 2, "share": 0.4}
+    assert c["human_only"] == {"n": 1, "share": 0.2}
+    assert c["animal_only"] == {"n": 1, "share": 0.2}
+    assert c["neither"] == {"n": 1, "share": 0.2}
+
+
+def test_coverage_priority_subset(universe):
+    p = coverage(universe)["priority"]
+    assert p["n_in_scope"] == 2
+    assert p["both"] == {"n": 2, "share": 1.0}
+    assert p["human_only"] == {"n": 0, "share": 0.0}
+
+
+def test_coverage_excludes_out_of_scope(universe):
+    # bluetongue is on the schedule but out of scope: it must not count as animal-only
+    assert coverage(universe)["all"]["animal_only"]["n"] == 1
+
+
+def test_g1_check_passes_and_fails_closed(universe, ratings):
+    check_g1(ratings, universe)  # q_fever carries not_applicable on 1-9
+    bad = ratings.copy()
+    bad.loc[(bad["disease_id"] == "q_fever") & (bad["dimension"] == "4"), "rating"] = "not_aligned"
+    with pytest.raises(ValueError, match=r"q_fever.*dimension 4"):
+        check_g1(bad, universe)
+
+
+def test_g1_d10_exempt(universe, ratings):
+    # q_fever D10 is not_aligned (R30) and must pass the G1 check
+    assert ratings[(ratings["disease_id"] == "q_fever") & (ratings["dimension"] == "10")]["rating"].iloc[0] \
+        == "not_aligned"
+    check_g1(ratings, universe)
+
+
+def test_apply_g2(universe, ratings):
+    before = ratings.copy(deep=True)
+    out = apply_g2(ratings, universe)
+    pd.testing.assert_frame_equal(ratings, before)  # input unchanged
+    st = out[out["disease_id"] == "scrub_typhus"].copy()
+    st.index = st["dimension"].astype(int)
+    assert all(st.loc[d, "rating"] == "not_applicable" for d in range(1, 9))
+    assert st.loc[9, "rating"] == "partly_aligned"       # H_conf=partly
+    assert st.loc[10, "rating"] == "not_applicable"      # H_conf=skipped
+    assert st["g2_applied"].all()
+    assert not out[out["disease_id"] != "scrub_typhus"]["g2_applied"].any()
+    # every other disease keeps its rating
+    other = out[out["disease_id"] != "scrub_typhus"]
+    pd.testing.assert_series_equal(other["rating"], ratings.loc[other.index, "rating"])
+
+
+def test_apply_g2_d9_d10_mapping(universe, ratings):
+    for tok, d9, d10 in (("conforms", "aligned", "aligned"), ("partly", "partly_aligned", "partly_aligned"),
+                         ("does_not", "not_aligned", "not_aligned"),
+                         ("undetermined", "not_determinable", "not_determinable")):
+        r = ratings.copy()
+        for dim in ("9", "10"):
+            m = (r["disease_id"] == "scrub_typhus") & (r["dimension"] == dim)
+            r.loc[m, "rationale"] = f"H=x; A=y; rule=D{dim}; H_conf={tok}; A_conf=does_not"
+        st = apply_g2(r, universe).query("disease_id == 'scrub_typhus'").set_index("dimension")["rating"]
+        assert (st["9"], st["10"]) == (d9, d10)
+
+
+def test_apply_g2_fails_closed_without_token(universe, ratings):
+    r = ratings.copy()
+    m = (r["disease_id"] == "scrub_typhus") & (r["dimension"] == "9")
+    r.loc[m, "rationale"] = "H=x; A=y; rule=D9"
+    with pytest.raises(ValueError, match=r"scrub_typhus.*dimension 9.*H_conf"):
+        apply_g2(r, universe)
+    r = ratings.copy()
+    m = (r["disease_id"] == "scrub_typhus") & (r["dimension"] == "10")
+    r.loc[m, "rationale"] = "H=x; A=y; rule=D10; H_conf=bogus"
+    with pytest.raises(ValueError, match=r"scrub_typhus.*dimension 10"):
+        apply_g2(r, universe)
+    r = ratings.copy()  # skipped is not a D9 token
+    m = (r["disease_id"] == "scrub_typhus") & (r["dimension"] == "9")
+    r.loc[m, "rationale"] = "H=x; A=y; rule=D9; H_conf=skipped"
+    with pytest.raises(ValueError, match=r"scrub_typhus.*dimension 9"):
+        apply_g2(r, universe)
+
+
+def test_apply_g2_not_for_animal_listed_wildlife(universe, ratings):
+    u = universe.copy()
+    u.loc[u["disease_id"] == "scrub_typhus", "on_animal_schedule"] = "yes"
+    assert not apply_g2(ratings, u)["g2_applied"].any()
+
+
+def test_heatmap_keeps_not_determinable_separate(universe, ratings):
+    mat, counts = heatmap(apply_g2(ratings, universe))
+    assert list(mat.columns) == list(range(1, 11)) and len(mat) == 5
+    assert mat.loc["brucellosis", 3] == "not_determinable"
+    assert counts.loc[3, "not_determinable"] == 1
+    for col in ("aligned", "partly_aligned", "not_aligned", "not_determinable", "not_applicable"):
+        assert col in counts.columns
+    assert counts.loc[9, "partly_aligned"] >= 1
+    assert (counts.sum(axis=1) == 5).all()  # every disease counted once per dimension
+
+
+def test_heatmap_refuses_incomplete(ratings):
+    with pytest.raises(ValueError, match="rabies"):
+        heatmap(ratings[~((ratings["disease_id"] == "rabies") & (ratings["dimension"] == "10"))])
+
+
+def test_runner_refuses_unclassified_universe_and_writes_nothing(tmp_path):
+    root = tmp_path / "repo"
+    adj = root / "data" / "extraction" / "pilot" / "adjudicated"
+    adj.mkdir(parents=True)
+    u = _read("universe.csv")
+    u["in_scope"] = ""
+    u.to_csv(adj / "universe.csv", index=False)
+    shutil.copy(FIX / "ratings.csv", adj / "ratings.csv")
+    res = subprocess.run([sys.executable, "-I", str(REPO_ROOT / "src" / "10_primary.py"), "--run", "pilot",
+                          "--root", str(root)], capture_output=True, text=True)
+    assert res.returncode != 0 and "not_classified" in res.stderr + res.stdout
+    assert not (root / "outputs").exists()
+
+
+def test_runner_writes_outputs_on_fixture(tmp_path):
+    root = tmp_path / "repo"
+    adj = root / "data" / "extraction" / "full" / "adjudicated"
+    adj.mkdir(parents=True)
+    shutil.copy(FIX / "universe.csv", adj / "universe.csv")
+    shutil.copy(FIX / "ratings.csv", adj / "ratings.csv")
+    res = subprocess.run([sys.executable, "-I", str(REPO_ROOT / "src" / "10_primary.py"), "--run", "full",
+                          "--root", str(root)], capture_output=True, text=True)
+    assert res.returncode == 0, res.stderr
+    out = root / "outputs" / "full"
+    assert sorted(p.name for p in out.iterdir()) == ["p1_crosswalk.csv", "p1_flow.json", "p2_coverage.json",
+                                                      "p3_counts.csv", "p3_heatmap.csv"]
+    assert json.loads((out / "p1_flow.json").read_text())["n_in_scope"] == 5
+    assert not (root / "outputs" / "p1_flow.json").exists()

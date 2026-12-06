@@ -1,0 +1,7 @@
+disease_id,zoonotic_ref,on_priority,on_idsp_p,on_idsp_l,on_animal_schedule,schedule_group,benchmark_flags,endemicity,host_stratum,in_scope,exclusion_reason,extractor
+rabies,woah,yes,yes,yes,yes,a,woah;ihr,endemic,domestic,yes,,adjudicated
+brucellosis,woah,yes,yes,no,yes,a,woah,endemic,domestic,yes,,adjudicated
+scrub_typhus,woah,no,yes,no,no,,none,endemic,wildlife_vector_only,yes,,adjudicated
+anthrax,woah,no,no,no,yes,b,woah,endemic,domestic,yes,,adjudicated
+q_fever,woah,no,no,no,no,,woah;eu_ah,sporadic,domestic,yes,,adjudicated
+bluetongue,no,no,no,no,yes,a,woah,endemic,domestic,no,not_zoonotic,adjudicated
