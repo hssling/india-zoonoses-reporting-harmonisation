@@ -18,7 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pandas as pd  # noqa: E402
 
 from zrh import REPO_ROOT  # noqa: E402
-from zrh.primary import (apply_g2, check_g1, coverage, crosswalk, flow_counts, g2_table, heatmap)  # noqa: E402
+from zrh.primary import (_check_columns, apply_g2, check_g1, coverage, crosswalk, flow_counts, g2_table, heatmap)  # noqa: E402
 from zrh.runs import add_run_argument, run_paths  # noqa: E402
 
 
@@ -29,6 +29,8 @@ def _read(path: Path) -> pd.DataFrame:
 
 
 def compute(universe: pd.DataFrame, ratings: pd.DataFrame) -> dict:
+    for df, kind in ((universe, "universe"), (ratings, "ratings")):
+        _check_columns(df, kind)  # a named error before any column is read
     flow = flow_counts(universe)  # raises on an unclassified universe, before anything else
     cw, cov = crosswalk(universe), coverage(universe)
     # Plan: "Out-of-scope rows are dropped" (P2-R17): ratings of out-of-scope diseases are dropped and counted

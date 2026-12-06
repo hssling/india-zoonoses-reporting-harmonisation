@@ -31,10 +31,10 @@ def ratings():
 def test_flow_counts(universe):
     assert flow_counts(universe) == {
         "candidates_by_list": {"on_priority": 2, "on_idsp_p": 3, "on_idsp_l": 1, "on_animal_schedule": 4,
-                               "benchmark_only": 1},
+                               "benchmark_only": 2},
         "candidates_other_route": 0,
-        "n_candidates": 6,
-        "excluded": {"not_zoonotic": 1, "syndrome_or_slot": 0, "benchmark_only_exotic": 0},
+        "n_candidates": 7,
+        "excluded": {"not_zoonotic": 1, "syndrome_or_slot": 0, "benchmark_only_exotic": 1},
         "n_in_scope": 5,
     }
 
@@ -61,7 +61,7 @@ def test_flow_refuses_bad_exclusion_reason(universe):
 
 def test_crosswalk(universe):
     x = crosswalk(universe)
-    assert len(x) == 6 and list(x.columns) == [
+    assert len(x) == 7 and list(x.columns) == [
         "disease_id", "on_priority", "on_idsp_p", "on_idsp_l", "on_animal_schedule", "benchmark_flags",
         "in_scope", "exclusion_reason"]
 
@@ -338,7 +338,7 @@ def test_minor5_other_route_reconciles(universe):
     assert f["candidates_other_route"] == 1
     listed = ((u[["on_priority", "on_idsp_p", "on_idsp_l", "on_animal_schedule"]] == "yes").any(axis=1))
     bench = (~listed) & (u["benchmark_flags"] != "none")
-    assert listed.sum() + bench.sum() + f["candidates_other_route"] == f["n_candidates"] == 7
+    assert listed.sum() + bench.sum() + f["candidates_other_route"] == f["n_candidates"] == 8
 
 
 def test_minor6_g2_table(universe, ratings):
@@ -360,3 +360,42 @@ def test_minor6_runner_writes_g2_diseases(tmp_path):
     assert res.returncode == 0, res.stderr
     g = pd.read_csv(root / "outputs" / "full" / "p3_g2_diseases.csv", dtype=str, keep_default_na=False)
     assert g[g["g2_applied"] == "True"]["disease_id"].tolist() == ["scrub_typhus"]
+
+
+# ---------------------------------------------------------------- fix round 2
+
+def test_n1_out_of_scope_exotic_row_is_not_g1_checked(universe, ratings):
+    from importlib import util
+    spec = util.spec_from_file_location("prim10", REPO_ROOT / "src" / "10_primary.py")
+    mod = util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    for r in (ratings,
+              pd.concat([ratings, pd.DataFrame([["nipah_exotic", str(d), "aligned", "H=x; A=y; rule=D1",
+                                                 "adjudicated", "agreed"] for d in range(1, 10)],
+                                               columns=ratings.columns)], ignore_index=True)):
+        res = mod.compute(universe, r)
+        assert len(res["heatmap"]) == 5
+    check_g1(ratings, universe)  # standalone: out-of-scope rows without ratings are not violations
+
+
+def test_n1_in_scope_benchmark_only_missing_cell_still_stops(universe, ratings):
+    r = ratings[~((ratings["disease_id"] == "q_fever") & (ratings["dimension"] == "3"))]
+    with pytest.raises(ValueError, match=r"q_fever.*dimension 3.*no rating row"):
+        check_g1(r, universe)
+
+
+def test_n2_ratings_without_disease_id_named_no_traceback(tmp_path, ratings, universe):
+    root = tmp_path / "repo"
+    adj = root / "data" / "extraction" / "full" / "adjudicated"
+    adj.mkdir(parents=True)
+    universe.to_csv(adj / "universe.csv", index=False)
+    ratings.drop(columns=["disease_id"]).to_csv(adj / "ratings.csv", index=False)
+    res = subprocess.run([sys.executable, "-I", str(REPO_ROOT / "src" / "10_primary.py"), "--run", "full",
+                          "--root", str(root)], capture_output=True, text=True)
+    assert res.returncode != 0 and "disease_id" in res.stderr and "Traceback" not in res.stderr
+    assert not (root / "outputs").exists()
+
+
+def test_extractor_column_required(universe):
+    with pytest.raises(ValueError, match="missing.*extractor"):
+        flow_counts(universe.drop(columns=["extractor"]))

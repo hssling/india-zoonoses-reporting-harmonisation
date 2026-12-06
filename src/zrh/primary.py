@@ -34,7 +34,8 @@ def _unclassified(universe: pd.DataFrame, rows: pd.Series, column: str, allowed:
 
 
 def _check_columns(df: pd.DataFrame, kind: str) -> None:
-    missing = [c for c in TABLES[kind] if c not in df.columns and c != "extractor"]
+    # `extractor` is required: the adjudicated universe and ratings tables always carry it (manual 13.1, 13.3).
+    missing = [c for c in TABLES[kind] if c not in df.columns]
     if missing:
         raise ValueError(f"{kind} table: missing column(s) {missing}")
 
@@ -165,10 +166,11 @@ def _rating_of(ratings: pd.DataFrame) -> dict[tuple[str, int], str]:
 
 def check_g1(ratings: pd.DataFrame, universe: pd.DataFrame) -> None:
     """Fail closed if a disease listed on neither side lacks `not_applicable` on dimensions 1-9 (manual 5, G1:
-    "dimensions 1-9 are `not_applicable`"; dimension 10 exempt, R30). Names the cell. Never recomputes."""
+    "dimensions 1-9 are `not_applicable`"; dimension 10 exempt, R30). Names the cell. Never recomputes. Checks in-scope diseases only: out-of-scope rows
+    (e.g. benchmark_only_exotic, "counted in the flow diagram ... not audited", manual 9.2) have no ratings."""
     got = _rating_of(ratings)
     for _, u in universe.iterrows():
-        if not _is_g1(u):
+        if u["in_scope"] != "yes" or not _is_g1(u):
             continue
         for dim in range(1, 10):
             r = got.get((u["disease_id"], dim))
