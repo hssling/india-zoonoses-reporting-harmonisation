@@ -157,6 +157,8 @@ def validate_register(df: pd.DataFrame, root: Path = REPO_ROOT) -> list[str]:
         if r["fetch_method"] not in FETCH_METHODS:
             problems.append(f"{sid}: bad fetch_method {r['fetch_method']!r}")
         lf = r["local_file"]
+        if lf and not r["sha256"]:
+            problems.append(f"{sid}: local_file {lf} has no sha256 (no version proof)")
         if lf:
             p = Path(lf)
             if not p.is_absolute():
