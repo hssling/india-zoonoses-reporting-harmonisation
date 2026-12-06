@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from zrh import REPO_ROOT  # noqa: E402
 from zrh.runs import run_paths  # noqa: E402
-from zrh.stage_a import STAGE_A_SOURCES, check_stage_a, read_candidates, union_counts, union_passes  # noqa: E402
+from zrh.stage_a import STAGE_A_SOURCES, check_stage_a, read_candidates, union_counts, union_passes, union_warnings  # noqa: E402
 from zrh.xlsafe import safe_frame  # noqa: E402
 
 PASSES = ("stageA_pass1", "stageA_pass2")
@@ -41,6 +41,10 @@ def main(root: Path = REPO_ROOT, run: str | None = None) -> int:
     print(f"mapping disagreements: {c['mapping_disagreements']}")
     print(f"distinct mapped ids: {c['distinct_mapped_ids']}")
     print(f"distinct proposals: {c['distinct_proposals']}")
+    warnings = union_warnings(union)
+    print(f"WARNING list ({len(warnings)}; not failures, for the controller to look at):")
+    for w in warnings:
+        print(f"  {w}")
     print(f"{len(union)} union rows written to {(paths.compare_dir / 'stageA_compare.csv').name}")
     return 0
 

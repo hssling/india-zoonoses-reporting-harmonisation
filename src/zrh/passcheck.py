@@ -97,7 +97,8 @@ def universe_sources_problems(out_dir: Path, universe: pd.DataFrame, root: Path)
 # token; an id followed by any other `.<letters>` (`x__y.page`, `x__y.p3`) cannot be told from a capture id with a
 # stray suffix, so it is treated as a capture id (fail closed; Task 2 N2, Task 4a).
 FILE_EXTENSIONS = ("pdf", "html", "htm", "txt", "csv", "xlsx", "xls", "docx", "doc", "pptx", "png", "jpg", "jpeg",
-                   "json", "md", "zip", "xml", "tsv", "yaml", "yml", "py")
+                   "json", "md", "zip", "xml", "tsv", "yaml", "yml", "py", "gif", "tif", "tiff", "rtf", "odt", "ods", "log",
+                   "bak", "xlsm", "svg", "bmp", "webp", "eml")
 _CAPTURE_TOKEN = re.compile(r"(?<!\w)(\w+" + SEP + r"[\w-]*\w)(?![\w-])(?!\.(?i:" + "|".join(FILE_EXTENSIONS)
                             + r")(?!\w))")
 
@@ -146,6 +147,14 @@ def capture_file_problems(out_dir: Path, root: Path) -> list[str]:
     """When a pass cites any capture: validate_captures (raw file present, sha256 as recorded, text extract present)
     on the cited rows, and a cited id with no row is reported."""
     return cited_capture_problems(cited_capture_ids(out_dir), root)
+
+
+def _basis_capture_ids(folder: Path) -> set[str]:
+    path = Path(folder) / "universe_sources.csv"
+    if not path.exists():
+        return set()
+    df = _read(path)
+    return {t for v in df["reference"] for t in _CAPTURE_TOKEN.findall(v)} if "reference" in df.columns else set()
 
 
 def cited_capture_problems(cited, root: Path) -> list[str]:
@@ -226,6 +235,9 @@ def load_pass_pair(root: Path, table: str, run: str, with_quote_check: bool = Fa
             df = got[0] if with_quote_check else got
             folder = run_paths(root, run).pass_dir(name)
             problems.extend(f"{name}: {p}" for p in universe_sources_problems(folder, df, root))
+            # I2 (P2-R23): the capture files cited only in universe_sources.csv are checked too, naming the file
+            problems.extend(f"{name}: universe_sources.csv cites a capture that fails its file check: {p}"
+                            for p in cited_capture_problems(_basis_capture_ids(folder), root))
         if problems:
             raise SystemExit("universe_sources.csv check failed (return the file to the pass):\n"
                              + "\n".join(problems))

@@ -128,3 +128,35 @@ def test_dot_suffix_capture_with_no_row_fails_the_basis_check(tmp_path):
             out / "universe_sources.csv", index=False)
         probs = universe_sources_problems(out, u, root)
         assert bool(any("woah_disease_pages__nipah" in p for p in probs)) is bad, (ref, probs)
+
+
+# ---- fix round 1 (P2-R23) I2: the capture FILES cited only in universe_sources.csv are checked in a full run
+
+def _cap_universe_pass(root, name, cid):
+    (root / "data" / "extraction" / "full").mkdir(parents=True, exist_ok=True)
+    out = root / "data" / "extraction" / "full" / name
+    out.mkdir()
+    row = {c: "not_classified" for c in TABLES["universe"]}
+    row.update(disease_id="rabies", schedule_group="", extractor=name, zoonotic_ref="yes")
+    pd.DataFrame([row], columns=TABLES["universe"]).to_csv(out / "universe.csv", index=False)
+    pd.DataFrame([{"disease_id": "rabies", "field": "zoonotic_ref", "value": "yes", "basis": "b",
+                   "reference": cid, "note": ""}], columns=UNIVERSE_SOURCES).to_csv(
+        out / "universe_sources.csv", index=False)
+
+
+@pytest.mark.parametrize("tamper", [None, "file", "missing_file", "missing_text"])
+def test_full_universe_pair_checks_capture_files_cited_in_the_basis_file(tmp_path, tamper):
+    root, cid = _real_root(tmp_path, tamper=tamper)
+    _cap_universe_pass(root, "pass1", cid)
+    _cap_universe_pass(root, "pass2", cid)
+    if tamper is None:
+        assert len(load_pass_pair(root, "universe", "full")[0]) == 1
+        return
+    with pytest.raises(SystemExit) as e:
+        load_pass_pair(root, "universe", "full")
+    assert cid in str(e.value) and "universe_sources.csv" in str(e.value) and "pass1" in str(e.value)
+
+
+def test_capture_token_covers_more_extensions():
+    for ext in ("gif", "tif", "tiff", "rtf", "odt", "ods", "log", "bak", "xlsm", "svg", "bmp", "webp", "eml"):
+        assert _CAPTURE_TOKEN.findall(f"x__y.{ext}") == [], ext

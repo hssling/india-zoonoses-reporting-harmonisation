@@ -55,18 +55,36 @@ def page_variants(text: str) -> tuple[str, str]:
     return _squash(_HYPHEN_BREAK.sub("", t)), _squash(_HYPHEN_BREAK.sub("-", t))
 
 
-def _on_page(key: str, variants: tuple[str, str]) -> bool:
-    pat = re.compile(r"(?<!\w)" + re.escape(key) + r"(?!\w)")
-    return any(pat.search(v) for v in variants)
+_NAME_BREAK = re.compile(r"-\s+")
+
+
+def name_keys(name: str) -> set[str]:
+    """The keys a printed name may be found under: as written, and with a hyphen-plus-space (a line break inside the
+    cell) joined or kept, as `page_variants` does for the page (`Brucel- losis` -> `brucellosis`, `foot-and-mouth`)."""
+    t = _prep(name)
+    keys = {name_key(name), name_key(_NAME_BREAK.sub("", t)), name_key(_NAME_BREAK.sub("-", t))}
+    return {k for k in keys if k}
+
+
+def _on_page(keys: set[str], variants: tuple[str, str]) -> bool:
+    pats = [re.compile(r"(?<!\w)" + re.escape(k) + r"(?!\w)") for k in keys]
+    return any(p.search(v) for p in pats for v in variants)
 
 
 def _page_texts(root: Path, source_id: str, page: int) -> list[str] | None:
+    """The page's native and OCR texts (None if neither file exists); ValueError naming the file if one is not UTF-8."""
     d = Path(root) / "data_local" / "text" / source_id
     files = [d / f"p{page:03d}.txt", d / f"p{page:03d}.ocr.txt"]
     found = [f for f in files if f.exists()]
     if not found:
         return None
-    return [f.read_text(encoding="utf-8") for f in found]
+    out = []
+    for f in found:
+        try:
+            out.append(f.read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError) as exc:
+            raise ValueError(f"{f.name} of {source_id} cannot be read as UTF-8 ({exc})") from exc
+    return out
 
 
 def _read_rows(path: Path) -> tuple[list[str] | None, list[tuple[int, list[str]]], list[str]]:
@@ -113,8 +131,8 @@ def check_stage_a(folder: Path, root: Path) -> list[str]:
         return [f"{CANDIDATES} csv_line 1: header must be exactly {','.join(STAGE_A_COLUMNS)}"]
     if folder.name not in STAGE_A_EXTRACTORS:
         problems.append(f"{folder.name}: the folder must be named one of {' or '.join(STAGE_A_EXTRACTORS)}")
-    pages: dict[tuple[str, int], tuple[str, str] | None] = {}
-    seen: dict[tuple[str, str, str], int] = {}
+    pages: dict[tuple[str, int], tuple[str, str] | str | None] = {}
+    seen: dict[tuple[str, str, str, str], int] = {}
     per_source = {s: 0 for s in STAGE_A_SOURCES}
     for line, cells in rows:
         tag = f"{CANDIDATES} csv_line {line}"
@@ -138,6 +156,9 @@ def check_stage_a(folder: Path, root: Path) -> list[str]:
         if prop and not PROPOSED_ID.fullmatch(prop):
             problems.append(f"{tag}: proposed_id {prop!r} must be lower case letters, digits and single underscores")
         key = name_key(r["printed_name"])
+        keys = name_keys(r["printed_name"])
+        if r["printed_name"].strip() and not keys:
+            problems.append(f"{tag}: printed_name {r['printed_name']!r} has no letters or digits")
         if did:
             if did not in known_ids:
                 problems.append(f"{tag}: disease_id {did!r} is not in data/disease_synonyms.csv")
@@ -147,20 +168,26 @@ def check_stage_a(folder: Path, root: Path) -> list[str]:
                                 "leave disease_id empty and write proposed_id")
         if not re.fullmatch(r"[1-9][0-9]*", r["pdf_page"]):
             problems.append(f"{tag}: pdf_page {r['pdf_page']!r} must be a positive integer")
-        elif sid in per_source and key:
+        elif sid in per_source and keys:
             page = int(r["pdf_page"])
             if (sid, page) not in pages:
-                texts = _page_texts(root, sid, page)
-                pages[(sid, page)] = None if texts is None else tuple(
-                    " ".join(v[i] for v in (page_variants(t) for t in texts)) for i in (0, 1))
+                try:
+                    texts = _page_texts(root, sid, page)
+                    pages[(sid, page)] = None if texts is None else tuple(
+                        " ".join(v[i] for v in (page_variants(t) for t in texts)) for i in (0, 1))
+                except ValueError as exc:
+                    pages[(sid, page)] = str(exc)
             variant = pages[(sid, page)]
             if variant is None:
                 problems.append(f"{tag}: no text file data_local/text/{sid}/p{page:03d}.txt or .ocr.txt")
-            elif not _on_page(key, variant):
+            elif isinstance(variant, str):
+                problems.append(f"{tag}: {variant}")
+            elif not _on_page(keys, variant):
                 problems.append(f"{tag}: printed_name {r['printed_name']!r} is not on page {page} of {sid}")
-        dup = (sid, r["list_part"], r["printed_name"])
+        dup = (sid, r["list_part"], r["printed_name"], r["pdf_page"])
         if dup in seen:
-            problems.append(f"{tag}: duplicate of csv_line {seen[dup]} (source_id, list_part, printed_name)")
+            problems.append(f"{tag}: duplicate of csv_line {seen[dup]} (source_id, list_part, printed_name, "
+                            "pdf_page)")
         else:
             seen[dup] = line
     problems.extend(f"{CANDIDATES}: source {s} has no rows" for s, n in per_source.items() if n == 0)
@@ -179,7 +206,8 @@ def _joined(values) -> str:
 
 def _side(df: pd.DataFrame, suffix: str) -> pd.DataFrame:
     """One row per (source_id, normalised printed name) of one pass; repeated values of the merged rows are joined."""
-    df = df.assign(_key=[name_key(n) for n in df["printed_name"]])
+    df = df.assign(_key=[name_key(n) for n in df["printed_name"]],
+                   disease_id=df["disease_id"].str.strip(), proposed_id=df["proposed_id"].str.strip())
     out = []
     for (sid, key), g in df.groupby(["source_id", "_key"], sort=False):
         ids = {x for x in (g["disease_id"].tolist() + g["proposed_id"].tolist()) if x}
@@ -224,3 +252,21 @@ def union_counts(p1: pd.DataFrame, p2: pd.DataFrame, union: pd.DataFrame) -> dic
         "distinct_mapped_ids": len(ids("disease_id_pass1") | ids("disease_id_pass2")),
         "distinct_proposals": len(ids("proposed_id_pass1") | ids("proposed_id_pass2")),
     }
+
+
+SHORT_NAME_CHARS = 3
+
+
+def union_warnings(union: pd.DataFrame) -> list[str]:
+    """Controller warnings (not failures): one-word printed names of at most 3 characters (a substring of any page can
+    pass the on-page check) and rows listed by one pass only."""
+    out = []
+    for _, r in union.iterrows():
+        n = str(r["printed_name"]).strip()
+        if len(n.split()) == 1 and len(n) <= SHORT_NAME_CHARS:
+            out.append(f"short one-word name {n!r} ({r['source_id']})")
+    for _, r in union.iterrows():
+        if r["in_pass1"] == "no" or r["in_pass2"] == "no":
+            only = "pass1" if r["in_pass2"] == "no" else "pass2"
+            out.append(f"one pass only ({only}): {r['printed_name']!r} ({r['source_id']})")
+    return out

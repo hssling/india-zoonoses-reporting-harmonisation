@@ -276,3 +276,70 @@ def test_union_is_full_run_only(tmp_path):
     root = _both(tmp_path, _good_rows("stageA_pass1"), [_row(x, extractor="stageA_pass2") for x in STAGE_A_SOURCES])
     with pytest.raises(SystemExit):
         UNION.main(root=root, run="pilot")
+
+
+# ------------------------------------------------------------------ fix round 1 (P2-R23)
+
+def test_name_with_no_letters_or_digits_is_a_problem(tmp_path):
+    for bad in ("--", "...", "(", " . "):
+        probs = _check(tmp_path / f"n{ord(bad[0])}", _good_rows() + [
+            _row(STAGE_A_SOURCES[0], name=bad, did="", prop="x")])
+        assert len(probs) == 1 and "csv_line 15" in probs[0] and "no letters or digits" in probs[0], (bad, probs)
+
+
+def test_same_name_on_two_pages_of_one_list_part_is_not_a_duplicate(tmp_path):
+    root = _root(tmp_path)
+    (root / "data_local" / "text" / STAGE_A_SOURCES[0] / "p002.txt").write_text(PAGE, encoding="utf-8")
+    _write(_folder(root), _good_rows() + [_row(STAGE_A_SOURCES[0], page="2")])
+    assert check_stage_a(_folder(root), root) == []
+    _write(_folder(root), _good_rows() + [_row(STAGE_A_SOURCES[0], page="2"), _row(STAGE_A_SOURCES[0], page="2")])
+    probs = check_stage_a(_folder(root), root)
+    assert len(probs) == 1 and "duplicate" in probs[0]
+
+
+def test_undecodable_page_is_a_named_problem(tmp_path):
+    root = _root(tmp_path)
+    (root / "data_local" / "text" / STAGE_A_SOURCES[0] / "p001.txt").write_bytes(b"Anthrax \xff\xfe bad")
+    _write(_folder(root), _good_rows())
+    probs = check_stage_a(_folder(root), root)
+    assert len(probs) == 1 and "csv_line 2" in probs[0] and "p001" in probs[0] and "UTF-8" in probs[0]
+
+
+def test_printed_name_broken_across_lines_matches(tmp_path):
+    root = _root(tmp_path)
+    (root / "data_local" / "text" / STAGE_A_SOURCES[1] / "p001.txt").write_text(
+        "Anthrax\nBrucel-\nlosis\nFoot-and-\nmouth disease\n", encoding="utf-8")
+    rows = _good_rows() + [
+        _row(STAGE_A_SOURCES[1], name="Brucel-\nlosis", did="", prop="brucellosis"),
+        _row(STAGE_A_SOURCES[1], name="Brucel- losis", part="p2", did="", prop="brucellosis"),
+        _row(STAGE_A_SOURCES[1], name="Foot-and-\nmouth disease", did="", prop="fmd")]
+    _write(_folder(root), rows)
+    assert check_stage_a(_folder(root), root) == []
+
+
+def test_padded_ids_do_not_cause_a_false_mapping_disagreement(tmp_path):
+    s = STAGE_A_SOURCES[0]
+    r1 = _good_rows("stageA_pass1") + [_row(s, name="Rabies", did="", prop="rabies_x")]
+    r2 = [_row(x, extractor="stageA_pass2") for x in STAGE_A_SOURCES] + [
+        _row(s, name="Rabies", did="", prop=" rabies_x ", extractor="stageA_pass2")]
+    root = _both(tmp_path, r1, r2)
+    UNION.main(root=root, run="full")
+    df = _compare(root)
+    assert df[df["printed_name"] == "Rabies"].iloc[0]["mapping_agree"] == "yes"
+    assert df[df["printed_name"] == "Rabies"].iloc[0]["proposed_id_pass2"] == "rabies_x"
+
+
+def test_union_prints_a_warning_list(tmp_path, capsys):
+    s = STAGE_A_SOURCES[0]
+    r1 = _good_rows("stageA_pass1") + [_row(s, name="Q fever", did="q_fever"), _row(s, name="Rabies", did="rabies")]
+    r2 = [_row(x, extractor="stageA_pass2") for x in STAGE_A_SOURCES] + [
+        _row(s, name="Rabies", did="rabies", extractor="stageA_pass2")]
+    root = _both(tmp_path, r1, r2)
+    root_page = root / "data_local" / "text" / s / "p001.txt"
+    root_page.write_text(PAGE + " Q a", encoding="utf-8")
+    r1.append(_row(s, name="Q", part="x", did="", prop="q"))
+    _write(_folder(root, "stageA_pass1"), r1)
+    assert UNION.main(root=root, run="full") == 0
+    out = capsys.readouterr().out
+    assert "WARNING" in out and "short one-word name" in out and "'Q'" in out
+    assert "one pass only" in out and "Q fever" in out
