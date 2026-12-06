@@ -27,6 +27,11 @@ SET_SEP = " | "
 
 BLIND_AUTHOR_COLS = ["author_value", "author_note", "decision_entry"]
 DISAGREE_AUTHOR_COLS = ["author_decision", "author_note", "decision_entry"]
+# OCR-only quotes (`ok_ocr`) are accepted provisionally; the author confirms each against the page image (manual
+# 12.6, R11; final review I5). author_confirmed: yes | no.
+OCR_COLS = ["source_id", "pdf_page", "quote", "disease_id", "side", "dimension", "element"]
+OCR_AUTHOR_COLS = ["author_confirmed", "author_note", "decision_entry"]
+OCR_SHEET = "ocr_confirm"
 # Never shown on the blind sheet, whatever the caller passes in (R16: key + citation only).
 _BLIND_FORBIDDEN = {"pass1", "pass2", "agree", "value", "rating", "status", "quote", "rationale",
                     "quote_check", "instrument", "instrument_date", "extractor"}
@@ -57,6 +62,53 @@ def compare(pass1: pd.DataFrame, pass2: pd.DataFrame, key: list[str], field: str
         out[c] = out[c].fillna("").astype(str).str.strip()
     out["agree"] = (out["_merge"] == "both") & (out["pass1"].map(norm_value) == out["pass2"].map(norm_value))
     return out[key + ["pass1", "pass2", "agree"]]
+
+
+def blank_universe_cells(cmp_: pd.DataFrame, p1: pd.DataFrame, p2: pd.DataFrame) -> tuple[pd.Series, pd.Series]:
+    """The universe cells that are not compared (R58), as two masks over the rows of `cmp_` (a long-format compare):
+    (blank in both passes, for a disease both passes have -> n_both_blank;
+     blank in the one pass that has the disease -> n_missing_key, freeze bundle item 8).
+    The one place this rule lives: 02_compare_passes leaves these cells out, adjudicate treats them as agreed
+    (final review I2). A cell filled in one pass only is a disagreement, whichever pass lacks the disease.
+    """
+    blank = (cmp_["pass1"].map(norm_value) == "") & (cmp_["pass2"].map(norm_value) == "")
+    in_both = cmp_["disease_id"].isin(set(p1["disease_id"]) & set(p2["disease_id"]))
+    return blank & in_both, blank & ~in_both
+
+
+def ocr_rows(facts: pd.DataFrame, quote_check: pd.Series) -> pd.DataFrame:
+    """Facts rows whose quote was matched only in the OCR text (`ok_ocr`), one per source, page and quote."""
+    rows = facts.loc[quote_check.reindex(facts.index).eq("ok_ocr"), OCR_COLS].astype(str)
+    rows = rows.assign(_q=rows["quote"].map(normalise))
+    return rows.drop_duplicates(["source_id", "pdf_page", "_q"]).drop(columns="_q").reset_index(drop=True)
+
+
+def read_ocr_confirmations(path: Path) -> pd.DataFrame:
+    """The author's `ocr_confirm` sheet (read only); empty when the file or the sheet does not exist.
+
+    Fails closed (ValueError) on an `author_confirmed` other than yes, no or blank (blank = not yet confirmed).
+    """
+    cols = OCR_COLS + OCR_AUTHOR_COLS
+    path = Path(path)
+    if not path.exists():
+        return pd.DataFrame(columns=cols)
+    wb = openpyxl.load_workbook(path, read_only=True)
+    try:
+        if OCR_SHEET not in wb.sheetnames:
+            return pd.DataFrame(columns=cols)
+    finally:
+        wb.close()
+    df = pd.read_excel(path, sheet_name=OCR_SHEET, dtype=str, keep_default_na=False)
+    missing = [c for c in cols if c not in df.columns]
+    if missing:
+        raise ValueError(f"{path.name}: sheet '{OCR_SHEET}' lacks column(s) {missing}")
+    df = df[cols].apply(lambda s: s.str.strip())
+    df["author_confirmed"] = df["author_confirmed"].str.lower()
+    bad = [f"{OCR_SHEET} row {i + 2}: author_confirmed {v!r} (yes, no or blank)"
+           for i, v in df["author_confirmed"].items() if v not in ("yes", "no", "")]
+    if bad:
+        raise ValueError(f"{path.name}: invalid author entries:\n" + "\n".join(bad))
+    return df
 
 
 def set_unit_value(pairs) -> str:
@@ -188,7 +240,10 @@ def read_author_workbook(path: Path, table: str) -> tuple[pd.DataFrame, pd.DataF
     return frames[0], frames[1]
 
 
-def write_author_workbook(disagreements: pd.DataFrame, sample: pd.DataFrame, path: Path) -> None:
+def write_author_workbook(disagreements: pd.DataFrame, sample: pd.DataFrame, path: Path,
+                          ocr: pd.DataFrame | None = None) -> None:
+    """Write the author workbook: blind_sample and disagreements sheets, plus `ocr_confirm` (facts: the OCR-only
+    quotes to confirm against the page image, I5) when `ocr` is given. Never overwrites author work."""
     path = Path(path)
     if path.exists():
         try:
@@ -198,6 +253,7 @@ def write_author_workbook(disagreements: pd.DataFrame, sample: pd.DataFrame, pat
         _require_expected_layout(path)  # R59: a renamed sheet or deleted author column hides author work from the guard
     guard_author_file(path, "blind_sample", BLIND_AUTHOR_COLS)
     guard_author_file(path, "disagreements", DISAGREE_AUTHOR_COLS)
+    guard_author_file(path, OCR_SHEET, OCR_AUTHOR_COLS)
     blind = sample.drop(columns=[c for c in sample.columns if c in _BLIND_FORBIDDEN]).copy()
     dis = disagreements.copy()
     for c in BLIND_AUTHOR_COLS:
@@ -208,3 +264,8 @@ def write_author_workbook(disagreements: pd.DataFrame, sample: pd.DataFrame, pat
     with pd.ExcelWriter(path, engine="openpyxl") as xw:
         safe_frame(blind).to_excel(xw, sheet_name="blind_sample", index=False)
         safe_frame(dis).to_excel(xw, sheet_name="disagreements", index=False)
+        if ocr is not None:
+            sheet = ocr[OCR_COLS].copy()
+            for c in OCR_AUTHOR_COLS:
+                sheet[c] = ""
+            safe_frame(sheet).to_excel(xw, sheet_name=OCR_SHEET, index=False)

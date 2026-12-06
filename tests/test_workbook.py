@@ -98,6 +98,8 @@ QUOTE = "the quick brown fox jumps over the lazy dog today"
 
 def _root(tmp_path, quote_on_page=True):
     (tmp_path / "data").mkdir()
+    # a stand-in register (I3): S1 is not a governing source, so pilot runs report it as FLAGGED only
+    pd.DataFrame([{"source_id": "S1", "side": "human"}]).to_csv(tmp_path / "data" / "source_register.csv", index=False)
     pd.DataFrame({"disease_id": ["d1", "d2"]}).to_csv(tmp_path / "data" / "disease_synonyms.csv", index=False)
     sdir = tmp_path / "data_local" / "text" / "S1"
     sdir.mkdir(parents=True)

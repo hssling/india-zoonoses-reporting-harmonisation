@@ -264,6 +264,8 @@ def test_adjudicate_universe_returns_the_wide_table():
 
 def _root(tmp_path):
     (tmp_path / "data").mkdir()
+    # a stand-in register (I3): S1 is not a governing source, so pilot runs report it as FLAGGED only
+    pd.DataFrame([{"source_id": "S1", "side": "human"}]).to_csv(tmp_path / "data" / "source_register.csv", index=False)
     SYN.to_csv(tmp_path / "data" / "disease_synonyms.csv", index=False)
     sdir = tmp_path / "data_local" / "text" / "S1"
     sdir.mkdir(parents=True)
@@ -312,8 +314,127 @@ def test_runner_writes_adjudicated_table_and_agreement_json(tmp_path):
                                     "element_not_supported": 1, "author_other": 0}
     assert out["decision_entry_counts"] == {"tool_entered": len(blind) + len(dis)}
     assert out["blind_sample"]["n_units"] == len(blind)
+    # v0.1.1 checks are reported on a pilot run, never applied to the rows (R65): S1 governs no side (I3); the
+    # element_not_supported row is not a fact; no quote is OCR-only (I5)
+    assert len(out["flags"]["governing_source"]) == 5 and out["flags"]["ocr_unconfirmed"] == []
 
 
 def test_runner_refuses_without_pilot(tmp_path):
     with pytest.raises(SystemExit):
         AGREE.main(tmp_path, tables=("facts",), pilot=False)
+
+
+# ---------------------------------------------------------------- final review I2: universe missing keys
+
+def _urow(d, ex="pass1", **kw):
+    row = {"disease_id": d, "zoonotic_ref": "", "on_priority": "", "on_idsp_p": "yes", "on_idsp_l": "no",
+           "on_animal_schedule": "yes", "schedule_group": "a", "benchmark_flags": "", "endemicity": "",
+           "host_stratum": "", "in_scope": "", "exclusion_reason": "", "extractor": ex}
+    row.update(kw)
+    return row
+
+
+NO_UDIS = pd.DataFrame(columns=["disease_id", "column", "author_decision", "author_note"])
+
+
+def test_adjudicate_universe_disease_in_one_pass_only_with_blank_cells_needs_no_decision():
+    blank = {c: "" for c in ("on_idsp_p", "on_idsp_l", "on_animal_schedule")}
+    u1 = pd.DataFrame([_urow("d1", **blank), _urow("d2")])
+    u2 = pd.DataFrame([_urow("d2", "pass2")])
+    adj, counts = adjudicate(u1, u2, NO_UDIS, "universe")
+    assert counts["n"] == 0
+    d1 = adj.set_index("disease_id").loc["d1"]
+    assert d1["on_idsp_p"] == "" and d1["extractor"] == "pass1" and d1["adjudication"] == "agreed"
+
+
+def test_adjudicate_universe_missing_key_with_a_filled_cell_needs_a_decision():
+    u1 = pd.DataFrame([_urow("d1", on_idsp_l="", on_animal_schedule=""), _urow("d2")])
+    u2 = pd.DataFrame([_urow("d2", "pass2")])
+    with pytest.raises(ValueError, match="no author decision") as e:
+        adjudicate(u1, u2, NO_UDIS, "universe")
+    assert "on_idsp_p" in str(e.value) and "on_idsp_l" not in str(e.value)
+    dis = pd.DataFrame([{"disease_id": "d1", "column": "on_idsp_p", "author_decision": "yes", "author_note": "n"}])
+    adj, counts = adjudicate(u1, u2, dis, "universe")
+    assert counts["author_chose_pass1"] == 1 and len(adj) == 2
+
+
+def test_compare_and_adjudicate_share_the_blank_cell_filter():
+    from zrh.workbook import blank_universe_cells, compare, long_universe
+    u1 = long_universe(pd.DataFrame([_urow("d1", on_idsp_p=""), _urow("d2", on_idsp_p="")]))
+    u2 = long_universe(pd.DataFrame([_urow("d2", "pass2")]))
+    cmp_ = compare(u1, u2, ["disease_id", "column"], "value")
+    both, missing = blank_universe_cells(cmp_, u1, u2)
+    assert int(both.sum()) == 6  # d2: the six cells blank in both passes (on_idsp_p is filled in pass 2)
+    assert int(missing.sum()) == 7  # d1 (pass 1 only): its seven blank cells
+
+
+# ---------------------------------------------------------------- final review I7: ratings vs adjudicated facts
+
+def _rating(d, dim, rationale):
+    return {"disease_id": d, "dimension": dim, "rating": "partly_aligned", "rationale": rationale,
+            "extractor": "pass1", "adjudication": "agreed"}
+
+
+def test_rationale_codes_must_be_adjudicated_fact_values():
+    from zrh.adjudication import rating_fact_mismatches
+    facts = pd.DataFrame([_fact("d1", "6", "clinical", "other_sign", "author"),
+                          _fact("d1", "6", "clinical", "fever", "pass1", side="animal"),
+                          _fact("d1", "8", "unit", "aggregate_count+individual_case", "pass1"),
+                          _fact("d1", "8", "data_link", "planned_link", "pass1"),
+                          _fact("d1", "5", "tier", ENS, "author")])
+    ratings = pd.DataFrame([
+        _rating("d1", "6", "H=clinical:respiratory; A=clinical:fever; rule=D6"),   # contradicts the facts
+        _rating("d1", "8", "H=unit:individual_case; A=absent; rule=G4; link=planned_link"),  # incomplete
+        _rating("d1", "5", "H=unlocated; A=absent; rule=G3"),                      # ENS rows are not facts
+        _rating("d1", "2", "free text from an author note")])
+    found = {(m["dimension"], m["side"], m["kind"]) for m in rating_fact_mismatches(facts, ratings)}
+    assert ("6", "human", "rationale_code_not_in_facts") in found
+    assert ("6", "human", "fact_not_in_rationale") in found
+    assert ("8", "human", "fact_not_in_rationale") in found
+    assert ("2", "", "rationale_not_parseable") in found
+    assert not any(d in ("5",) for d, _, _ in found)
+    assert not any(s == "animal" for _, s, _ in found)
+
+
+def test_data_link_is_checked_against_the_link_item():
+    from zrh.adjudication import rating_fact_mismatches
+    facts = pd.DataFrame([_fact("d1", "8", "data_link", "planned_link", "pass1")])
+    ratings = pd.DataFrame([_rating("d1", "8", "H=absent; A=absent; rule=G5; link=none_located")])
+    (m,) = rating_fact_mismatches(facts, ratings)
+    assert m["kind"] == "link_not_data_link"
+
+
+# ---------------------------------------------------------------- final review I5: OCR quotes need confirmation
+
+def test_ocr_quotes_go_to_the_author_and_unconfirmed_ones_are_reported(tmp_path):
+    from zrh.adjudication import ocr_unconfirmed
+    from zrh.workbook import OCR_AUTHOR_COLS, ocr_rows, read_ocr_confirmations
+    facts = pd.DataFrame([_fact("d1", "4", "", "weekly", "pass1"), _fact("d2", "4", "", "24h", "pass1")])
+    checks = pd.Series(["ok_ocr", "ok"], index=facts.index)
+    ocr = ocr_rows(facts, checks)
+    assert list(ocr["disease_id"]) == ["d1"]
+    p = tmp_path / "f.xlsx"
+    from zrh.workbook import write_author_workbook
+    write_author_workbook(pd.DataFrame({"disease_id": []}), pd.DataFrame({"disease_id": []}), p, ocr=ocr)
+    conf = read_ocr_confirmations(p)
+    assert list(conf.columns)[-len(OCR_AUTHOR_COLS):] == OCR_AUTHOR_COLS and len(conf) == 1
+    pending = ocr_unconfirmed(facts, checks, conf)
+    assert [(u["disease_id"], u["status"]) for u in pending] == [("d1", "unconfirmed")]
+    conf.loc[0, "author_confirmed"] = "yes"
+    assert ocr_unconfirmed(facts, checks, conf) == []
+    conf.loc[0, "author_confirmed"] = "no"
+    assert ocr_unconfirmed(facts, checks, conf)[0]["status"] == "rejected"
+    assert ocr_unconfirmed(facts, checks, read_ocr_confirmations(tmp_path / "absent.xlsx"))[0]["status"] == \
+        "unconfirmed"
+
+
+def test_ocr_sheet_is_guarded_once_filled(tmp_path):
+    from zrh.workbook import ocr_rows, write_author_workbook
+    facts = pd.DataFrame([_fact("d1", "4", "", "weekly", "pass1")])
+    ocr = ocr_rows(facts, pd.Series(["ok_ocr"], index=facts.index))
+    p = tmp_path / "f.xlsx"
+    empty = pd.DataFrame({"disease_id": []})
+    write_author_workbook(empty, empty, p, ocr=ocr)
+    _fill(p, "ocr_confirm", "author_confirmed", ["yes"])
+    with pytest.raises(SystemExit):
+        write_author_workbook(empty, empty, p, ocr=ocr)

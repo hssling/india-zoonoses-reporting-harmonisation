@@ -14,6 +14,13 @@ endemicity (ruling R52). A universe cell blank in BOTH passes (not yet classifie
 agreement, alpha and blind sample and counted as n_both_blank; blank in one pass only is a disagreement (R58).
 A universe cell of a disease that only one pass has, left blank by that pass, is left out the same way but counted
 as n_missing_key, never as n_both_blank; a filled cell of such a disease stays a disagreement (freeze bundle item 8).
+That rule lives in zrh.workbook.blank_universe_cells, shared with the adjudication (final review I2); outside the
+pilot the two universe passes must cover the same diseases (a pass that omitted one is returned to it).
+A cell coded in one pass only counts as a disagreement in percent agreement AND in nominal alpha (final review C1).
+The facts workbook carries an `ocr_confirm` sheet listing every quote matched only in OCR text (`ok_ocr`), for the
+author to confirm against the page image (manual 12.6; final review I5). Extraction-rule checks added in v0.1.1
+(a fact's source must govern its side, I3) stop a full run and are reported as FLAGGED on the released pilot
+passes, which are never altered (R65).
 """
 import argparse
 import json
@@ -22,11 +29,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import pandas as pd  # noqa: E402
+
 from zrh import REPO_ROOT  # noqa: E402
 from zrh.passcheck import load_checked_pass  # noqa: E402
 from zrh.reliability import blind_sample, reliability_summary  # noqa: E402
 from zrh.workbook import TABLE_KEYS as KEYS  # noqa: E402
-from zrh.workbook import blind_units, compare, long_universe, norm_value, write_author_workbook  # noqa: E402
+from zrh.workbook import (blank_universe_cells, blind_units, compare, long_universe, norm_value,  # noqa: E402
+                          ocr_rows, write_author_workbook)
 from zrh.xlsafe import safe_frame  # noqa: E402
 
 STRATA = {"facts": ["dimension", "side"], "ratings": ["dimension"], "state_matrix": ["disease_id"],
@@ -41,22 +51,25 @@ def main(root: Path = REPO_ROOT, table: str = "facts", pilot: bool = False) -> i
         raise SystemExit("only --pilot is implemented")
     root = Path(root)
     key, field = KEYS[table]
-    p1 = load_checked_pass(root, table, "pass1")
-    p2 = load_checked_pass(root, table, "pass2")
+    strict = not pilot
+    p1, qc1 = load_checked_pass(root, table, "pass1", strict=strict, with_quote_check=True)
+    p2, qc2 = load_checked_pass(root, table, "pass2", strict=strict, with_quote_check=True)
     if table == "universe":
+        only = sorted(set(p1["disease_id"]) ^ set(p2["disease_id"]))
+        if only and strict:
+            raise SystemExit(f"universe: disease(s) in one pass only: {only}; return the universe table to the pass "
+                             "that omitted them")
         p1, p2 = long_universe(p1), long_universe(p2)
 
     cmp_ = compare(p1, p2, key, field)
     n_both_blank = n_missing_key = None
     if table == "universe":  # R58: both blank = nothing to compare; one blank = disagreement (kept)
-        blank = (cmp_["pass1"] == "") & (cmp_["pass2"] == "")
-        in_both = cmp_["disease_id"].isin(set(p1["disease_id"]) & set(p2["disease_id"]))
-        n_both_blank = int((blank & in_both).sum())
-        n_missing_key = int((blank & ~in_both).sum())
-        missing = sorted(set(cmp_.loc[~in_both, "disease_id"]))
+        both, missing_key = blank_universe_cells(cmp_, p1, p2)
+        n_both_blank, n_missing_key = int(both.sum()), int(missing_key.sum())
+        missing = sorted(set(cmp_["disease_id"]) - (set(p1["disease_id"]) & set(p2["disease_id"])))
         if missing:
             print(f"universe: disease(s) in one pass only: {missing}")
-        cmp_ = cmp_[~blank].reset_index(drop=True)
+        cmp_ = cmp_[~(both | missing_key)].reset_index(drop=True)
     (root / "data" / "extraction").mkdir(parents=True, exist_ok=True)
     safe_frame(cmp_).to_csv(root / "data" / "extraction" / f"compare_{table}.csv", index=False)
 
@@ -82,7 +95,11 @@ def main(root: Path = REPO_ROOT, table: str = "facts", pilot: bool = False) -> i
         agreed["cited"] = ""
         cells = agreed[key + ["cited"]]
     sample = blind_sample(cells, STRATA[table]) if len(cells) else cells
-    write_author_workbook(dis, sample, root / "data_local" / "author" / f"{table}_author_check.xlsx")
+    ocr = None
+    if table == "facts":  # I5: every OCR-only quote of either pass goes to the author for confirmation
+        ocr = pd.concat([ocr_rows(p1, qc1), ocr_rows(p2, qc2)], ignore_index=True)
+        ocr = ocr.drop_duplicates(["source_id", "pdf_page", "quote"]).reset_index(drop=True)
+    write_author_workbook(dis, sample, root / "data_local" / "author" / f"{table}_author_check.xlsx", ocr=ocr)
     print(f"{table}: {len(cmp_)} cells, {len(dis)} disagreements, {len(sample)} blind-check cells; {rel}")
     return 0
 

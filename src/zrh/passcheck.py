@@ -2,6 +2,8 @@
 
 Every table is validated first; quotes are then checked only on the rows that passed validation on their own,
 so a malformed row (for example a non-integer pdf_page) is reported and cannot crash or hide the other messages.
+Extraction-rule checks added after the pilot (v0.1.1; final review I3: a fact's source must govern its side) run on
+every pass; on the released pilot pass files they are reported as FLAGGED, never repaired (ruling R65).
 """
 from __future__ import annotations
 
@@ -9,6 +11,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from zrh.governing import governing_problems
 from zrh.quotes import verify_facts
 from zrh.schema import TABLES, validate_table
 
@@ -17,10 +20,25 @@ def _read(path: Path) -> pd.DataFrame:
     return pd.read_csv(path, dtype=str, keep_default_na=False)
 
 
-def load_checked_pass(root: Path, table: str, name: str) -> pd.DataFrame:
+def read_register(root: Path) -> pd.DataFrame:
+    return _read(Path(root) / "data" / "source_register.csv")
+
+
+def rule_problems(df: pd.DataFrame, table: str, root: Path) -> list[str]:
+    """Extraction-rule problems beyond the schema: facts whose source does not govern the row's side (I3)."""
+    if table == "facts" and len(df):
+        return governing_problems(df, read_register(root))
+    return []
+
+
+def load_checked_pass(root: Path, table: str, name: str, strict: bool = True, with_quote_check: bool = False):
     """Read data/extraction/pilot/<name>/<table>.csv; stop (SystemExit) on any validation or quote problem.
 
     Used by the pass comparison and the author-agreement step, so both read a pass under the same checks.
+    Extraction-rule problems (rule_problems) stop the run when `strict`; with strict=False (the released pilot
+    passes, R65) they are printed as FLAGGED and the pass is returned unchanged. With `with_quote_check` the
+    result is (df, quote_check), quote_check being each row's verify_quote result ("" for a table without quotes),
+    so OCR-only quotes (`ok_ocr`) can be sent to the author for confirmation (manual 12.6; final review I5).
     """
     root = Path(root)
     path = root / "data" / "extraction" / "pilot" / name / f"{table}.csv"
@@ -31,6 +49,13 @@ def load_checked_pass(root: Path, table: str, name: str) -> pd.DataFrame:
     problems = [f"{name}: {p}" for p in validate_table(df, table, synonyms)]
     if problems:
         raise SystemExit("validation failed:\n" + "\n".join(problems))
+    flagged = [f"{name}: {p}" for p in rule_problems(df, table, root)]
+    if flagged and strict:
+        raise SystemExit("extraction-rule check failed (return these rows to the extracting pass):\n"
+                         + "\n".join(flagged))
+    if flagged:
+        print("FLAGGED (released pilot pass, not altered; R65):\n" + "\n".join(flagged))
+    quote_check = pd.Series("", index=df.index, dtype=object)
     if table in ("facts", "state_matrix"):
         rows = df if table == "facts" else df[df["status"] != "not_located"]
         checked = verify_facts(rows, root / "data_local" / "text")
@@ -39,7 +64,8 @@ def load_checked_pass(root: Path, table: str, name: str) -> pd.DataFrame:
             lines = [f"{name}: row {i} {r['disease_id']} {r['source_id']} p{r['pdf_page']}: {r['quote_check']}"
                      for i, r in bad.iterrows()]
             raise SystemExit("quote check failed (return these rows to the extracting pass):\n" + "\n".join(lines))
-    return df
+        quote_check.loc[checked.index] = checked["quote_check"]
+    return (df, quote_check) if with_quote_check else df
 
 
 def check_pass(out_dir: Path, root: Path) -> list[str]:
@@ -56,10 +82,12 @@ def check_pass(out_dir: Path, root: Path) -> list[str]:
         problems.extend(f"{table}: {p}" for p in table_problems)
         if table not in ("facts", "state_matrix") or any(p.startswith("columns mismatch") for p in table_problems):
             continue
-        rows = df if table == "facts" else df[df["status"] != "not_located"]
-        good = [i for i in rows.index if not validate_table(rows.loc[[i]], table, synonyms)]
-        if good:
-            checked = verify_facts(rows.loc[good], root / "data_local" / "text")
+        good = [i for i in df.index if not validate_table(df.loc[[i]], table, synonyms)]
+        problems.extend(f"{table}: {p}" for p in rule_problems(df.loc[good], table, root))
+        rows = df.loc[good]
+        rows = rows if table == "facts" else rows[rows["status"] != "not_located"]
+        if len(rows):
+            checked = verify_facts(rows, root / "data_local" / "text")
             problems.extend(f"{table} row {i}: quote {q}" for i, q in checked["quote_check"].items()
                             if q not in ("ok", "ok_ocr"))
     return problems

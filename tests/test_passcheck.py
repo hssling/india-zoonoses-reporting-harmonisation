@@ -5,12 +5,14 @@ from zrh.passcheck import check_pass
 from zrh.schema import TABLES
 
 QUOTE = "the quick brown fox jumps over the lazy dog today"
+SRC = "idsp_tot_manual_2020"  # a human-side governing source (manual 2.2), so the I3 check passes
 
 
 def _setup(tmp_path):
     (tmp_path / "data").mkdir()
     pd.DataFrame({"disease_id": ["d1"]}).to_csv(tmp_path / "data" / "disease_synonyms.csv", index=False)
-    sdir = tmp_path / "data_local" / "text" / "S1"
+    pd.DataFrame([{"source_id": SRC, "side": "human"}]).to_csv(tmp_path / "data" / "source_register.csv", index=False)
+    sdir = tmp_path / "data_local" / "text" / SRC
     sdir.mkdir(parents=True)
     (sdir / "p001.txt").write_text(QUOTE, encoding="utf-8")
     out = tmp_path / "out"
@@ -22,7 +24,7 @@ def _setup(tmp_path):
 
 def _row(**kw):
     r = {"disease_id": "d1", "side": "human", "dimension": "4", "element": "", "value": "weekly", "quote": QUOTE,
-         "source_id": "S1", "pdf_page": "1", "extractor": "pass1"}
+         "source_id": SRC, "pdf_page": "1", "extractor": "pass1"}
     r.update(kw)
     return r
 

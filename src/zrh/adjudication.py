@@ -8,10 +8,11 @@ from __future__ import annotations
 
 import pandas as pd
 
+from zrh.quotes import normalise
 from zrh.reliability import reliability_summary
 from zrh.schema import ELEMENT_NOT_SUPPORTED, TABLES
-from zrh.workbook import (SET_UNIT_DIMENSIONS, TABLE_KEYS, UNIVERSE_COMPARED, compare, long_universe,
-                          norm_set_value, set_unit_value)
+from zrh.workbook import (SET_UNIT_DIMENSIONS, TABLE_KEYS, UNIVERSE_COMPARED, blank_universe_cells, compare,
+                          long_universe, norm_set_value, set_unit_value)
 
 ENTRY_PROVENANCE = ("author-attested judgements, tool-entered; entry session had access to AI pass values; "
                     "blinding not verifiable (R60)")
@@ -96,6 +97,9 @@ def adjudicate(p1: pd.DataFrame, p2: pd.DataFrame, dis: pd.DataFrame, table: str
     key, field = TABLE_KEYS[table]
     k1, k2 = _keyed(p1, table), _keyed(p2, table)
     cmp_ = compare(k1, k2, key, field)
+    if table == "universe":  # R58 cells (blank in both, or in the one pass that has the disease) are not disputed
+        both, missing = blank_universe_cells(cmp_, k1, k2)
+        cmp_.loc[both | missing, "agree"] = True
     rows1 = {_key(r, key): r for _, r in k1.iterrows()}
     rows2 = {_key(r, key): r for _, r in k2.iterrows()}
     decisions = {_key(r, key): (norm_set_value(r["author_decision"]), str(r["author_note"])) for _, r in dis.iterrows()}
@@ -111,7 +115,7 @@ def adjudicate(p1: pd.DataFrame, p2: pd.DataFrame, dis: pd.DataFrame, table: str
     for _, c in cmp_.iterrows():
         k = _key(c, key)
         if c["agree"]:
-            row = rows1[k].copy()
+            row = (rows1[k] if k in rows1 else rows2[k]).copy()  # a disease only pass 2 has: its blank cells
             row["adjudication"] = "agreed"
         else:
             decision, note = decisions[k]
@@ -140,3 +144,94 @@ def _wide_universe(adj: pd.DataFrame, p1: pd.DataFrame, p2: pd.DataFrame) -> pd.
     out = wide.join(other).join(flag.rename("adjudication")).fillna("").reset_index()
     out.loc[out["adjudication"] == "author", "extractor"] = "author"
     return out[TABLES["universe"] + ["adjudication"]].astype(str)
+
+
+# ---------------------------------------------------------------- checks on the adjudicated tables (v0.1.1)
+
+def _side_codes(text: str) -> tuple[str | None, dict[str, set[str]]]:
+    """One rationale side (manual 13.2): (status, {element: tokens}); status is absent/unlocated or None."""
+    t = text.strip()
+    if t in ("absent", "unlocated"):
+        return t, {}
+    codes = {}
+    for part in (x.strip() for x in t.split(",") if x.strip()):
+        el, _, val = part.rpartition(":")
+        if val != "unlocated":  # an unlocated element (2.4 A (i)) has no code
+            codes[el] = set(val.split("+"))
+    return None, codes
+
+
+def _fact_codes(facts: pd.DataFrame) -> dict[tuple[str, str, str], dict[str, set[str]]]:
+    out: dict = {}
+    for _, r in facts.iterrows():
+        if r["value"] == ELEMENT_NOT_SUPPORTED or r["element"] == "data_link":
+            continue  # not a fact (manual 13.4); the data link is the rationale's link= item (6.8)
+        out.setdefault((r["disease_id"], r["side"], str(r["dimension"])), {})[r["element"]] = set(r["value"].split("+"))
+    return out
+
+
+def rating_fact_mismatches(facts: pd.DataFrame, ratings: pd.DataFrame) -> list[dict]:
+    """Adjudicated ratings whose rationale does not state the adjudicated facts (final review I7; manual 13.2).
+
+    The first two rationale items are `H=` and `A=`, each `absent`, `unlocated` or the side's facts as
+    `element:value` pairs. Kinds: rationale_not_parseable; rationale_code_not_in_facts (a code the adjudicated facts
+    do not have: the rating may rest on a rejected value); fact_not_in_rationale (an adjudicated fact the rationale
+    omits); status_with_facts (absent or unlocated, yet facts exist); link_not_data_link (dimension 8 `link=`
+    differs from the data_link fact, or none_located). Reported, never repaired.
+    """
+    facts = facts.astype(str)
+    codes = _fact_codes(facts)
+    link = {r["disease_id"]: r["value"] for _, r in facts[facts["element"] == "data_link"].iterrows()
+            if r["value"] != ELEMENT_NOT_SUPPORTED}
+    out = []
+
+    def add(r, side, kind, detail):
+        out.append({"disease_id": str(r["disease_id"]), "dimension": str(r["dimension"]), "side": side,
+                    "kind": kind, "detail": detail, "adjudication": str(r.get("adjudication", ""))})
+
+    for _, r in ratings.astype(str).iterrows():
+        items = [x.strip() for x in r["rationale"].split("; ")]
+        if len(items) < 2 or not items[0].startswith("H=") or not items[1].startswith("A="):
+            add(r, "", "rationale_not_parseable", r["rationale"][:80])
+            continue
+        for side, text in (("human", items[0][2:]), ("animal", items[1][2:])):
+            status, stated = _side_codes(text)
+            have = codes.get((r["disease_id"], side, str(r["dimension"])), {})
+            if status and have:
+                add(r, side, "status_with_facts", f"{status} but facts {sorted(have)}")
+                continue
+            for el, toks in stated.items():
+                extra = toks - have.get(el, set())
+                if extra:
+                    add(r, side, "rationale_code_not_in_facts", f"{el or '-'}: {sorted(extra)}")
+            for el, toks in have.items():
+                if status is None and toks - stated.get(el, set()):
+                    add(r, side, "fact_not_in_rationale", f"{el or '-'}: {sorted(toks - stated.get(el, set()))}")
+        if str(r["dimension"]) == "8":
+            stated_link = next((x[5:] for x in items if x.startswith("link=")), None)
+            if stated_link is not None and stated_link != link.get(r["disease_id"], "none_located"):
+                add(r, "", "link_not_data_link", f"link={stated_link}, fact={link.get(r['disease_id'], 'none')}")
+    return out
+
+
+def _unsafe(q: str) -> str:
+    """A quote as the author sheet stores it, without the formula-safety apostrophe (zrh.xlsafe.safe_cell)."""
+    q = str(q)
+    return q[1:] if q.startswith("'") and q[1:].lstrip(" ").startswith(("=", "+", "-", "@", "\t", "\r")) else q
+
+
+def ocr_unconfirmed(facts: pd.DataFrame, quote_check: pd.Series, confirmations: pd.DataFrame) -> list[dict]:
+    """Adjudicated facts rows quoted from OCR text only (`ok_ocr`) that the author has not confirmed against the page
+    image (manual 12.6, R11; final review I5): status `unconfirmed` (no `yes`) or `rejected` (`no`)."""
+    conf = {(str(c["source_id"]), str(c["pdf_page"]), normalise(_unsafe(c["quote"]))): c["author_confirmed"]
+            for _, c in confirmations.iterrows()}
+    out = []
+    for i, r in facts.astype(str).iterrows():
+        if quote_check.get(i) != "ok_ocr" or r["value"] == ELEMENT_NOT_SUPPORTED:
+            continue
+        answer = conf.get((r["source_id"], r["pdf_page"], normalise(r["quote"])), "")
+        if answer != "yes":
+            out.append({"disease_id": r["disease_id"], "side": r["side"], "dimension": r["dimension"],
+                        "element": r["element"], "source_id": r["source_id"], "pdf_page": r["pdf_page"],
+                        "status": "rejected" if answer == "no" else "unconfirmed"})
+    return out
