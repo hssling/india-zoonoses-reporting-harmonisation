@@ -19,8 +19,8 @@ PLAN = REPO / "docs" / "ANALYSIS_PLAN.md"
 
 ANALYSES = ([f"P{i}" for i in range(1, 5)] + [f"A{i}" for i in range(1, 7)]
             + [f"S{i}" for i in range(1, 7)] + [f"R{i}" for i in range(1, 5)])
-# The coding-manual commit the plan cites; updated to the manual v1 commit at the freeze.
-MANUAL_COMMIT = "cfbecbf"
+# The coding-manual commit the plan cites: manual v1 (pilot-revised), the last commit to touch the manual.
+MANUAL_COMMIT = "2ecda65"
 FIXED = ("2026-12-31", "20261206", MANUAL_COMMIT)
 # Rulings R41, R43, R44 settled the former open items O1-O5 (R41-R46).
 SETTLED = ("rank-order-centroid", "Jaccard", "TfidfVectorizer")

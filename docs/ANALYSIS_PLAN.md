@@ -16,8 +16,9 @@ single author.
 Decisions taken after the design are controller rulings, cited in square brackets as [Rnn] and resolved in the
 Rulings appendix at the end of this plan. (R1-R4 without brackets are the harmonised-list rules of section 7.)
 
-**Coding manual.** `docs/CODING_MANUAL.md` **v0, commit cfbecbf** — *to be replaced by the manual v1 commit
-(pilot-revised) at the freeze commit.* The manual is the rulebook for every fact, rating and State status; this plan
+**Coding manual.** `docs/CODING_MANUAL.md` **v1 (pilot-revised, 2026-12-06), commit 2ecda65** — *the manual as
+revised after the pilot (`docs/PILOT_REPORT.md`); cited by this hash at the freeze unless an O6 confirmation changes a
+rule first (section 12).* The manual is the rulebook for every fact, rating and State status; this plan
 does not restate its codes and refers to its sections as "manual x.y".
 
 **What had been done when this draft was written.** A source register with archived files, SHA-256 hashes and page
@@ -470,9 +471,9 @@ new hash; the matching deviation entry is required by this policy but is not che
 
 Items O1-O5 of the draft were settled by controller rulings R41-R46 (sections 5 and 9).
 
-- **O6. Pilot-hold confirmations.** Manual v1 commit replacing cfbecbf; author confirmation of S6 [R29], of the R24
-  items (an enabling-only Act is not a national legal basis; endemicity thresholds) and of the R41 dimension order
-  for the A4 priority-rank weights.
+- **O6. Pilot-hold confirmations.** Manual v1 is commit 2ecda65 (done). Still pending: author confirmation of S6
+  [R29], of the R24 items (an enabling-only Act is not a national legal basis; endemicity thresholds) and of the R41
+  dimension order for the A4 priority-rank weights.
 
 ---
 
