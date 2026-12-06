@@ -142,7 +142,9 @@ def main(root: Path = REPO_ROOT) -> int:
     REGISTER.parent.mkdir(parents=True, exist_ok=True)
     out.to_csv(REGISTER, index=False)
 
-    missing = out[(out["fetch_method"] == "author") & (out["local_file"] == "")]
+    # A row whose notes start `RESOLVED:` (author ruling recorded in the notes) needs no download (R68).
+    missing = out[(out["fetch_method"] == "author") & (out["local_file"] == "")
+                  & ~out["notes"].str.startswith("RESOLVED:")]
     block = [BLOCK_START, "", "Registered author-fetched sources with no archived file. Save each file in browser, "
              "named exactly as shown, under `data_raw/author_downloads/`.", ""]
     if missing.empty:

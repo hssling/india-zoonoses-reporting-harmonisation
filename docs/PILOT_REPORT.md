@@ -13,6 +13,9 @@ The author's rulings of 6 December 2026, received after that correction, are mar
 issued instruments govern both sides at their rank (DEV-8), so the six animal-side rabies facts citing `napre_2021`
 are no longer flagged; the D8 clarification DEV-5 is confirmed; and six adjudicated ratings are out for author
 re-check (pending; section 4). No pilot row, rating or figure changed.
+(re-check note, 6 Dec 2026) The author's re-check came back the same day: all six ratings kept, rationales restated
+by the author, entered directly by the author and applied with `adjudication` = `author_recheck`; the I7 check still
+flags two of them for form; and the IHIP source is resolved (section 4, item 5). No agreement statistic changed.
 
 ## 1. Scope
 
@@ -167,11 +170,12 @@ reported, because some of these rows are author adjudications and no author deci
    scrub typhus D6 (ratings line 28): the rationale gives the human clinical codes `respiratory` and `visceral`,
    which are not adjudicated facts, and omits the adjudicated `other_sign`; rabies D8 (ratings line 20): the
    rationale omits the adjudicated human units `aggregate_count` and `outbreak`. (close-out note) The author decided
-   on 6 Dec 2026 to re-adjudicate both ratings; they are in the re-check of item 4. They stay flagged until then.
+   on 6 Dec 2026 to re-adjudicate both ratings; they are in the re-check of item 4. (re-check note) Outcome in item 5: both flags remain, for the form of the
+   author's note.
 3. *OCR-only quotes awaiting confirmation (DEV-7 (a); final review I5):* none. All 61 adjudicated facts quotes, and
    every quote of both passes, matched the native text layer (`ok`); no `ok_ocr` quote exists, so none is marked
    confirmed and none is pending.
-4. (close-out note) *Ratings out for author re-check (re-check pending).* By the author's decision of 6 Dec 2026,
+4. (close-out note) *Ratings out for author re-check (returned 6 Dec 2026; item 5).* By the author's decision of 6 Dec 2026,
    six adjudicated ratings were written to a NEW workbook, `data_local/author/recheck_author_check.xlsx` (sheet
    `recheck`, 6 rows; `src/03b_recheck_workbook.py`; the three author check workbooks were not opened or changed).
    Each row gives the adjudicated rating and rationale, both passes' rationales, each side's adjudicated facts with
@@ -186,9 +190,38 @@ reported, because some of these rows are author adjudications and no author deci
    | rabies D7 | `partly_aligned` | as D5 |
    | rabies D9 | `aligned` | as D5 |
 
-   The re-check is pending: no rating has changed. The author's entries are read back with
-   `zrh.workbook.read_recheck_workbook` (fails closed on a blank author cell or a value that is not a rating); any
-   rating that changes will be recorded, with its reason, before the Phase 2 extraction is run.
+   The author's entries are read back with `zrh.workbook.read_recheck_workbook` (fails closed on a value that is not
+   a rating); any rating that changes would be recorded, with its reason, before the Phase 2 extraction is run.
+   None changed (item 5).
+5. (re-check note, 6 Dec 2026) *Re-check returned and applied; IHIP source resolved.*
+   - **Ratings.** The author returned `recheck_author_check.xlsx` on 6 Dec 2026. All six ratings are kept
+     (scrub typhus D6 `not_determinable`; rabies D8 `partly_aligned`, D5 `aligned`, D6 `partly_aligned`, D7
+     `partly_aligned`, D9 `aligned`); the author's value equals the adjudicated rating in every row. Each rationale
+     is replaced by the author's `author_note`, which restates the adjudicated facts (with the page citations), and
+     `adjudication` is `author_recheck`. The workbook's `decision_entry` cells are blank: the author states that
+     they entered the values themselves, so the entry provenance is `author_direct`, supplied by
+     `src/03_author_agreement.py --pilot --recheck` (constants `RECHECK_PROVENANCE`, `RECHECK_ENTERED` =
+     2026-12-06), recorded under `recheck` in `outputs/author_agreement_ratings.json`, and never written to the
+     author's file. This differs from the other tables' `tool_entered` provenance (R60) in that no tool session
+     was involved in the entry. Run the ratings step with `--recheck`, or the re-check is not applied.
+   - **I7 outcome.** The check was re-run on the adjudicated ratings with the author's rationales. Both flags
+     remain, now for the form of the note, not its facts, and the notes are unchanged: scrub typhus D6
+     (`rationale_not_parseable`: the note's second item is `epi_link=unlocated`, not `A=...`, so the `H=`/`A=` items
+     of manual 13.2 are not found) and rabies D8 (`rationale_code_not_in_facts`: the human item carries
+     `data_link:planned_link`, where the manual 13.2 form puts the link in a `link=` item). The other four rows raise
+     none. Flags in the JSON: three before the re-check, two after. No rating or fact changed.
+   - **Agreement statistics.** Unchanged: the facts, ratings and universe agreement JSON differ only by the
+     `recheck` block and the ratings flags (author vs pass 1 and pass 2 percent agreement 1.0 on all three tables;
+     the re-checked ratings are not blind units).
+   - **IHIP (ruling R68).** `ihip_casedef_manual` is resolved: the current IHIP case definitions are the registered
+     2024 P and L form sets (`idsp_pform_casedef_2024`, `idsp_lform_casedef_2024`; coded copy dated 2024-07-24,
+     R61). The author confirmed on 2026-12-06 that the 2024 version is the latest and final. Desk check of 6 Dec
+     2026: no 2025/2026 revision found; the IDSP manuals page lists "P/L Form Case Definition May 2024"; the NCDC
+     Nipah CD-alert of January 2026 cites "IDSP 2024". The register row keeps `fetch_method` `author` with no file
+     and a note starting `RESOLVED:`, which the register runner now leaves out of the awaiting-download list. The
+     dependent `stronger_rank_unavailable=ihip_casedef_manual` markers in the coded rationales and the section 7
+     entry below are as coded at the pilot and are not rewritten. If NCDC issues a later set before the 2026-12-31
+     cut-off, a DEVIATIONS addendum is needed.
 
 The universe adjudication JSON gains the count `not_classified` (0: there was no universe disagreement).
 
@@ -247,7 +280,8 @@ because the instruments are silent. These are document-availability limitations,
   `stronger_rank_unavailable=epidemic_diseases_act_1897`.
 - `ihip_casedef_manual` (human, rank 2) unavailable: scrub typhus human epi_link unlocated (no epidemiological
   criterion in the 2024 P and L definitions), so scrub typhus D6 is `not_determinable`; it also keeps brucellosis
-  human D3, D4 and D8 unlocated under M1.
+  human D3, D4 and D8 unlocated under M1. (re-check note, 6 Dec 2026) Resolved by ruling R68: the registered 2024
+  P and L sets are the current IHIP case definitions (section 4, item 5); the cells above are as coded.
 - WOAH Terrestrial and Aquatic Code chapter 1.3 lists unavailable: animal-side obligation applicability undetermined,
   so dimension 10 is `not_determinable` for all three diseases (the human side is skipped: none of the three is named
   in IHR Annex 2, `who_ihr_2005_consolidated` p47).
@@ -347,6 +381,7 @@ python -I src/02b_check_pass.py data/extraction/pilot/pass2
 python -I src/02_compare_passes.py --table facts --pilot      # also ratings, universe
 python -I src/03_author_agreement.py --pilot                  # needs data_local/author/*_author_check.xlsx
 python -I src/03b_recheck_workbook.py                         # writes the re-check workbook once (section 4, item 4)
+python -I src/03_author_agreement.py --pilot --recheck        # applies the returned re-check (section 4, item 5)
 ```
 
 `02_compare_passes.py` refuses to overwrite a filled author workbook, so after adjudication it stops at the workbook

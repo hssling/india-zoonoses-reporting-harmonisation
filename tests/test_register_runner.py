@@ -190,3 +190,14 @@ def test_unregistered_archive_file_is_never_overwritten(tmp_path, monkeypatch):
     f.write_bytes(b"%PDF-earlier")
     assert R.main(tmp_path) != 0
     assert f.read_bytes() == b"%PDF-earlier"
+
+
+def test_a_resolved_author_row_is_not_listed_as_awaiting_download(tmp_path, monkeypatch):
+    """R68: an author-fetched row with no file whose notes start `RESOLVED:` needs no download."""
+    _patch(monkeypatch)
+    _seed_author(tmp_path, "a3")
+    _write_register(tmp_path, source_id="a3", title="T", owner="O", side="human", jurisdiction="India",
+                    url="http://x/a3", fetch_method="author", notes="RESOLVED: covered by two other sources.")
+    assert R.main(tmp_path) == 0
+    text = (tmp_path / "docs" / "AUTHOR_DOWNLOADS.md").read_text(encoding="utf-8")
+    assert "`a3`" not in text and "None outstanding." in text
