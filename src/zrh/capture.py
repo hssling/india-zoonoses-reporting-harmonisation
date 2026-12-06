@@ -223,6 +223,16 @@ def sheet_pages(sheets, rows_per_page: int = ROWS_PER_PAGE) -> tuple[list[str], 
     return pages, spans
 
 
+def write_text_pages(tdir: Path, pages: list[str]) -> None:
+    """Write `pages` as tdir/p001.txt, p002.txt, ... (UTF-8), first removing any earlier p*.txt in the folder."""
+    tdir = Path(tdir)
+    tdir.mkdir(parents=True, exist_ok=True)
+    for old in tdir.glob("p*.txt"):
+        old.unlink()
+    for i, page in enumerate(pages, start=1):
+        (tdir / f"p{i:03d}.txt").write_text(page, encoding="utf-8")
+
+
 def _xlsx_sheets(data: bytes):
     import openpyxl
     wb = openpyxl.load_workbook(io.BytesIO(data), read_only=True, data_only=True)
@@ -348,12 +358,7 @@ def capture_one(target: dict, root: Path, fetcher=None, existing: dict | None = 
             tdir.mkdir(parents=True, exist_ok=True)
             (tdir / "p001.txt").write_text(text, encoding="utf-8")
         elif expect in SHEET_EXPECTS:
-            tdir = text_dir / cid
-            tdir.mkdir(parents=True, exist_ok=True)
-            for old in tdir.glob("p*.txt"):
-                old.unlink()
-            for i, page in enumerate(pages, start=1):
-                (tdir / f"p{i:03d}.txt").write_text(page, encoding="utf-8")
+            write_text_pages(text_dir / cid, pages)
         else:
             S.extract_text(cid, dest, text_dir)
     except Exception as exc:
