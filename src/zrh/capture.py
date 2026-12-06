@@ -24,10 +24,12 @@ CAPTURE_COLUMNS = ["capture_id", "source_id", "disease_id", "url", "expect", "ac
                    "sha256", "wayback_url", "status", "note"]
 TARGET_COLUMNS = ["source_id", "disease_id", "url", "expect"]
 STATUSES = {"captured", "author_needed", "failed"}
-# A reference target is a page or a PDF; a capture row may also be `xml`, the PubMed record set that
-# src/04d_capture_literature.py saves (zrh.literature; Task 4d, ADD-3).
+# A reference target is a page or a PDF. A literature capture (src/04d_capture_literature.py, zrh.literature; Task
+# 4d, ADD-3) is the PubMed record set saved as `xml`, and only a literature source's rows may be `xml` (review M1).
 TARGET_EXPECTS = ("pdf", "html")
-EXPECTS = TARGET_EXPECTS + ("xml",)
+LITERATURE_SOURCES = ("pubmed_india_2016_2026",)
+LITERATURE_EXPECT = "xml"
+EXPECTS = TARGET_EXPECTS + (LITERATURE_EXPECT,)
 MIN_HTML_CHARS = 200
 # An HTML page that is a script shell, a block page or a cookie wall carries no evidence; the author saves it from a
 # browser instead (status author_needed).
@@ -228,8 +230,10 @@ def validate_captures(captures: pd.DataFrame, register: pd.DataFrame, root: Path
             problems.append(f"{cid}: base source {r['source_id']!r} is not in the register")
         if r["status"] not in STATUSES:
             problems.append(f"{cid}: bad status {r['status']!r}")
-        if r["expect"] not in EXPECTS:
-            problems.append(f"{cid}: bad expect {r['expect']!r}")
+        allowed = (LITERATURE_EXPECT,) if r["source_id"] in LITERATURE_SOURCES else TARGET_EXPECTS
+        if r["expect"] not in allowed:
+            problems.append(f"{cid}: bad expect {r['expect']!r} (a {r['source_id']!r} row takes "
+                            f"{' or '.join(allowed)})")
         if r["wayback_url"] and not r["wayback_url"].lower().startswith("http"):
             problems.append(f"{cid}: wayback_url must be blank or a URL, not {r['wayback_url']!r}")
         if r["status"] == "captured":

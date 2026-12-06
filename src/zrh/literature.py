@@ -12,9 +12,15 @@ other personal detail, under a fixed User-Agent that names the tool only.
 Capture: the efetch XML (the esearch XML when there are no hits) is saved as data_raw/captures/<capture_id>.xml (the
 esearch answer also as <capture_id>.esearch.xml), and its records as text pages data_local/text/<capture_id>/pNNN.txt,
 25 records a page, sorted by PMID descending, each record its `PMID`, `year`, `title`, `journal` and `abstract`
-lines. Page 1 starts with a header line giving the query, the search date and the total count (and, above the cap,
-that only the first 1000 were captured). A query with no hits is still captured (header only), so "no report" is
-evidenced. No network access happens in this module unless the default fetcher is used.
+lines. Page 1 starts with a header line giving the query, the search date, the total count (and, above the cap,
+that only the first 1000 were captured), PubMed's query translation and its warnings and errors. A query with no hits
+is still captured (header only), so "no report" is evidenced.
+
+Fail closed (review I1, I2; ruling P2-R54): the row is `failed`, nothing is saved, and a re-run retries it, when
+esearch or efetch fails or answers with an error, when efetch returns a number of records other than min(count, cap),
+or when PubMed reports a term as not found or ignored (any ErrorList item; a PhraseIgnored or QuotedPhraseNotFound
+warning): a capture then holds the query PubMed ran only when that is the query as written. No network access happens
+in this module unless the default fetcher is used.
 """
 from __future__ import annotations
 
@@ -30,7 +36,7 @@ import pandas as pd
 from zrh import capture as C
 from zrh import sources as S
 
-SOURCE_ID = "pubmed_india_2016_2026"
+SOURCE_ID = C.LITERATURE_SOURCES[0]  # "pubmed_india_2016_2026"
 QUERY_TEMPLATE = '({terms}) AND (India[mh] OR India[tiab]) AND ("2016/01/01"[dp] : "2026/12/31"[dp])'
 QUERY_COLUMNS = ["disease_id", "terms", "query"]
 QUERIES_CSV = Path("data") / "literature_queries.csv"
@@ -40,7 +46,7 @@ USER_AGENT = TOOL  # names the tool only: no e-mail address, no person, no insti
 RETMAX_CAP = 1000
 PAGE_RECORDS = 25
 MAX_PER_SECOND = 3
-EXPECT = "xml"
+EXPECT = C.LITERATURE_EXPECT  # "xml"
 PUBMED_SEARCH_URL = "https://pubmed.ncbi.nlm.nih.gov/?term="
 RECORD_FIELDS = ("PMID", "year", "title", "journal", "abstract")
 LEADING_WORDS = re.compile(r"^\s*(?:infection|infestation)\s+with\s+", re.I)
@@ -176,19 +182,33 @@ def _xml(data: bytes):
     return ET.fromstring(data)
 
 
+# PubMed's messages that a term of the query was not used: every ErrorList item (PhraseNotFound, FieldNotFound, ...)
+# and these WarningList items. OutputMessage and other warnings are recorded but do not fail a capture.
+DROPPED_WARNINGS = ("PhraseIgnored", "QuotedPhraseNotFound")
+
+
+def _items(root, name: str) -> list[str]:
+    return [f"{el.tag}: {_text(el)}" for lst in root.findall(name) for el in lst if _text(el)]
+
+
 def parse_esearch(data: bytes) -> dict:
+    """Count, history keys, ids, QueryTranslation, `errors` (ErrorList), `warnings` (WarningList) and `dropped` (the
+    messages that a term was not used: all errors, and the DROPPED_WARNINGS)."""
     root = _xml(data)
-    err = root.findtext("ERROR")
+    if root.tag != "eSearchResult":
+        raise ValueError(f"esearch answer is <{root.tag}>, not <eSearchResult>")
+    err = _text(root.find("ERROR"))
     if err:
         raise ValueError(f"esearch error: {err}")
     count = root.findtext("Count")
     if count is None or not count.strip().isdigit():
         raise ValueError("esearch answer has no Count")
-    warnings = [f"{el.tag}: {' '.join(el.itertext()).strip()}"
-                for lst in ("ErrorList", "WarningList") for e in root.findall(lst) for el in e
-                if " ".join(el.itertext()).strip()]
+    errors, warnings = _items(root, "ErrorList"), _items(root, "WarningList")
+    dropped = errors + [w for w in warnings if w.split(":", 1)[0] in DROPPED_WARNINGS]
     return {"count": int(count), "webenv": root.findtext("WebEnv") or "", "query_key": root.findtext("QueryKey") or "",
-            "ids": [i.text.strip() for i in root.findall("IdList/Id") if i.text], "warnings": warnings}
+            "ids": [i.text.strip() for i in root.findall("IdList/Id") if i.text],
+            "translation": _text(root.find("QueryTranslation")), "errors": errors, "warnings": warnings,
+            "dropped": dropped}
 
 
 def _text(el) -> str:
@@ -206,9 +226,17 @@ def _year(art) -> str:
 
 
 def parse_efetch(data: bytes) -> list[dict]:
-    """One dict per PubMed record (journal article or book record) with the RECORD_FIELDS."""
+    """One dict per PubMed record (journal article or book record) with the RECORD_FIELDS. ValueError when the
+    answer is not a <PubmedArticleSet> or holds an ERROR element (review I1)."""
+    root = _xml(data)
+    if root.tag != "PubmedArticleSet":
+        err = _text(root.find(".//ERROR"))
+        raise ValueError(f"efetch answer is <{root.tag}>, not <PubmedArticleSet>" + (f": {err}" if err else ""))
+    err = [_text(e) for e in root.iter("ERROR")]
+    if err:
+        raise ValueError(f"efetch error: {' | '.join(err)}")
     out = []
-    for art in _xml(data):
+    for art in root:
         if art.tag not in ("PubmedArticle", "PubmedBookArticle"):
             continue
         pmid = _text(art.find("MedlineCitation/PMID")) or _text(art.find("BookDocument/PMID"))
@@ -232,28 +260,30 @@ def _pmid_key(rec: dict):
     return (1, int(p)) if p.isdigit() else (0, 0)
 
 
-def header_line(query: str, search_date: str, count: int, captured: int) -> str:
+def header_line(query: str, search_date: str, es: dict, captured: int) -> str:
+    """Page 1's header: the query as written, the search date, the total count (and the cap), and the query PubMed
+    ran (QueryTranslation) with its warnings and errors (review I2)."""
+    count = es["count"]
     line = f"PubMed query: {query} | search date: {search_date} | total count: {count}"
     if count > RETMAX_CAP:
         line += (f" | captured: the first {captured} of {count} records (cap {RETMAX_CAP}; PubMed publication-date "
                  "order)")
+    line += f" | query translation: {es['translation']}"
+    if es["warnings"]:
+        line += " | PubMed warnings: " + "; ".join(es["warnings"])
+    if es["errors"]:
+        line += " | PubMed errors: " + "; ".join(es["errors"])
     return line
 
 
-def text_pages(query: str, search_date: str, count: int, records: list[dict], warnings=()) -> list[str]:
+def text_pages(query: str, search_date: str, es: dict, records: list[dict]) -> list[str]:
     """The text pages of one capture: records sorted by PMID descending, PAGE_RECORDS a page; page 1 starts with the
-    header line (and a line of PubMed's warnings, if any). No records: one page with the header only."""
-    head = [header_line(query, search_date, count, len(records))]
-    if warnings:
-        head.append("PubMed warnings: " + " | ".join(warnings))
+    header line. No records: one page with the header only."""
+    head = header_line(query, search_date, es, len(records))
     recs = sorted(records, key=_pmid_key, reverse=True)
     blocks = ["\n".join(f"{f}: {r[f]}" for f in RECORD_FIELDS) for r in recs]
     pages = [blocks[i:i + PAGE_RECORDS] for i in range(0, len(blocks), PAGE_RECORDS)] or [[]]
-    out = []
-    for i, page in enumerate(pages):
-        parts = (["\n".join(head)] if i == 0 else []) + page
-        out.append("\n\n".join(parts) + "\n")
-    return out
+    return ["\n\n".join(([head] if i == 0 else []) + page) + "\n" for i, page in enumerate(pages)]
 
 
 # ---------------------------------------------------------------- capture
@@ -270,31 +300,55 @@ def _row(disease_id: str, query: str, search_date: str, **kw) -> dict:
     return row
 
 
-def search(query: str, fetcher, throttle: Throttle) -> tuple[dict, bytes, bytes | None]:
-    """(esearch result, esearch bytes, efetch bytes or None when there are no hits)."""
+def pubmed_messages(es: dict) -> str:
+    """The query translation, warnings and errors of an esearch answer, for a capture note."""
+    out = f"query translation: {es['translation']}"
+    if es["warnings"]:
+        out += "; PubMed warnings: " + " | ".join(es["warnings"])
+    if es["errors"]:
+        out += "; PubMed errors: " + " | ".join(es["errors"])
+    return out
+
+
+def esearch(query: str, fetcher, throttle: Throttle, params: dict | None = None) -> tuple[dict, bytes]:
     throttle.wait()
-    es_raw = fetcher(EUTILS + "esearch.fcgi", esearch_params(query))
-    es = parse_esearch(es_raw)
-    n = min(es["count"], RETMAX_CAP)
-    if n == 0:
-        return es, es_raw, None
-    if not es["webenv"] or not es["query_key"]:
-        raise ValueError("esearch answer has no WebEnv/QueryKey (usehistory)")
-    throttle.wait()
-    return es, es_raw, fetcher(EUTILS + "efetch.fcgi", efetch_params(es["webenv"], es["query_key"], n))
+    raw = fetcher(EUTILS + "esearch.fcgi", params or esearch_params(query))
+    return parse_esearch(raw), raw
 
 
 def capture_disease(disease_id: str, query: str, root: Path, fetcher=None, throttle: Throttle | None = None,
                     today: datetime.date | None = None) -> dict:
-    """Search and capture one disease; returns its capture row (status `captured` or `failed`, never raises)."""
+    """Search and capture one disease; returns its capture row (status `captured` or `failed`, never raises). A
+    failed row writes no file (review I1, I2)."""
     root = Path(root)
+    fetcher, throttle = fetcher or http_get, throttle or Throttle()
     search_date = (today or datetime.date.today()).isoformat()
     cid = C.capture_id(SOURCE_ID, disease_id)
+
+    def failed(why: str) -> dict:
+        return _row(disease_id, query, search_date, status="failed", note=why)
+
     try:
-        es, es_raw, ef_raw = search(query, fetcher or http_get, throttle or Throttle())
-        records = parse_efetch(ef_raw) if ef_raw is not None else []
+        es, es_raw = esearch(query, fetcher, throttle)
     except Exception as exc:
-        return _row(disease_id, query, search_date, status="failed", note=f"{type(exc).__name__}: {exc}")
+        return failed(f"esearch: {type(exc).__name__}: {exc}")
+    if es["dropped"]:
+        return failed("term dropped: " + " | ".join(es["dropped"]) + "; " + pubmed_messages(es)
+                      + "; edit the terms in data/literature_queries.csv")
+    expected = min(es["count"], RETMAX_CAP)
+    ef_raw, records = None, []
+    if expected:
+        try:
+            if not es["webenv"] or not es["query_key"]:
+                raise ValueError("esearch answer has no WebEnv/QueryKey (usehistory)")
+            throttle.wait()
+            ef_raw = fetcher(EUTILS + "efetch.fcgi", efetch_params(es["webenv"], es["query_key"], expected))
+            records = parse_efetch(ef_raw)
+        except Exception as exc:
+            return failed(f"efetch: {type(exc).__name__}: {exc}; total count {es['count']}; " + pubmed_messages(es))
+        if len(records) != expected:
+            return failed(f"efetch returned {len(records)} records for {expected} ids (short fetch); total count "
+                          f"{es['count']}; " + pubmed_messages(es))
     dest_dir = root / C.CAPTURE_DIR
     dest_dir.mkdir(parents=True, exist_ok=True)
     dest = dest_dir / f"{cid}.{EXPECT}"
@@ -302,9 +356,9 @@ def capture_disease(disease_id: str, query: str, root: Path, fetcher=None, throt
     (dest_dir / f"{cid}.esearch.xml").write_bytes(es_raw)
     tdir = root / C.TEXT_DIR / cid
     tdir.mkdir(parents=True, exist_ok=True)
-    for old in tdir.glob("p*.txt"):  # pages of an earlier failed attempt
+    for old in tdir.glob("p*.txt"):  # stale pages, if any
         old.unlink()
-    pages = text_pages(query, search_date, es["count"], records, es["warnings"])
+    pages = text_pages(query, search_date, es, records)
     for i, page in enumerate(pages, start=1):
         (tdir / f"p{i:03d}.txt").write_text(page, encoding="utf-8")
     note = (f"E-utilities esearch+efetch (tool={TOOL}); total count {es['count']}; {len(records)} records in "
@@ -314,11 +368,7 @@ def capture_disease(disease_id: str, query: str, root: Path, fetcher=None, throt
     if es["count"] > RETMAX_CAP:
         note += (f"; count above the cap of {RETMAX_CAP}: only the first {RETMAX_CAP} in PubMed publication-date "
                  "order were captured")
-    expected = min(es["count"], RETMAX_CAP)
-    if ef_raw is not None and len(records) != expected:
-        note += f"; efetch returned {len(records)} records for {expected} ids"
-    if es["warnings"]:
-        note += "; PubMed warnings: " + " | ".join(es["warnings"])
+    note += "; " + pubmed_messages(es)
     return _row(disease_id, query, search_date, local_file=dest.resolve().relative_to(root.resolve()).as_posix(),
                 sha256=S.sha256_file(dest), status="captured", note=note)
 

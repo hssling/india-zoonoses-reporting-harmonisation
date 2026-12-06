@@ -30,12 +30,15 @@ RUNNER = _load("literature_runner", "04d_capture_literature.py")
 
 # ---------------------------------------------------------------- fakes
 
-def _esearch(count, ids, webenv="WE1", key="1", warnings=""):
+TRANSLATION = '"rabies"[Title/Abstract] AND ("india"[MeSH Terms] OR "india"[Title/Abstract])'
+
+
+def _esearch(count, ids, webenv="WE1", key="1", warnings="", translation=TRANSLATION):
     idlist = "".join(f"<Id>{i}</Id>" for i in ids)
     return (f'<?xml version="1.0" encoding="UTF-8" ?>\n<!DOCTYPE eSearchResult PUBLIC "-//NLM//DTD esearch 20060628//EN"'
             f' "https://eutils.ncbi.nlm.nih.gov/eutils/dtd/20060628/esearch.dtd">\n<eSearchResult><Count>{count}</Count>'
             f"<RetMax>{len(ids)}</RetMax><RetStart>0</RetStart><QueryKey>{key}</QueryKey><WebEnv>{webenv}</WebEnv>"
-            f"<IdList>{idlist}</IdList>{warnings}<QueryTranslation>x</QueryTranslation></eSearchResult>").encode()
+            f"<IdList>{idlist}</IdList>{warnings}<QueryTranslation>{translation}</QueryTranslation></eSearchResult>").encode()
 
 
 def _article(pmid):
@@ -56,8 +59,8 @@ def _efetch(pmids):
 class Fake:
     """E-utilities stand-in: `count` hits, PMIDs 1001..; records every request."""
 
-    def __init__(self, count, warnings=""):
-        self.count, self.warnings, self.calls = count, warnings, []
+    def __init__(self, count, warnings="", efetch=None, short=0):
+        self.count, self.warnings, self.calls, self.efetch, self.short = count, warnings, [], efetch, short
         self.pmids = list(range(1001, 1001 + min(count, L.RETMAX_CAP)))
 
     def __call__(self, url, params):
@@ -65,7 +68,9 @@ class Fake:
         if url.endswith("esearch.fcgi"):
             return _esearch(self.count, self.pmids, warnings=self.warnings)
         if url.endswith("efetch.fcgi"):
-            n = int(params["retmax"])
+            if self.efetch is not None:
+                return self.efetch
+            n = int(params["retmax"]) - self.short
             return _efetch(self.pmids[:n][::-1])  # any order: the capture sorts by PMID
         raise AssertionError(url)
 
@@ -168,7 +173,8 @@ def test_pages_of_25_records_sorted_by_pmid_with_a_header(tmp_path):
     pages = _pages(root)
     assert len(pages) == 3
     q = L.build_query('"Rabies"[tiab]')
-    assert pages[0].splitlines()[0] == f"PubMed query: {q} | search date: 2026-12-07 | total count: 60"
+    assert pages[0].splitlines()[0] == (f"PubMed query: {q} | search date: 2026-12-07 | total count: 60 | "
+                                        f"query translation: {TRANSLATION}")
     pmids = [int(ln.split(": ")[1]) for p in pages for ln in p.splitlines() if ln.startswith("PMID: ")]
     assert pmids == sorted(range(1001, 1061), reverse=True)
     assert [sum(ln.startswith("PMID: ") for ln in p.splitlines()) for p in pages] == [25, 25, 10]
@@ -191,7 +197,8 @@ def test_zero_hits_is_still_a_capture(tmp_path):
     root, fake, row = _capture(tmp_path, 0)
     pages = _pages(root)
     q = L.build_query('"Rabies"[tiab]')
-    assert pages == [f"PubMed query: {q} | search date: 2026-12-07 | total count: 0\n"]
+    assert pages == [f"PubMed query: {q} | search date: 2026-12-07 | total count: 0 | query translation: "
+                     f"{TRANSLATION}\n"]
     assert row["status"] == "captured" and "no hits" in row["note"]
     assert (root / row["local_file"]).read_bytes() == _esearch(0, [])
     assert len(fake.calls) == 1  # no efetch without hits
@@ -203,16 +210,79 @@ def test_count_above_the_cap_is_said(tmp_path):
     assert len(pages) == 40
     head = pages[0].splitlines()[0]
     assert head.endswith("total count: 1500 | captured: the first 1000 of 1500 records (cap 1000; PubMed "
-                         "publication-date order)")
+                         f"publication-date order) | query translation: {TRANSLATION}")
     assert "count above the cap of 1000" in row["note"]
     assert fake.calls[0][1]["retmax"] == "1000" and fake.calls[1][1]["retmax"] == "1000"
 
 
-def test_pubmed_warnings_are_recorded(tmp_path):
-    root, fake, row = _capture(tmp_path, 2, warnings="<WarningList><QuotedPhraseNotFound>\"Rabies\"[tiab]"
-                                                     "</QuotedPhraseNotFound></WarningList>")
-    assert _pages(root)[0].splitlines()[1] == 'PubMed warnings: QuotedPhraseNotFound: "Rabies"[tiab]'
-    assert "QuotedPhraseNotFound" in row["note"]
+def test_pubmed_warnings_and_translation_are_recorded(tmp_path):
+    root, fake, row = _capture(tmp_path, 2, warnings="<WarningList><OutputMessage>Some note.</OutputMessage>"
+                                                     "</WarningList>")
+    head = _pages(root)[0].splitlines()[0]
+    assert head.endswith(f"| query translation: {TRANSLATION} | PubMed warnings: OutputMessage: Some note.")
+    assert row["status"] == "captured"
+    assert f"query translation: {TRANSLATION}" in row["note"] and "OutputMessage: Some note." in row["note"]
+
+
+def _nothing_saved(root):
+    cid = f"{L.SOURCE_ID}__rabies"
+    assert list((root / C.CAPTURE_DIR).glob(f"{cid}*")) == []
+    assert list((root / C.TEXT_DIR).glob(f"{cid}/*")) == []
+
+
+@pytest.mark.parametrize("lists, dropped", [
+    ("<ErrorList><PhraseNotFound>\"Rabies\"[tiab]</PhraseNotFound></ErrorList>", "PhraseNotFound"),
+    ("<ErrorList><FieldNotFound>tiabx</FieldNotFound></ErrorList>", "FieldNotFound"),
+    ("<WarningList><QuotedPhraseNotFound>\"Rabies\"[tiab]</QuotedPhraseNotFound></WarningList>",
+     "QuotedPhraseNotFound"),
+    ("<WarningList><PhraseIgnored>of</PhraseIgnored></WarningList>", "PhraseIgnored"),
+])
+@pytest.mark.parametrize("count", [0, 4])
+def test_a_term_pubmed_dropped_fails_the_capture(tmp_path, lists, dropped, count):
+    root, fake, row = _capture(tmp_path, count, warnings=lists)
+    assert row["status"] == "failed" and row["local_file"] == "" and row["sha256"] == ""
+    assert row["note"].startswith("term dropped: ") and dropped in row["note"]
+    assert f"query translation: {TRANSLATION}" in row["note"]
+    _nothing_saved(root)
+    assert len(fake.calls) == 1  # nothing fetched once a term is dropped
+
+
+def test_efetch_error_answer_is_failed_and_retried(tmp_path, capsys):
+    # the reviewer's probe: Count 5, then an E-utilities error answer from efetch (history server lost the WebEnv)
+    root = _root(tmp_path)
+    err = b"<eFetchResult><ERROR>Unable to obtain query #1</ERROR></eFetchResult>"
+    row = L.capture_disease("rabies", L.build_query('"Rabies"[tiab]'), root, fetcher=Fake(5, efetch=err),
+                            throttle=NoWait(), today=DAY)
+    assert row["status"] == "failed" and "Unable to obtain query #1" in row["note"] and row["local_file"] == ""
+    _nothing_saved(root)
+    ids = _ids_file(root, ["rabies"])
+    _run(root, ["--ids", ids, "--write-queries"], Fake(5))
+    assert _run(root, ["--ids", ids], Fake(5, efetch=err)) == 1
+    assert C.read_captures(root)["status"].tolist() == ["failed"]
+    good = Fake(5)
+    assert _run(root, ["--ids", ids], good) == 0  # a failed row is searched again
+    assert C.read_captures(root)["status"].tolist() == ["captured"] and len(good.calls) == 2
+
+
+@pytest.mark.parametrize("answer", [
+    b"<eFetchResult><ERROR>Unable to obtain query #1</ERROR></eFetchResult>",
+    b"<PubmedArticleSet><ERROR>Something failed</ERROR></PubmedArticleSet>",
+    b"not xml at all <",
+    b"<SomethingElse/>",
+])
+def test_an_unusable_efetch_answer_is_failed(tmp_path, answer):
+    root, fake, row = _capture(tmp_path, 3, efetch=answer)
+    assert row["status"] == "failed" and row["local_file"] == ""
+    _nothing_saved(root)
+
+
+def test_a_short_efetch_is_failed(tmp_path):
+    root, fake, row = _capture(tmp_path, 30, short=1)
+    assert row["status"] == "failed" and "29 records for 30 ids" in row["note"]
+    _nothing_saved(root)
+    (tmp_path / "cap").mkdir()
+    root2, _, capped = _capture(tmp_path / "cap", 1500, short=2)
+    assert capped["status"] == "failed" and "998 records for 1000 ids" in capped["note"]
 
 
 def test_no_email_or_personal_detail_in_any_request(tmp_path):
@@ -300,13 +370,42 @@ def test_runner_write_queries_then_stop(tmp_path, capsys):
 
 def test_runner_dry_run_writes_nothing(tmp_path, capsys):
     root = _root(tmp_path)
-    fake = Fake(5)
-    assert _run(root, ["--ids", _ids_file(root, ["rabies"]), "--dry-run"], fake) == 0
+    ids = _ids_file(root, ["rabies"])
+    _run(root, ["--ids", ids, "--write-queries"], Fake(0))
+    before = (root / L.QUERIES_CSV).read_bytes()
+    fake = Fake(5, warnings="<WarningList><OutputMessage>Note.</OutputMessage></WarningList>")
+    assert _run(root, ["--ids", ids, "--dry-run"], fake) == 0
     out = capsys.readouterr().out
-    assert "rabies" in out and "count 5" in out and L.build_query('"Rabies"[tiab]') in out
+    assert "rabies: count 5" in out and L.build_query('"Rabies"[tiab]') in out
+    assert f"query translation: {TRANSLATION}" in out and "warnings: OutputMessage: Note." in out
+    assert "errors: none" in out
     assert [c[0].rsplit("/", 1)[1] for c in fake.calls] == ["esearch.fcgi"] and fake.calls[0][1]["retmax"] == "0"
-    assert not (root / L.QUERIES_CSV).exists()
+    assert (root / L.QUERIES_CSV).read_bytes() == before
     assert not (root / C.CAPTURES_CSV).exists() and not (root / C.CAPTURE_DIR).exists()
+
+
+def test_runner_dry_run_reports_dropped_terms_and_errors(tmp_path, capsys):
+    root = _root(tmp_path)
+    ids = _ids_file(root, ["rabies"])
+    _run(root, ["--ids", ids, "--write-queries"], Fake(0))
+    fake = Fake(0, warnings="<ErrorList><PhraseNotFound>\"Rabies\"[tiab]</PhraseNotFound></ErrorList>")
+    assert _run(root, ["--ids", ids, "--dry-run"], fake) == 1
+    out = capsys.readouterr().out
+    assert 'errors: PhraseNotFound: "Rabies"[tiab]' in out and "TERM DROPPED" in out
+
+
+def test_runner_dry_run_refuses_ids_without_a_stored_row(tmp_path, capsys):
+    root = _root(tmp_path)
+    fake = Fake(5)
+    assert _run(root, ["--ids", _ids_file(root, ["rabies"]), "--dry-run"], fake) == 1
+    err = capsys.readouterr().err
+    assert "no stored query row" in err and "['rabies']" in err
+    assert fake.calls == []
+    path = root / L.QUERIES_CSV
+    path.write_text('disease_id,terms,query\nrabies,"""Rabies""[tiab]",wrong\n', encoding="utf-8")
+    assert _run(root, ["--ids", _ids_file(root, ["rabies"]), "--dry-run"], fake) == 1
+    assert "rabies query is not the template" in capsys.readouterr().err
+    assert fake.calls == []
 
 
 def test_runner_needs_committed_query_rows_for_every_id(tmp_path, capsys):
@@ -364,3 +463,33 @@ def test_record_year_and_book_records():
     assert L.parse_efetch(data) == [
         {"PMID": "7", "year": "2019", "title": "T", "journal": "J", "abstract": ""},
         {"PMID": "8", "year": "2020", "title": "B", "journal": "B", "abstract": ""}]
+
+
+# ---------------------------------------------------------------- M1, M2: literature rows in the shared capture table
+
+def _cap_row(source, disease, expect):
+    return {c: "" for c in C.CAPTURE_COLUMNS} | {"capture_id": C.capture_id(source, disease), "source_id": source,
+                                                  "disease_id": disease, "expect": expect, "status": "failed"}
+
+
+def test_xml_only_on_literature_capture_rows():
+    register = pd.DataFrame({"source_id": [L.SOURCE_ID, "woah_disease_pages"]})
+    assert L.SOURCE_ID in C.LITERATURE_SOURCES
+    ok = pd.DataFrame([_cap_row(L.SOURCE_ID, "rabies", "xml"), _cap_row("woah_disease_pages", "rabies", "html"),
+                       _cap_row("woah_disease_pages", "q_fever", "pdf")], columns=C.CAPTURE_COLUMNS)
+    assert C.validate_captures(ok, register) == []
+    bad = pd.DataFrame([_cap_row(L.SOURCE_ID, "rabies", "html"), _cap_row("woah_disease_pages", "rabies", "xml")],
+                       columns=C.CAPTURE_COLUMNS)
+    probs = C.validate_captures(bad, register)
+    assert len(probs) == 2
+    assert any(f"{L.SOURCE_ID}__rabies: bad expect 'html'" in p for p in probs)
+    assert any("woah_disease_pages__rabies: bad expect 'xml'" in p for p in probs)
+
+
+def test_reference_author_block_never_lists_literature_rows():
+    ref = _load("reference_capture_runner", "04_capture_reference.py")
+    caps = pd.DataFrame([_cap_row(L.SOURCE_ID, "rabies", "xml"), _cap_row("woah_disease_pages", "q_fever", "html")],
+                        columns=C.CAPTURE_COLUMNS)
+    block = ref.author_block(caps)
+    assert "woah_disease_pages__q_fever" in block and L.SOURCE_ID not in block
+    assert "None outstanding." in ref.author_block(caps.iloc[:1])

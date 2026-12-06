@@ -9,13 +9,17 @@ Run from the repository root:
 --exclude <file>  disease_ids to leave out, one per line (the controller's `no_target` ids)
 --write-queries   add a default-terms row to data/literature_queries.csv for each id that has none (an existing row
                   is never changed), then stop; the controller edits the terms and commits the file before any search
---dry-run         print each id's query and PubMed's total count (esearch only, retmax 0); writes nothing
+--dry-run         syntax check of the STORED rows (ruling P2-R53): per id, PubMed's total count, its query
+                  translation, warnings and errors (esearch only, retmax 0; no record is read); refuses an id with no
+                  stored row or a row off the template; exit 1 if PubMed drops a term; writes nothing
 
 A capture run needs a query row for every id, each `query` equal to the template applied to its `terms`, and (in a
 git checkout) data/literature_queries.csv committed with no uncommitted change. A `captured` row is never searched
 again; a `failed` one is retried. Rows go to data/reference_captures.csv after every disease (zrh.capture columns;
 other rows kept as they are); do not run this while src/04_capture_reference.py is writing that file. E-utilities
-requests carry tool=zrh_study12 and no e-mail address or other personal detail, at most 3 a second.
+requests carry tool=zrh_study12 and no e-mail address or other personal detail, at most 3 a second. A capture whose
+esearch or efetch fails, whose efetch falls short, or whose terms PubMed drops is `failed` (zrh.literature) and is
+retried on the next run.
 """
 import argparse
 import subprocess
@@ -97,22 +101,33 @@ def main(argv=None, root: Path = REPO_ROOT, fetcher=None, throttle=None, today=N
     by_id = {r["disease_id"]: r for r in queries.to_dict("records")}
     fetch = fetcher or L.http_get
     throttle = throttle or L.Throttle()
-    if args.dry_run:
-        for d in ids:
-            row = by_id.get(d)
-            query = row["query"] if row else L.build_query(L.default_terms(d, synonyms))
-            throttle.wait()
-            try:
-                es = L.parse_esearch(fetch(L.EUTILS + "esearch.fcgi", dict(L.esearch_params(query), retmax="0",
-                                                                           usehistory="n")))
-                got = f"count {es['count']}" + (f"; warnings: {' | '.join(es['warnings'])}" if es["warnings"] else "")
-            except Exception as exc:
-                got = f"failed: {type(exc).__name__}: {exc}"
-            src = "" if row else " (default terms, no row in the file)"
-            print(f"{d}: {got}{src}\n  {query}")
-        return 0
-
     missing = [d for d in ids if d not in by_id]
+    if args.dry_run:  # the stored rows only (ruling P2-R53; review M5): nothing is built, nothing is written
+        if missing:
+            return _fail(f"no stored query row in {L.QUERIES_CSV.as_posix()} for {missing}; run --write-queries "
+                         "first (the dry run checks the stored terms only)")
+        problems = L.query_problems(queries[queries["disease_id"].isin(ids)])
+        if problems:
+            return _fail("\n".join(problems))
+        bad = 0
+        for d in ids:
+            query = by_id[d]["query"]
+            params = dict(L.esearch_params(query), retmax="0", usehistory="n")
+            try:
+                es, _ = L.esearch(query, fetch, throttle, params)
+            except Exception as exc:
+                bad += 1
+                print(f"{d}: FAILED {type(exc).__name__}: {exc}\n  query: {query}")
+                continue
+            print(f"{d}: count {es['count']}\n  query: {query}\n  query translation: {es['translation']}\n"
+                  f"  warnings: {' | '.join(es['warnings']) or 'none'}\n"
+                  f"  errors: {' | '.join(es['errors']) or 'none'}")
+            if es["dropped"]:
+                bad += 1
+                print(f"  TERM DROPPED: {' | '.join(es['dropped'])} (edit the terms before committing)")
+        print(f"dry run: {len(ids)} id(s), {bad} with a dropped term or a failed search; nothing written")
+        return 1 if bad else 0
+
     if missing:
         return _fail(f"no query row for {missing}; run --write-queries, check the terms and commit "
                      f"{L.QUERIES_CSV.as_posix()} first")
