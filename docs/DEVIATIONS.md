@@ -5,8 +5,10 @@ manual it cites, from the extraction prompt, from `docs/SEARCH_PROTOCOL.md`, fro
 `src/zrh/rule.py` is recorded here, dated and justified, before the analysis it affects is reported. "Results seen"
 states whether any result of the affected analysis had been seen when the change was made. Re-codes of
 `stronger_rank_unavailable` cells that change a rating, and changes found at the 2026-12-31 re-check, are also
-recorded here. Every commit that changes `docs/CODING_MANUAL.md` or `docs/EXTRACTION_PROMPT.md` after the cited
-manual commit 9881406 is named in the `commit` column; `tests/test_plan_complete.py` checks this (ruling R63).
+recorded here. Every commit that changes `docs/CODING_MANUAL.md`, `docs/EXTRACTION_PROMPT.md` or
+`src/zrh/schema.py` after the cited manual commit 9881406 is named in the `commit` column (or, for a schema commit
+that changes no coding rule, in the code-hardening paragraph below the table); `tests/test_plan_complete.py` checks
+this (ruling R63). The only such schema commit to date is 55fa971 (DEV-2 to DEV-4, DEV-7).
 
 Entries DEV-1 to DEV-7 come from the final whole-branch review of Phase 1 (6 Dec 2026). They were made after the
 pilot and before any Phase 2 cell was coded: the only results seen are the pilot's (three tracer diseases, which

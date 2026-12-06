@@ -6,9 +6,10 @@ controller ruling R54). Both must equal the plan's value, so an uncommitted edit
 I6). Outside a git checkout (for example the Zenodo archive) only the working file is hashed. The constants rule.py
 imports or defines are pinned too, because a token added to them changes which rows raise.
 
-After the freeze the coding manual and the extraction prompt may change only with a docs/DEVIATIONS.md entry (ruling
-R63): the cited manual commit must be an ancestor of HEAD with its text retrievable, and every later commit touching
-docs/CODING_MANUAL.md or docs/EXTRACTION_PROMPT.md must be named by short hash in docs/DEVIATIONS.md.
+After the freeze the coding manual, the extraction prompt and the schema may change only with a docs/DEVIATIONS.md
+entry (ruling R63): the cited manual commit must be an ancestor of HEAD with its text retrievable, and every later
+commit touching docs/CODING_MANUAL.md, docs/EXTRACTION_PROMPT.md or src/zrh/schema.py must be named by short hash in
+docs/DEVIATIONS.md.
 """
 import hashlib
 import re
@@ -26,7 +27,7 @@ ANALYSES = ([f"P{i}" for i in range(1, 5)] + [f"A{i}" for i in range(1, 7)]
 # deviations (R63).
 MANUAL_COMMIT = "9881406"
 DEVIATIONS = REPO / "docs" / "DEVIATIONS.md"
-WATCHED = ("docs/CODING_MANUAL.md", "docs/EXTRACTION_PROMPT.md")
+WATCHED = ("docs/CODING_MANUAL.md", "docs/EXTRACTION_PROMPT.md", "src/zrh/schema.py")
 FIXED = ("2026-12-31", "20261206", MANUAL_COMMIT)
 # Rulings R41, R43, R44 settled the former open items O1-O5 (R41-R46).
 SETTLED = ("rank-order-centroid", "Jaccard", "TfidfVectorizer")
@@ -115,14 +116,19 @@ def test_cited_manual_commit_is_an_ancestor_and_retrievable():
     assert "v1 (pilot-revised, 2026-12-06)" in text, f"manual v1 text not retrievable at {MANUAL_COMMIT}"
 
 
+def test_r63_watches_the_manual_the_prompt_and_the_schema():
+    """Ruling R63 names manual, prompt AND schema; the schema was not watched (final re-review; R67 d)."""
+    assert set(WATCHED) == {"docs/CODING_MANUAL.md", "docs/EXTRACTION_PROMPT.md", "src/zrh/schema.py"}
+
+
 def test_every_later_manual_or_prompt_commit_is_logged_in_deviations():
     if not _in_git_checkout(REPO):
         pytest.skip("not a git checkout")
     later = _git("log", "--format=%H", f"{MANUAL_COMMIT}..HEAD", "--", *WATCHED).decode().split()
     named = set(re.findall(r"(?<![0-9a-f])[0-9a-f]{7,40}(?![0-9a-f])", DEVIATIONS.read_text(encoding="utf-8")))
     missing = [h[:7] for h in later if not any(h.startswith(n) for n in named)]
-    assert not missing, (f"commit(s) {missing} change the coding manual or extraction prompt after the freeze but "
-                         "are not named in docs/DEVIATIONS.md (ruling R63)")
+    assert not missing, (f"commit(s) {missing} change the coding manual, extraction prompt or schema after the freeze "
+                         "but are not named in docs/DEVIATIONS.md (ruling R63)")
 
 
 def test_every_cited_ruling_is_in_the_rulings_appendix():
