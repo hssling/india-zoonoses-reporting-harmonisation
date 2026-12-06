@@ -130,24 +130,24 @@ def _exact(name: str, text: str) -> bool:
 #   part, never a whole dropped token). Other page tokens may stand between name tokens.
 # - Text-layer pages (`fuzzy=False`, the layout tier): equality only (a text layer has no misreads, so a one-letter
 #   difference is another word), no joins, and the gaps are bounded (`gaps=True`): at most 1 skipped page token
-#   between two matched tokens, or more only when the skipped tokens are whole lines of another cell (the previous
-#   matched token ends its line and the next begins one: CDC p2 prints "Suspected" / "cases" between "hemorrhagic"
-#   and "fevers2"); at most 3 skipped in all; a name token of 1-2 characters must follow the previous one directly.
+#   between two matched tokens, at most 3 skipped in all, a skipped token on the line of one of its two matched
+#   neighbours (cell text or a mark inside the item, never a line of its own: "Q" / "Rabies" / "fever" is two items),
+#   and a name token of 1-2 characters must follow the previous one directly. (Fix round 2, ruling P2-R40: no
+#   widening for whole lines, which spliced one-per-line list items; a name the checker cannot match is confirmed on
+#   the page image instead, see `gate_stage_a`.)
 WINDOW_FACTOR, WINDOW_EXTRA = 2, 6
-MAX_SKIPPED, MAX_SKIPPED_IN_LINE, SHORT_TOKEN = 3, 1, 2
+MAX_SKIPPED, MAX_SKIPPED_PER_JUNCTION, SHORT_TOKEN = 3, 1, 2
 
 
 def _tokens(text: str) -> list[str]:
-    return [t for t, _, _ in _line_tokens(text)]
+    """The tokens of a text, footnote-marker characters removed before NFKC."""
+    return [t for t, _ in _line_tokens(text)]
 
 
-def _line_tokens(text: str) -> list[tuple[str, bool, bool]]:
-    """(token, first on its line, last on its line) for every token of a text, markers removed before NFKC."""
-    out = []
-    for line in _HYPHEN_BREAK.sub("", _prep(drop_note_chars(text))).split("\n"):
-        toks = re.findall(r"[a-z0-9]+", normalise(line))
-        out += [(t, i == 0, i == len(toks) - 1) for i, t in enumerate(toks)]
-    return out
+def _line_tokens(text: str) -> list[tuple[str, int]]:
+    """(token, line number) for every token of a text, footnote-marker characters removed before NFKC."""
+    lines = _HYPHEN_BREAK.sub("", _prep(drop_note_chars(text))).splitlines()
+    return [(t, i) for i, line in enumerate(lines) for t in re.findall(r"[a-z0-9]+", normalise(line))]
 
 
 def _same(n: str, p: str) -> bool:
@@ -190,7 +190,7 @@ def tolerant_match(name: str, text: str, fuzzy: bool = True, gaps: bool = False)
     """Whether the name's tokens are on the page under the tolerance above: `fuzzy` allows OCR misreads and joins
     (OCR pages only); `gaps` bounds the page tokens skipped between name tokens (the text-layer layout tier)."""
     nt, lt = _tokens(name), _line_tokens(text)
-    pt = [t for t, _, _ in lt]
+    pt, line = [t for t, _ in lt], [n for _, n in lt]
     if not nt or not pt:
         return False
     k, span = len(nt), WINDOW_FACTOR * len(nt) + WINDOW_EXTRA
@@ -201,9 +201,9 @@ def tolerant_match(name: str, text: str, fuzzy: bool = True, gaps: bool = False)
         g = j - b
         if not gaps or a == 0 or g == 0:
             return True
-        if len(nt[a]) <= SHORT_TOKEN or skipped + g > MAX_SKIPPED:
+        if len(nt[a]) <= SHORT_TOKEN or g > MAX_SKIPPED_PER_JUNCTION or skipped + g > MAX_SKIPPED:
             return False
-        return g <= MAX_SKIPPED_IN_LINE or (lt[b - 1][2] and lt[j][1])
+        return all(line[x] in (line[b - 1], line[j]) for x in range(b, j))
 
     @functools.lru_cache(maxsize=None)
     def walk(a: int, b: int, start: int, skipped: int) -> bool:
@@ -296,15 +296,38 @@ def check_stage_a_detail(folder: Path, root: Path) -> tuple[list[str], list[dict
     """(problems, ok_ocr rows) of one stage A pass folder. An ok_ocr row (csv_line, source_id, pdf_page,
     printed_name, reason) is a name found only on an OCR page or only under the OCR/layout tolerance (Task 4c,
     ruling P2-R34): not a problem, but listed for confirmation against the page image."""
+    full = check_stage_a_full(folder, root)
+    return full["all_problems"], full["ok_ocr"]
+
+
+REASON_CODES = {"ok": "", "ok_ocr: OCR page, exact": "exact_ocr", "ok_ocr: OCR page, OCR tolerance": "ocr_tolerance",
+                "ok_ocr: text layer, layout tolerance": "layout"}
+
+
+def check_stage_a_full(folder: Path, root: Path) -> dict:
+    """Everything the checker finds in one stage A pass folder (Task 4c fix round 2, ruling P2-R40):
+    `all_problems` (every problem, in csv order, as `check_stage_a` gives them); `name_problems` (dicts csv_line,
+    source_id, pdf_page, printed_name, problem: the printed name is not on its page, the only problem the page-image
+    confirmation can clear); `problems` (every other problem); `ok_ocr` (as `check_stage_a_detail`); `rows` (one dict
+    per row whose page was read: csv_line, source_id, pdf_page, printed_name, reason = "" exact on the text layer,
+    `exact_ocr`, `ocr_tolerance`, `layout`, or None when the name is not on the page)."""
     folder, root = Path(folder), Path(root)
     problems: list[str] = []
     ok_ocr: list[dict] = []
+    name_problems: list[dict] = []
+    located: list[dict] = []
+
+    def done(ps: list[str]) -> dict:
+        names = {r["problem"] for r in name_problems}
+        return {"all_problems": ps, "problems": [x for x in ps if x not in names], "name_problems": name_problems,
+                "ok_ocr": ok_ocr, "rows": located}
+
     path = folder / CANDIDATES
     if not path.exists():
-        return [f"{CANDIDATES}: missing file {path}"], ok_ocr
+        return done([f"{CANDIDATES}: missing file {path}"])
     syn_path = root / "data" / "disease_synonyms.csv"
     if not syn_path.exists():
-        return ["data/disease_synonyms.csv: missing; the disease_id mapping cannot be checked"], ok_ocr
+        return done(["data/disease_synonyms.csv: missing; the disease_id mapping cannot be checked"])
     syn = pd.read_csv(syn_path, dtype=str, keep_default_na=False)
     known_ids = set(syn["disease_id"])
     variants: dict[str, set[str]] = {}
@@ -312,9 +335,9 @@ def check_stage_a_detail(folder: Path, root: Path) -> tuple[list[str], list[dict
         variants.setdefault(name_key(nv), set()).add(did)
     header, rows, io_problems = _read_rows(path)
     if io_problems:
-        return io_problems, ok_ocr
+        return done(io_problems)
     if header != STAGE_A_COLUMNS:
-        return [f"{CANDIDATES} csv_line 1: header must be exactly {','.join(STAGE_A_COLUMNS)}"], ok_ocr
+        return done([f"{CANDIDATES} csv_line 1: header must be exactly {','.join(STAGE_A_COLUMNS)}"])
     if folder.name not in STAGE_A_EXTRACTORS:
         problems.append(f"{folder.name}: the folder must be named one of {' or '.join(STAGE_A_EXTRACTORS)}")
     pages: dict[tuple[str, int], dict[str, str] | str | None] = {}
@@ -368,8 +391,11 @@ def check_stage_a_detail(folder: Path, root: Path) -> tuple[list[str], list[dict
                 problems.append(f"{tag}: {texts}")
             else:
                 found = locate(r["printed_name"], texts)
+                where = {"csv_line": line, "source_id": sid, "pdf_page": page, "printed_name": r["printed_name"]}
+                located.append({**where, "reason": None if found is None else REASON_CODES[found]})
                 if found is None:
                     problems.append(f"{tag}: printed_name {r['printed_name']!r} is not on page {page} of {sid}")
+                    name_problems.append({**where, "problem": problems[-1]})
                 elif found != "ok":
                     ok_ocr.append({"csv_line": line, "source_id": sid, "pdf_page": page,
                                    "printed_name": r["printed_name"], "reason": found.split(": ", 1)[1]})
@@ -382,7 +408,79 @@ def check_stage_a_detail(folder: Path, root: Path) -> tuple[list[str], list[dict
     problems.extend(f"{CANDIDATES}: source {s} has no rows" for s, n in per_source.items() if n == 0)
     if not (folder / NOTES).exists():
         problems.append(f"{NOTES}: missing file {folder / NOTES}")
-    return problems, ok_ocr
+    return done(problems)
+
+
+# ---- the page-image confirmation gate of the union (Task 4c fix round 2, ruling P2-R40) ----
+CONFIRMATIONS = "stageA_image_confirmations.csv"
+CONFIRM_COLUMNS = ["pass", "csv_line", "source_id", "pdf_page", "printed_name", "checker_status", "result", "note",
+                   "image_dpi"]
+NEEDS_CONFIRMATION = ("ocr_tolerance", "layout")
+CONFIRMED = "confirmed"
+
+
+def read_confirmations(path: Path) -> dict[tuple[str, int, str, int, str], list[str]]:
+    """(pass, csv_line, source_id, pdf_page, printed_name) -> the results of the controller's page-image
+    confirmation rows for it. `checker_status` is informational and not part of the key. FileNotFoundError naming
+    the file when it is missing; ValueError naming the file and line when it is malformed."""
+    path = Path(path)
+    if not path.is_file():
+        raise FileNotFoundError(f"{CONFIRMATIONS}: missing file {path} (the controller's page-image confirmations; "
+                                "required, it may hold the header only)")
+    try:
+        text = path.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as exc:
+        raise ValueError(f"{CONFIRMATIONS}: cannot be read as UTF-8 ({exc})") from exc
+    reader = csv.DictReader(io.StringIO(text, newline=""))
+    if reader.fieldnames != CONFIRM_COLUMNS:
+        raise ValueError(f"{CONFIRMATIONS} line 1: header must be exactly {','.join(CONFIRM_COLUMNS)}")
+    out: dict[tuple[str, int, str, int, str], list[str]] = {}
+    for r in reader:
+        n = reader.line_num
+        if None in r or any(v is None for v in r.values()):
+            raise ValueError(f"{CONFIRMATIONS} line {n}: must have exactly {len(CONFIRM_COLUMNS)} fields")
+        if r["pass"] not in ("1", "2"):
+            raise ValueError(f"{CONFIRMATIONS} line {n}: pass {r['pass']!r} must be 1 or 2")
+        for c in ("csv_line", "pdf_page"):
+            if not re.fullmatch(r"[1-9][0-9]*", r[c]):
+                raise ValueError(f"{CONFIRMATIONS} line {n}: {c} {r[c]!r} must be a positive integer")
+        if not r["source_id"] or not r["printed_name"] or not r["result"].strip():
+            raise ValueError(f"{CONFIRMATIONS} line {n}: source_id, printed_name and result must be filled")
+        key = (r["pass"], int(r["csv_line"]), r["source_id"], int(r["pdf_page"]), r["printed_name"])
+        out.setdefault(key, []).append(r["result"].strip())
+    return out
+
+
+def gate_stage_a(checks: dict[str, dict], confirmations: dict) -> tuple[list[str], dict[str, list[dict]]]:
+    """(refusals, rows per pass) for the union. `checks` maps a pass folder name (stageA_pass1 / stageA_pass2) to its
+    `check_stage_a_full`. Refused: any problem other than a NAME problem; a NAME problem, or an `ocr_tolerance` or
+    `layout` row, without a confirmation row of the same pass, csv_line, source_id, pdf_page and printed_name whose
+    result is `confirmed` (a matching row with any other result refuses too). A row exact on an OCR page needs none.
+    In the rows returned, a NAME problem the file clears has the reason `image_confirmed`."""
+    refusals: list[str] = []
+    rows: dict[str, list[dict]] = {}
+    for name, full in checks.items():
+        pass_no = name[-1]
+        refusals += [f"{name}: {p}" for p in full["problems"]]
+        out = []
+        for r in full["rows"]:
+            reason = r["reason"]
+            if reason is None or reason in NEEDS_CONFIRMATION:
+                what = "name not on the page" if reason is None else reason
+                results = confirmations.get((pass_no, r["csv_line"], r["source_id"], r["pdf_page"], r["printed_name"]))
+                at = (f"{name}: candidates.csv csv_line {r['csv_line']} ({r['source_id']} p{r['pdf_page']} "
+                      f"{r['printed_name']!r}, {what})")
+                if not results:
+                    refusals.append(f"{at}: no page-image confirmation in {CONFIRMATIONS}")
+                    continue
+                if any(x != CONFIRMED for x in results):
+                    refusals.append(f"{at}: confirmation result {', '.join(x for x in results if x != CONFIRMED)!r} "
+                                    f"in {CONFIRMATIONS}, not {CONFIRMED!r}")
+                    continue
+                reason = "image_confirmed" if reason is None else reason
+            out.append({**r, "reason": reason})
+        rows[name] = out
+    return refusals, rows
 
 
 def read_candidates(folder: Path) -> pd.DataFrame:
@@ -430,15 +528,20 @@ def union_passes(p1: pd.DataFrame, p2: pd.DataFrame) -> pd.DataFrame:
     return m[UNION_COLUMNS].reset_index(drop=True)
 
 
-def add_ok_ocr_flags(union: pd.DataFrame, ok1: list[dict], ok2: list[dict]) -> pd.DataFrame:
-    """The union with `ok_ocr_pass1` / `ok_ocr_pass2` (Task 4c): `yes` when a row of that pass under the union row's
-    (source_id, normalised printed name) was accepted in the ok_ocr tier, `no` when the pass has the row otherwise,
-    empty when the pass does not have it."""
+def add_reason_columns(union: pd.DataFrame, rows1: list[dict], rows2: list[dict]) -> pd.DataFrame:
+    """The union with `ok_ocr_pass1` / `ok_ocr_pass2` (Task 4c; fix round 2, ruling P2-R40, review M2): the reason of
+    each pass row (dicts source_id, printed_name, reason, in csv order) under the union row: empty (exact on a text
+    layer), `exact_ocr`, `ocr_tolerance`, `layout` or `image_confirmed`. A union row that holds several rows of one
+    pass gets one value per row, in csv order, joined by ' | ' (an empty value keeps its place); empty when the pass
+    does not have the row."""
     out = union.copy()
-    for suffix, ok in (("pass1", ok1), ("pass2", ok2)):
-        keys = {(r["source_id"], union_key(r["printed_name"])) for r in ok}
+    for suffix, rows in (("pass1", rows1), ("pass2", rows2)):
+        by: dict[tuple[str, str], list[str]] = {}
+        for r in rows:
+            by.setdefault((r["source_id"], union_key(r["printed_name"])), []).append(r["reason"] or "")
         out[f"ok_ocr_{suffix}"] = [
-            "" if present != "yes" else ("yes" if (sid, union_key(n)) in keys else "no")
+            "" if present != "yes" else
+            ("" if not any(v := by.get((sid, union_key(n)), [])) else JOIN.join(v))
             for sid, n, present in zip(out["source_id"], out["printed_name"], out[f"in_{suffix}"])]
     return out
 

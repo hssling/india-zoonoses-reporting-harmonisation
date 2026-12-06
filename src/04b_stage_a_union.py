@@ -1,12 +1,21 @@
 """Union of the two stage A candidate listings (Phase 2 Task 4a).
 
 Run: python -I src/04b_stage_a_union.py --run full
-Reads data/extraction/full/stageA_pass1/ and stageA_pass2/ (refused unless both pass zrh.stage_a.check_stage_a) and
-writes data/extraction/full/stageA_compare.csv: one row per (source_id, normalised printed_name) with each pass's list
-part, page, disease_id and proposed_id, `in_pass1`/`in_pass2`, `mapping_agree`, and `ok_ocr_pass1`/`ok_ocr_pass2`
-(`yes` when that pass's row was accepted in the checker's ok_ocr tier, to be confirmed against the page image; Task 4c,
-ruling P2-R34). It prints the row counts per source per pass, the rows in one pass only, the mapping disagreements and the distinct mapped ids and proposals. The candidate
-set is NOT written here: the controller writes the synonym rows first (a commit of its own, manual 8.1).
+Reads data/extraction/full/stageA_pass1/ and stageA_pass2/ and the controller's page-image confirmations,
+data/extraction/full/stageA_image_confirmations.csv (Task 4c fix round 2, ruling P2-R40), and refuses, naming each
+row, when: a pass has any problem other than a printed name not found on its page (a NAME problem); a NAME problem,
+or a row accepted under the OCR or layout tolerance, has no confirmation row of the same pass, csv_line, source_id,
+pdf_page and printed_name with result `confirmed` (a matching row with another result refuses too; `checker_status`
+in the file is informational and not matched); or the confirmations file is missing or malformed. A row exact on an
+OCR page needs no confirmation.
+
+Writes data/extraction/full/stageA_compare.csv: one row per (source_id, union key of printed_name) with each pass's
+list part, page, disease_id and proposed_id, `in_pass1`/`in_pass2`, `mapping_agree`, and `ok_ocr_pass1`/`ok_ocr_pass2`:
+the reason of that pass's row, empty (exact on a text layer), `exact_ocr`, `ocr_tolerance`, `layout` or
+`image_confirmed` (a NAME problem cleared by the confirmations file), one value per pass row joined by ' | '. It prints
+the row counts per source per pass, the rows in one pass only, the mapping disagreements and the distinct mapped ids
+and proposals. The candidate set is NOT written here: the controller writes the synonym rows first (a commit of its
+own, manual 8.1).
 """
 import argparse
 import sys
@@ -16,8 +25,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from zrh import REPO_ROOT  # noqa: E402
 from zrh.runs import run_paths  # noqa: E402
-from zrh.stage_a import (STAGE_A_SOURCES, add_ok_ocr_flags, check_stage_a_detail, read_candidates,  # noqa: E402
-                          union_counts, union_passes, union_warnings)
+from zrh.stage_a import (CONFIRMATIONS, STAGE_A_SOURCES, add_reason_columns, check_stage_a_full,  # noqa: E402
+                          gate_stage_a, read_candidates, read_confirmations, union_counts, union_passes,
+                          union_warnings)
 from zrh.xlsafe import safe_frame  # noqa: E402
 
 PASSES = ("stageA_pass1", "stageA_pass2")
@@ -27,13 +37,17 @@ def main(root: Path = REPO_ROOT, run: str | None = None) -> int:
     if run != "full":
         raise SystemExit(f"stage A is a full-run step: use --run full (got {run!r})")
     root, paths = Path(root), run_paths(root, "full")
-    checked = {name: check_stage_a_detail(paths.pass_dir(name), root) for name in PASSES}
-    problems = [f"{name}: {p}" for name in PASSES for p in checked[name][0]]
-    if problems:
-        raise SystemExit("a stage A pass fails its check (return the folder to the pass, never repair it by hand):\n"
-                         + "\n".join(problems))
+    checked = {name: check_stage_a_full(paths.pass_dir(name), root) for name in PASSES}
+    try:
+        confirmations = read_confirmations(paths.run_dir / CONFIRMATIONS)
+    except (FileNotFoundError, ValueError) as exc:
+        raise SystemExit(f"the page-image confirmations cannot be used: {exc}") from exc
+    refusals, rows = gate_stage_a(checked, confirmations)
+    if refusals:
+        raise SystemExit("a stage A pass fails its check or lacks a page-image confirmation (return the folder to the "
+                         "pass, never repair it by hand):\n" + "\n".join(refusals))
     p1, p2 = (read_candidates(paths.pass_dir(n)) for n in PASSES)
-    union = add_ok_ocr_flags(union_passes(p1, p2), checked[PASSES[0]][1], checked[PASSES[1]][1])
+    union = add_reason_columns(union_passes(p1, p2), rows[PASSES[0]], rows[PASSES[1]])
     paths.compare_dir.mkdir(parents=True, exist_ok=True)
     safe_frame(union).to_csv(paths.compare_dir / "stageA_compare.csv", index=False)
     c = union_counts(p1, p2, union)

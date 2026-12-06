@@ -228,11 +228,29 @@ def test_script_prints_ok_and_exits_one_on_problems(tmp_path, capsys):
 
 # ------------------------------------------------------------------ union
 
+CONFIRM_COLUMNS = ["pass", "csv_line", "source_id", "pdf_page", "printed_name", "checker_status", "result", "note",
+                   "image_dpi"]
+
+
+def _confirm(root, *rows):
+    """The controller's page-image confirmations file (Task 4c fix round 2, P2-R40); rows are dicts with pass,
+    csv_line, source_id, pdf_page, printed_name (`pass_` for pass) and optionally result (default "confirmed")."""
+    d = root / "data" / "extraction" / "full"
+    d.mkdir(parents=True, exist_ok=True)
+    with open(d / "stageA_image_confirmations.csv", "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=CONFIRM_COLUMNS)
+        w.writeheader()
+        for r in rows:
+            w.writerow({"checker_status": "problem", "result": "confirmed", "note": "synthetic", "image_dpi": "200",
+                        **{k.rstrip("_"): str(v) for k, v in r.items()}})
+    return root
+
+
 def _both(tmp_path, rows1, rows2):
     root = _root(tmp_path)
     _write(_folder(root, "stageA_pass1"), rows1)
     _write(_folder(root, "stageA_pass2"), rows2)
-    return root
+    return _confirm(root)
 
 
 def _compare(root):

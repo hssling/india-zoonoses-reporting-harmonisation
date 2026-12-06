@@ -3,9 +3,12 @@
 tolerance on any page; listed for confirmation against the page image, not a problem). Synthetic files only."""
 import pandas as pd
 
-from test_stage_a import (CHECKER, STAGE_A_SOURCES, UNION, _folder, _good_rows, _root, _row, _write, _compare)
-from zrh.stage_a import (add_ok_ocr_flags, check_stage_a, check_stage_a_detail, locate, name_key,
-                         tolerant_match, union_key, union_passes)
+import pytest
+
+from test_stage_a import (CHECKER, STAGE_A_SOURCES, UNION, _both, _compare, _confirm, _folder, _good_rows, _root, _row,
+                          _write)
+from zrh.stage_a import (add_reason_columns, check_stage_a, check_stage_a_detail, check_stage_a_full, locate,
+                         name_key, tolerant_match, union_key, union_passes)
 
 S = STAGE_A_SOURCES[1]
 
@@ -55,15 +58,12 @@ def test_ocr_misreads_are_accepted_as_ok_ocr(tmp_path):
 
 
 def test_interleaved_lines_are_accepted_within_the_window_and_rejected_beyond_it(tmp_path):
-    # fix round 1 (I1): "Viral hemorrhagic fevers" with whole lines of another column between two of its tokens, as
-    # the CDC text layer prints it (p2); at most 3 skipped page tokens in total
-    near = "Viral\nhemorrhagic\nSuspected\ncases\nfevers2\nintentional release\n"
-    _, (problems, ok) = _run(tmp_path, near, "Viral hemorrhagic fevers")
-    assert problems == [] and [r["printed_name"] for r in ok] == ["Viral hemorrhagic fevers"]
-    assert "layout" in ok[0]["reason"]
+    # the layout tier (fix round 2, P2-R40): at most 1 skipped page token per junction, 3 in all; no whole-line widening
     _, (problems, ok) = _run(tmp_path / "one", "Rabies, x animal other\n", "Rabies, animal")
-    assert problems == [] and len(ok) == 1      # one skipped token on the line is allowed
-    for i, far in enumerate(("Viral\nhemorrhagic\nSuspected cases\nreported now\nfevers\n",   # 4 skipped tokens
+    assert problems == [] and len(ok) == 1 and "layout" in ok[0]["reason"]   # one skipped token is allowed
+    _, (problems, ok) = _run(tmp_path / "three", "Viral x hemorrhagic y fevers z\n", "Viral hemorrhagic fevers")
+    assert problems == [] and len(ok) == 1                                     # 1 + 1 skipped
+    for i, far in enumerate(("Viral\nhemorrhagic\nSuspected\ncases\nfevers2\n",   # the CDC p2 shape: now a problem
                              "Rabies, " + " ".join(f"word{i}x" for i in range(12)) + " animal\n")):
         _, (problems, ok) = _run(tmp_path / f"far{i}", far, "Viral hemorrhagic fevers" if i == 0 else "Rabies, animal")
         assert len(problems) == 1 and "is not on page 2" in problems[0] and ok == []
@@ -104,7 +104,7 @@ def test_04a_lists_ok_ocr_rows_then_prints_ok(tmp_path, capsys):
     assert out[-1] == "OK"
 
 
-def test_04b_carries_the_ok_ocr_flags_per_pass(tmp_path):
+def test_04b_carries_the_reason_per_pass_row(tmp_path):
     root = _root(tmp_path)
     (root / "data_local" / "text" / S / "p002.ocr.txt").write_text("Bacteria! kidney disease\n", encoding="utf-8")
     (root / "data_local" / "text" / S / "p003.txt").write_text("Bacterial kidney disease\n", encoding="utf-8")
@@ -112,13 +112,14 @@ def test_04b_carries_the_ok_ocr_flags_per_pass(tmp_path):
     _write(_folder(root, "stageA_pass1"), _good_rows("stageA_pass1") + [_row(S, page="2", **extra)])
     _write(_folder(root, "stageA_pass2"),
            _good_rows("stageA_pass2") + [_row(S, page="3", extractor="stageA_pass2", **extra)])
+    _confirm(root, dict(pass_="1", csv_line=LINE, source_id=S, pdf_page=2, printed_name="Bacterial kidney disease"))
     assert UNION.main(root=root, run="full") == 0
     df = _compare(root)
     assert list(df.columns)[-2:] == ["ok_ocr_pass1", "ok_ocr_pass2"]
     bkd = df[df["printed_name"] == "Bacterial kidney disease"].iloc[0]
-    assert (bkd["ok_ocr_pass1"], bkd["ok_ocr_pass2"]) == ("yes", "no")
+    assert (bkd["ok_ocr_pass1"], bkd["ok_ocr_pass2"]) == ("ocr_tolerance", "")
     other = df[df["printed_name"] == "Anthrax"].iloc[0]
-    assert (other["ok_ocr_pass1"], other["ok_ocr_pass2"]) == ("no", "no")
+    assert (other["ok_ocr_pass1"], other["ok_ocr_pass2"]) == ("", "")
     assert isinstance(df, pd.DataFrame)
 
 
@@ -188,8 +189,133 @@ def test_u1_the_union_key_drops_footnote_markers_only():
     assert name_key("Anthrax¹") == "anthrax1"
 
 
-def test_u1_ok_ocr_flags_use_the_union_key():
+def test_u1_reason_columns_use_the_union_key():
     p1 = _pass(("Anthrax¹", "anthrax"), extractor="stageA_pass1")
     p2 = _pass(("Anthrax", "anthrax"), extractor="stageA_pass2")
-    u = add_ok_ocr_flags(union_passes(p1, p2), [], [{"source_id": S, "printed_name": "Anthrax"}])
-    assert (u.loc[0, "ok_ocr_pass1"], u.loc[0, "ok_ocr_pass2"]) == ("no", "yes")
+    u = add_reason_columns(union_passes(p1, p2), [{"source_id": S, "printed_name": "Anthrax¹", "reason": ""}],
+                           [{"source_id": S, "printed_name": "Anthrax", "reason": "exact_ocr"}])
+    assert (u.loc[0, "ok_ocr_pass1"], u.loc[0, "ok_ocr_pass2"]) == ("", "exact_ocr")
+
+
+# ---- fix round 2 (re-review task-4c-fix1-rereview.md N1; ruling P2-R40 V1, review M2) ----
+
+LINE = len(STAGE_A_SOURCES) + 2      # the csv line of the first row after the good rows
+
+
+def test_n1_no_whole_line_widening():
+    for name, page in (("Bovine tuberculosis", "Bovine\nspongiform encephalopathy\nTuberculosis\n"),
+                       ("Q fever", "Q\nRabies\nfever\n"), ("Rabies, animal", "Rabies\nPlague\nanimal\n"),
+                       ("Bovine tuberculosis", "Bovine\nPlague\nTuberculosis\n"),
+                       ("Viral hemorrhagic fevers", "Viral\nhemorrhagic\nSuspected\ncases\nfevers2\n")):
+        assert _where(name, page) is None, (name, page)
+    # a skipped token on the line of a matched neighbour is still allowed (cell text or a mark inside the item)
+    assert _where("Rabies, animal", "Rabies, x\nanimal\n") == "ok_ocr: text layer, layout tolerance"
+    assert _where("Rabies, animal", "Rabies,\nx animal\n") == "ok_ocr: text layer, layout tolerance"
+
+
+def test_check_stage_a_full_separates_name_problems_and_gives_a_reason_per_row(tmp_path):
+    root = _root(tmp_path)
+    t = root / "data_local" / "text" / S
+    (t / "p002.txt").write_text("Rabies, x animal\n", encoding="utf-8")
+    (t / "p003.ocr.txt").write_text("Scrub typhus\nBacteria! kidney disease\n", encoding="utf-8")
+    rows = _good_rows() + [_row(S, name="Rabies, animal", page="2", did="", prop="rabies"),
+                           _row(S, name="Scrub typhus", page="3", did="", prop="st"),
+                           _row(S, name="Bacterial kidney disease", page="3", did="", prop="bkd"),
+                           _row(S, name="Smallpox", page="2", did="", prop="sp"),
+                           _row(S, name="Anthrax", part="Other", page="1", did="rabies")]
+    _write(_folder(root), rows)
+    full = check_stage_a_full(_folder(root), root)
+    assert [r["csv_line"] for r in full["name_problems"]] == [LINE + 3]
+    assert len(full["problems"]) == 1 and "not justified" in full["problems"][0]
+    reasons = {r["csv_line"]: r["reason"] for r in full["rows"]}
+    assert [reasons[LINE + i] for i in range(4)] == ["layout", "exact_ocr", "ocr_tolerance", None]
+    assert reasons[2] == ""
+    # check_stage_a_detail and check_stage_a still give every problem, NAME problems included, in csv order
+    assert len(check_stage_a(_folder(root), root)) == 2 == len(check_stage_a_detail(_folder(root), root)[0])
+
+
+def _gate(tmp_path, extra1, confirm=(), conf_text=None):
+    """Both passes good plus `extra1` rows in pass 1 (page 2 of S, native text 'Rabies, x animal')."""
+    root = _both(tmp_path, _good_rows("stageA_pass1") + extra1, _good_rows("stageA_pass2"))
+    (root / "data_local" / "text" / S / "p002.txt").write_text("Rabies, x animal\n", encoding="utf-8")
+    (root / "data_local" / "text" / S / "p003.ocr.txt").write_text("Scrub typhus\n", encoding="utf-8")
+    _confirm(root, *confirm)
+    if conf_text is not None:
+        (root / "data" / "extraction" / "full" / "stageA_image_confirmations.csv").write_text(conf_text,
+                                                                                            encoding="utf-8")
+    return root
+
+
+SMALLPOX = _row(S, name="Smallpox", page="2", did="", prop="smallpox")
+LAYOUT = _row(S, name="Rabies, animal", page="2", did="", prop="rabies")
+
+
+def _c(line=LINE, name="Smallpox", page=2, **kw):
+    return dict(pass_="1", csv_line=line, source_id=S, pdf_page=page, printed_name=name, **kw)
+
+
+def test_v1_union_runs_when_the_only_name_problem_is_confirmed(tmp_path):
+    root = _gate(tmp_path, [SMALLPOX], [_c()])
+    assert UNION.main(root=root, run="full") == 0
+    sp = _compare(root).set_index("printed_name").loc["Smallpox"]
+    assert (sp["ok_ocr_pass1"], sp["ok_ocr_pass2"]) == ("image_confirmed", "")
+
+
+def test_v1_union_refuses_an_unconfirmed_name_problem(tmp_path):
+    root = _gate(tmp_path, [SMALLPOX])
+    with pytest.raises(SystemExit, match=f"stageA_pass1.*csv_line {LINE}.*Smallpox"):
+        UNION.main(root=root, run="full")
+    assert not (root / "data" / "extraction" / "full" / "stageA_compare.csv").exists()
+
+
+def test_v1_union_refuses_a_non_name_problem_even_if_confirmed(tmp_path):
+    bad = _row(S, name="Smallpox", page="2", did="anthrax")      # not on the page AND not justified
+    root = _gate(tmp_path, [bad], [_c()])
+    with pytest.raises(SystemExit, match="not justified"):
+        UNION.main(root=root, run="full")
+
+
+def test_v1_union_refuses_a_layout_row_without_confirmation(tmp_path):
+    root = _gate(tmp_path, [LAYOUT])
+    with pytest.raises(SystemExit, match="layout"):
+        UNION.main(root=root, run="full")
+    root = _gate(tmp_path / "ok", [LAYOUT], [_c(name="Rabies, animal")])
+    assert UNION.main(root=root, run="full") == 0
+    assert _compare(root).set_index("printed_name").loc["Rabies, animal", "ok_ocr_pass1"] == "layout"
+
+
+def test_v1_exact_on_an_ocr_page_needs_no_confirmation(tmp_path):
+    root = _gate(tmp_path, [_row(S, name="Scrub typhus", page="3", did="", prop="st")])
+    assert UNION.main(root=root, run="full") == 0
+    assert _compare(root).set_index("printed_name").loc["Scrub typhus", "ok_ocr_pass1"] == "exact_ocr"
+
+
+def test_v1_a_result_other_than_confirmed_refuses(tmp_path):
+    root = _gate(tmp_path, [SMALLPOX], [_c(result="not_confirmed")])
+    with pytest.raises(SystemExit, match="not_confirmed"):
+        UNION.main(root=root, run="full")
+
+
+def test_v1_a_confirmation_must_match_line_pass_source_page_and_name(tmp_path):
+    for i, c in enumerate((_c(line=LINE + 1), dict(_c(), pass_="2"), _c(page=3), _c(name="Smallpox."),
+                           dict(_c(), source_id=STAGE_A_SOURCES[0]))):
+        root = _gate(tmp_path / str(i), [SMALLPOX], [c])
+        with pytest.raises(SystemExit, match="Smallpox"):
+            UNION.main(root=root, run="full")
+
+
+def test_v1_a_missing_or_malformed_confirmations_file_refuses(tmp_path):
+    root = _gate(tmp_path, [])
+    (root / "data" / "extraction" / "full" / "stageA_image_confirmations.csv").unlink()
+    with pytest.raises(SystemExit, match="stageA_image_confirmations.csv"):
+        UNION.main(root=root, run="full")
+    for i, text in enumerate(("pass,csv_line\n1,2\n",
+                              "pass,csv_line,source_id,pdf_page,printed_name,checker_status,result,note,image_dpi\n"
+                              "3,2,x,1,Anthrax,problem,confirmed,n,200\n",
+                              "pass,csv_line,source_id,pdf_page,printed_name,checker_status,result,note,image_dpi\n"
+                              "1,two,x,1,Anthrax,problem,confirmed,n,200\n",
+                              "pass,csv_line,source_id,pdf_page,printed_name,checker_status,result,note,image_dpi\n"
+                              "1,2,x,1,Anthrax,problem,confirmed,n,200,extra\n")):
+        root = _gate(tmp_path / f"m{i}", [], conf_text=text)
+        with pytest.raises(SystemExit, match="stageA_image_confirmations.csv"):
+            UNION.main(root=root, run="full")
