@@ -10,13 +10,18 @@ import pandas as pd
 
 from zrh.schema import ELEMENT_NOT_SUPPORTED
 
-# Manual 2.2: governing sources per side, with their rank (1 = strongest).
+# Manual 2.2: governing sources per side, with their rank (1 = strongest). A jointly issued instrument (manual 2.1:
+# owner names both ministries) governs both sides at its rank and is listed under both (DEV-8; author ruling 6 Dec
+# 2026): napre_2021, NCDC with DAHD, rank 3 on each side.
 GOVERNING: dict[str, dict[str, int]] = {
     "human": {"epidemic_diseases_act_1897": 1, "epidemic_diseases_amendment_act_2020": 1,
               "idsp_pform_casedef_2024": 2, "idsp_lform_casedef_2024": 2, "ihip_casedef_manual": 2,
               "ncdc_zdphi_manual_2025": 3, "napre_2021": 3, "idsp_tot_manual_2020": 4},
-    "animal": {"pcicda_act_2009": 1, "pcicda_act_2009_gazette": 1, "dahd_glanders_action_plan_2025": 3},
+    "animal": {"pcicda_act_2009": 1, "pcicda_act_2009_gazette": 1, "dahd_glanders_action_plan_2025": 3,
+               "napre_2021": 3},
 }
+# Jointly issued instruments (manual 2.1, 2.2; DEV-8): listed on both sides, at the same rank.
+JOINT: tuple[str, ...] = tuple(sorted(set(GOVERNING["human"]) & set(GOVERNING["animal"])))
 # Manual 2.1 exception and 6.10: an `obligation` row quotes the benchmark text that creates the obligation.
 OBLIGATION_SOURCES: dict[str, tuple[str, ...]] = {
     "animal": ("woah_tahc_ch1_3", "woah_aahc_ch1_3"),   # WOAH Terrestrial / Aquatic Code chapter 1.3
@@ -31,9 +36,10 @@ def governing_issues(facts: pd.DataFrame, register: pd.DataFrame) -> list[dict]:
     Allowed: a governing source of the row's side (manual 2.2); for `obligation` rows, the benchmark that creates
     that side's obligation (2.1, 6.10); for the pair-level `data_link` row, a governing source of either side whose
     register side is the row's side (6.8). A governing source of the OTHER side is flagged: manual 2.1 lets a
-    jointly issued instrument supply other-side facts, but manual 2.2 gives no source an other-side rank, so rule
-    2.4 A cannot be applied and the case is unsettled until the author rules (final review I3 (a)). Rows the author
-    adjudicated `element_not_supported` are not facts (manual 13.4) and are skipped.
+    jointly issued instrument supply other-side facts, and manual 2.2 lists such instruments on both sides at their
+    rank (DEV-8; author ruling of 6 Dec 2026 on final review I3 (a)), so they pass on either side; a source listed
+    for one side only is not jointly issued and may not supply the other side's facts. Rows the author adjudicated
+    `element_not_supported` are not facts (manual 13.4) and are skipped.
     """
     reg_side = dict(zip(register["source_id"], register["side"]))
     out = []
@@ -56,9 +62,8 @@ def governing_issues(facts: pd.DataFrame, register: pd.DataFrame) -> list[dict]:
         elif sid not in GOVERNING.get(side, {}):
             other = _OTHER.get(side)
             if other and sid in GOVERNING[other]:
-                issue = (f"source {sid!r} governs the {other} side only (manual 2.2); manual 2.1 lets a jointly "
-                         f"issued instrument supply {side}-side facts, but 2.2 gives it no {side}-side rank, so "
-                         "rule 2.4 A cannot be applied: unsettled, author ruling needed (final review I3 (a))")
+                issue = (f"source {sid!r} governs the {other} side only (manual 2.2); only a jointly issued "
+                         f"instrument (manual 2.1), listed on both sides in 2.2 (DEV-8), supplies {side}-side facts")
             else:
                 issue = (f"source {sid!r} (register side {reg_side[sid]!r}) is not a governing source of the "
                          f"{side} side (manual 2.2: superseded, draft, priority, State, benchmark or context "

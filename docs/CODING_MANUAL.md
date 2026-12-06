@@ -9,7 +9,7 @@ design spec `nexus_studies/docs/superpowers/specs/2026-12-06-zoonoses-reporting-
 with its date and whether results had been seen. Freeze edits (6 Dec 2026, before the freeze; no coding rule
 changed): the author's confirmations of plan item O6 recorded (2.3 M1, 6.2, 8.3, 9.4, 14; section 15), the universe
 `extractor` column and the note on IHIP list membership added (9.1, 13.3, 13.4). Post-freeze deviations (logged in
-`docs/DEVIATIONS.md`, marked "deviation DEV-n" where they occur; section 15): DEV-2 to DEV-5 and DEV-7.
+`docs/DEVIATIONS.md`, marked "deviation DEV-n" where they occur; section 15): DEV-2 to DEV-5, DEV-7 and DEV-8.
 
 This manual is the rulebook for the two independent AI extraction passes and for the author. Apply it literally.
 Where a rule below does not settle a case, do not improvise: record the value as not determinable (section 5,
@@ -56,9 +56,11 @@ re-extraction of the affected cells.
 A source supplies facts only for the side in its register `side` column (`human` or `animal`). Exception: a source
 whose register `owner` names both the human-health and the animal-health ministry or department (a jointly issued
 national instrument) also supplies facts for the other side, but only from passages that assign a duty or procedure
-to that other sector's actors. Sources with side `priority`, `benchmark`, `state` or `context` never supply
-human-side or animal-side facts, with one exception: the dimension-10 element `obligation` is quoted from the
-benchmark text that creates the obligation (WOAH list for the animal side, IHR Annex 2 for the human side; 6.10).
+to that other sector's actors; such an instrument governs both sides at the rank of its "Kind" and is listed on
+both sides in 2.2 (deviation DEV-8, author ruling of 6 Dec 2026). Sources with side `priority`, `benchmark`,
+`state` or `context` never supply human-side or animal-side facts, with one exception: the dimension-10 element
+`obligation` is quoted from the benchmark text that creates the obligation (WOAH list for the animal side, IHR
+Annex 2 for the human side; 6.10).
 
 ### 2.2 Governing and non-governing sources (as registered on 6 Dec 2026)
 
@@ -69,7 +71,7 @@ Rank 1 is the strongest.
 |---|---|---|---|
 | 1 | Statute, its Schedule, or a statutory rule/notification under it | `epidemic_diseases_act_1897`, `epidemic_diseases_amendment_act_2020` (read together) | `pcicda_act_2009` and `pcicda_act_2009_gazette` (same Act; one source for every rule here); section-38 notifications when registered |
 | 2 | National case-definition or reporting-list set | `idsp_pform_casedef_2024`, `idsp_lform_casedef_2024`, `ihip_casedef_manual` | NADRS / Bharat Pashudhan disease list or manual, when registered |
-| 3 | National disease manual, programme guideline or action plan | `ncdc_zdphi_manual_2025`, `napre_2021` | `dahd_glanders_action_plan_2025` |
+| 3 | National disease manual, programme guideline or action plan | `ncdc_zdphi_manual_2025`, `napre_2021` | `dahd_glanders_action_plan_2025`, `napre_2021` (jointly issued, 2.1) |
 | 4 | National training manual | `idsp_tot_manual_2020` | none registered |
 
 **Non-governing sources** (never used for primary facts): superseded versions (`idsp_pform_casedef_legacy`,
@@ -84,6 +86,12 @@ extracts, cite the Gazette copy; otherwise cite the copy whose text you have.
 
 When a new source is registered, its rank follows the "Kind" column; a later version of an instrument makes the
 earlier version non-governing.
+
+**Jointly issued instruments (deviation DEV-8; author ruling of 6 Dec 2026).** A jointly issued national instrument
+(2.1: its register `owner` names both the human-health and the animal-health ministry or department) governs BOTH
+sides at the rank of its "Kind", and is listed in both columns of the table above (`napre_2021`, issued by NCDC with
+DAHD: rank 3 on each side). On the side other than its register side it still supplies facts only from passages that
+assign a duty or procedure to that side's actors (2.1), and rule 2.4 A treats it as any other source of that rank.
 
 ### 2.3 Status of a side for a dimension
 
@@ -891,4 +899,4 @@ in the header changed no coding rule. After the freeze, changes go to `docs/DEVI
 whether results had been seen and the commit that made it (ruling R63). Post-freeze changes made before any Phase 2
 cell was coded (6 Dec 2026; results seen: pilot only): DEV-2 (9.1 `benchmark_flags` = `none`), DEV-3 (9.1 marker
 `not_classified`), DEV-4 (13.4 author `not_classified`), DEV-5 (6.8 D8 same-platform test), DEV-7 (13.4 OCR
-confirmation sheet).
+confirmation sheet), DEV-8 (2.1, 2.2 jointly issued instruments govern both sides at their rank; author ruling).

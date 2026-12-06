@@ -5,7 +5,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from zrh.governing import GOVERNING, OBLIGATION_SOURCES, governing_issues, governing_problems
+from zrh.governing import GOVERNING, JOINT, OBLIGATION_SOURCES, governing_issues, governing_problems
 from zrh.passcheck import check_pass, load_checked_pass
 from zrh.schema import ELEMENT_NOT_SUPPORTED, TABLES
 
@@ -28,9 +28,22 @@ def test_governing_source_of_the_side_passes():
     assert _issues(_fact("idsp_tot_manual_2020"), _fact("pcicda_act_2009", side="animal")) == []
 
 
-def test_human_only_source_on_the_animal_side_is_flagged_as_unsettled():
-    (g,) = _issues(_fact("napre_2021", side="animal", dimension="5", element="tier", value="confirmed"))
-    assert "governs the human side only" in g["issue"] and "I3 (a)" in g["issue"]
+def test_one_side_source_on_the_other_side_is_flagged():
+    (g,) = _issues(_fact("idsp_tot_manual_2020", side="animal", dimension="5", element="tier", value="confirmed"))
+    assert "governs the human side only" in g["issue"] and "DEV-8" in g["issue"]
+    (g,) = _issues(_fact("pcicda_act_2009", dimension="5", element="tier", value="confirmed"))
+    assert "governs the animal side only" in g["issue"]
+
+
+def test_jointly_issued_napre_governs_both_sides_at_rank_3():
+    """Author ruling of 6 Dec 2026 on final review I3 (a) (DEV-8): napre_2021, issued by NCDC with DAHD, is a
+    rank-3 governing source of both sides, so its animal-side rabies facts are no longer flagged."""
+    assert JOINT == ("napre_2021",)
+    assert GOVERNING["human"]["napre_2021"] == GOVERNING["animal"]["napre_2021"] == 3
+    rows = [_fact("napre_2021", side="animal", dimension="5", element="tier", value="confirmed"),
+            _fact("napre_2021", side="animal", dimension="9", value="mandatory"),
+            _fact("napre_2021", side="human", dimension="5", element="tier", value="confirmed")]
+    assert _issues(*rows) == []
 
 
 def test_non_governing_sources_are_flagged():
@@ -61,7 +74,7 @@ def test_data_link_takes_the_register_side_of_its_source():
 
 
 def test_element_not_supported_rows_are_not_facts():
-    assert _issues(_fact("napre_2021", side="animal", dimension="5", element="tier",
+    assert _issues(_fact("idsp_tot_manual_2020", side="animal", dimension="5", element="tier",
                          value=ELEMENT_NOT_SUPPORTED)) == []
 
 
@@ -77,12 +90,19 @@ def test_tables_equal_manual_2_2_and_the_register():
                 parsed[side].update({sid: int(cells[0]) for sid in re.findall(r"`([a-z0-9_]+)`", cell)})
     assert parsed == GOVERNING
     side = dict(zip(REGISTER["source_id"], REGISTER["side"]))
+    owner = dict(zip(REGISTER["source_id"], REGISTER["owner"]))
     for s, g in GOVERNING.items():
-        assert all(side.get(sid) == s for sid in g), s
+        assert all(side.get(sid) == s or sid in JOINT for sid in g), s
+    # a jointly issued instrument (manual 2.1: owner names both ministries) is listed on both sides at one rank (DEV-8)
+    both = {sid for g in GOVERNING.values() for sid in g
+            if re.search(r"MoHFW|Health and Family Welfare", owner[sid])
+            and re.search(r"DAHD|Animal Husbandry", owner[sid])}
+    assert set(JOINT) == both
+    assert all(side[sid] in GOVERNING and GOVERNING["human"][sid] == GOVERNING["animal"][sid] for sid in JOINT)
     assert all(side.get(sid) == "benchmark" for ids in OBLIGATION_SOURCES.values() for sid in ids)
 
 
-def _root(tmp_path, source_id="napre_2021", side="animal"):
+def _root(tmp_path, source_id="idsp_tot_manual_2020", side="animal"):
     (tmp_path / "data").mkdir()
     pd.DataFrame({"disease_id": ["d1"]}).to_csv(tmp_path / "data" / "disease_synonyms.csv", index=False)
     REGISTER.to_csv(tmp_path / "data" / "source_register.csv", index=False)
