@@ -4,7 +4,8 @@ Date: 6 December 2026. Author: Siddalingaiah H S (single author). This report is
 by manual section 15. It records what the pilot showed about the instrument (the coding manual, the extraction
 prompt and the checks) and every change made to the manual as a result, giving manual v1 (pilot-revised,
 2026-12-06). The pilot tests the instrument only. Its codes are not study results: the full extraction is rerun
-from manual v1 after the outstanding source downloads arrive.
+from manual v1 after the outstanding source downloads arrive. Corrections and disclosures added at the freeze
+(6 December 2026, before the analysis plan was frozen) are marked "(freeze note)"; no pilot figure changed.
 
 ## 1. Scope
 
@@ -18,8 +19,9 @@ from manual v1 after the outstanding source downloads arrive.
 - **Rows:** facts 56 (pass 1) and 59 (pass 2); ratings 30 per pass (3 diseases x 10 dimensions); universe 3 rows
   per pass; State matrix header only in both passes (no State instruments are registered yet, so it was not
   compared).
-- **Author steps:** blind check of a seeded 20% sample of agreed units and adjudication of every disagreement, in
-  the author workbooks (not committed: `data_local/` is git-ignored), read by `src/03_author_agreement.py`.
+- **Author steps:** check of the seeded 20% "blind sample" of agreed units (blinding not verifiable, section 3) and
+  adjudication of every disagreement, in the author workbooks (not committed: `data_local/` is git-ignored), read by
+  `src/03_author_agreement.py`.
 
 ## 2. Pass 1 versus pass 2 (before adjudication)
 
@@ -42,6 +44,13 @@ available sources (section 7); it says nothing about the 18 uncoded cells.
 copy of the inputs; `compare_facts.csv` came out byte-identical): the earlier file predated the ordinal
 timeframe alpha added under R52 and lacked those two fields. The other two files were unchanged on regeneration.
 
+(freeze note) The universe schema gained an `extractor` column at the freeze (manual 9.1), so the three pilot
+universe files were given it: `pass1` and `pass2` in the pass files, and `pass1` in the adjudicated file (every
+universe cell agreed). No coded value changed. `outputs/reliability_universe.json` was regenerated with the current
+`02_compare_passes.py` and differs only by the new field `n_missing_key` = 0 (cells of a disease that only one pass
+has, left blank by that pass; they are now counted there and no longer as `n_both_blank`); `compare_universe.csv`,
+the adjudicated universe values and `outputs/author_agreement_universe.json` came out unchanged.
+
 ## 3. Author versus AI on the blind sample
 
 **Disclosure of how the author entries were made [R60].** The author states that the 48 workbook entries (31 facts,
@@ -51,11 +60,13 @@ blind sample to the AI values cannot be documented. The author-vs-AI agreement b
 author-attested, blinding not verifiable; it is not presented as independent blinded validation of the AI passes.
 The workbook entry record (`data_local/author/REVIEW_RECORD.md`) states the same caveat and is kept unchanged.
 
-From `outputs/author_agreement_{facts,ratings,universe}.json` (`src/03_author_agreement.py --pilot`). Same
-statistics and level rules as the pass compare [R52]; facts dimensions 1, 3, 8 and 10 are set units compared by set
-equality [R27]; `element_not_supported` counts as a disagreement with both passes [R25]. Blind units are agreed
-cells, so the pass 1 and pass 2 values (after normalisation) are identical on every unit and both comparisons give
-the same figures; they equal author-versus-final agreement for these units.
+From `outputs/author_agreement_{facts,ratings,universe}.json` (`src/03_author_agreement.py --pilot`). Same statistics
+and level rules as the pass compare [R52]; facts dimensions 1, 3, 8 and 10 are set units compared by set equality
+[R27]; `element_not_supported` counts as a disagreement with both passes [R25] in percent agreement and nominal alpha
+(freeze note: it is not a value on an ordinal scale, so a dimension-4 timeframe unit with that entry is left out of
+the ordinal alpha, as in the pass compare; no blind entry was `element_not_supported`, so no figure here is
+affected). Blind units are agreed cells, so the pass 1 and pass 2 values (after normalisation) are identical on every
+unit and both comparisons give the same figures; they equal author-versus-final agreement for these units.
 
 | Table | Blind units | Author vs pass 1: percent agreement, alpha nominal | Author vs pass 2 | Ordinal alpha [R52] | `element_not_supported` |
 |---|---|---|---|---|---|
@@ -84,6 +95,14 @@ and analyses treat the element as having no row (manual 13.4). The adjudicated t
 all 61 adjudicated facts quotes pass the quote check. Adjudicated ratings: 10 not aligned, 8 not determinable,
 8 partly aligned, 4 aligned.
 
+(freeze note) Agreed ratings keep pass 1's row, rationale included; their rationales were not re-derived from the
+adjudicated facts. Two agreed rows therefore carry a pass 1 rationale that the adjudicated facts contradict:
+scrub typhus dimension 6 lists the human clinical codes `respiratory` and `visceral`, which the author rejected (T6;
+the adjudicated fact has `other_sign` instead), and rabies dimension 8 gives the human unit as `individual_case`
+only, while the adjudicated fact is `aggregate_count+individual_case+outbreak` (T5). Neither rating depends on the
+difference (scrub typhus D6 is `not_determinable` because the human epi_link is unlocated; rabies D8 still shares
+the unit `individual_case`), and neither rating was changed.
+
 ## 5. Disagreement themes
 
 All themes are human-side. Counts are disagreement rows (facts / ratings).
@@ -101,6 +120,11 @@ All themes are human-side. Counts are disagreement rows (facts / ratings).
 
 Totals: facts 5 + 1 + 1 + 1 + 2 + 1 + 2 + 1 = 14; ratings 3 + 1 = 4. The rabies D8 unit row overlaps T1 in kind
 (units read from forms) but involves a disease-specific source and is counted under T5 only.
+
+(freeze note) The adjudicated rabies human D6 epi_link row (T3) keeps pass 1's quote, the footnote that defines
+"exposure" as a bite or scratch. Under M4 that footnote adds no token, and `animal_contact` comes from the fallback
+clause ("Whenever the history of these signs cannot be elicited ...", P form p6), which neither that row nor the
+agreed D6 rating cites. The pilot tables are left as adjudicated; the full extraction is rerun from manual v1.
 
 ## 6. Quote-check failures
 
@@ -139,11 +163,22 @@ because the instruments are silent. These are document-availability limitations,
   cell was made unlocated by it.
 - No State instruments registered: the State matrix is header-only and was not compared.
 
+(freeze note) The author's notes describe the 1897 Act in two ways: the rabies dimension-2 note on the ratings blind
+sheet refers to "The supplied consolidated Epidemic Diseases Act, 1897" (enabling powers in ss2 and 2A; rabies not
+named), while the rabies dimension-2 note on the facts blind sheet says "Consolidated 1897 Act unavailable in this
+archive". At pilot time it was not among the text folders. The author downloaded it after the pilot (6 Dec 2026),
+with 11 other registered sources (among them the WOAH chapter 1.3 lists, `tiwari_2025_priority_zoonoses` and the EU
+benchmark texts); only `ihip_casedef_manual` is still missing. The pilot coding stands as entered. The dimension-2
+note reads the Act the way R24 (i) does, which the author has since confirmed (section 9).
+
 ## 8. Coding-manual changes (v0 to v1)
 
 Each change is consistent with the author's adjudications and notes and is marked "(pilot change Mn)" in the
-manual. No vocabulary changed, so `src/zrh/schema.py` is unchanged and the manual-schema sync tests stay green.
-The extraction prompt (step 2 of "What to do") was reworded to match M1.
+manual. No vocabulary changed: `src/zrh/schema.py` vocabularies are unchanged (only the helper
+`check_universe_value` was added), and the manual-schema sync tests stay green (freeze note: corrected; this
+sentence first said schema.py was unchanged). The extraction prompt (step 2 of "What to do") was reworded to match
+M1. (freeze note) At the freeze the universe table gained an `extractor` column (manual 9.1, 13.3; section 2), and
+manual 9.1 states how IHIP list membership is recorded; no coding rule changed.
 
 | Change | Manual section | Change | Reason | Pilot rows |
 |---|---|---|---|---|
@@ -158,21 +193,27 @@ The extraction prompt (step 2 of "What to do") was reworded to match M1.
 | M9 | 13.4 | Documents the adjudicated tables (agreed rows from pass 1; author decisions with the chosen pass's citation; `adjudication` column), how `element_not_supported` rows are kept and read, that it is an entry for facts only, the reader's checks, and `decision_entry`. | v0 did not define the adjudicated output or how a withheld fact is carried; the author used `element_not_supported` for five facts. | the five T1 facts rows; all 18 disagreements |
 | (header, 15) | header, 15 | Version `v1 (pilot-revised, 2026-12-06)`; change control updated. | Manual section 15. | n/a |
 
-Not changed (pending, section 9): manual 6.2 on enabling-only Acts (R24 i), the endemicity thresholds of 9.4
-(R24 ii), and the keep-apart and S6 wording of 8.3 and 14.
+Not changed in substance: manual 6.2 on enabling-only Acts (R24 i), the endemicity thresholds of 9.4 (R24 ii), and
+the keep-apart and S6 wording of 8.3 and 14; the author confirmed them (section 9), and the manual now records
+the confirmation.
 
-## 9. Pending author confirmation (plan item O6)
+## 9. Author confirmations (plan item O6)
 
-Not changed in v1; the plan stays v1.0-rc until these are recorded:
+Pending when this report was first written; confirmed by the author on 6 Dec 2026 (freeze note), each without
+change to its substance:
 
 1. R24 (i): an enabling-only Act (the Epidemic Diseases Act, 1897) is not a national legal basis for a disease
    until a national regulation or notification under it names the disease (manual 6.2).
-2. R24 (ii): the endemicity thresholds and two-leg rule (manual 9.4).
-3. R41: the dimension order behind the A4 rank-order-centroid weights (plan section 5).
-4. S6: the keep-apart pairs merged in sensitivity S6 (manual 8.3 and 14; R22, R29).
+2. R24 (ii): the endemicity thresholds and two-leg rule (manual 9.4): endemic = locally acquired cases in at least
+   3 calendar years of the window 2016-2026; sporadic = cases in 1-2 years; exotic = none; for the animal leg,
+   WAHIS presence in the latest six-monthly report plus one other report within the preceding 5 years.
+3. R41: the dimension order behind the A4 rank-order-centroid weights (plan section 5), kept as drafted.
+4. S6: the keep-apart pairs merged in sensitivity S6 (manual 8.3 and 14; R22, R29): leishmaniosis + kala-azar, and
+   bovine tuberculosis + a human tuberculosis listing.
+5. M1 (manual 2.3): a generic provision applies to a disease only through its own instrument's list; otherwise the
+   side is unlocated, not absent.
 
-The manual v1 commit is cited by the plan; if one of these confirmations changes a rule, the manual is changed
-before the freeze and the plan cites the new commit (manual 15).
+No confirmation changed a rule. The manual commit that records them is the one the frozen plan cites (manual 15).
 
 ## 10. Limitations
 

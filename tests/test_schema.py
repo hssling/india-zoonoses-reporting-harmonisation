@@ -140,8 +140,19 @@ def test_universe_boolean_columns_are_yes_no_or_blank():
     cols = ("on_priority", "on_idsp_p", "on_idsp_l", "on_animal_schedule", "in_scope")
     row = {c: "" for c in TABLES["universe"]}
     row.update(disease_id="rabies", on_priority="yes", on_idsp_p="no", on_idsp_l="",
-               on_animal_schedule="true", in_scope="1")
+               on_animal_schedule="true", in_scope="1", extractor="pass1")
     p = validate_table(pd.DataFrame([row]), "universe", SYN)
     assert len(p) == 2 and any("on_animal_schedule" in x for x in p) and any("in_scope" in x for x in p)
     ok = {**row, **{c: "no" for c in cols}}
     assert validate_table(pd.DataFrame([ok]), "universe", SYN) == []
+
+
+def test_universe_table_has_an_extractor_column():
+    # pass1/pass2 provenance, as in the facts and ratings tables (freeze bundle item 4)
+    assert TABLES["universe"][-1] == "extractor"
+    row = {c: "" for c in TABLES["universe"]}
+    row.update(disease_id="rabies", extractor="pass2")
+    assert validate_table(pd.DataFrame([row]), "universe", SYN) == []
+    for bad in ("bot", ""):
+        p = validate_table(pd.DataFrame([{**row, "extractor": bad}]), "universe", SYN)
+        assert len(p) == 1 and "extractor" in p[0]

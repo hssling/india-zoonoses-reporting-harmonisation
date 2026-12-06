@@ -115,6 +115,8 @@ def _facts(value, extractor, quote=QUOTE, diseases=("d1", "d2")):
 
 def _put(root, name, df1, df2):
     for n, df in (("pass1", df1), ("pass2", df2)):
+        if name == "universe":  # universe rows carry their pass as extractor (freeze bundle item 4)
+            df = df.assign(extractor=n)
         d = root / "data" / "extraction" / "pilot" / n
         d.mkdir(parents=True, exist_ok=True)
         df.to_csv(d / f"{name}.csv", index=False)
@@ -428,3 +430,37 @@ def test_refuses_when_author_column_missing(tmp_path):
     with pytest.raises(SystemExit, match="a.xlsx.*author_note"):
         write_author_workbook(_dis(), _sample(), p)
     assert p.read_bytes() == before
+
+
+# ---- freeze bundle item 8: a disease in one pass only is a missing key, not a both-blank cell ----
+
+def test_runner_universe_disease_in_one_pass_only_with_blank_cells_counts_as_missing_key(tmp_path):
+    import json
+    root = _root(tmp_path)
+    u1 = _universe()
+    for c in UNIVERSE_COLS:
+        u1.loc[u1["disease_id"] == "d1", c] = ""     # d1: every compared cell blank, and absent from pass 2
+    _put(root, "universe", u1, _universe()[lambda u: u["disease_id"] == "d2"])
+    R.main(root, "universe", pilot=True)
+    rel = json.loads((root / "outputs" / "reliability_universe.json").read_text())
+    assert rel["n_missing_key"] == len(UNIVERSE_COLS) and rel["n_both_blank"] == 0
+    assert rel["n_cells"] == len(UNIVERSE_COLS) and rel["percent_agreement"] == 1.0
+    assert list(rel)[:5] == ["n_cells", "percent_agreement", "alpha_nominal", "n_both_blank", "n_missing_key"]
+
+
+def test_runner_universe_missing_key_with_a_filled_cell_stays_a_disagreement(tmp_path):
+    import json
+    root = _root(tmp_path)
+    u1 = _universe()
+    u1.loc[u1["disease_id"] == "d1", ["endemicity", "host_stratum"]] = ""
+    _put(root, "universe", u1, _universe()[lambda u: u["disease_id"] == "d2"])
+    R.main(root, "universe", pilot=True)
+    rel = json.loads((root / "outputs" / "reliability_universe.json").read_text())
+    assert rel["n_missing_key"] == 2 and rel["n_both_blank"] == 0
+    assert rel["n_cells"] == 2 * len(UNIVERSE_COLS) - 2
+    ws = openpyxl.load_workbook(root / "data_local" / "author" / "universe_author_check.xlsx")["disagreements"]
+    rows = [[c.value for c in r] for r in ws.iter_rows()]
+    head = rows[0]
+    assert sorted(r[head.index("column")] for r in rows[1:]) == sorted(set(UNIVERSE_COLS) - {"endemicity",
+                                                                                              "host_stratum"})
+    assert {r[head.index("disease_id")] for r in rows[1:]} == {"d1"}

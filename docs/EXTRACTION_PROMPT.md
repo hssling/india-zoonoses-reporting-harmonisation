@@ -96,7 +96,7 @@ index column. Set every `extractor` cell to the name of the last folder of {OUTP
 3. `universe.csv` — header:
 
    ```
-   disease_id,zoonotic_ref,on_priority,on_idsp_p,on_idsp_l,on_animal_schedule,schedule_group,benchmark_flags,endemicity,host_stratum,in_scope,exclusion_reason
+   disease_id,zoonotic_ref,on_priority,on_idsp_p,on_idsp_l,on_animal_schedule,schedule_group,benchmark_flags,endemicity,host_stratum,in_scope,exclusion_reason,extractor
    ```
    One row per disease. Fill `on_priority`, `on_idsp_p`, `on_idsp_l`, `on_animal_schedule` (`yes`/`no`) and
    `schedule_group` from the lists themselves (manual 9.1), but only when the list's text folder is available to
@@ -104,6 +104,7 @@ index column. Set every `extractor` cell to the name of the last folder of {OUTP
    manual 9.1 are among your folders; otherwise leave it empty. Fill `zoonotic_ref`, `endemicity` and
    `host_stratum` only if the reference texts manual 9.3-9.5 require are among your folders; otherwise leave them
    empty (they are classified separately with recorded sources). Leave `in_scope` and `exclusion_reason` empty.
+   Fill `extractor` on every row, as in the other tables.
 
 4. `state_matrix.csv` — header:
 

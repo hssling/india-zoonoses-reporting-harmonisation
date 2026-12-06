@@ -243,16 +243,21 @@ def test_adjudicate_refuses_unadjudicated_or_stale_decisions():
 
 
 def test_adjudicate_universe_returns_the_wide_table():
-    u = pd.DataFrame([{"disease_id": "d1", "zoonotic_ref": "", "on_priority": "", "on_idsp_p": "yes",
-                       "on_idsp_l": "no", "on_animal_schedule": "yes", "schedule_group": "a", "benchmark_flags": "",
-                       "endemicity": "", "host_stratum": "", "in_scope": "", "exclusion_reason": ""}])
-    u2 = u.assign(on_idsp_l="yes")
+    row = {"disease_id": "d1", "zoonotic_ref": "", "on_priority": "", "on_idsp_p": "yes", "on_idsp_l": "no",
+           "on_animal_schedule": "yes", "schedule_group": "a", "benchmark_flags": "", "endemicity": "",
+           "host_stratum": "", "in_scope": "", "exclusion_reason": "", "extractor": "pass1"}
+    u = pd.DataFrame([row, {**row, "disease_id": "d2"}])
+    u2 = u.assign(extractor="pass2")
+    u2.loc[u2["disease_id"] == "d1", "on_idsp_l"] = "yes"
     dis = pd.DataFrame([{"disease_id": "d1", "column": "on_idsp_l", "author_decision": "yes", "author_note": "n"}])
     adj, counts = adjudicate(u, u2, dis, "universe")
     assert counts["author_chose_pass2"] == 1
     assert list(adj.columns) == list(u.columns) + ["adjudication"]
     assert adj.loc[0, "on_idsp_l"] == "yes" and adj.loc[0, "adjudication"] == "author"
     assert adj.loc[0, "schedule_group"] == "a" and adj.loc[0, "on_priority"] == ""
+    # provenance as in facts and ratings: an author-decided disease row is `author`, an agreed one keeps pass 1
+    assert list(adj["extractor"]) == ["author", "pass1"] and list(adj["adjudication"]) == ["author", "agreed"]
+    assert validate_table(adj.drop(columns="adjudication"), "universe", SYN) == []
 
 
 # ---------------------------------------------------------------- runner

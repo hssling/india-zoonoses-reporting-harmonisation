@@ -6,7 +6,9 @@ its reason and the pilot rows that prompted it in `docs/PILOT_REPORT.md`. Earlie
 `element` column added by controller ruling R19; review fix round 1: rulings R25, R27-R31). Binding authority: the
 design spec `nexus_studies/docs/superpowers/specs/2026-12-06-zoonoses-reporting-harmonisation-design.md` (sections
 4-6b). v1 is frozen with the analysis plan, by commit hash; every later change is logged in `docs/DEVIATIONS.md`
-with its date and whether results had been seen.
+with its date and whether results had been seen. Freeze edits (6 Dec 2026, before the freeze; no coding rule
+changed): the author's confirmations of plan item O6 recorded (2.3 M1, 6.2, 8.3, 9.4, 14; section 15), the universe
+`extractor` column and the note on IHIP list membership added (9.1, 13.3, 13.4).
 
 This manual is the rulebook for the two independent AI extraction passes and for the author. Apply it literally.
 Where a rule below does not settle a case, do not improvise: record the value as not determinable (section 5,
@@ -103,17 +105,17 @@ For each disease, side and dimension, the side has exactly one status:
 "Absent" is a statement about the registered national instruments only. It is never a statement that no rule
 exists anywhere, and it is never used for the State layer (section 11 has its own vocabulary).
 
-**Generic provisions and list versions (pilot change M1).** A generic provision applies to a disease only through
-the list or lists of the provision's OWN instrument: the disease must be named as its own entry (6.1) there. Being
-named on a later or different instrument's list does not carry an instrument's generic procedures over to the
-disease. Example: `idsp_tot_manual_2020` names brucellosis only as an example of its State-specific slot (p41; an
-example is not an entry, 6.1), while the 2024 P and L sets name it; the ToT manual's generic reporters, weekly cycle,
-reporting units and platforms (pp38, 51-53, 82) therefore do not apply to brucellosis. No facts row is written from
-such a provision. The side is then **unlocated** for that dimension, never absent (this rule cannot show that no
-procedure applies), so the rating is `not_determinable` (G3), and the rationale names the instrument that was not
-carried over as `not_transferred=<source_id> p<n>` (the page that shows the disease is not an entry). A disease that
-IS an entry on the instrument's own list (for example rabies and scrub typhus on the ToT list, p41) takes its
-generic provisions as before.
+**Generic provisions and list versions (pilot change M1; confirmed by the author on 6 Dec 2026).** A generic
+provision applies to a disease only through the list or lists of the provision's OWN instrument: the disease must be
+named as its own entry (6.1) there. Being named on a later or different instrument's list does not carry an
+instrument's generic procedures over to the disease. Example: `idsp_tot_manual_2020` names brucellosis only as an
+example of its State-specific slot (p41; an example is not an entry, 6.1), while the 2024 P and L sets name it; the
+ToT manual's generic reporters, weekly cycle, reporting units and platforms (pp38, 51-53, 82) therefore do not apply
+to brucellosis. No facts row is written from such a provision. The side is then **unlocated** for that dimension,
+never absent (this rule cannot show that no procedure applies), so the rating is `not_determinable` (G3), and the
+rationale names the instrument that was not carried over as `not_transferred=<source_id> p<n>` (the page that shows
+the disease is not an entry). A disease that IS an entry on the instrument's own list (for example rabies and scrub
+typhus on the ToT list, p41) takes its generic provisions as before.
 
 ### 2.4 Which passage supplies a located fact
 
@@ -308,7 +310,9 @@ trailing spaces: validation reports them instead of trimming them.
     case-definition set, programme document, action plan or administrative order with no statutory source stated.
 - An Act that only empowers a government to make regulations or take measures (for example once it is satisfied
   that an outbreak threatens) is not a legal basis for a disease at national level until a national regulation or
-  notification under it names the disease. State regulations under such an Act belong to the State layer only.
+  notification under it names the disease (controller ruling R24 (i): the Epidemic Diseases Act, 1897 is such an
+  enabling-only Act; confirmed by the author on 6 Dec 2026). State regulations under such an Act belong to the State
+  layer only.
 - **D2.** Same code on both sides: `aligned`. Different codes: `partly_aligned`.
 
 ### 6.3 Dimension 3 — `who_reports`
@@ -607,8 +611,8 @@ These decisions are fixed in `data/disease_synonyms.csv`. Coders must not merge 
 | Same-pathogen names across documents (`rabies`, `nipah_virus_disease`, `japanese_encephalitis`, `west_nile_fever`, `crimean_congo_haemorrhagic_fever`, `anthrax`, `leptospirosis`) | Merged | The same agent under different printed names (e.g. "Human Rabies", "Nipah virus encephalitis", "West Nile Virus"). | No. |
 
 S3 and S6 are pre-specified sensitivity analyses (section 14; S6 was proposed by the builder in manual v0, accepted
-into the analysis plan by controller ruling R22, author to confirm at the pilot hold). The primary analysis always
-uses the rule column.
+into the analysis plan by controller ruling R22, and confirmed by the author on 6 Dec 2026). The primary analysis
+always uses the rule column.
 
 ---
 
@@ -620,7 +624,11 @@ uses the rule column.
 - `on_priority`, `on_idsp_p`, `on_idsp_l`, `on_animal_schedule` — `yes` or `no`. `on_priority`: named in the list of 10
   national priority zoonoses extracted verbatim from `tiwari_2025_priority_zoonoses`. `on_idsp_p` / `on_idsp_l`:
   own entry on the current P / L list (6.1). `on_animal_schedule`: own entry on the Schedule or a section-38
-  notification in force.
+  notification in force. IHIP list membership has no column of its own: the current P and L lists are the IDSP-IHIP
+  lists (6.1), so `on_idsp_p` / `on_idsp_l` record it. They are read from the 2024 P- and L-form sets
+  (`idsp_pform_casedef_2024`, `idsp_lform_casedef_2024`), which the IHIP portal index lists as its P-form and L-form
+  publications; if `ihip_casedef_manual` is obtained and proves to be a later version of the same lists, it becomes
+  the current list (2.2).
 - `schedule_group` — the Schedule group letter(s) as printed, `a` to `l`, joined by `+`; empty if not scheduled.
 - `benchmark_flags` — `;`-separated, in this order, the benchmarks that list the disease: `woah` (WOAH Terrestrial or
   Aquatic Code ch. 1.3), `ihr` (IHR Annex 2), `eu_ah` (Reg. (EU) 2016/429 with Implementing Reg. (EU) 2018/1882),
@@ -630,6 +638,7 @@ uses the rule column.
 - `host_stratum` — one of: `domestic`, `wildlife_vector_only`, `both` (9.5); empty until classified.
 - `in_scope` — `yes` or `no`; `exclusion_reason` — empty when in scope, otherwise one of `not_zoonotic`,
   `syndrome_or_slot`, `benchmark_only_exotic`.
+- `extractor` — `pass1`, `pass2`, `author` or `adjudicated`, as in the facts and ratings tables (13.1); never empty.
 - The basis of every `zoonotic_ref`, `endemicity` and `host_stratum` value (WOAH page or Manual chapter, WAHIS
   report and semester, PMID or DOI, Taylor 2001 entry) is recorded in `universe_sources.csv` with columns
   `disease_id, field, value, basis, reference, note` (the universe table has no column for it).
@@ -675,7 +684,8 @@ in India has two legs, and the disease's class is the higher of the two (endemic
 - `exotic` — neither leg shows any locally acquired case in the window (for the animal leg: WAHIS absent, never
   reported, or last occurrence before 2016, or without WAHIS no report; for the human leg: no report).
 Record the basis of each leg in `universe_sources.csv`. A WAHIS "absent" status never overrides reports of locally
-acquired human cases.
+acquired human cases. These thresholds and the two-leg rule are controller ruling R24 (ii), confirmed by the author
+on 6 Dec 2026.
 
 ### 9.5 Host-relevance stratum (rule G2; sensitivity S5)
 Decision question: in India, does a domestic animal species (livestock, poultry, companion or working animal) act as
@@ -798,10 +808,10 @@ by hand.
   Rationale items are separated by a semicolon followed by a space (`; `).
 
 ### 13.3 `universe` and `state_matrix`
-Column formats are in sections 9.1 and 11. `state_matrix.pdf_page` and `quote` follow section 12; for
-`not_located` rows `instrument`, `instrument_date`, `source_id`, `pdf_page` and `quote` are empty and
-`search_log_ref` is filled. `instrument_date` is an ISO date (YYYY-MM-DD, or YYYY-MM or YYYY when only that is
-printed).
+Column formats are in sections 9.1 and 11; `universe.extractor` is filled as in 13.1. `state_matrix.pdf_page` and
+`quote` follow section 12; for `not_located` rows `instrument`, `instrument_date`, `source_id`, `pdf_page` and
+`quote` are empty and `search_log_ref` is filled. `instrument_date` is an ISO date (YYYY-MM-DD, or YYYY-MM or YYYY
+when only that is printed).
 
 ### 13.4 Author check: blind sample and adjudication (controller rulings R16, R25, R27)
 - **Blind units.** Dimensions 2, 4, 5, 6, 7 and 9: one unit per facts row (disease, side, dimension, element); their
@@ -827,11 +837,12 @@ printed).
   author's decision (extractor `author`) with the quote and citation, or the rationale, of the pass whose value the
   author chose (a rating decision that matches neither pass takes the author's note as rationale; a facts decision
   that matches neither pass has no verified quote and is returned to the author). Column `adjudication` = `agreed`
-  or `author`. A facts row adjudicated `element_not_supported` keeps that value, extractor `author`, and the
-  citation of the pass value it replaced, so the withheld text stays traceable; it is not a fact: analyses treat
-  the element as having no row, and the side's status follows 2.3 (for the M1 case, unlocated, so the rating is
-  `not_determinable`). Author blind entries are compared with the passes (agreement statistics) but do not change
-  agreed rows.
+  or `author`. The adjudicated universe is rebuilt per disease from its adjudicated cells; a disease row with any
+  author-decided cell has extractor `author`. A facts row adjudicated `element_not_supported` keeps that value,
+  extractor `author`, and the citation of the pass value it replaced, so the withheld text stays traceable; it is not
+  a fact: analyses treat the element as having no row, and the side's status follows 2.3 (for the M1 case, unlocated,
+  so the rating is `not_determinable`). Author blind entries are compared with the passes (agreement statistics) but
+  do not change agreed rows.
 
 ---
 
@@ -847,13 +858,13 @@ printed).
   counts as not_aligned).
 - **S6** keep-apart pairs merged (8.3: `leishmaniosis` + `kala_azar`; `bovine_tuberculosis` + a human tuberculosis
   listing if registered). Proposed by the builder in manual v0; accepted into the analysis plan by controller ruling
-  R22; author to confirm at the pilot hold.
+  R22; confirmed by the author on 6 Dec 2026.
 
 ---
 
 ## 15. Change control
 v0 was applied in the pilot. The changes made after the pilot (M1-M9) are listed with their reasons in
 `docs/PILOT_REPORT.md`; this is v1 (pilot-revised, 2026-12-06), cited by commit hash in `docs/ANALYSIS_PLAN.md` and
-frozen with the plan. If an author confirmation still pending at the freeze (plan item O6) changes a rule, the
-change is made before the freeze and the plan cites the new commit. After the freeze, changes go to
-`docs/DEVIATIONS.md`.
+frozen with the plan. The author confirmed the items of plan O6 on 6 Dec 2026 without change: R24 (i) (6.2),
+R24 (ii) (9.4), the R41 dimension order of the plan's A4 weights, S6 (8.3, 14) and M1 (2.3). The freeze edits listed
+in the header changed no coding rule. After the freeze, changes go to `docs/DEVIATIONS.md`.

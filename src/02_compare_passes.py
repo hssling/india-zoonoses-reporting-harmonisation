@@ -12,6 +12,8 @@ The universe table is compared in long format, one cell per disease_id x classif
 Krippendorff's alpha is nominal everywhere, plus ordinal for ratings, dimension-4 timeframe facts and universe
 endemicity (ruling R52). A universe cell blank in BOTH passes (not yet classified) is left out of the cells,
 agreement, alpha and blind sample and counted as n_both_blank; blank in one pass only is a disagreement (R58).
+A universe cell of a disease that only one pass has, left blank by that pass, is left out the same way but counted
+as n_missing_key, never as n_both_blank; a filled cell of such a disease stays a disagreement (freeze bundle item 8).
 """
 import argparse
 import json
@@ -45,17 +47,22 @@ def main(root: Path = REPO_ROOT, table: str = "facts", pilot: bool = False) -> i
         p1, p2 = long_universe(p1), long_universe(p2)
 
     cmp_ = compare(p1, p2, key, field)
-    n_both_blank = None
+    n_both_blank = n_missing_key = None
     if table == "universe":  # R58: both blank = nothing to compare; one blank = disagreement (kept)
-        both_blank = (cmp_["pass1"] == "") & (cmp_["pass2"] == "")
-        n_both_blank = int(both_blank.sum())
-        cmp_ = cmp_[~both_blank].reset_index(drop=True)
+        blank = (cmp_["pass1"] == "") & (cmp_["pass2"] == "")
+        in_both = cmp_["disease_id"].isin(set(p1["disease_id"]) & set(p2["disease_id"]))
+        n_both_blank = int((blank & in_both).sum())
+        n_missing_key = int((blank & ~in_both).sum())
+        missing = sorted(set(cmp_.loc[~in_both, "disease_id"]))
+        if missing:
+            print(f"universe: disease(s) in one pass only: {missing}")
+        cmp_ = cmp_[~blank].reset_index(drop=True)
     (root / "data" / "extraction").mkdir(parents=True, exist_ok=True)
     safe_frame(cmp_).to_csv(root / "data" / "extraction" / f"compare_{table}.csv", index=False)
 
     # reliability
     rel = reliability_summary(table, list(cmp_["pass1"].map(norm_value)), list(cmp_["pass2"].map(norm_value)),
-                              cmp_, n_both_blank)
+                              cmp_, n_both_blank, n_missing_key)
     (root / "outputs").mkdir(parents=True, exist_ok=True)
     (root / "outputs" / f"reliability_{table}.json").write_text(json.dumps(rel, indent=2), encoding="utf-8")
 

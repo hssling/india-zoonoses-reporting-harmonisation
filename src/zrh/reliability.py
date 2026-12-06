@@ -114,14 +114,15 @@ def _ordinal(rel: dict, units: list, mask: list, order: list, suffix: str) -> No
 
 
 def reliability_summary(table: str, a: list[str], b: list[str], frame: pd.DataFrame,
-                        n_both_blank: int | None = None) -> dict:
+                        n_both_blank: int | None = None, n_missing_key: int | None = None) -> dict:
     """Agreement of two coders on the same cells: n_cells, percent agreement, nominal alpha, and the ordinal alpha
     ruling R52 assigns to the table.
 
     a and b are the two coders' normalised values, aligned with the rows of `frame` (which supplies `dimension`
     for facts, `column` for universe). A blank value is missing for alpha. Ordinal alpha uses only the cells where
     both values are on the scale: ratings (RATING_ORDER), dimension-4 facts (TIMEFRAME_ORDER), universe endemicity
-    (ENDEMICITY_ORDER). Alpha that is undefined (no variation) is reported as None.
+    (ENDEMICITY_ORDER). Alpha that is undefined (no variation) is reported as None. `n_both_blank` and
+    `n_missing_key` (universe cells left out of the comparison, R58 and freeze bundle item 8) are reported when given.
     """
     units = [[x or None, y or None] for x, y in zip(a, b)]
     rel = {"n_cells": len(units),
@@ -129,6 +130,8 @@ def reliability_summary(table: str, a: list[str], b: list[str], frame: pd.DataFr
            "alpha_nominal": _num(krippendorff_alpha(units, "nominal")) if units else None}
     if n_both_blank is not None:
         rel["n_both_blank"] = n_both_blank
+    if n_missing_key is not None:
+        rel["n_missing_key"] = n_missing_key
     if table == "ratings":
         _ordinal(rel, units, [True] * len(units), RATING_ORDER, "")
     elif table == "facts":

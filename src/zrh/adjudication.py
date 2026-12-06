@@ -131,10 +131,12 @@ def adjudicate(p1: pd.DataFrame, p2: pd.DataFrame, dis: pd.DataFrame, table: str
 
 def _wide_universe(adj: pd.DataFrame, p1: pd.DataFrame, p2: pd.DataFrame) -> pd.DataFrame:
     """Long adjudicated universe cells back to the universe layout; columns that are not compared (R51) are pass 1's
-    (pass 2's for a disease only pass 2 has)."""
+    (pass 2's for a disease only pass 2 has). `extractor` is `author` on a disease row with any author-decided cell,
+    as on author-decided facts and ratings rows; otherwise it is the pass the row came from."""
     wide = adj.pivot(index="disease_id", columns="column", values="value")[UNIVERSE_COMPARED]
     flag = adj.groupby("disease_id")["adjudication"].agg(lambda s: "author" if (s == "author").any() else "agreed")
     rest = [c for c in TABLES["universe"] if c not in UNIVERSE_COMPARED and c != "disease_id"]
     other = pd.concat([p1, p2[~p2["disease_id"].isin(p1["disease_id"])]]).set_index("disease_id")[rest]
     out = wide.join(other).join(flag.rename("adjudication")).fillna("").reset_index()
+    out.loc[out["adjudication"] == "author", "extractor"] = "author"
     return out[TABLES["universe"] + ["adjudication"]].astype(str)

@@ -127,3 +127,9 @@ def test_prompt_has_placeholders_and_table_columns():
     for table, cols in TABLES.items():
         assert ",".join(cols) in text, f"prompt lacks the exact header line for {table}"
     assert "CODING_MANUAL.md" in text
+
+
+def test_manual_9_1_names_every_universe_column():
+    s91 = _section(r"9\.1 ")
+    missing = [c for c in TABLES["universe"] if f"`{c}`" not in s91]
+    assert not missing, f"manual 9.1 does not define universe column(s) {missing}"

@@ -1,4 +1,4 @@
-disease_id,zoonotic_ref,on_priority,on_idsp_p,on_idsp_l,on_animal_schedule,schedule_group,benchmark_flags,endemicity,host_stratum,in_scope,exclusion_reason
-rabies,,,yes,yes,yes,a,,,,,
-brucellosis,,,yes,yes,yes,a,,,,,
-scrub_typhus,,,yes,yes,no,,,,,,
+disease_id,zoonotic_ref,on_priority,on_idsp_p,on_idsp_l,on_animal_schedule,schedule_group,benchmark_flags,endemicity,host_stratum,in_scope,exclusion_reason,extractor
+rabies,,,yes,yes,yes,a,,,,,,pass2
+brucellosis,,,yes,yes,yes,a,,,,,,pass2
+scrub_typhus,,,yes,yes,no,,,,,,,pass2

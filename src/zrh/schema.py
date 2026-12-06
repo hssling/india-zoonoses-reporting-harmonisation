@@ -98,7 +98,7 @@ TABLES: dict[str, list[str]] = {
     "ratings": ["disease_id", "dimension", "rating", "rationale", "extractor"],
     "universe": ["disease_id", "zoonotic_ref", "on_priority", "on_idsp_p", "on_idsp_l",
                  "on_animal_schedule", "schedule_group", "benchmark_flags", "endemicity",
-                 "host_stratum", "in_scope", "exclusion_reason"],
+                 "host_stratum", "in_scope", "exclusion_reason", "extractor"],
     "state_matrix": ["state", "disease_id", "status", "instrument", "instrument_date", "source_id",
                      "pdf_page", "quote", "search_log_ref"],
 }
@@ -107,12 +107,13 @@ TABLES: dict[str, list[str]] = {
 UNIVERSE_BOOLEANS = ("on_priority", "on_idsp_p", "on_idsp_l", "on_animal_schedule", "in_scope")
 YES_NO = ("yes", "no")
 
-# column -> allowed values, per table (empty universe cells are allowed: not yet classified)
+# column -> allowed values, per table (empty universe classification cells are allowed: not yet classified;
+# `extractor` is always required)
 _VOCAB = {
     "facts": {"side": SIDES, "extractor": EXTRACTORS},
     "ratings": {"rating": RATINGS, "extractor": EXTRACTORS},
     "universe": {"endemicity": ENDEMICITY, "host_stratum": HOST_STRATA,
-                 **{c: YES_NO for c in UNIVERSE_BOOLEANS}},
+                 **{c: YES_NO for c in UNIVERSE_BOOLEANS}, "extractor": EXTRACTORS},
     "state_matrix": {"status": STATE_STATUS},
 }
 _OPTIONAL_VOCAB = {("universe", "endemicity"), ("universe", "host_stratum"),
