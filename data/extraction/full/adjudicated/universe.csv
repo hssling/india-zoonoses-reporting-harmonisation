@@ -16,8 +16,8 @@ american_foulbrood,woah=yes;taylor=not_checked,no,no,no,yes,h,woah;eu_ah;us_nlra
 anaplasmosis,woah=no_page;taylor=no,no,no,no,no,,us_nndss,sporadic,,no,not_zoonotic,pass1,agreed
 anisakiasis,woah=no_page;taylor=yes,no,no,no,no,,eu_zoo,endemic,wildlife_vector_only,yes,,pass1,agreed
 anthrax,woah=yes;taylor=not_checked,yes,yes,yes,yes,a,woah;eu_ah;eu_hum;us_nndss;us_nlrad,endemic,domestic,yes,,author,author
-antimicrobial_resistance,woah=no_page;taylor=no,no,no,no,no,,eu_hum,,,no,,author,author
-arboviral_diseases,woah=no_page;taylor=no,no,no,no,no,,eu_zoo;us_nndss,,,no,,author,author
+antimicrobial_resistance,woah=no_page;taylor=no,no,no,no,no,,eu_hum,,,no,syndrome_or_slot,author,author_recheck
+arboviral_diseases,woah=no_page;taylor=no,no,no,no,no,,eu_zoo;us_nndss,,,no,syndrome_or_slot,author,author_recheck
 argentine_haemorrhagic_fever,woah=no_page;taylor=yes,no,no,no,no,,us_nndss,exotic,,no,benchmark_only_exotic,pass1,agreed
 argulus_infestation,woah=no_page;taylor=no,no,no,no,yes,i,none,sporadic,,no,not_zoonotic,pass1,agreed
 ari_ili,woah=no_page;taylor=no,no,no,no,no,,none,,,no,syndrome_or_slot,pass1,agreed
@@ -41,7 +41,7 @@ botulism,woah=no;taylor=yes,no,no,no,no,,eu_zoo;eu_hum;us_nndss,exotic,,no,not_z
 bovine_anaplasmosis,woah=no;taylor=no,no,no,no,yes,b,woah;us_nlrad,endemic,both,no,not_zoonotic,pass1,agreed
 bovine_babesiosis,woah=yes;taylor=not_checked,no,no,no,yes,b,woah;us_nlrad,endemic,both,yes,,pass1,agreed
 bovine_genital_campylobacteriosis,woah=no;taylor=yes,no,no,no,yes,b,woah;eu_ah;us_nlrad,exotic,domestic,no,not_zoonotic,pass1,agreed
-bovine_mycoplasmosis,woah=no_page;taylor=no,no,no,no,yes,b,none,sporadic,,no,,author,author
+bovine_mycoplasmosis,woah=no_page;taylor=no,no,no,no,yes,b,none,sporadic,,no,not_zoonotic,author,author_recheck
 bovine_spongiform_encephalopathy,woah=yes;taylor=not_checked,no,no,no,yes,b,woah;us_nlrad,exotic,domestic,yes,,pass1,agreed
 bovine_tuberculosis,woah=yes;taylor=not_checked,no,no,no,yes,a,woah;eu_ah;eu_zoo;us_nlrad,sporadic,both,yes,,pass1,author_recheck
 bovine_viral_diarrhoea,woah=no;taylor=no,no,no,no,yes,b,woah;eu_ah;us_nlrad,endemic,domestic,no,not_zoonotic,pass1,agreed
@@ -60,7 +60,7 @@ caprine_arthritis_encephalitis,woah=no;taylor=no,no,no,no,yes,c,woah;us_nlrad,ex
 carbapenemase_producing_organisms,woah=no_page;taylor=no,no,no,no,no,,us_nndss,endemic,,no,not_zoonotic,author,author
 carbapenemase_producing_organisms_screening,woah=no_page;taylor=no,no,no,no,no,,us_nndss,,,no,not_zoonotic,pass1,agreed
 chancroid,woah=no_page;taylor=no,no,no,no,no,,us_nndss,sporadic,,no,not_zoonotic,author,author
-chandipura_virus_disease,woah=no_page;taylor=yes,no,no,no,no,,none,endemic,wildlife_vector_only,no,,author,author
+chandipura_virus_disease,woah=no_page;taylor=yes,no,no,no,no,,none,endemic,wildlife_vector_only,no,syndrome_or_slot,author,author_recheck
 chapare_haemorrhagic_fever,woah=no_page;taylor=no,no,no,no,no,,us_nndss,exotic,,no,not_zoonotic,author,author
 chickenpox,woah=no_page;taylor=no,no,yes,yes,no,,us_nndss,endemic,,no,not_zoonotic,author,author
 chikungunya,woah=no_page;taylor=yes,no,yes,yes,no,,eu_hum;us_nndss,endemic,wildlife_vector_only,yes,,pass1,agreed
@@ -193,7 +193,7 @@ mpox,woah=yes;taylor=yes,no,yes,yes,no,,us_nndss,sporadic,wildlife_vector_only,y
 mumps,woah=no_page;taylor=no,no,yes,yes,no,,eu_hum;us_nndss,endemic,,no,not_zoonotic,author,author
 myxobolus_infection,woah=no_page;taylor=no,no,no,no,yes,i,none,endemic,,no,not_zoonotic,author,author
 myxomatosis,woah=no;taylor=no,no,no,no,yes,g,woah;us_nlrad,exotic,both,no,not_zoonotic,author,author
-nairobi_sheep_disease,woah=no;taylor=no,no,no,no,yes,c,woah;us_nlrad,,,no,,author,author
+nairobi_sheep_disease,woah=no;taylor=no,no,no,no,yes,c,woah;us_nlrad,,,no,not_zoonotic,author,author_recheck
 necrotising_hepatopancreatitis,woah=no;taylor=no,no,no,no,yes,k,woah;us_nlrad,exotic,,no,not_zoonotic,author,author_recheck
 new_world_screwworm,woah=yes;taylor=no,no,no,no,yes,a,woah;us_nlrad,exotic,both,yes,,author,author
 newcastle_disease,woah=yes;taylor=not_checked,no,no,no,yes,f,woah;eu_ah;us_nlrad,endemic,both,yes,,pass1,agreed
@@ -282,7 +282,7 @@ trypanosomosis,woah=yes;taylor=yes,no,no,no,yes,a,woah;us_nlrad,exotic,both,yes,
 tuberculosis,woah=yes;taylor=yes,no,no,no,no,,eu_hum;us_nndss,endemic,both,yes,,author,author
 tuberculosis_other_than_m_bovis,woah=yes;taylor=not_checked,no,no,no,no,,eu_zoo,endemic,,yes,,author,author_recheck
 tularemia,woah=yes;taylor=yes,no,no,no,yes,a,woah;eu_hum;us_nndss;us_nlrad,exotic,both,yes,,author,author_recheck
-turbot_reddish_body_iridovirus_infection,woah=no;taylor=no,no,no,no,no,,us_nlrad,exotic,,no,,author,author_recheck
+turbot_reddish_body_iridovirus_infection,woah=no;taylor=no,no,no,no,no,,us_nlrad,exotic,,no,not_zoonotic,author,author_recheck
 turkey_rhinotracheitis,woah=no;taylor=no,no,no,no,yes,f,woah;us_nlrad,exotic,,no,not_zoonotic,author,author
 undiagnosed_haemorrhagic_fevers,woah=no_page;taylor=no,no,no,no,no,,none,,,no,syndrome_or_slot,pass1,agreed
 varroosis,woah=no;taylor=no,no,no,no,yes,h,woah;eu_ah;us_nlrad,exotic,,no,not_zoonotic,author,author
@@ -292,7 +292,7 @@ vesicular_stomatitis,woah=yes;taylor=not_checked,no,no,no,yes,a,eu_ah;us_nlrad,e
 vibrio_anguillarum_infection,woah=no_page;taylor=no,no,no,no,yes,i,none,exotic,,no,not_zoonotic,pass1,agreed
 vibriosis,woah=no_page;taylor=yes,no,no,no,no,,eu_zoo;us_nndss,endemic,,yes,,pass1,author_recheck
 viral_encephalopathy_and_retinopathy,woah=no_page;taylor=no,no,no,no,yes,i,none,exotic,,no,not_zoonotic,author,author
-viral_haemorrhagic_fevers,woah=no_page;taylor=no,no,no,no,no,,ihr;eu_hum;us_nndss,,,no,,author,author
+viral_haemorrhagic_fevers,woah=no_page;taylor=no,no,no,no,no,,ihr;eu_hum;us_nndss,,,no,syndrome_or_slot,author,author_recheck
 viral_haemorrhagic_septicaemia,woah=no;taylor=no,no,no,no,yes,i,woah;eu_ah;us_nlrad,exotic,,no,not_zoonotic,author,author_recheck
 waterborne_disease_outbreaks,woah=no_page;taylor=no,no,no,no,no,,us_nndss,,,no,syndrome_or_slot,pass1,agreed
 welders_anthrax,woah=no_page;taylor=yes,no,no,no,no,,us_nndss,exotic,,no,benchmark_only_exotic,pass1,agreed

@@ -1,0 +1,665 @@
+{
+  "table": "universe",
+  "entry_provenance": "blinding not documented by the release log (plan section 6, R60): reported as author-attested, not as blinded",
+  "decision_entry_counts": {
+    "sidda_entered": 648
+  },
+  "blind_sample": {
+    "n_units": 468,
+    "n_element_not_supported": 0,
+    "author_vs_pass1": {
+      "n_cells": 468,
+      "percent_agreement": 0.9358974358974359,
+      "alpha_nominal": 0.9116977639544291,
+      "n_pairable": 468,
+      "n_one_side_absent": 0,
+      "n_cells_ordinal_endemicity": 45,
+      "alpha_ordinal_endemicity": 0.9861979839751874
+    },
+    "author_vs_pass2": {
+      "n_cells": 468,
+      "percent_agreement": 0.9358974358974359,
+      "alpha_nominal": 0.9116977639544291,
+      "n_pairable": 468,
+      "n_one_side_absent": 0,
+      "n_cells_ordinal_endemicity": 45,
+      "alpha_ordinal_endemicity": 0.9861979839751874
+    },
+    "disagreeing_units": [
+      {
+        "disease_id": "acute_hepatopancreatic_necrosis_disease",
+        "column": "in_scope",
+        "author": "no",
+        "pass1": "yes",
+        "pass2": "yes"
+      },
+      {
+        "disease_id": "akoya_oyster_disease",
+        "column": "zoonotic_ref",
+        "author": "not_classified",
+        "pass1": "woah=no_page;taylor=no",
+        "pass2": "woah=no_page;taylor=no"
+      },
+      {
+        "disease_id": "anaplasmosis",
+        "column": "zoonotic_ref",
+        "author": "woah=no_page;taylor=yes",
+        "pass1": "woah=no_page;taylor=no",
+        "pass2": "woah=no_page;taylor=no"
+      },
+      {
+        "disease_id": "anisakiasis",
+        "column": "in_scope",
+        "author": "no",
+        "pass1": "yes",
+        "pass2": "yes"
+      },
+      {
+        "disease_id": "aujeszkys_disease",
+        "column": "zoonotic_ref",
+        "author": "woah=no;taylor=not_checked",
+        "pass1": "woah=no;taylor=yes",
+        "pass2": "woah=no;taylor=yes"
+      },
+      {
+        "disease_id": "avian_infectious_laryngotracheitis",
+        "column": "zoonotic_ref",
+        "author": "woah=no;taylor=not_checked",
+        "pass1": "woah=no;taylor=no",
+        "pass2": "woah=no;taylor=no"
+      },
+      {
+        "disease_id": "borreliosis",
+        "column": "in_scope",
+        "author": "yes",
+        "pass1": "no",
+        "pass2": "no"
+      },
+      {
+        "disease_id": "bovine_tuberculosis",
+        "column": "host_stratum",
+        "author": "domestic",
+        "pass1": "both",
+        "pass2": "both"
+      },
+      {
+        "disease_id": "calicivirus_infection",
+        "column": "in_scope",
+        "author": "not_classified",
+        "pass1": "no",
+        "pass2": "no"
+      },
+      {
+        "disease_id": "calicivirus_infection",
+        "column": "zoonotic_ref",
+        "author": "not_classified",
+        "pass1": "woah=no_page;taylor=no",
+        "pass2": "woah=no_page;taylor=no"
+      },
+      {
+        "disease_id": "contagious_caprine_pleuropneumonia",
+        "column": "zoonotic_ref",
+        "author": "woah=no;taylor=not_checked",
+        "pass1": "woah=no;taylor=no",
+        "pass2": "woah=no;taylor=no"
+      },
+      {
+        "disease_id": "duck_virus_hepatitis",
+        "column": "zoonotic_ref",
+        "author": "woah=no;taylor=not_checked",
+        "pass1": "woah=no;taylor=no",
+        "pass2": "woah=no;taylor=no"
+      },
+      {
+        "disease_id": "equine_rhinopneumonitis",
+        "column": "zoonotic_ref",
+        "author": "woah=no;taylor=not_checked",
+        "pass1": "woah=no;taylor=no",
+        "pass2": "woah=no;taylor=no"
+      },
+      {
+        "disease_id": "fowl_typhoid",
+        "column": "zoonotic_ref",
+        "author": "woah=yes;taylor=not_checked",
+        "pass1": "woah=no;taylor=no",
+        "pass2": "woah=no;taylor=no"
+      },
+      {
+        "disease_id": "influenza",
+        "column": "host_stratum",
+        "author": "both",
+        "pass1": "domestic",
+        "pass2": "domestic"
+      },
+      {
+        "disease_id": "legionellosis",
+        "column": "endemicity",
+        "author": "sporadic",
+        "pass1": "endemic",
+        "pass2": "endemic"
+      },
+      {
+        "disease_id": "leprosy",
+        "column": "in_scope",
+        "author": "no",
+        "pass1": "yes",
+        "pass2": "yes"
+      },
+      {
+        "disease_id": "loose_shell_syndrome",
+        "column": "zoonotic_ref",
+        "author": "not_classified",
+        "pass1": "woah=no_page;taylor=no",
+        "pass2": "woah=no_page;taylor=no"
+      },
+      {
+        "disease_id": "lymphogranuloma_venereum",
+        "column": "in_scope",
+        "author": "no",
+        "pass1": "yes",
+        "pass2": "yes"
+      },
+      {
+        "disease_id": "mareks_disease",
+        "column": "zoonotic_ref",
+        "author": "woah=no;taylor=not_checked",
+        "pass1": "woah=no;taylor=no",
+        "pass2": "woah=no;taylor=no"
+      },
+      {
+        "disease_id": "nosocomial_infections",
+        "column": "zoonotic_ref",
+        "author": "not_classified",
+        "pass1": "woah=no_page;taylor=no",
+        "pass2": "woah=no_page;taylor=no"
+      },
+      {
+        "disease_id": "paratuberculosis",
+        "column": "zoonotic_ref",
+        "author": "woah=no;taylor=not_checked",
+        "pass1": "woah=no;taylor=no",
+        "pass2": "woah=no;taylor=no"
+      },
+      {
+        "disease_id": "plague",
+        "column": "in_scope",
+        "author": "yes",
+        "pass1": "no",
+        "pass2": "no"
+      },
+      {
+        "disease_id": "plague",
+        "column": "zoonotic_ref",
+        "author": "woah=yes;taylor=not_checked",
+        "pass1": "woah=no;taylor=yes",
+        "pass2": "woah=no;taylor=yes"
+      },
+      {
+        "disease_id": "porcine_reproductive_and_respiratory_syndrome",
+        "column": "zoonotic_ref",
+        "author": "woah=no;taylor=not_checked",
+        "pass1": "woah=no;taylor=no",
+        "pass2": "woah=no;taylor=no"
+      },
+      {
+        "disease_id": "sheep_pox_and_goat_pox",
+        "column": "zoonotic_ref",
+        "author": "woah=no;taylor=not_checked",
+        "pass1": "woah=no;taylor=no",
+        "pass2": "woah=no;taylor=no"
+      },
+      {
+        "disease_id": "turkey_rhinotracheitis",
+        "column": "zoonotic_ref",
+        "author": "woah=no;taylor=not_checked",
+        "pass1": "woah=no;taylor=no",
+        "pass2": "woah=no;taylor=no"
+      },
+      {
+        "disease_id": "undiagnosed_haemorrhagic_fevers",
+        "column": "zoonotic_ref",
+        "author": "not_classified",
+        "pass1": "woah=no_page;taylor=no",
+        "pass2": "woah=no_page;taylor=no"
+      },
+      {
+        "disease_id": "varroosis",
+        "column": "zoonotic_ref",
+        "author": "woah=no;taylor=not_checked",
+        "pass1": "woah=no;taylor=no",
+        "pass2": "woah=no;taylor=no"
+      },
+      {
+        "disease_id": "yersiniosis",
+        "column": "in_scope",
+        "author": "yes",
+        "pass1": "no",
+        "pass2": "no"
+      }
+    ]
+  },
+  "disagreements": {
+    "n": 180,
+    "author_chose_pass1": 75,
+    "author_chose_pass2": 103,
+    "element_not_supported": 0,
+    "author_other": 0,
+    "not_classified": 2
+  },
+  "blinding_documented": false,
+  "changes": [
+    {
+      "disease_id": "babesiosis",
+      "column": "in_scope",
+      "old_value": "",
+      "new_value": "yes",
+      "author_note": "Benchmark-only zoonosis; endemicity is sporadic in the India evidence, so it enters under manual 9.2. See pubmed_india_2016_2026__babesiosis and the WOAH page capture.",
+      "cycle": 1
+    },
+    {
+      "disease_id": "babesiosis",
+      "column": "zoonotic_ref",
+      "old_value": "",
+      "new_value": "woah=yes;taylor=not_checked",
+      "author_note": "WOAH Babesiosis page states the disease occasionally affects humans. Primary rule gives yes. See woah_disease_pages__babesiosis p001.",
+      "cycle": 1
+    },
+    {
+      "disease_id": "covid_19_paediatric_mortality",
+      "column": "in_scope",
+      "old_value": "",
+      "new_value": "no",
+      "author_note": "This is an age-specific mortality outcome, not a separate infectious disease entry. Manual 9.2 classifies outcome slots as syndrome_or_slot.",
+      "cycle": 1
+    },
+    {
+      "disease_id": "covid_19_paediatric_mortality",
+      "column": "exclusion_reason",
+      "old_value": "",
+      "new_value": "syndrome_or_slot",
+      "author_note": "Paediatric mortality is an outcome slot for COVID-19, not a distinct agent or disease. Manual 9.2 and DEV-13 syndromes and slots.",
+      "cycle": 1
+    },
+    {
+      "disease_id": "gaffkemia",
+      "column": "in_scope",
+      "old_value": "",
+      "new_value": "no",
+      "author_note": "Aerococcus viridans is the agent of gaffkemia. The WOAH index and Manual contents show no page/chapter; the Taylor table records the exact agent as non-zoonotic. Under manual 9.3 the reference is no, so the scheduled disease is out of scope. See Taylor p001; Canadian PHAC Aerococcus sheet: https://www.canada.ca/en/public-health/services/laboratory-biosafety-biosecurity/pathogen-safety-data-sheets-risk-assessment/aerococcus.html.",
+      "cycle": 1
+    },
+    {
+      "disease_id": "gaffkemia",
+      "column": "exclusion_reason",
+      "old_value": "",
+      "new_value": "not_zoonotic",
+      "author_note": "The Schedule listing does not override the primary zoonosis rule. Gaffkemia maps to Aerococcus viridans, recorded as non-zoonotic in Taylor; WOAH has no page/chapter. See taylor_2001__pathogen_database_bold p001 and Canadian PHAC Aerococcus sheet: https://www.canada.ca/en/public-health/services/laboratory-biosafety-biosecurity/pathogen-safety-data-sheets-risk-assessment/aerococcus.html.",
+      "cycle": 1
+    },
+    {
+      "disease_id": "gaffkemia",
+      "column": "zoonotic_ref",
+      "old_value": "",
+      "new_value": "woah=no_page;taylor=no",
+      "author_note": "The Canadian PHAC pathogen sheet identifies Aerococcus viridans as the cause of gaffkemia and reports opportunistic human infection; Taylor records this exact agent as non-zoonotic. With no WOAH page/chapter, the manual 9.3 fallback is taylor=no. See woah_disease_pages__index, woah_terrestrial_manual__contents, Taylor p001, https://www.canada.ca/en/public-health/services/laboratory-biosafety-biosecurity/pathogen-safety-data-sheets-risk-assessment/aerococcus.html.",
+      "cycle": 1
+    },
+    {
+      "disease_id": "influenza_paediatric_mortality",
+      "column": "in_scope",
+      "old_value": "",
+      "new_value": "no",
+      "author_note": "Paediatric mortality is an age-specific outcome slot, not a separate disease entry. Exclude under manual 9.2 syndrome_or_slot rule.",
+      "cycle": 1
+    },
+    {
+      "disease_id": "influenza_paediatric_mortality",
+      "column": "exclusion_reason",
+      "old_value": "",
+      "new_value": "syndrome_or_slot",
+      "author_note": "This is an influenza mortality outcome, not an independent infectious disease. Manual 9.2 and DEV-13 syndromes and slots.",
+      "cycle": 1
+    },
+    {
+      "disease_id": "streptococcal_toxic_shock_syndrome",
+      "column": "in_scope",
+      "old_value": "",
+      "new_value": "no",
+      "author_note": "Syndrome entry, not an independent infectious agent. Manual 9.2 and DEV-13 syndromes and slots.",
+      "cycle": 1
+    },
+    {
+      "disease_id": "streptococcal_toxic_shock_syndrome",
+      "column": "exclusion_reason",
+      "old_value": "",
+      "new_value": "syndrome_or_slot",
+      "author_note": "Use the explicit syndrome/slot exclusion. No independent disease-agent determination is made for this syndrome entry.",
+      "cycle": 1
+    },
+    {
+      "disease_id": "toxic_shock_syndrome",
+      "column": "in_scope",
+      "old_value": "",
+      "new_value": "no",
+      "author_note": "Generic syndrome entry, not an independent infectious agent. Manual 9.2 and DEV-13 syndromes and slots.",
+      "cycle": 1
+    },
+    {
+      "disease_id": "toxic_shock_syndrome",
+      "column": "exclusion_reason",
+      "old_value": "",
+      "new_value": "syndrome_or_slot",
+      "author_note": "Use the explicit syndrome/slot exclusion; no causal agent is specified for this generic syndrome.",
+      "cycle": 1
+    },
+    {
+      "disease_id": "tuberculosis_other_than_m_bovis",
+      "column": "in_scope",
+      "old_value": "",
+      "new_value": "yes",
+      "author_note": "Zoonotic MTBC disease and a benchmark entry; locally acquired human and animal occurrence is documented in the 2016\u20132026 window. Manual 9.2; PubMed India capture.",
+      "cycle": 1
+    },
+    {
+      "disease_id": "tuberculosis_other_than_m_bovis",
+      "column": "zoonotic_ref",
+      "old_value": "",
+      "new_value": "woah=yes;taylor=not_checked",
+      "author_note": "WOAH Terrestrial Manual mammalian tuberculosis chapter states zoonotic TB results from transmission of MTBC to humans. This non-bovis id is within that chapter\u2019s MTBC scope. See captured chapter p001.",
+      "cycle": 1
+    },
+    {
+      "disease_id": "abalone_herpesvirus_infection",
+      "column": "zoonotic_ref",
+      "old_value": "woah=no_page;taylor=no",
+      "new_value": "woah=no;taylor=no",
+      "author_note": "WOAH aquatic disease page has Code/Manual chapter links, so DEV-13 treats it as a page; captured text makes no human-infection statement (woah=no). Taylor lookup: taylor=no. See woah_disease_pages__abalone_herpesvirus_infection p001 and taylor_2001__pathogen_database_bold p001-p008.",
+      "cycle": 1
+    },
+    {
+      "disease_id": "acute_hepatopancreatic_necrosis_disease",
+      "column": "zoonotic_ref",
+      "old_value": "woah=no_page;taylor=yes",
+      "new_value": "woah=no;taylor=yes",
+      "author_note": "WOAH aquatic disease page has Code/Manual chapter links, so DEV-13 treats it as a page; captured text makes no human-infection statement (woah=no). Taylor lookup: taylor=yes. See woah_disease_pages__acute_hepatopancreatic_necrosis_disease p001 and taylor_2001__pathogen_database_bold p003.",
+      "cycle": 1
+    },
+    {
+      "disease_id": "acute_hepatopancreatic_necrosis_disease",
+      "column": "in_scope",
+      "old_value": "yes",
+      "new_value": "no",
+      "author_note": "WOAH page counts as a page and gives no human-infection statement, so primary zoonosis rule is no despite the Taylor fallback hit. Exclude under manual 9.2 as not_zoonotic.",
+      "cycle": 1
+    },
+    {
+      "disease_id": "acute_hepatopancreatic_necrosis_disease",
+      "column": "exclusion_reason",
+      "old_value": "",
+      "new_value": "not_zoonotic",
+      "author_note": "WOAH aquatic page is a page under DEV-13 but does not state human infection. Primary rule therefore classifies the disease as not zoonotic.",
+      "cycle": 1
+    },
+    {
+      "disease_id": "gyrodactylosis",
+      "column": "zoonotic_ref",
+      "old_value": "woah=no_page;taylor=no",
+      "new_value": "woah=no;taylor=no",
+      "author_note": "WOAH aquatic disease page has Code/Manual chapter links, so DEV-13 treats it as a page; captured text makes no human-infection statement (woah=no). Taylor lookup: taylor=no. See woah_disease_pages__gyrodactylosis p001 and taylor_2001__pathogen_database_bold p001-p008.",
+      "cycle": 1
+    },
+    {
+      "disease_id": "infectious_haematopoietic_necrosis",
+      "column": "zoonotic_ref",
+      "old_value": "woah=no_page;taylor=no",
+      "new_value": "woah=no;taylor=no",
+      "author_note": "WOAH aquatic disease page has Code/Manual chapter links, so DEV-13 treats it as a page; captured text makes no human-infection statement (woah=no). Taylor lookup: taylor=no. See woah_disease_pages__infectious_haematopoietic_necrosis p001 and taylor_2001__pathogen_database_bold p001-p008.",
+      "cycle": 1
+    },
+    {
+      "disease_id": "infectious_hypodermal_and_haematopoietic_necrosis",
+      "column": "zoonotic_ref",
+      "old_value": "woah=no_page;taylor=no",
+      "new_value": "woah=no;taylor=no",
+      "author_note": "WOAH aquatic disease page has Code/Manual chapter links, so DEV-13 treats it as a page; captured text makes no human-infection statement (woah=no). Taylor lookup: taylor=no. See woah_disease_pages__infectious_hypodermal_and_haematopoietic_necrosis p001 and taylor_2001__pathogen_database_bold p001-p008.",
+      "cycle": 1
+    },
+    {
+      "disease_id": "infectious_myonecrosis",
+      "column": "zoonotic_ref",
+      "old_value": "woah=no_page;taylor=no",
+      "new_value": "woah=no;taylor=no",
+      "author_note": "WOAH aquatic disease page has Code/Manual chapter links, so DEV-13 treats it as a page; captured text makes no human-infection statement (woah=no). Taylor lookup: taylor=no. See woah_disease_pages__infectious_myonecrosis p001 and taylor_2001__pathogen_database_bold p001-p008.",
+      "cycle": 1
+    },
+    {
+      "disease_id": "koi_herpesvirus_disease",
+      "column": "zoonotic_ref",
+      "old_value": "woah=no_page;taylor=no",
+      "new_value": "woah=no;taylor=no",
+      "author_note": "WOAH aquatic disease page has Code/Manual chapter links, so DEV-13 treats it as a page; captured text makes no human-infection statement (woah=no). Taylor lookup: taylor=no. See woah_disease_pages__koi_herpesvirus_disease p001 and taylor_2001__pathogen_database_bold p001-p008.",
+      "cycle": 1
+    },
+    {
+      "disease_id": "necrotising_hepatopancreatitis",
+      "column": "zoonotic_ref",
+      "old_value": "woah=no_page;taylor=no",
+      "new_value": "woah=no;taylor=no",
+      "author_note": "WOAH aquatic disease page has Code/Manual chapter links, so DEV-13 treats it as a page; captured text makes no human-infection statement (woah=no). Taylor lookup: taylor=no. See woah_disease_pages__necrotising_hepatopancreatitis p001 and taylor_2001__pathogen_database_bold p001-p008.",
+      "cycle": 1
+    },
+    {
+      "disease_id": "perkinsus_marinus_infection",
+      "column": "zoonotic_ref",
+      "old_value": "woah=no_page;taylor=no",
+      "new_value": "woah=no;taylor=no",
+      "author_note": "WOAH aquatic disease page has Code/Manual chapter links, so DEV-13 treats it as a page; captured text makes no human-infection statement (woah=no). Taylor lookup: taylor=no. See woah_disease_pages__perkinsus_marinus_infection p001 and taylor_2001__pathogen_database_bold p001-p008.",
+      "cycle": 1
+    },
+    {
+      "disease_id": "perkinsus_olseni_infection",
+      "column": "zoonotic_ref",
+      "old_value": "woah=no_page;taylor=no",
+      "new_value": "woah=no;taylor=no",
+      "author_note": "WOAH aquatic disease page has Code/Manual chapter links, so DEV-13 treats it as a page; captured text makes no human-infection statement (woah=no). Taylor lookup: taylor=no. See woah_disease_pages__perkinsus_olseni_infection p001 and taylor_2001__pathogen_database_bold p001-p008.",
+      "cycle": 1
+    },
+    {
+      "disease_id": "ranavirus_infection",
+      "column": "zoonotic_ref",
+      "old_value": "woah=no_page;taylor=no",
+      "new_value": "woah=no;taylor=no",
+      "author_note": "WOAH aquatic disease page has Code/Manual chapter links, so DEV-13 treats it as a page; captured text makes no human-infection statement (woah=no). Taylor lookup: taylor=no. See woah_disease_pages__ranavirus_infection p001 and taylor_2001__pathogen_database_bold p001-p008.",
+      "cycle": 1
+    },
+    {
+      "disease_id": "red_sea_bream_iridoviral_disease",
+      "column": "zoonotic_ref",
+      "old_value": "woah=no_page;taylor=no",
+      "new_value": "woah=no;taylor=no",
+      "author_note": "WOAH aquatic disease page has Code/Manual chapter links, so DEV-13 treats it as a page; captured text makes no human-infection statement (woah=no). Taylor lookup: taylor=no. See woah_disease_pages__red_sea_bream_iridoviral_disease p001 and taylor_2001__pathogen_database_bold p001-p008.",
+      "cycle": 1
+    },
+    {
+      "disease_id": "viral_haemorrhagic_septicaemia",
+      "column": "zoonotic_ref",
+      "old_value": "woah=no_page;taylor=no",
+      "new_value": "woah=no;taylor=no",
+      "author_note": "WOAH aquatic disease page has Code/Manual chapter links, so DEV-13 treats it as a page; captured text makes no human-infection statement (woah=no). Taylor lookup: taylor=no. See woah_disease_pages__viral_haemorrhagic_septicaemia p001 and taylor_2001__pathogen_database_bold p001-p008.",
+      "cycle": 1
+    },
+    {
+      "disease_id": "white_spot_disease",
+      "column": "zoonotic_ref",
+      "old_value": "woah=no_page;taylor=no",
+      "new_value": "woah=no;taylor=no",
+      "author_note": "WOAH aquatic disease page has Code/Manual chapter links, so DEV-13 treats it as a page; captured text makes no human-infection statement (woah=no). Taylor lookup: taylor=no. See woah_disease_pages__white_spot_disease p001 and taylor_2001__pathogen_database_bold p001-p008.",
+      "cycle": 1
+    },
+    {
+      "disease_id": "white_tail_disease",
+      "column": "zoonotic_ref",
+      "old_value": "woah=no_page;taylor=no",
+      "new_value": "woah=no;taylor=no",
+      "author_note": "WOAH aquatic disease page has Code/Manual chapter links, so DEV-13 treats it as a page; captured text makes no human-infection statement (woah=no). Taylor lookup: taylor=no. See woah_disease_pages__white_tail_disease p001 and taylor_2001__pathogen_database_bold p001-p008.",
+      "cycle": 1
+    },
+    {
+      "disease_id": "xenohaliotis_californiensis_infection",
+      "column": "zoonotic_ref",
+      "old_value": "woah=no_page;taylor=no",
+      "new_value": "woah=no;taylor=no",
+      "author_note": "WOAH aquatic disease page has Code/Manual chapter links, so DEV-13 treats it as a page; captured text makes no human-infection statement (woah=no). Taylor lookup: taylor=no. See woah_disease_pages__xenohaliotis_californiensis_infection p001 and taylor_2001__pathogen_database_bold p001-p008.",
+      "cycle": 1
+    },
+    {
+      "disease_id": "yellowhead_disease",
+      "column": "zoonotic_ref",
+      "old_value": "woah=no_page;taylor=no",
+      "new_value": "woah=no;taylor=no",
+      "author_note": "WOAH aquatic disease page has Code/Manual chapter links, so DEV-13 treats it as a page; captured text makes no human-infection statement (woah=no). Taylor lookup: taylor=no. See woah_disease_pages__yellowhead_disease p001 and taylor_2001__pathogen_database_bold p001-p008.",
+      "cycle": 1
+    },
+    {
+      "disease_id": "acute_hepatopancreatic_necrosis_disease",
+      "column": "host_stratum",
+      "old_value": "",
+      "new_value": "domestic",
+      "author_note": "Managed farmed shrimp are domestic hosts under DEV-13. AHPND affects production shrimp; no additional maintaining wildlife/vector cycle is established. See captured WOAH aquatic page and India farmed-shrimp source. Sources: woah_disease_pages__acute_hepatopancreatic_necrosis_disease p001; pubmed_india_2016_2026__acute_hepatopancreatic_necrosis_disease p001.",
+      "cycle": 1
+    },
+    {
+      "disease_id": "edwardsiella_tarda_infection",
+      "column": "host_stratum",
+      "old_value": "",
+      "new_value": "domestic",
+      "author_note": "Indian evidence identifies farmed fish as managed production hosts; DEV-13 classifies farmed fish as domestic. No additional wildlife/vector maintenance cycle is established. See India literature capture. Sources: pubmed_india_2016_2026__edwardsiella_tarda_infection p001.",
+      "cycle": 1
+    },
+    {
+      "disease_id": "bovine_tuberculosis",
+      "column": "endemicity",
+      "old_value": "endemic",
+      "new_value": "sporadic",
+      "author_note": "WAHIS documents a presence in 2017, so the animal leg is sporadic because the latest status is not present. Human reports do not establish three distinct in-window occurrence years; PMID 29110869 covers 2014\u20132015, outside the window. See WAHIS union and PubMed India p001-p003.",
+      "cycle": 1
+    },
+    {
+      "disease_id": "camelpox",
+      "column": "endemicity",
+      "old_value": "endemic",
+      "new_value": "sporadic",
+      "author_note": "Count event years, not publication years: confirmed camelpox in 2017 and an outbreak in 2022. The 2021 paper does not date its outbreak, so it cannot add a third year. See PubMed India p001, PMID 28315306, 33598582 and 37826888.",
+      "cycle": 1
+    },
+    {
+      "disease_id": "echinococcosis",
+      "column": "endemicity",
+      "old_value": "endemic",
+      "new_value": "sporadic",
+      "author_note": "WAHIS reports E. granulosus present in India in 2016-2018, which establishes animal-leg occurrence but not endemic presence in the latest report. The human studies confirm cases in 2018-2019; the cited 2020/2022 publication years and multi-year aggregates do not establish three distinct case years. Sporadic under manual 9.4. Sources: wahis_animal_reports__india_union_2015_2026; pubmed_india_2016_2026__echinococcosis p001-p003 (PMIDs 29654685, 33042698, 33042698, 35299908).",
+      "cycle": 1
+    },
+    {
+      "disease_id": "enzootic_abortion_of_ewes",
+      "column": "endemicity",
+      "old_value": "sporadic",
+      "new_value": "exotic",
+      "author_note": "The only captured Indian detection is Chlamydia abortus PCR co-detection during a rabies outbreak; the paper says no attributable lesions and uncertain significance. It does not establish enzootic-abortion infection or a case. See PMID 42113068, PubMed India p001, and WAHIS union.",
+      "cycle": 1
+    },
+    {
+      "disease_id": "staphylococcus_aureus_vrsa",
+      "column": "endemicity",
+      "old_value": "endemic",
+      "new_value": "",
+      "author_note": "The captured animal VRSA papers do not establish occurrence years. The 2026 raw-milk isolate report is food detection, not an animal case. No dated in-window case can be confirmed under DEV-13; leave endemicity unclassified. See PubMed India p001-p003 and WAHIS union.",
+      "cycle": 1
+    },
+    {
+      "disease_id": "turbot_reddish_body_iridovirus_infection",
+      "column": "zoonotic_ref",
+      "old_value": "woah=no_page;taylor=no",
+      "new_value": "woah=no;taylor=no",
+      "author_note": "Captured WOAH M. pagrus1 disease card identifies the TRBIV group and aquatic host, with no human-infection statement. The disease card counts as a WOAH page; Taylor agent lookup is no. See author-captured WOAH card p001-p002 and Taylor table.",
+      "cycle": 1
+    },
+    {
+      "disease_id": "antimicrobial_resistance",
+      "column": "exclusion_reason",
+      "old_value": "",
+      "new_value": "syndrome_or_slot",
+      "author_note": "This is a multi-agent resistance category, not a single zoonotic disease. Manual 9.2 and DEV-13 classify broad group/slot entries as syndrome_or_slot.",
+      "cycle": 2
+    },
+    {
+      "disease_id": "arboviral_diseases",
+      "column": "exclusion_reason",
+      "old_value": "",
+      "new_value": "syndrome_or_slot",
+      "author_note": "This is a broad disease group, not one infection or agent; the group itself is not assessed as a zoonotic entry. Manual 9.2 and DEV-13 syndromes and slots.",
+      "cycle": 2
+    },
+    {
+      "disease_id": "bovine_mycoplasmosis",
+      "column": "exclusion_reason",
+      "old_value": "",
+      "new_value": "not_zoonotic",
+      "author_note": "Manual 9.3 resolves the entry as not zoonotic: no WOAH disease page/chapter establishing human infection, and Taylor records no zoonotic exact agent for this disease entry. See Taylor table and India PubMed capture.",
+      "cycle": 2
+    },
+    {
+      "disease_id": "chandipura_virus_disease",
+      "column": "exclusion_reason",
+      "old_value": "",
+      "new_value": "syndrome_or_slot",
+      "author_note": "The ToT reference is an example within a State-specific slot, not an independent disease entry. The example does not create a listing under manual 6.1; exclude as a slot example under manual 9.2. Taylor\u2019s zoonotic result does not change list eligibility.",
+      "cycle": 2
+    },
+    {
+      "disease_id": "nairobi_sheep_disease",
+      "column": "exclusion_reason",
+      "old_value": "",
+      "new_value": "not_zoonotic",
+      "author_note": "Manual 9.3 gives woah=no and taylor=no for Nairobi sheep disease virus. A human report of Ganjam virus does not override the primary WOAH result. See WOAH chapter p001, Taylor table p001-p009, and pubmed_india_2016_2026__nairobi_sheep_disease p001.",
+      "cycle": 2
+    },
+    {
+      "disease_id": "turbot_reddish_body_iridovirus_infection",
+      "column": "exclusion_reason",
+      "old_value": "",
+      "new_value": "not_zoonotic",
+      "author_note": "Manual 9.3: WOAH card is a disease page with no human-infection statement (woah=no), and Taylor does not record the exact agent as zoonotic (taylor=no).",
+      "cycle": 2
+    },
+    {
+      "disease_id": "viral_haemorrhagic_fevers",
+      "column": "exclusion_reason",
+      "old_value": "",
+      "new_value": "syndrome_or_slot",
+      "author_note": "This is a syndrome/group name rather than a single infectious agent. Manual 9.2 and DEV-13 syndromes and slots.",
+      "cycle": 2
+    }
+  ],
+  "cells_changed_by_author": 49,
+  "recheck": {
+    "n_cells": 94,
+    "n_changed": 49,
+    "decision_entry_counts": {
+      "sidda_entered": 94
+    },
+    "files": [
+      {
+        "name": "recheck_universe.xlsx",
+        "sha256": "92fdea04355987e338561a7b3883d78f500d382c162d49b133d6dfeb7bc537a3"
+      },
+      {
+        "name": "recheck_universe_2.xlsx",
+        "sha256": "029f5e9d15e13f67669a83f3b1861c78e505643aa4e83953826a185928a28bfd"
+      }
+    ]
+  },
+  "flags": {
+    "scope_unresolved": []
+  }
+}
