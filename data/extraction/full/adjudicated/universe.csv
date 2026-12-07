@@ -36,8 +36,8 @@ bluetongue,woah=no;taylor=no,no,no,no,yes,a,woah;eu_ah;us_nlrad,endemic,both,no,
 bolivian_haemorrhagic_fever,woah=no_page;taylor=yes,no,no,no,no,,us_nndss,exotic,,no,benchmark_only_exotic,pass1,agreed
 bonamia_exitiosa_infection,woah=no;taylor=no,no,no,no,yes,j,woah;eu_ah;us_nlrad,exotic,,no,not_zoonotic,author,author
 bonamia_ostreae_infection,woah=no;taylor=no,no,no,no,yes,j,woah;eu_ah;us_nlrad,exotic,,no,not_zoonotic,author,author
-borreliosis,woah=no;taylor=yes,no,no,no,no,,eu_zoo,endemic,,no,not_zoonotic,pass1,agreed
-botulism,woah=no;taylor=yes,no,no,no,no,,eu_zoo;eu_hum;us_nndss,exotic,,no,not_zoonotic,pass1,agreed
+borreliosis,woah=yes;taylor=yes,no,no,no,no,,eu_zoo,endemic,,yes,,pass1,author_recheck
+botulism,woah=no;taylor=yes,no,no,no,no,,eu_zoo;eu_hum;us_nndss,exotic,,no,not_zoonotic,pass1,author_recheck
 bovine_anaplasmosis,woah=no;taylor=no,no,no,no,yes,b,woah;us_nlrad,endemic,both,no,not_zoonotic,pass1,agreed
 bovine_babesiosis,woah=yes;taylor=not_checked,no,no,no,yes,b,woah;us_nlrad,endemic,both,yes,,pass1,agreed
 bovine_genital_campylobacteriosis,woah=no;taylor=yes,no,no,no,yes,b,woah;eu_ah;us_nlrad,exotic,domestic,no,not_zoonotic,pass1,agreed
@@ -129,7 +129,7 @@ grouper_iridoviral_disease,woah=no_page;taylor=no,no,no,no,yes,i,none,exotic,,no
 gyrodactylosis,woah=no;taylor=no,no,no,no,no,,woah;us_nlrad,exotic,,no,not_zoonotic,author,author_recheck
 haemolytic_uraemic_syndrome,woah=no_page;taylor=yes,no,no,no,no,,eu_hum;us_nndss,,,no,syndrome_or_slot,author,author
 haemorrhagic_septicaemia,woah=no;taylor=yes,no,no,no,yes,b,woah;us_nlrad,endemic,domestic,no,not_zoonotic,pass1,agreed
-hantavirus_pulmonary_syndrome,woah=no;taylor=yes,no,no,no,no,,us_nndss,sporadic,wildlife_vector_only,no,not_zoonotic,author,author
+hantavirus_pulmonary_syndrome,woah=yes;taylor=yes,no,no,no,no,,us_nndss,sporadic,wildlife_vector_only,yes,,author,author_recheck
 haplosporidium_nelsoni_infection,woah=no_page;taylor=no,no,no,no,no,,us_nlrad,exotic,,no,not_zoonotic,author,author
 heartwater,woah=no;taylor=no,no,no,no,yes,a,woah;us_nlrad,exotic,both,no,not_zoonotic,author,author
 hendra_virus_disease,woah=yes;taylor=not_checked,no,no,no,no,,us_nlrad,exotic,both,no,benchmark_only_exotic,pass1,agreed
@@ -171,13 +171,13 @@ listeriosis,woah=no_page;taylor=yes,no,no,no,no,,eu_ah;eu_zoo;eu_hum;us_nndss,en
 loose_shell_syndrome,woah=no_page;taylor=no,no,no,no,yes,k,none,exotic,,no,not_zoonotic,pass1,agreed
 lujo_haemorrhagic_fever,woah=no_page;taylor=no,no,no,no,no,,us_nndss,exotic,,no,not_zoonotic,pass1,agreed
 lumpy_skin_disease,woah=no;taylor=no,no,no,no,yes,b,woah;eu_ah;us_nlrad,endemic,domestic,no,not_zoonotic,author,author
-lyme_disease,woah=no;taylor=yes,no,no,no,no,,eu_hum;us_nndss,endemic,wildlife_vector_only,no,not_zoonotic,author,author
+lyme_disease,woah=yes;taylor=yes,no,no,no,no,,eu_hum;us_nndss,endemic,wildlife_vector_only,yes,,author,author_recheck
 lymphogranuloma_venereum,woah=no_page;taylor=yes,no,no,no,no,,eu_hum,sporadic,,yes,,pass1,author_recheck
 maedi_visna,woah=no;taylor=no,no,no,no,yes,c,woah;us_nlrad,exotic,domestic,no,not_zoonotic,pass1,agreed
-malaria,woah=no;taylor=yes,no,yes,yes,no,,eu_hum;us_nndss,endemic,wildlife_vector_only,no,not_zoonotic,author,author
+malaria,woah=yes;taylor=yes,no,yes,yes,no,,eu_hum;us_nndss,endemic,wildlife_vector_only,yes,,author,author_recheck
 malignant_catarrhal_fever,woah=no_page;taylor=no,no,no,no,yes,b,us_nlrad,sporadic,domestic,no,not_zoonotic,author,author
 mange,woah=no_page;taylor=no,no,no,no,no,,us_nlrad,sporadic,both,no,not_zoonotic,author,author
-marburg_virus_disease,woah=no;taylor=yes,no,yes,yes,no,,ihr;us_nndss,exotic,wildlife_vector_only,no,not_zoonotic,author,author
+marburg_virus_disease,woah=yes;taylor=yes,no,yes,yes,no,,ihr;us_nndss,exotic,wildlife_vector_only,yes,,author,author_recheck
 mareks_disease,woah=no;taylor=no,no,no,no,yes,f,none,endemic,domestic,no,not_zoonotic,pass1,agreed
 marteilia_refringens_infection,woah=no;taylor=no,no,no,no,yes,j,woah;eu_ah;us_nlrad,exotic,,no,not_zoonotic,author,author
 marteilioides_chungmuensis_infection,woah=no_page;taylor=no,no,no,no,yes,j,us_nlrad,exotic,,no,not_zoonotic,pass1,agreed
@@ -213,7 +213,7 @@ pertussis,woah=no_page;taylor=no,no,yes,yes,no,,eu_hum;us_nndss,endemic,,no,not_
 peste_des_petits_ruminants,woah=no;taylor=no,no,no,no,yes,c,woah;eu_ah;us_nlrad,endemic,domestic,no,not_zoonotic,author,author
 pesticide_related_illness,woah=no_page;taylor=no,no,no,no,no,,us_nndss,,,no,not_zoonotic,pass1,agreed
 pigeon_fever,woah=no_page;taylor=yes,no,no,no,no,,us_nlrad,sporadic,domestic,yes,,author,author
-plague,woah=no;taylor=yes,yes,yes,yes,no,,ihr;eu_hum;us_nndss,exotic,wildlife_vector_only,no,not_zoonotic,author,author
+plague,woah=yes;taylor=yes,yes,yes,yes,no,,ihr;eu_hum;us_nndss,exotic,wildlife_vector_only,yes,,author,author_recheck
 pneumonia,woah=no_page;taylor=no,no,no,no,no,,none,,,no,syndrome_or_slot,pass1,agreed
 poliomyelitis,woah=no_page;taylor=no,no,yes,yes,no,,ihr;eu_hum;us_nndss,endemic,,no,not_zoonotic,author,author
 porcine_cysticercosis,woah=yes;taylor=not_checked,no,no,no,yes,e,woah;us_nlrad,endemic,domestic,yes,,author,author
@@ -269,7 +269,7 @@ taura_syndrome,woah=no;taylor=no,no,no,no,yes,k,woah;eu_ah;us_nlrad,exotic,,no,n
 tetanus,woah=no_page;taylor=yes,no,no,no,no,,eu_hum;us_nndss,endemic,,yes,,pass1,author_recheck
 tetrahedral_baculovirosis,woah=no_page;taylor=no,no,no,no,no,,none,exotic,,no,not_zoonotic,pass1,agreed
 theileriosis,woah=no;taylor=no,no,no,no,yes,b+c,woah;us_nlrad,endemic,both,no,not_zoonotic,pass1,agreed
-tick_borne_encephalitis,woah=no;taylor=yes,no,no,no,no,,eu_hum,exotic,wildlife_vector_only,no,benchmark_only_exotic,author,author
+tick_borne_encephalitis,woah=yes;taylor=yes,no,no,no,no,,eu_hum,exotic,wildlife_vector_only,no,benchmark_only_exotic,author,author_recheck
 tilapia_lake_virus_infection,woah=no_page;taylor=no,no,no,no,no,,woah;us_nlrad,sporadic,,no,not_zoonotic,pass1,agreed
 toxic_shock_syndrome,,no,no,no,no,,us_nndss,,,no,syndrome_or_slot,pass1,author_recheck
 toxoplasmosis,woah=no_page;taylor=yes,no,no,no,no,,eu_zoo,endemic,domestic,yes,,author,author
@@ -301,7 +301,7 @@ western_equine_encephalomyelitis,woah=yes;taylor=not_checked,no,no,no,yes,d,woah
 white_spot_disease,woah=no;taylor=no,no,no,no,yes,k,woah;eu_ah;us_nlrad,endemic,,no,not_zoonotic,pass1,author_recheck
 white_tail_disease,woah=no;taylor=no,no,no,no,yes,k,woah;us_nlrad,exotic,,no,not_zoonotic,pass1,author_recheck
 xenohaliotis_californiensis_infection,woah=no;taylor=no,no,no,no,yes,j,woah;us_nlrad,exotic,,no,not_zoonotic,pass1,author_recheck
-yellow_fever,woah=no;taylor=yes,no,yes,yes,no,,ihr;eu_hum;us_nndss,exotic,,no,not_zoonotic,author,author
+yellow_fever,woah=yes;taylor=yes,no,yes,yes,no,,ihr;eu_hum;us_nndss,exotic,,yes,,author,author_recheck
 yellowhead_disease,woah=no;taylor=no,no,no,no,yes,k,woah;eu_ah;us_nlrad,exotic,,no,not_zoonotic,pass1,author_recheck
-yersiniosis,woah=no;taylor=yes,no,no,no,no,,eu_zoo;eu_hum,exotic,,no,not_zoonotic,author,author
+yersiniosis,woah=yes;taylor=yes,no,no,no,no,,eu_zoo;eu_hum,exotic,,no,benchmark_only_exotic,author,author_recheck
 zika_virus_disease,woah=no_page;taylor=yes,no,yes,yes,no,,eu_hum;us_nndss,endemic,wildlife_vector_only,yes,,author,author
