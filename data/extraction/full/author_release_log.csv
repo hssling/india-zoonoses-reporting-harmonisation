@@ -4,3 +4,5 @@ universe,blind_returned,../../../data_local/author/full/universe_blind.xlsx,c814
 universe,disagreements_written,../../../data_local/author/full/universe_disagreements.xlsx,03a442ce2925d9fc0ebad9f50974fc0322ea39d90d65ee76da766adc6a664517,2026-12-07T15:19:12.706199+00:00
 universe,disagreements_returned,../../../data_local/author/full/universe_disagreements.xlsx,29bb5452e5d28ccc38401de8fb707f9c31bfb6fa1c0cc6cda72828b90adb00a2,2026-12-07T16:08:51.705251+00:00
 universe,recheck_written,../../../data_local/author/full/recheck_universe.xlsx,deee092694459dc5a9be3a7cfabe9570b9fb67070246d7af888bc6e8d943a84e,2026-12-07T16:27:34.865712+00:00
+universe,recheck_returned,../../../data_local/author/full/recheck_universe.xlsx,92fdea04355987e338561a7b3883d78f500d382c162d49b133d6dfeb7bc537a3,2026-12-07T17:12:05.924515+00:00
+universe,recheck_written,../../../data_local/author/full/recheck_universe_2.xlsx,51164a5f8d1050bafa133c076a91ab7c4afea99cf78d9cc22aa6f993108855e7,2026-12-07T17:12:40.339032+00:00
