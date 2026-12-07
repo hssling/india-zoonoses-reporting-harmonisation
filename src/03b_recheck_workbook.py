@@ -19,7 +19,9 @@ sheet `recheck_universe`, one row per flagged cell with its adjudicated value, a
 zrh.xlsafe, once (never overwritten), logged `recheck_written` with its sha256. It refuses, writing nothing, on a flag
 naming an unknown disease_id, a column that is not a universe re-check column (the compared columns and
 `exclusion_reason`) or a repeated cell. 03_author_agreement.py --run full --table universe --recheck applies the
-returned cycles; cycle k >= 2 asks only for the `in_scope` / `exclusion_reason` cells the final-table gate still holds.
+returned cycles; cycle k >= 2 asks for (a) every flag row whose (disease_id, column) no earlier cycle workbook holds
+(ruling P2-R85: rows the controller appended later reach the author even when the final table exists), then (b) the
+`in_scope` / `exclusion_reason` cells the final-table gate still holds; nothing, and no workbook, when both are empty.
 
 Reads the adjudicated pilot tables (data/extraction/pilot/adjudicated/facts.csv, ratings.csv) and the two ratings
 passes, and writes a NEW workbook data_local/author/recheck_author_check.xlsx (sheet `recheck`, author cells
@@ -182,9 +184,10 @@ def main_universe(root: Path, out: Path | None = None) -> int:
     (03_author_agreement --run full --table universe --recheck; a cycle still blank refuses, naming it), then write
     the next cycle's workbook. Cycle 1 holds every row of the controller's flag CSV
     (data/extraction/full/adjudicated/universe_recheck_flags.csv, read only) with the cell's adjudicated value;
-    cycle k >= 2 holds only the `in_scope` / `exclusion_reason` cells of the diseases the final-table gate still
-    holds in adjudicated/pending/universe_flags.json (their flag rows, else a gate row), or nothing when none is
-    held. A flag naming an unknown disease_id, a column that is not a universe re-check column or a repeated cell
+    cycle k >= 2 holds (a) every flag row whose (disease_id, column) is in no earlier cycle workbook, in flag-CSV
+    order (ruling P2-R85), then (b) the `in_scope` / `exclusion_reason` cells of the diseases the final-table gate
+    still holds in adjudicated/pending/universe_flags.json (their flag rows, else a gate row), de-duplicated against
+    (a); nothing when both are empty. A flag naming an unknown disease_id, a column that is not a universe re-check column or a repeated cell
     refuses before anything is written. An existing workbook is never rewritten; the write is logged
     (`recheck_written`, sha256)."""
     if out is not None:
@@ -202,18 +205,30 @@ def main_universe(root: Path, out: Path | None = None) -> int:
     if problems:
         raise SystemExit(f"{flags_path.name} cannot be used, nothing written:\n" + "\n".join(problems))
     if cycles:
+        # (a) flag rows whose cell no earlier cycle workbook (as on disk) holds, in flag-CSV order (ruling P2-R85),
+        # then (b) the cells the final-table gate still holds, de-duplicated against (a)
+        covered = set()
+        for book in cycles:
+            prev = pd.read_excel(book, sheet_name="recheck_universe", dtype=str, keep_default_na=False)
+            covered |= set(zip(prev["disease_id"], prev["column"]))
+        new = flags[pd.Series([(d, c) not in covered for d, c in zip(flags["disease_id"], flags["column"])],
+                              index=flags.index, dtype=bool)]
         held_path = paths.pending_dir / "universe_flags.json"
-        if not held_path.exists():
-            print(f"no pending universe flags after {len(cycles)} re-check cycle(s); no re-check workbook written")
-            return 0
-        held = {g["disease_id"] for g in json.loads(held_path.read_text(encoding="utf-8"))["flags"]["scope_unresolved"]}
+        held = (sorted({g["disease_id"] for g in json.loads(held_path.read_text(encoding="utf-8"))
+                        ["flags"]["scope_unresolved"]}) if held_path.exists() else [])
+        have = set(zip(new["disease_id"], new["column"]))
         keep = flags[flags["disease_id"].isin(held) & flags["column"].isin(SCOPE_COLUMNS)]
-        have = set(zip(keep["disease_id"], keep["column"]))
+        keep = keep[pd.Series([(d, c) not in have for d, c in zip(keep["disease_id"], keep["column"])],
+                              index=keep.index, dtype=bool)]
+        have |= set(zip(keep["disease_id"], keep["column"]))
         extra = [{"disease_id": d, "column": c, "flag": "G_scope_gate", "rule": "universe final-table gate",
                   "evidence": "in_scope must be yes or no; no needs an exclusion_reason, yes has none "
                               f"(enter `none` for a blank reason; `{NOT_CLASSIFIED}` leaves it blank)"}
-                 for d in sorted(held) for c in SCOPE_COLUMNS if (d, c) not in have]
-        flags = pd.concat([keep, pd.DataFrame(extra, columns=UNIVERSE_FLAG_COLS)], ignore_index=True)
+                 for d in held for c in SCOPE_COLUMNS if (d, c) not in have]
+        flags = pd.concat([new, keep, pd.DataFrame(extra, columns=UNIVERSE_FLAG_COLS)], ignore_index=True)
+        if flags.empty:
+            print(f"no pending universe flags after {len(cycles)} re-check cycle(s); no re-check workbook written")
+            return 0
     rows = universe_recheck_rows(flags, universe)
     book = paths.universe_recheck_book(len(cycles) + 1)
     write_universe_recheck_workbook(rows, book)

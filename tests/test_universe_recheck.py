@@ -249,3 +249,67 @@ def test_without_recheck_the_universe_path_is_unchanged(tmp_path, monkeypatch):
     u = pd.read_csv(full.adjudicated_dir / "universe.csv", dtype=str, keep_default_na=False)
     assert set(u["adjudication"]) == {"agreed"}
     assert "recheck" not in json.loads((full.outputs_dir / "author_agreement_universe.json").read_text("utf-8"))
+
+
+# Task 4j, ruling P2-R85: cycle k >= 2 also carries flag rows no earlier cycle workbook holds.
+NEW_ROWS = [("d_c", "endemicity", "U7_disease_card", "card", "new evidence"),
+            ("d_c", "host_stratum", "U7_disease_card", "card", "")]
+
+
+def _cell_set(path):
+    df = pd.read_excel(path, sheet_name="recheck_universe", dtype=str, keep_default_na=False)
+    return list(zip(df["disease_id"], df["column"])), df
+
+
+def _cycle1_applied(tmp_path, monkeypatch):
+    root, full = _written(tmp_path, monkeypatch)
+    _fill(_book(full), _decide)
+    assert _apply(root) == 0
+    assert (full.adjudicated_dir / "universe.csv").exists()
+    return root, full
+
+
+def _append_flags(full, rows):
+    path = full.adjudicated_dir / "universe_recheck_flags.csv"
+    pd.concat([pd.read_csv(path, dtype=str, keep_default_na=False), pd.DataFrame(rows, columns=FLAG_COLS)]
+              ).to_csv(path, index=False)
+
+
+def test_cycle_k_includes_new_flag_rows(tmp_path, monkeypatch):
+    root, full = _cycle1_applied(tmp_path, monkeypatch)
+    _append_flags(full, NEW_ROWS)
+    assert RECHECK.main(root=root, run="full", table="universe") == 0  # final table exists, nothing pending
+    cells, df = _cell_set(_book(full, 2))
+    assert cells == [("d_c", "endemicity"), ("d_c", "host_stratum")]
+    assert df["adjudicated_value"].tolist() == ["exotic", "domestic"]
+    assert (df[["author_value", "author_note", "decision_entry"]] == "").all().all()
+    ev = [e for e in release_events(full.release_log, "universe") if e["event"] == "recheck_written"]
+    assert len(ev) == 2 and ev[1]["file"].endswith("recheck_universe_2.xlsx")
+
+
+def test_cycle_k_new_rows_plus_gate_rows_deduplicated(tmp_path, monkeypatch):
+    # d_c is in_scope=no without a reason in the adjudicated universe, so the gate holds it after cycle 1 resolved
+    # d_a; the controller then appends an endemicity row and an in_scope row for d_c. The in_scope cell is both new
+    # and gate-held and must appear once, in part (a); the gate adds only the missing exclusion_reason cell.
+    uni = _universe()
+    uni.loc[uni["disease_id"] == "d_c", ["in_scope", "exclusion_reason"]] = ["no", ""]
+    root, full = _root(tmp_path, universe=uni)
+    _stub_agreement(monkeypatch, root, universe=uni)
+    assert RECHECK.main(root=root, run="full", table="universe") == 0
+    _fill(_book(full), _decide)
+    with pytest.raises(SystemExit):  # d_c held by the gate
+        _apply(root)
+    assert "d_c" in (full.adjudicated_dir / "pending" / "universe_flags.json").read_text(encoding="utf-8")
+    _append_flags(full, [("d_c", "endemicity", "U7_disease_card", "card", ""),
+                         ("d_c", "in_scope", "U7_disease_card", "card", "")])
+    assert RECHECK.main(root=root, run="full", table="universe") == 0
+    cells, df = _cell_set(_book(full, 2))
+    assert cells == [("d_c", "endemicity"), ("d_c", "in_scope"), ("d_c", "exclusion_reason")]
+    assert df["flag"].tolist() == ["U7_disease_card", "U7_disease_card", "G_scope_gate"]
+
+
+def test_cycle_k_nothing_when_all_flag_rows_covered_and_gate_clear(tmp_path, monkeypatch, capsys):
+    root, full = _cycle1_applied(tmp_path, monkeypatch)
+    assert RECHECK.main(root=root, run="full", table="universe") == 0
+    assert "no pending universe flags" in capsys.readouterr().out
+    assert not _book(full, 2).exists()
