@@ -12,12 +12,20 @@ data/reference_captures.csv; the input hashes are pinned in data/derived_referen
 - WAHIS six-monthly animal-health status for India: the de-duplicated union of the India rows of the India export
   and of a world export (the export silently drops rows); a key (Semester, Disease, Animal category) with two
   different rows stops the build.
+- WOAH indexes (Task 4h; ADD-6), the evidence for manual 9.3 `woah=no_page`: the animal-diseases index (14 captured
+  pages) as one row per distinct disease-page URL with its link text and index page (first occurrence kept; the build
+  stops unless all 14 pages are inputs or on a page with no disease link), and the Terrestrial Manual contents page
+  as one row per `Chapter x.y.z.` (title, a trailing "(version adopted in ...)" kept verbatim in `adopted`, the
+  chapter link; the build stops on no chapter row or a repeated chapter number). A row count pinned in the manifest
+  (`rows`) is checked by src/04e_derive_references.py.
 """
 from __future__ import annotations
 
 import io
 import re
+from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import urljoin
 
 import pandas as pd
 
@@ -35,8 +43,20 @@ WAHIS_KEY = ["Semester", "Disease", "Animal category"]
 WAHIS_COUNTRY = "India"
 _HALF = {"Jul-Dec": 0, "Jan-Jun": 1}  # within a year, Jul-Dec sorts first (the year is sorted descending)
 
+WOAH_INDEX_PAGES = 14  # the animal-diseases index, ?_paged=1..14 (page 15 lists none; controller check 7 Dec 2026)
+WOAH_INDEX_COLUMNS = ["title", "url", "index_page"]
+WOAH_MANUAL_COLUMNS = ["chapter", "title", "adopted", "url"]
+WOAH_MANUAL_CONTENTS_URL = "https://www.woah.org/fileadmin/Home/eng/Health_standards/tahm/A_summry.htm"
+_WOAH_SITE = "https://www.woah.org/"
+_WOAH_DISEASE_URL = re.compile(r"https://www\.woah\.org/en/disease/[^/?#\s]+/")
+_INDEX_STEM = re.compile(r"__index_p(\d+)$")
+_CHAPTER = re.compile(r"Chapter\s+(\d+(?:\.\d+)+)\.?")
+_ADOPTED = re.compile(r"^(.*?)\s*\(((?:version )?adopted[^()]*)\)$", re.I)
+
 MANIFEST_CSV = Path("data") / "derived_references.csv"
-MANIFEST_COLUMNS = ["derived_capture_id", "input", "input_sha256", "rule"]
+# `rows` pins a derived table's row count (blank = not pinned; Task 4h, ADD-6); every input row of one derived id
+# carries the same value.
+MANIFEST_COLUMNS = ["derived_capture_id", "input", "input_sha256", "rule", "rows"]
 
 
 class DerivedError(ValueError):
@@ -162,6 +182,149 @@ def wahis_union(india_csv, world_csv, chunksize: int = 200_000) -> pd.DataFrame:
     india = india[india["Year"].astype(int) >= first]
     world = read_wahis_india(world_csv, min_year=first, chunksize=chunksize)
     return union_wahis([india, world])
+
+
+# ---------------------------------------------------------------- WOAH indexes (Task 4h; ADD-6)
+
+def _collapse(text: str) -> str:
+    return re.sub(r"\s+", " ", text).strip()
+
+
+class _Anchors(HTMLParser):
+    """Every <a href> with its text (nested tags' text included; entities decoded), and every table row as its cells,
+    each cell (text, [(href, link text)])."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.links: list[tuple[str, str]] = []
+        self.rows: list[list[tuple[str, list[str]]]] = []
+        self._a: list | None = None
+        self._row: list | None = None
+        self._cell: list | None = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            href = dict(attrs).get("href")
+            self._a = [href, []] if href is not None else None
+        elif tag == "tr":
+            self._end_row()
+            self._row = []
+        elif tag in ("td", "th") and self._row is not None:
+            self._end_cell()
+            self._cell = [[], []]
+
+    def handle_endtag(self, tag):
+        if tag == "a" and self._a is not None:
+            link = (self._a[0], _collapse("".join(self._a[1])))
+            self.links.append(link)
+            if self._cell is not None:
+                self._cell[1].append(link)
+            self._a = None
+        elif tag in ("td", "th"):
+            self._end_cell()
+        elif tag in ("tr", "table"):
+            self._end_row()
+
+    def handle_data(self, data):
+        if self._a is not None:
+            self._a[1].append(data)
+        if self._cell is not None:
+            self._cell[0].append(data)
+
+    def _end_cell(self):
+        if self._cell is not None and self._row is not None:
+            self._row.append((_collapse("".join(self._cell[0])), self._cell[1]))
+        self._cell = None
+
+    def _end_row(self):
+        self._end_cell()
+        if self._row:
+            self.rows.append(self._row)
+        self._row = None
+
+    def close(self):
+        super().close()
+        self._end_row()
+
+
+def _anchors(html: str) -> _Anchors:
+    p = _Anchors()
+    p.feed(html)
+    p.close()
+    return p
+
+
+def woah_index_links(html: str) -> list[tuple[str, str]]:
+    """(link text, absolute url) of every WOAH disease-page link (https://www.woah.org/en/disease/<slug>/) on an
+    animal-diseases index page, in page order; the text is the link text as shown (entities decoded, whitespace
+    collapsed). DerivedError on a disease link with no text."""
+    out = []
+    for href, text in _anchors(html).links:
+        url = urljoin(_WOAH_SITE, href.strip())
+        if not _WOAH_DISEASE_URL.fullmatch(url):
+            continue
+        if not text:
+            raise DerivedError(f"WOAH index: disease link {url} has no link text")
+        out.append((text, url))
+    return out
+
+
+def woah_disease_index(paths, pages: int = WOAH_INDEX_PAGES) -> pd.DataFrame:
+    """One row per distinct disease URL over the index pages (title as shown, url, index_page), first occurrence kept.
+    `paths` must be the captures `..__index_p01` .. `..__index_pNN` (NN = `pages`), in that order; a page with no
+    disease link stops the build (a block or empty page)."""
+    nums = []
+    for p in paths:
+        m = _INDEX_STEM.search(Path(p).stem)
+        nums.append(int(m.group(1)) if m else None)
+    if nums != list(range(1, pages + 1)):
+        raise DerivedError(f"WOAH index: needs the {pages} index pages p01-p{pages:02d} in order as inputs, got "
+                           f"{[Path(p).name for p in paths]}")
+    rows, seen = [], set()
+    for n, p in zip(nums, paths):
+        links = woah_index_links(C.decode_html(Path(p).read_bytes()))
+        if not links:
+            raise DerivedError(f"WOAH index page {n}: no disease link (a block or empty page)")
+        for title, url in links:
+            if url not in seen:
+                seen.add(url)
+                rows.append([title, url, str(n)])
+    return pd.DataFrame(rows, columns=WOAH_INDEX_COLUMNS)
+
+
+def woah_manual_contents(path, base_url: str = WOAH_MANUAL_CONTENTS_URL) -> pd.DataFrame:
+    """Every `Chapter x.y.z.` row of the Terrestrial Manual contents page: chapter number, title as printed with a
+    trailing "(version adopted in ...)" moved verbatim (without its brackets) to `adopted`, and the chapter link (the
+    row's first link with text: WOAH leaves empty links to superseded PDFs, sometimes before it) made absolute against
+    `base_url`. DerivedError when no chapter row is found, a chapter number repeats, or a chapter row
+    has no link or no title."""
+    rows, seen = [], set()
+    for cells in _anchors(C.decode_html(Path(path).read_bytes())).rows:
+        for i, (text, _) in enumerate(cells):
+            m = _CHAPTER.fullmatch(text)
+            if m:
+                break
+        else:
+            continue
+        chapter = m.group(1)
+        if chapter in seen:
+            raise DerivedError(f"WOAH Terrestrial Manual contents: chapter {chapter} appears more than once")
+        seen.add(chapter)
+        rest = [c for c in cells[i + 1:] if c[0] or c[1]]
+        hrefs = [h for _, links in cells[i:] for h, t in links if t]
+        if not hrefs:
+            raise DerivedError(f"WOAH Terrestrial Manual contents: chapter {chapter} has no link")
+        title = _collapse(" ".join(t for t, _ in rest))
+        adopted = ""
+        a = _ADOPTED.match(title)
+        if a:
+            title, adopted = a.group(1), a.group(2)
+        if not title:
+            raise DerivedError(f"WOAH Terrestrial Manual contents: chapter {chapter} has no title")
+        rows.append([chapter, title, adopted, urljoin(base_url, hrefs[0].strip())])
+    if not rows:
+        raise DerivedError("WOAH Terrestrial Manual contents: no 'Chapter x.y.z.' row found")
+    return pd.DataFrame(rows, columns=WOAH_MANUAL_COLUMNS)
 
 
 # ---------------------------------------------------------------- output

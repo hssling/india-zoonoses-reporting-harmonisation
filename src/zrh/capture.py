@@ -38,6 +38,9 @@ LITERATURE_EXPECT = "xml"
 # other reference target stays pdf or html.
 AUTHOR_FILE_EXPECTS = {"wahis_animal_reports": ("xlsx", "csv"), "taylor_2001": ("xlsx", "xls", "csv")}
 SHEET_EXPECTS = ("xlsx", "xls", "csv")
+# Task 4h (ADD-6): derived tables (src/04e_derive_references.py) of page sources; their rows are csv. Listed by capture
+# id, so no target or other capture of these sources may be csv.
+DERIVED_CSV_CAPTURES = ("woah_disease_pages__index", "woah_terrestrial_manual__contents")
 EXPECTS = TARGET_EXPECTS + SHEET_EXPECTS + (LITERATURE_EXPECT,)
 ROWS_PER_PAGE = 200
 OLE_MAGIC = b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"
@@ -389,7 +392,7 @@ def validate_captures(captures: pd.DataFrame, register: pd.DataFrame, root: Path
             problems.append(f"{cid}: base source {r['source_id']!r} is not in the register")
         if r["status"] not in STATUSES:
             problems.append(f"{cid}: bad status {r['status']!r}")
-        allowed = target_expects(r["source_id"])
+        allowed = target_expects(r["source_id"]) + (("csv",) if cid in DERIVED_CSV_CAPTURES else ())
         if r["expect"] not in allowed:
             problems.append(f"{cid}: bad expect {r['expect']!r} (a {r['source_id']!r} row takes "
                             f"{' or '.join(allowed)})")

@@ -267,7 +267,7 @@ def _register(root):
 
 def test_04e_writes_files_pages_and_register_rows(tmp_path, capsys):
     mod = _load04e()
-    assert set(mod.BUILDERS) == {TAY, WAH}
+    assert set(mod.BUILDERS) == {TAY, WAH, "woah_disease_pages__index", "woah_terrestrial_manual__contents"}
     root = _script_root(tmp_path)
     before = (root / "data" / "reference_captures.csv").read_bytes()
     assert mod.main([], root=root, builders=_builders(mod)) == 0
@@ -437,7 +437,8 @@ def test_wahis_real_union():
 
 def test_committed_manifest_pins_the_inputs():
     man = D.read_manifest(REPO_ROOT)
-    assert man[["derived_capture_id", "input", "input_sha256"]].values.tolist() == [
+    assert man.loc[man["derived_capture_id"].isin([TAY, WAH]),
+                   ["derived_capture_id", "input", "input_sha256"]].values.tolist() == [
         [TAY, "taylor_2001__pathogen_database", "e405c4715304d070a384c772367ee1394c14c7431140d0f15ae44f46b2638c55"],
         [WAH, "wahis_animal_reports__india_six_monthly_2016_2026",
          "5b0b95e49574b7a6c6009cb696e342d2edae9096d0af95fc121052e5d1597af7"],

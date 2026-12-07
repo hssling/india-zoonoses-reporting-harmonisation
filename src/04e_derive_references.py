@@ -1,15 +1,21 @@
-"""Derive the reference tables stage B cites for `taylor=` and the WAHIS animal leg (Task 4f; addendum ADD-4; ruling
-P2-R61; design: zrh.derived).
+"""Derive the reference tables stage B cites for `taylor=`, the WAHIS animal leg (Task 4f; addendum ADD-4; ruling
+P2-R61) and `woah=no_page` (Task 4h; addendum ADD-6); design: zrh.derived.
 
   taylor_2001__pathogen_database_bold          Taylor et al. 2001 Appendix A, one row per species with its group and
                                                bold flag (zoonotic yes/no), from capture taylor_2001__pathogen_database
   wahis_animal_reports__india_union_2015_2026  the de-duplicated union of the India rows of the WAHIS India export
                                                (capture wahis_animal_reports__india_six_monthly_2016_2026) and the
                                                author's world export (data_raw/author_downloads/wahis_companion/)
+  woah_disease_pages__index                    the WOAH animal-diseases index, one row per disease-page URL (title,
+                                               url, index_page), from captures woah_disease_pages__index_p01..p14
+                                               (Task 4h; addendum ADD-6)
+  woah_terrestrial_manual__contents            the Terrestrial Manual contents, one row per chapter (chapter, title,
+                                               adopted, url), from capture woah_terrestrial_manual__contents_2024
 
-The inputs and their sha256 are pinned in data/derived_references.csv (derived_capture_id,input,input_sha256,rule;
-`input` is a capture id or a path from the repository root); an input whose sha256 differs stops the run before
-anything is written. Each table goes to data_raw/captures/<id>.csv (UTF-8, no BOM, LF), its text pages to
+The inputs and their sha256 are pinned in data/derived_references.csv (derived_capture_id,input,input_sha256,rule,
+rows; `input` is a capture id or a path from the repository root; `rows`, when not blank, is the derived table's row
+count, the same on every input row of one id); an input whose sha256 differs, or a table whose row count differs
+from its pin, stops the run before anything is written. Each table goes to data_raw/captures/<id>.csv (UTF-8, no BOM, LF), its text pages to
 data_local/text/<id>/pNNN.txt (zrh.capture.sheet_pages: header on every page, 200 rows a page), and it gets a
 `captured` row in data/reference_captures.csv (other rows are kept byte for byte). Re-running on the same inputs
 changes nothing; an existing derived row that would change stops the run (remove it deliberately to re-derive).
@@ -38,6 +44,8 @@ from zrh import sources as S  # noqa: E402
 SCRIPT = "src/04e_derive_references.py"
 TAYLOR_ID = "taylor_2001__pathogen_database_bold"
 WAHIS_ID = "wahis_animal_reports__india_union_2015_2026"
+WOAH_INDEX_ID = "woah_disease_pages__index"
+WOAH_MANUAL_ID = "woah_terrestrial_manual__contents"
 
 
 def build_taylor(paths):
@@ -51,7 +59,18 @@ def build_wahis(paths):
     return D.wahis_union(india, world), []
 
 
-BUILDERS = {TAYLOR_ID: build_taylor, WAHIS_ID: build_wahis}
+def build_woah_index(paths):
+    return D.woah_disease_index(paths), []
+
+
+def build_woah_manual(paths):
+    if len(paths) != 1:
+        raise D.DerivedError(f"WOAH Terrestrial Manual contents: one input expected, got {len(paths)}")
+    return D.woah_manual_contents(paths[0]), []
+
+
+BUILDERS = {TAYLOR_ID: build_taylor, WAHIS_ID: build_wahis, WOAH_INDEX_ID: build_woah_index,
+            WOAH_MANUAL_ID: build_woah_manual}
 
 
 class Stop(Exception):
@@ -93,8 +112,23 @@ def _inputs(man: pd.DataFrame, captures: pd.DataFrame, root: Path, builders) -> 
     return out
 
 
-def _derive(did: str, ins: list, builders) -> tuple[bytes, list[str], dict]:
+def _row_pins(man: pd.DataFrame) -> dict:
+    """{derived id: pinned row count or None}; Stop when one id's input rows disagree or a pin is not a count."""
+    out = {}
+    for did, g in man.groupby("derived_capture_id", sort=False):
+        vals = sorted({v.strip() for v in g["rows"]})
+        if len(vals) > 1:
+            raise Stop(f"{D.MANIFEST_CSV.as_posix()}: {did} has different `rows` pins {vals}")
+        if vals[0] and not vals[0].isdigit():
+            raise Stop(f"{D.MANIFEST_CSV.as_posix()}: {did} `rows` must be a count or blank, not {vals[0]!r}")
+        out[did] = int(vals[0]) if vals[0] else None
+    return out
+
+
+def _derive(did: str, ins: list, builders, rows: int | None = None) -> tuple[bytes, list[str], dict]:
     df, extra = builders[did]([p for _, _, p, _ in ins])
+    if rows is not None and len(df) != rows:
+        raise Stop(f"{did}: {len(df)} rows derived, the manifest pins {rows}; refusing to write")
     data = D.derived_csv_bytes(df)
     pages, spans = D.text_pages(df)
     first = ins[0][3]
@@ -146,8 +180,9 @@ def main(argv=None, root: Path = REPO_ROOT, builders=None) -> int:
         register = pd.read_csv(root / "data" / "source_register.csv", dtype=str, keep_default_na=False)
         captures = C.read_captures(root)
         inputs = _inputs(man, captures, root, builders)
+        pins = _row_pins(man)
         prior = {r["capture_id"]: r for r in captures.to_dict("records")}
-        derived = {did: _derive(did, ins, builders) for did, ins in inputs.items()}
+        derived = {did: _derive(did, ins, builders, pins.get(did)) for did, ins in inputs.items()}
     except (Stop, D.DerivedError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1

@@ -81,7 +81,7 @@ def universe_sources_problems(out_dir: Path, universe: pd.DataFrame, root: Path)
 
     A capture id (`<source_id>__<disease_id>`) cited in a basis row's `reference` must have a row in
     data/reference_captures.csv and name the same disease as the basis row, unless it is a whole-source capture
-    (WHOLE_SOURCE_CAPTURE_SOURCES; P2-R65); `root` locates that file and the register (without it no capture id can
+    (WHOLE_SOURCE_CAPTURE_SOURCES, P2-R65; WHOLE_SOURCE_CAPTURE_IDS, ADD-6); `root` locates that file and the register (without it no capture id can
     be confirmed)."""
     coded = {(str(r["disease_id"]), c) for _, r in universe.iterrows() for c in UNIVERSE_REFERENCED
              if str(r[c]).strip() not in ("", NOT_CLASSIFIED)}
@@ -113,11 +113,18 @@ _CAPTURE_TOKEN = re.compile(r"(?<!\w)(\w+" + SEP + r"[\w-]*\w)(?![\w-])(?!\.(?i:
 # cite them. An explicit list of source ids, never inferred from a capture's disease_id; every other capture keeps
 # the own-disease rule.
 WHOLE_SOURCE_CAPTURE_SOURCES = ("taylor_2001", "wahis_animal_reports", "idsp_outbreak_archive")
+# Addendum ADD-6 (Task 4h): the WOAH animal-diseases index and the Terrestrial Manual contents page, the evidence for
+# manual 9.3 `woah=no_page`, are whole-source references by capture id (the other captures of their sources are
+# per-disease pages and keep the own-disease rule): the two derived tables and the 15 raw pages.
+WHOLE_SOURCE_CAPTURE_IDS = (("woah_disease_pages__index", "woah_terrestrial_manual__contents")
+                            + tuple(f"woah_disease_pages__index_p{n:02d}" for n in range(1, 15))
+                            + ("woah_terrestrial_manual__contents_2024",))
 
 
 def capture_reference_problems(src: pd.DataFrame, root: Path) -> list[str]:
     """Capture ids cited in `reference`: a registered base source, a `captured` capture row, and the row's own
-    disease unless the capture's source_id is a whole-source reference (WHOLE_SOURCE_CAPTURE_SOURCES; P2-R65)."""
+    disease unless the capture's source_id is a whole-source reference (WHOLE_SOURCE_CAPTURE_SOURCES; P2-R65) or the
+    capture id is one (WHOLE_SOURCE_CAPTURE_IDS; ADD-6)."""
     bases = set(read_register(root)["source_id"])
     caps = {r["capture_id"]: r for r in read_captures(root).to_dict("records")}
     out = []
@@ -131,7 +138,8 @@ def capture_reference_problems(src: pd.DataFrame, root: Path) -> list[str]:
                 out.append(f"{where}: capture id {tok!r} has no row in data/reference_captures.csv")
             elif cap["status"] != "captured":
                 out.append(f"{where}: capture {tok!r} has status {cap['status']!r}, not 'captured'")
-            elif cap["disease_id"] != str(r["disease_id"]) and cap["source_id"] not in WHOLE_SOURCE_CAPTURE_SOURCES:
+            elif (cap["disease_id"] != str(r["disease_id"]) and cap["source_id"] not in WHOLE_SOURCE_CAPTURE_SOURCES
+                  and tok not in WHOLE_SOURCE_CAPTURE_IDS):
                 out.append(f"{where}: basis for {r['disease_id']} cites capture {tok!r}, which was captured for "
                            f"{cap['disease_id']}")
     return out
