@@ -1,0 +1,5 @@
+vesicular_stomatitis
+vibriosis
+west_nile_fever
+western_equine_encephalomyelitis
+yellow_fever

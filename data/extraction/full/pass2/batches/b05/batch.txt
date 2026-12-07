@@ -1,0 +1,5 @@
+cryptosporidiosis
+cyclosporiasis
+cysticercosis
+dengue
+eastern_equine_encephalomyelitis

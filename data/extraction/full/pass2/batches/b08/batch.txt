@@ -1,0 +1,5 @@
+hepatitis_a
+hepatitis_e
+influenza
+invasive_pneumococcal_disease
+japanese_encephalitis

@@ -1,0 +1,5 @@
+newcastle_disease
+nipah_virus_disease
+non_typhoidal_salmonellosis
+old_world_screwworm
+pigeon_fever

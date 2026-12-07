@@ -1,0 +1,5 @@
+aeromonas_hydrophila_infection
+american_foulbrood
+anisakiasis
+anthrax
+avian_chlamydiosis

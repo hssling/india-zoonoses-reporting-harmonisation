@@ -1,0 +1,5 @@
+trypanosomosis
+tuberculosis
+tuberculosis_other_than_m_bovis
+tularemia
+venezuelan_equine_encephalomyelitis

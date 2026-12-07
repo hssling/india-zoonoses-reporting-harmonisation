@@ -1,0 +1,5 @@
+chlamydia_trachomatis_infection
+congenital_toxoplasmosis
+congenital_zika_virus_disease
+covid_19
+crimean_congo_haemorrhagic_fever

@@ -1,0 +1,4 @@
+scrub_typhus
+shiga_toxin_producing_e_coli_infection
+shigellosis
+spotted_fever_rickettsiosis

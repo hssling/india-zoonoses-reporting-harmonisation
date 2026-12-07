@@ -1,0 +1,5 @@
+plague
+porcine_cysticercosis
+q_fever
+rabies
+rift_valley_fever

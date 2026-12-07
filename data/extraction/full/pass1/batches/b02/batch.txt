@@ -1,0 +1,5 @@
+avian_influenza
+babesiosis
+borreliosis
+bovine_babesiosis
+bovine_spongiform_encephalopathy

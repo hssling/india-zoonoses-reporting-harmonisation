@@ -1,0 +1,5 @@
+bovine_tuberculosis
+brucellosis
+camelpox
+campylobacteriosis
+chikungunya

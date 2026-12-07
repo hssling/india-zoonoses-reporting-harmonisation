@@ -1,0 +1,5 @@
+swine_vesicular_disease
+tetanus
+toxoplasmosis
+trichinellosis
+trichomonosis

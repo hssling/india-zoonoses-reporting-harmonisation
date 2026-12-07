@@ -1,0 +1,5 @@
+equine_influenza
+fowl_cholera
+giardiasis
+glanders
+hantavirus_pulmonary_syndrome
