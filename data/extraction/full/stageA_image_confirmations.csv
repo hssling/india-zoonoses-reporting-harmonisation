@@ -1,0 +1,50 @@
+pass,csv_line,source_id,pdf_page,printed_name,checker_status,result,note,image_dpi
+1,325,pcicda_act_2009_gazette,13,Enzootic abortion of ewes (ovine chlamydiosis).,ocr_tolerance,confirmed,Printed on page as written.,200
+1,344,pcicda_act_2009_gazette,13,Surra (Trypanosoma evansi).,ocr_tolerance,confirmed,Printed on page as written.,200
+1,377,pcicda_act_2009_gazette,14,Spring viraemia of carp.,ocr_tolerance,confirmed,Printed on page as written.,200
+1,382,pcicda_act_2009_gazette,14,Bacterial kidney disease (Renibacterium salmoninarum).,ocr_tolerance,confirmed,Printed on page as written.,200
+1,387,pcicda_act_2009_gazette,14,Infection with Marteilia refringens.,ocr_tolerance,confirmed,Printed on page as written.,200
+1,388,pcicda_act_2009_gazette,14,Infection with Mikrocytos mackini.,ocr_tolerance,confirmed,Printed on page as written.,200
+1,398,pcicda_act_2009_gazette,15,Crayfish plague (Aphanomyces astaci).,ocr_tolerance,confirmed,Printed on page as written.,200
+1,523,who_ihr_2005_consolidated,47,Poliomyelitis due to polioviruses,ocr_tolerance,confirmed,Printed on page as written.,200
+1,524,who_ihr_2005_consolidated,47,Human influenza caused by a new subtype,ocr_tolerance,confirmed,Printed on page as written.,200
+1,693,cdc_nndss_nnc_2026,2,Viral hemorrhagic fevers²,layout,confirmed,Printed on page as a single list item.,200
+1,761,cdc_nndss_nnc_2026,6,"Rabies, animal",layout,confirmed,Printed on page as a single list item.,200
+1,356,pcicda_act_2009_gazette,13,Avian mycoplasmosis (M. gallisepticum).,problem,confirmed,"Printed on page as written; checker miss likely due to italics, line break or font.",200
+1,357,pcicda_act_2009_gazette,13,Avian mycoplasmosis (M. synoviae).,problem,confirmed,"Printed on page as written; checker miss likely due to italics, line break or font.",200
+1,525,who_ihr_2005_consolidated,47,Severe acute respiratory syndrome (SARS),problem,confirmed,"Printed on page as written; checker miss likely due to italics, line break or font.",200
+1,766,cdc_nndss_nnc_2026,6,Salmonellosis (excluding S. Typhi infection and S. Paratyphi infection),problem,confirmed,"Printed on page as written; checker miss likely due to italics, line break or font.",200
+2,147,idsp_tot_manual_2020,227,Acute Diarrhoeal Disease (Including acute gastroenteritis),ocr_tolerance,confirmed,Printed on page as written.,200
+2,153,idsp_tot_manual_2020,227,Chikungunya,ocr_tolerance,confirmed,Printed on page as written.,200
+2,158,idsp_tot_manual_2020,227,Pertussis,ocr_tolerance,confirmed,Printed on page as written.,200
+2,164,idsp_tot_manual_2020,227,Acute Flaccid Paralysis < 15 Years of Age,ocr_tolerance,confirmed,Printed on page as written.,200
+2,167,idsp_tot_manual_2020,227,Any other State Specific Disease (Specify),ocr_tolerance,confirmed,Printed on page as written.,200
+2,168,idsp_tot_manual_2020,227,Unusual Syndromes NOT Captured Above (Specify clinical diagnosis),ocr_tolerance,confirmed,Printed on page as written.,200
+2,172,idsp_tot_manual_2020,228,Meningococcal Meningitis,ocr_tolerance,confirmed,Printed on page as written.,200
+2,173,idsp_tot_manual_2020,228,Typhoid Fever,ocr_tolerance,confirmed,Printed on page as written.,200
+2,177,idsp_tot_manual_2020,228,Viral Hepatitis A,ocr_tolerance,confirmed,Printed on page as written.,200
+2,178,idsp_tot_manual_2020,228,Viral Hepatitis E,ocr_tolerance,confirmed,Printed on page as written.,200
+2,181,idsp_tot_manual_2020,228,Other (Specify),ocr_tolerance,confirmed,Printed on page as written.,200
+2,182,idsp_tot_manual_2020,228,Other (Specify),ocr_tolerance,confirmed,Printed on page as written.,200
+2,370,pcicda_act_2009_gazette,13,Enzootic abortion of ewes (ovine chlamydiosis),ocr_tolerance,confirmed,Printed on page as written.,200
+2,389,pcicda_act_2009_gazette,13,Surra (Trypanosoma evansi),ocr_tolerance,confirmed,Printed on page as written.,200
+2,422,pcicda_act_2009_gazette,14,Spring viraemia of carp,ocr_tolerance,confirmed,Printed on page as written.,200
+2,427,pcicda_act_2009_gazette,14,Bacterial kidney disease (Renibacterium salmoninarum),ocr_tolerance,confirmed,Printed on page as written.,200
+2,432,pcicda_act_2009_gazette,14,Infection with Marteilia refringens,ocr_tolerance,confirmed,Printed on page as written.,200
+2,433,pcicda_act_2009_gazette,14,Infection with Mikrocytos mackini,ocr_tolerance,confirmed,Printed on page as written.,200
+2,443,pcicda_act_2009_gazette,15,Crayfish plague (Aphanomyces astaci),ocr_tolerance,confirmed,Printed on page as written.,200
+2,568,who_ihr_2005_consolidated,47,Poliomyelitis due to polioviruses,ocr_tolerance,confirmed,Printed on page as written.,200
+2,569,who_ihr_2005_consolidated,47,Human influenza caused by a new subtype,ocr_tolerance,confirmed,Printed on page as written.,200
+2,574,who_ihr_2005_consolidated,47,"Viral haemorrhagic fevers (Ebola, Lassa, Marburg)",ocr_tolerance,confirmed,Printed on page as written.,200
+2,735,cdc_nndss_nnc_2026,2,Viral hemorrhagic fevers,layout,confirmed,Printed on page as a single list item.,200
+2,803,cdc_nndss_nnc_2026,6,"Rabies, animal",layout,confirmed,Printed on page as a single list item.,200
+2,152,idsp_tot_manual_2020,227,Dengue / DHF / DSS,problem,confirmed,"Printed on page as written; checker miss likely due to italics, line break or font.",200
+2,154,idsp_tot_manual_2020,227,Acute Encephalitis Syndrome,problem,confirmed,"Printed on page as written; checker miss likely due to italics, line break or font.",200
+2,161,idsp_tot_manual_2020,227,Acute Respiratory Infection (ARI) / Influenza Like Illness (ILI),problem,confirmed,"Printed on page as written; checker miss likely due to italics, line break or font.",200
+2,169,idsp_tot_manual_2020,228,Dengue / DHF / DSS,problem,confirmed,"Printed on page as written; checker miss likely due to italics, line break or font.",200
+2,174,idsp_tot_manual_2020,228,Diphtheria,problem,confirmed,"Printed on page as written; checker miss likely due to italics, line break or font.",200
+2,175,idsp_tot_manual_2020,228,Cholera,problem,confirmed,"Printed on page as written; checker miss likely due to italics, line break or font.",200
+2,401,pcicda_act_2009_gazette,13,Avian mycoplasmosis (M. gallisepticum),problem,confirmed,"Printed on page as written; checker miss likely due to italics, line break or font.",200
+2,402,pcicda_act_2009_gazette,13,Avian mycoplasmosis (M. synoviae),problem,confirmed,"Printed on page as written; checker miss likely due to italics, line break or font.",200
+2,570,who_ihr_2005_consolidated,47,Severe acute respiratory syndrome (SARS),problem,confirmed,"Printed on page as written; checker miss likely due to italics, line break or font.",200
+2,808,cdc_nndss_nnc_2026,6,Salmonellosis (excluding S. Typhi infection and S. Paratyphi infection),problem,confirmed,"Printed on page as written; checker miss likely due to italics, line break or font.",200

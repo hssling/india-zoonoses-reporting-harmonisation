@@ -1,0 +1,11 @@
+disease_id,zoonotic_ref,on_priority,on_idsp_p,on_idsp_l,on_animal_schedule,schedule_group,benchmark_flags,endemicity,host_stratum,in_scope,exclusion_reason,extractor
+mikrocytos_mackini_infection,woah=no_page;taylor=no,no,no,no,no,,eu_ah;us_nlrad,exotic,not_classified,no,not_zoonotic,pass1
+milky_haemolymph_disease_of_spiny_lobster,woah=no_page;taylor=no,no,no,no,yes,k,none,exotic,not_classified,no,not_zoonotic,pass1
+monodon_slow_growth_syndrome,woah=no_page;taylor=no,no,no,no,yes,k,none,sporadic,not_classified,no,not_zoonotic,pass1
+mpox,woah=yes;taylor=not_checked,no,yes,yes,no,,us_nndss,sporadic,wildlife_vector_only,yes,,pass1
+mumps,woah=no_page;taylor=no,no,yes,yes,no,,eu_hum;us_nndss,endemic,not_classified,no,not_zoonotic,pass1
+myxobolus_infection,woah=no_page;taylor=no,no,no,no,yes,i,none,endemic,not_classified,no,not_zoonotic,pass1
+myxomatosis,woah=no;taylor=no,no,no,no,yes,g,woah;us_nlrad,exotic,both,no,not_zoonotic,pass1
+nairobi_sheep_disease,not_classified,no,no,no,yes,c,woah;us_nlrad,sporadic,not_classified,not_classified,not_classified,pass1
+necrotising_hepatopancreatitis,woah=no_page;taylor=no,no,no,no,yes,k,woah;us_nlrad,exotic,not_classified,no,not_zoonotic,pass1
+new_world_screwworm,woah=yes;taylor=not_checked,no,no,no,yes,a,woah;us_nlrad,exotic,both,yes,,pass1

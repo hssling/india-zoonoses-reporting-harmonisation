@@ -1,0 +1,10 @@
+lernaea_infestation
+listeriosis
+loose_shell_syndrome
+lujo_haemorrhagic_fever
+lumpy_skin_disease
+lyme_disease
+lymphogranuloma_venereum
+maedi_visna
+malaria
+malignant_catarrhal_fever

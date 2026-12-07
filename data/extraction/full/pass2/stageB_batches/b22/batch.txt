@@ -1,0 +1,10 @@
+perinatal_hepatitis_c
+perkinsus_marinus_infection
+perkinsus_olseni_infection
+pertussis
+peste_des_petits_ruminants
+pesticide_related_illness
+pigeon_fever
+plague
+pneumonia
+poliomyelitis

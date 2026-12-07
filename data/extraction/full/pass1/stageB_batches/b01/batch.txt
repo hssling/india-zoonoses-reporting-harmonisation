@@ -1,0 +1,10 @@
+abalone_herpesvirus_infection
+acarapisosis
+acute_diarrhoeal_disease
+acute_encephalitis_syndrome
+acute_flaccid_paralysis
+acute_hepatopancreatic_necrosis_disease
+acute_viral_hepatitis
+acute_viral_necrosis
+aeromonas_hydrophila_infection
+african_horse_sickness

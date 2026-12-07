@@ -1,0 +1,11 @@
+disease_id,zoonotic_ref,on_priority,on_idsp_p,on_idsp_l,on_animal_schedule,schedule_group,benchmark_flags,endemicity,host_stratum,in_scope,exclusion_reason,extractor
+trivittatus_virus_disease,woah=no_page;taylor=no,no,no,no,no,,us_nndss,exotic,not_classified,no,not_zoonotic,pass1
+tropilaelaps_infestation,woah=no;taylor=no,no,no,no,yes,h,woah;eu_ah;us_nlrad,exotic,not_classified,no,not_zoonotic,pass1
+trypanosomosis,woah=yes;taylor=not_checked,no,no,no,yes,a,woah;us_nlrad,sporadic,both,yes,,pass1
+tuberculosis,woah=yes;taylor=not_checked,no,no,no,no,,eu_hum;us_nndss,endemic,both,yes,,pass1
+tuberculosis_other_than_m_bovis,not_classified,no,no,no,no,,eu_zoo,endemic,not_classified,not_classified,not_classified,pass1
+tularemia,woah=yes;taylor=not_checked,no,no,no,yes,a,woah;eu_hum;us_nndss;us_nlrad,exotic,both,yes,,pass1
+turbot_reddish_body_iridovirus_infection,not_classified,no,no,no,no,,us_nlrad,exotic,not_classified,not_classified,not_classified,pass1
+turkey_rhinotracheitis,woah=no;taylor=no,no,no,no,yes,f,woah;us_nlrad,exotic,not_classified,no,not_zoonotic,pass1
+undiagnosed_haemorrhagic_fevers,woah=no_page;taylor=no,no,no,no,no,,none,not_classified,not_classified,no,syndrome_or_slot,pass1
+varroosis,woah=no;taylor=no,no,no,no,yes,h,woah;eu_ah;us_nlrad,exotic,not_classified,no,not_zoonotic,pass1

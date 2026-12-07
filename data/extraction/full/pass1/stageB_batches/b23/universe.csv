@@ -1,0 +1,11 @@
+disease_id,zoonotic_ref,on_priority,on_idsp_p,on_idsp_l,on_animal_schedule,schedule_group,benchmark_flags,endemicity,host_stratum,in_scope,exclusion_reason,extractor
+porcine_cysticercosis,woah=yes;taylor=no,no,no,no,yes,e,woah;us_nlrad,endemic,domestic,yes,,pass1
+porcine_reproductive_and_respiratory_syndrome,woah=no;taylor=no,no,no,no,yes,e,woah;eu_ah;us_nlrad,sporadic,domestic,no,not_zoonotic,pass1
+powassan_virus_disease,woah=no_page;taylor=yes,no,no,no,no,,us_nndss,exotic,not_classified,no,benchmark_only_exotic,pass1
+pullorum_disease,woah=no;taylor=no,no,no,no,yes,f,woah;eu_ah;us_nlrad,exotic,both,no,not_zoonotic,pass1
+q_fever,woah=yes;taylor=yes,no,no,no,yes,a,woah;eu_ah;eu_hum;us_nndss;us_nlrad,endemic,both,yes,,pass1
+rabbit_haemorrhagic_disease,woah=no;taylor=no,no,no,no,yes,g,woah;us_nlrad,exotic,both,no,not_zoonotic,pass1
+rabies,woah=yes;taylor=yes,yes,yes,yes,yes,a,woah;eu_ah;eu_zoo;eu_hum;us_nndss;us_nlrad,endemic,both,yes,,pass1
+ranavirus_infection,woah=no_page;taylor=no,no,no,no,yes,l,woah;us_nlrad,exotic,not_classified,no,not_zoonotic,pass1
+red_sea_bream_iridoviral_disease,woah=no_page;taylor=no,no,no,no,yes,i,woah;us_nlrad,sporadic,not_classified,no,not_zoonotic,pass1
+rift_valley_fever,woah=yes;taylor=yes,no,no,no,yes,a,woah;ihr;eu_ah;us_nndss;us_nlrad,exotic,both,yes,,pass1

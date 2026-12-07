@@ -1,0 +1,11 @@
+disease_id,zoonotic_ref,on_priority,on_idsp_p,on_idsp_l,on_animal_schedule,schedule_group,benchmark_flags,endemicity,host_stratum,in_scope,exclusion_reason,extractor
+california_serogroup_virus_disease,woah=no_page;taylor=yes,no,no,no,no,,us_nndss,exotic,not_classified,no,benchmark_only_exotic,pass2
+caligus_infestation,woah=no_page;taylor=no,no,no,no,yes,i,none,not_classified,not_classified,no,not_zoonotic,pass2
+camelpox,woah=yes;taylor=not_checked,no,no,no,yes,m,woah;us_nlrad,endemic,domestic,yes,,pass2
+campylobacteriosis,woah=no_page;taylor=yes,no,no,no,no,,eu_ah;eu_zoo;eu_hum;us_nndss,endemic,domestic,yes,,pass2
+cancer,woah=no_page;taylor=no,no,no,no,no,,us_nndss,not_classified,not_classified,no,not_zoonotic,pass2
+candida_auris,woah=no_page;taylor=no,no,no,no,no,,us_nndss,not_classified,not_classified,no,not_zoonotic,pass2
+candida_auris_screening,woah=no_page;taylor=no,no,no,no,no,,us_nndss,not_classified,not_classified,no,not_zoonotic,pass2
+caprine_arthritis_encephalitis,woah=no;taylor=no,no,no,no,yes,c,woah;us_nlrad,not_classified,not_classified,no,not_zoonotic,pass2
+carbapenemase_producing_organisms,woah=no_page;taylor=no,no,no,no,no,,us_nndss,not_classified,not_classified,no,not_zoonotic,pass2
+carbapenemase_producing_organisms_screening,woah=no_page;taylor=no,no,no,no,no,,us_nndss,not_classified,not_classified,no,not_zoonotic,pass2

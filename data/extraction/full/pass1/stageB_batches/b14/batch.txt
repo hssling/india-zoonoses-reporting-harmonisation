@@ -1,0 +1,7 @@
+hantavirus_pulmonary_syndrome
+haplosporidium_nelsoni_infection
+heartwater
+hendra_virus_disease
+hepatitis_a
+hepatitis_b
+hepatitis_c

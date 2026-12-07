@@ -1,0 +1,5 @@
+table,event,file,sha256,utc_time
+universe,blind_written,../../../data_local/author/full/universe_blind.xlsx,4cc4c476ae09aa7341b4fdaf7538c06efb506d5457df8bdcaff014e90ac2e710,2026-12-07T13:07:36.878966+00:00
+universe,blind_returned,../../../data_local/author/full/universe_blind.xlsx,c8146816b19796e4791b79d40a6ae1fb9b4eed9f26f28b0afe845e24273fd339,2026-12-07T15:19:12.510229+00:00
+universe,disagreements_written,../../../data_local/author/full/universe_disagreements.xlsx,03a442ce2925d9fc0ebad9f50974fc0322ea39d90d65ee76da766adc6a664517,2026-12-07T15:19:12.706199+00:00
+universe,disagreements_returned,../../../data_local/author/full/universe_disagreements.xlsx,29bb5452e5d28ccc38401de8fb707f9c31bfb6fa1c0cc6cda72828b90adb00a2,2026-12-07T16:08:51.705251+00:00

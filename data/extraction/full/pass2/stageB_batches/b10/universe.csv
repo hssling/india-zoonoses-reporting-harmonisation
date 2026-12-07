@@ -1,0 +1,11 @@
+disease_id,zoonotic_ref,on_priority,on_idsp_p,on_idsp_l,on_animal_schedule,schedule_group,benchmark_flags,endemicity,host_stratum,in_scope,exclusion_reason,extractor
+deformed_wing_virus_variant_c,woah=no_page;taylor=no,no,no,no,no,,us_nlrad,exotic,not_classified,no,not_zoonotic,pass2
+dengue,woah=no_page;taylor=yes,yes,yes,yes,no,,eu_hum;us_nndss,endemic,not_classified,yes,,pass2
+diphtheria,woah=no_page;taylor=no,no,yes,yes,no,,eu_hum;us_nndss,endemic,not_classified,no,not_zoonotic,pass2
+dog_bite,woah=no_page;taylor=no,no,no,no,no,,none,not_classified,not_classified,no,syndrome_or_slot,pass2
+dourine,woah=no;taylor=no,no,no,no,yes,d,woah;eu_ah;us_nlrad,exotic,domestic,no,not_zoonotic,pass2
+duck_virus_hepatitis,woah=no;taylor=no,no,no,no,yes,f,woah;us_nlrad,exotic,domestic,no,not_zoonotic,pass2
+dysentery,woah=no_page;taylor=no,no,yes,no,no,,none,not_classified,not_classified,no,syndrome_or_slot,pass2
+eastern_equine_encephalomyelitis,woah=yes;taylor=not_checked,no,no,no,yes,d,woah;eu_ah;us_nndss;us_nlrad,exotic,wildlife_vector_only,yes,,pass2
+ebola_virus_disease,woah=yes;taylor=not_checked,no,yes,yes,no,,ihr;eu_ah;us_nndss,exotic,wildlife_vector_only,yes,,pass2
+echinococcosis,woah=yes;taylor=not_checked,no,no,no,yes,a,woah;eu_ah;eu_zoo;eu_hum;us_nlrad,endemic,both,yes,,pass2

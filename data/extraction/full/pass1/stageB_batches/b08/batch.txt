@@ -1,0 +1,10 @@
+congenital_oropouche_virus_disease
+congenital_rubella_syndrome
+congenital_syphilis
+congenital_toxoplasmosis
+congenital_zika_virus_disease
+contagious_agalactia
+contagious_bovine_pleuropneumonia
+contagious_caprine_pleuropneumonia
+contagious_equine_metritis
+covid_19

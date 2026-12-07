@@ -1,0 +1,11 @@
+disease_id,zoonotic_ref,on_priority,on_idsp_p,on_idsp_l,on_animal_schedule,schedule_group,benchmark_flags,endemicity,host_stratum,in_scope,exclusion_reason,extractor
+bovine_babesiosis,woah=yes;taylor=not_checked,no,no,no,yes,b,woah;us_nlrad,endemic,both,yes,,pass1
+bovine_genital_campylobacteriosis,woah=no;taylor=yes,no,no,no,yes,b,woah;eu_ah;us_nlrad,exotic,domestic,no,not_zoonotic,pass1
+bovine_mycoplasmosis,not_classified,no,no,no,yes,b,none,sporadic,not_classified,not_classified,not_classified,pass1
+bovine_spongiform_encephalopathy,woah=yes;taylor=not_checked,no,no,no,yes,b,woah;us_nlrad,exotic,domestic,yes,,pass1
+bovine_tuberculosis,woah=yes;taylor=not_checked,no,no,no,yes,a,woah;eu_ah;eu_zoo;us_nlrad,endemic,both,yes,,pass1
+bovine_viral_diarrhoea,woah=no;taylor=no,no,no,no,yes,b,woah;eu_ah;us_nlrad,endemic,domestic,no,not_zoonotic,pass1
+brazilian_haemorrhagic_fever,woah=no_page;taylor=yes,no,no,no,no,,us_nndss,exotic,not_classified,no,benchmark_only_exotic,pass1
+brucellosis,woah=yes;taylor=not_checked,yes,yes,yes,yes,a,woah;eu_ah;eu_zoo;eu_hum;us_nndss;us_nlrad,endemic,both,yes,,pass1
+calicivirus_infection,woah=no_page;taylor=no,no,no,no,no,,eu_zoo,endemic,not_classified,no,not_zoonotic,pass1
+california_encephalitis_virus_disease,woah=no_page;taylor=yes,no,no,no,no,,us_nndss,exotic,not_classified,no,benchmark_only_exotic,pass1

@@ -1,0 +1,11 @@
+disease_id,zoonotic_ref,on_priority,on_idsp_p,on_idsp_l,on_animal_schedule,schedule_group,benchmark_flags,endemicity,host_stratum,in_scope,exclusion_reason,extractor
+equine_infectious_anaemia,woah=no;taylor=no,no,no,no,yes,d,woah;eu_ah;us_nlrad,exotic,domestic,no,not_zoonotic,pass2
+equine_influenza,woah=no;taylor=no,no,no,no,yes,d,woah;us_nlrad,endemic,domestic,no,not_zoonotic,pass2
+equine_piroplasmosis,woah=no;taylor=no,no,no,no,yes,d,woah;us_nlrad,endemic,both,no,not_zoonotic,pass2
+equine_rhinopneumonitis,woah=no;taylor=no,no,no,no,yes,d,woah;us_nlrad,sporadic,domestic,no,not_zoonotic,pass2
+equine_viral_arteritis,woah=no;taylor=no,no,no,no,yes,d,woah;eu_ah;us_nlrad,exotic,domestic,no,not_zoonotic,pass2
+european_foulbrood,woah=no;taylor=no,no,no,no,yes,h,woah;us_nlrad,exotic,domestic,no,not_zoonotic,pass2
+fever_of_unknown_origin,woah=no_page;taylor=no,no,no,no,no,,none,not_classified,not_classified,no,syndrome_or_slot,pass2
+flavobacterium_columnare_infection,woah=no_page;taylor=no,no,no,no,yes,i,none,sporadic,not_classified,no,not_zoonotic,pass2
+foodborne_disease_outbreaks,woah=no_page;taylor=no,no,no,no,no,,us_nndss,not_classified,not_classified,no,syndrome_or_slot,pass2
+foot_and_mouth_disease,woah=no;taylor=yes,no,no,no,yes,a,woah;eu_ah;us_nlrad,endemic,domestic,no,not_zoonotic,pass2

@@ -1,0 +1,10 @@
+chancroid
+chandipura_virus_disease
+chapare_haemorrhagic_fever
+chickenpox
+chikungunya
+chlamydia_trachomatis_infection
+cholera
+chronic_wasting_disease
+classical_swine_fever
+coccidioidomycosis

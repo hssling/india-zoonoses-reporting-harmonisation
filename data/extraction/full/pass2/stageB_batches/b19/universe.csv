@@ -1,0 +1,11 @@
+disease_id,zoonotic_ref,on_priority,on_idsp_p,on_idsp_l,on_animal_schedule,schedule_group,benchmark_flags,endemicity,host_stratum,in_scope,exclusion_reason,extractor
+mange,woah=no_page;taylor=no,no,no,no,no,,us_nlrad,sporadic,both,no,not_zoonotic,pass2
+marburg_virus_disease,woah=no;taylor=yes,no,yes,yes,no,,ihr;us_nndss,exotic,wildlife_vector_only,no,not_zoonotic,pass2
+mareks_disease,woah=no;taylor=no,no,no,no,yes,f,none,endemic,domestic,no,not_zoonotic,pass2
+marteilia_refringens_infection,woah=no;taylor=no,no,no,no,yes,j,woah;eu_ah;us_nlrad,exotic,not_classified,no,not_zoonotic,pass2
+marteilioides_chungmuensis_infection,woah=no_page;taylor=no,no,no,no,yes,j,us_nlrad,exotic,not_classified,no,not_zoonotic,pass2
+measles,woah=no_page;taylor=yes,no,yes,yes,no,,eu_hum;us_nndss,endemic,not_classified,yes,,pass2
+melioidosis,woah=yes;taylor=not_checked,no,no,no,no,,us_nndss;us_nlrad,endemic,not_classified,yes,,pass2
+meningitis,woah=no_page;taylor=no,no,no,no,no,,none,not_classified,not_classified,no,syndrome_or_slot,pass2
+meningococcal_disease,woah=no_page;taylor=no,no,yes,yes,no,,ihr;eu_hum;us_nndss,endemic,not_classified,no,not_zoonotic,pass2
+mers,woah=yes;taylor=not_checked,no,yes,yes,yes,m,woah;us_nlrad,exotic,domestic,yes,,pass2

@@ -1,0 +1,11 @@
+disease_id,zoonotic_ref,on_priority,on_idsp_p,on_idsp_l,on_animal_schedule,schedule_group,benchmark_flags,endemicity,host_stratum,in_scope,exclusion_reason,extractor
+staphylococcus_aureus_infection,woah=no_page;taylor=yes,no,no,no,no,,us_nndss,endemic,domestic,yes,,pass2
+staphylococcus_aureus_visa,woah=no_page;taylor=yes,no,no,no,no,,us_nndss,endemic,domestic,yes,,pass2
+staphylococcus_aureus_vrsa,woah=no_page;taylor=yes,no,no,no,no,,us_nndss,endemic,domestic,yes,,pass2
+strangles,woah=no_page;taylor=yes,no,no,no,no,,us_nlrad,sporadic,domestic,yes,,pass2
+streptococcal_toxic_shock_syndrome,not_classified,no,no,no,no,,us_nndss,not_classified,not_classified,not_classified,not_classified,pass2
+streptococcus_iniae_infection,woah=no_page;taylor=no,no,no,no,yes,i,none,not_classified,not_classified,no,not_zoonotic,pass2
+surra,woah=yes;taylor=not_checked,no,no,no,yes,d,woah;eu_ah;us_nlrad,endemic,both,yes,,pass2
+swine_vesicular_disease,woah=yes;taylor=not_checked,no,no,no,yes,e,eu_ah;us_nlrad,exotic,domestic,yes,,pass2
+syphilis,woah=no_page;taylor=no,no,no,no,no,,eu_hum;us_nndss,not_classified,not_classified,no,not_zoonotic,pass2
+taura_syndrome,woah=no;taylor=no,no,no,no,yes,k,woah;eu_ah;us_nlrad,not_classified,not_classified,no,not_zoonotic,pass2

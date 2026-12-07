@@ -1,0 +1,8 @@
+disease_id,zoonotic_ref,on_priority,on_idsp_p,on_idsp_l,on_animal_schedule,schedule_group,benchmark_flags,endemicity,host_stratum,in_scope,exclusion_reason,extractor
+hantavirus_pulmonary_syndrome,woah=no;taylor=yes,no,no,no,no,,us_nndss,not_classified,not_classified,no,not_zoonotic,pass2
+haplosporidium_nelsoni_infection,woah=no_page;taylor=no,no,no,no,no,,us_nlrad,not_classified,not_classified,no,not_zoonotic,pass2
+heartwater,woah=no;taylor=no,no,no,no,yes,a,woah;us_nlrad,not_classified,not_classified,no,not_zoonotic,pass2
+hendra_virus_disease,woah=yes;taylor=not_checked,no,no,no,no,,us_nlrad,exotic,both,no,benchmark_only_exotic,pass2
+hepatitis_a,woah=no_page;taylor=yes,no,no,yes,no,,eu_zoo;eu_hum;us_nndss,endemic,not_classified,yes,,pass2
+hepatitis_b,woah=no_page;taylor=no,no,no,no,no,,eu_hum;us_nndss,not_classified,not_classified,no,not_zoonotic,pass2
+hepatitis_c,woah=no_page;taylor=no,no,no,no,no,,eu_hum;us_nndss,not_classified,not_classified,no,not_zoonotic,pass2

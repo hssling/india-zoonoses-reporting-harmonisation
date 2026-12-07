@@ -1,0 +1,11 @@
+disease_id,zoonotic_ref,on_priority,on_idsp_p,on_idsp_l,on_animal_schedule,schedule_group,benchmark_flags,endemicity,host_stratum,in_scope,exclusion_reason,extractor
+perinatal_hepatitis_c,woah=no_page;taylor=no,no,no,no,no,,us_nndss,not_classified,not_classified,no,not_zoonotic,pass2
+perkinsus_marinus_infection,woah=no_page;taylor=no,no,no,no,yes,j,woah;eu_ah;us_nlrad,not_classified,not_classified,no,not_zoonotic,pass2
+perkinsus_olseni_infection,woah=no_page;taylor=no,no,no,no,yes,j,woah;us_nlrad,not_classified,not_classified,no,not_zoonotic,pass2
+pertussis,woah=no_page;taylor=no,no,yes,yes,no,,eu_hum;us_nndss,not_classified,not_classified,no,not_zoonotic,pass2
+peste_des_petits_ruminants,woah=no;taylor=no,no,no,no,yes,c,woah;eu_ah;us_nlrad,not_classified,not_classified,no,not_zoonotic,pass2
+pesticide_related_illness,woah=no_page;taylor=no,no,no,no,no,,us_nndss,not_classified,not_classified,no,not_zoonotic,pass2
+pigeon_fever,woah=no_page;taylor=yes,no,no,no,no,,us_nlrad,sporadic,domestic,yes,,pass2
+plague,woah=no;taylor=yes,yes,yes,yes,no,,ihr;eu_hum;us_nndss,not_classified,not_classified,no,not_zoonotic,pass2
+pneumonia,woah=no_page;taylor=no,no,no,no,no,,none,not_classified,not_classified,no,syndrome_or_slot,pass2
+poliomyelitis,woah=no_page;taylor=no,no,yes,yes,no,,ihr;eu_hum;us_nndss,not_classified,not_classified,no,not_zoonotic,pass2

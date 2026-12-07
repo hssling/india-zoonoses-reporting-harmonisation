@@ -1,0 +1,10 @@
+equine_infectious_anaemia
+equine_influenza
+equine_piroplasmosis
+equine_rhinopneumonitis
+equine_viral_arteritis
+european_foulbrood
+fever_of_unknown_origin
+flavobacterium_columnare_infection
+foodborne_disease_outbreaks
+foot_and_mouth_disease

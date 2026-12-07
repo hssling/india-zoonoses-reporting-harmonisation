@@ -1,0 +1,10 @@
+keystone_virus_disease
+koi_herpesvirus_disease
+kyasanur_forest_disease
+la_crosse_virus_disease
+lassa_fever
+lead_in_blood
+legionellosis
+leishmaniosis
+leprosy
+leptospirosis

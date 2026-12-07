@@ -1,0 +1,967 @@
+source_id,list_part,printed_name,pdf_page,disease_id,proposed_id,extractor
+tiwari_2025_priority_zoonoses,top 10 priority zoonotic diseases,zoonotic influenza (zoonotic influenza A viruses),1,,zoonotic_influenza,stageA_pass1
+tiwari_2025_priority_zoonoses,top 10 priority zoonotic diseases,anthrax,1,anthrax,,stageA_pass1
+tiwari_2025_priority_zoonoses,top 10 priority zoonotic diseases,Japanese encephalitis,1,japanese_encephalitis,,stageA_pass1
+tiwari_2025_priority_zoonoses,top 10 priority zoonotic diseases,leptospirosis,1,leptospirosis,,stageA_pass1
+tiwari_2025_priority_zoonoses,top 10 priority zoonotic diseases,brucellosis,1,brucellosis,,stageA_pass1
+tiwari_2025_priority_zoonoses,top 10 priority zoonotic diseases,dengue fever,1,,dengue,stageA_pass1
+tiwari_2025_priority_zoonoses,top 10 priority zoonotic diseases,rabies,1,rabies,,stageA_pass1
+tiwari_2025_priority_zoonoses,top 10 priority zoonotic diseases,scrub typhus,1,scrub_typhus,,stageA_pass1
+tiwari_2025_priority_zoonoses,top 10 priority zoonotic diseases,plague,1,plague,,stageA_pass1
+tiwari_2025_priority_zoonoses,top 10 priority zoonotic diseases,Crimean-Congo hemorrhagic fever,1,,crimean_congo_haemorrhagic_fever,stageA_pass1
+idsp_pform_casedef_2024,P form,ILI (Influenza Like Illness),1,ili,,stageA_pass1
+idsp_pform_casedef_2024,P form,SARI (Severe Acute Respiratory Infection),1,sari,,stageA_pass1
+idsp_pform_casedef_2024,P form,Acute Diarrheal Disease (Including Acute Gastroenteritis),1,acute_diarrhoeal_disease,,stageA_pass1
+idsp_pform_casedef_2024,P form,Dysentery,1,dysentery,,stageA_pass1
+idsp_pform_casedef_2024,P form,Enteric Fever,1,enteric_fever,,stageA_pass1
+idsp_pform_casedef_2024,P form,Acute Viral Hepatitis,2,acute_viral_hepatitis,,stageA_pass1
+idsp_pform_casedef_2024,P form,Acute Encephalitis Syndrome,2,acute_encephalitis_syndrome,,stageA_pass1
+idsp_pform_casedef_2024,P form,Meningitis (Meningococcal disease),2,meningococcal_disease,,stageA_pass1
+idsp_pform_casedef_2024,P form,Diphtheria,3,diphtheria,,stageA_pass1
+idsp_pform_casedef_2024,P form,Pertussis,3,pertussis,,stageA_pass1
+idsp_pform_casedef_2024,P form,Measles,3,measles,,stageA_pass1
+idsp_pform_casedef_2024,P form,Rubella,3,rubella,,stageA_pass1
+idsp_pform_casedef_2024,P form,Polio,4,poliomyelitis,,stageA_pass1
+idsp_pform_casedef_2024,P form,Mumps,4,mumps,,stageA_pass1
+idsp_pform_casedef_2024,P form,Chickenpox,4,chickenpox,,stageA_pass1
+idsp_pform_casedef_2024,P form,Malaria,5,malaria,,stageA_pass1
+idsp_pform_casedef_2024,P form,Dengue,5,dengue,,stageA_pass1
+idsp_pform_casedef_2024,P form,Chikungunya,5,chikungunya,,stageA_pass1
+idsp_pform_casedef_2024,P form,Kala-azar,6,kala_azar,,stageA_pass1
+idsp_pform_casedef_2024,P form,Rabies,6,rabies,,stageA_pass1
+idsp_pform_casedef_2024,P form,Plague,7,plague,,stageA_pass1
+idsp_pform_casedef_2024,P form,Leptospirosis,7,leptospirosis,,stageA_pass1
+idsp_pform_casedef_2024,P form,Scrub Typhus,8,scrub_typhus,,stageA_pass1
+idsp_pform_casedef_2024,P form,Brucellosis,8,brucellosis,,stageA_pass1
+idsp_pform_casedef_2024,P form,Anthrax,9,anthrax,,stageA_pass1
+idsp_pform_casedef_2024,P form,CCHF,9,crimean_congo_haemorrhagic_fever,,stageA_pass1
+idsp_pform_casedef_2024,P form,KFD,10,kyasanur_forest_disease,,stageA_pass1
+idsp_pform_casedef_2024,P form,Nipah Virus Disease,10,nipah_virus_disease,,stageA_pass1
+idsp_pform_casedef_2024,P form,Zika Virus Disease,11,zika_virus_disease,,stageA_pass1
+idsp_pform_casedef_2024,P form,Monkeypox,11,mpox,,stageA_pass1
+idsp_pform_casedef_2024,P form,Ebola Virus Disease (EBD),12,ebola_virus_disease,,stageA_pass1
+idsp_pform_casedef_2024,P form,Yellow Fever,12,yellow_fever,,stageA_pass1
+idsp_pform_casedef_2024,P form,MERS CoV,13,mers,,stageA_pass1
+idsp_pform_casedef_2024,P form,Marburg Virus Disease (MVD),14,marburg_virus_disease,,stageA_pass1
+idsp_lform_casedef_2024,L form,Influenza,1,influenza,,stageA_pass1
+idsp_lform_casedef_2024,L form,Cholera,1,cholera,,stageA_pass1
+idsp_lform_casedef_2024,L form,Shigellosis,1,shigellosis,,stageA_pass1
+idsp_lform_casedef_2024,L form,Typhoid,1,enteric_fever,,stageA_pass1
+idsp_lform_casedef_2024,L form,Hepatitis A,2,hepatitis_a,,stageA_pass1
+idsp_lform_casedef_2024,L form,Hepatitis E,2,hepatitis_e,,stageA_pass1
+idsp_lform_casedef_2024,L form,Meningitis (Meningococcal disease),2,meningococcal_disease,,stageA_pass1
+idsp_lform_casedef_2024,L form,Diphtheria,3,diphtheria,,stageA_pass1
+idsp_lform_casedef_2024,L form,Pertussis,3,pertussis,,stageA_pass1
+idsp_lform_casedef_2024,L form,Measles,4,measles,,stageA_pass1
+idsp_lform_casedef_2024,L form,Rubella,5,rubella,,stageA_pass1
+idsp_lform_casedef_2024,L form,Polio,5,poliomyelitis,,stageA_pass1
+idsp_lform_casedef_2024,L form,Mumps,6,mumps,,stageA_pass1
+idsp_lform_casedef_2024,L form,Chicken pox,7,chickenpox,,stageA_pass1
+idsp_lform_casedef_2024,L form,Malaria,7,malaria,,stageA_pass1
+idsp_lform_casedef_2024,L form,Dengue,8,dengue,,stageA_pass1
+idsp_lform_casedef_2024,L form,Chikungunya,8,chikungunya,,stageA_pass1
+idsp_lform_casedef_2024,L form,Japanese Encephalitis,9,japanese_encephalitis,,stageA_pass1
+idsp_lform_casedef_2024,L form,West Nile Virus,9,west_nile_fever,,stageA_pass1
+idsp_lform_casedef_2024,L form,Kala-azar,9,kala_azar,,stageA_pass1
+idsp_lform_casedef_2024,L form,Human Rabies,10,rabies,,stageA_pass1
+idsp_lform_casedef_2024,L form,Plague,10,plague,,stageA_pass1
+idsp_lform_casedef_2024,L form,Leptospirosis,11,leptospirosis,,stageA_pass1
+idsp_lform_casedef_2024,L form,Scrub Typhus,11,scrub_typhus,,stageA_pass1
+idsp_lform_casedef_2024,L form,Brucellosis,12,brucellosis,,stageA_pass1
+idsp_lform_casedef_2024,L form,Anthrax,12,anthrax,,stageA_pass1
+idsp_lform_casedef_2024,L form,CCHF (Crimean Congo Hemorrhagic Fever),12,crimean_congo_haemorrhagic_fever,,stageA_pass1
+idsp_lform_casedef_2024,L form,KFD (Kyasanur Forest Disease),13,kyasanur_forest_disease,,stageA_pass1
+idsp_lform_casedef_2024,L form,Nipah Virus Disease,13,nipah_virus_disease,,stageA_pass1
+idsp_lform_casedef_2024,L form,Zika Virus Disease,13,zika_virus_disease,,stageA_pass1
+idsp_lform_casedef_2024,L form,Monkeypox,13,mpox,,stageA_pass1
+idsp_lform_casedef_2024,L form,Ebola,14,ebola_virus_disease,,stageA_pass1
+idsp_lform_casedef_2024,L form,Yellow Fever,14,yellow_fever,,stageA_pass1
+idsp_lform_casedef_2024,L form,MERS CoV,15,mers,,stageA_pass1
+idsp_lform_casedef_2024,L form,Marburg Virus Disease,15,marburg_virus_disease,,stageA_pass1
+idsp_tot_manual_2020,zoonotic diseases,Scrub Typhus,39,scrub_typhus,,stageA_pass1
+idsp_tot_manual_2020,zoonotic diseases,Anthrax,39,anthrax,,stageA_pass1
+idsp_tot_manual_2020,zoonotic diseases,Kyasanur Forest Disease,39,kyasanur_forest_disease,,stageA_pass1
+idsp_tot_manual_2020,zoonotic diseases,Crimean Congo Haemorrhagic Fever,39,crimean_congo_haemorrhagic_fever,,stageA_pass1
+idsp_tot_manual_2020,zoonotic diseases,Leptospirosis,39,leptospirosis,,stageA_pass1
+idsp_tot_manual_2020,P form,Acute Diarrhoeal Disease (Including acute gastroenteritis),40,acute_diarrhoeal_disease,,stageA_pass1
+idsp_tot_manual_2020,P form,Dysentery (With blood in stool),40,dysentery,,stageA_pass1
+idsp_tot_manual_2020,P form,Acute Encephalitis Syndrome,40,acute_encephalitis_syndrome,,stageA_pass1
+idsp_tot_manual_2020,P form,Acute Hepatitis,40,acute_viral_hepatitis,,stageA_pass1
+idsp_tot_manual_2020,P form,Anthrax,40,anthrax,,stageA_pass1
+idsp_tot_manual_2020,P form,Chicken pox,40,chickenpox,,stageA_pass1
+idsp_tot_manual_2020,P form,Chikungunya,41,chikungunya,,stageA_pass1
+idsp_tot_manual_2020,P form,Crimean Congo Haemorrhagic Fever,41,crimean_congo_haemorrhagic_fever,,stageA_pass1
+idsp_tot_manual_2020,P form,Dengue,41,dengue,,stageA_pass1
+idsp_tot_manual_2020,P form,Diphtheria,41,diphtheria,,stageA_pass1
+idsp_tot_manual_2020,P form,Enteric Fever/Typhoid,41,enteric_fever,,stageA_pass1
+idsp_tot_manual_2020,P form,Human Rabies,41,rabies,,stageA_pass1
+idsp_tot_manual_2020,P form,ARI/ILI,41,ari_ili,,stageA_pass1
+idsp_tot_manual_2020,P form,Kyasanur Forest Disease,41,kyasanur_forest_disease,,stageA_pass1
+idsp_tot_manual_2020,P form,Leptospirosis,41,leptospirosis,,stageA_pass1
+idsp_tot_manual_2020,P form,Malaria,41,malaria,,stageA_pass1
+idsp_tot_manual_2020,P form,Measles,41,measles,,stageA_pass1
+idsp_tot_manual_2020,P form,Meningitis,41,meningitis,,stageA_pass1
+idsp_tot_manual_2020,P form,Mumps,41,mumps,,stageA_pass1
+idsp_tot_manual_2020,P form,Pertussis,41,pertussis,,stageA_pass1
+idsp_tot_manual_2020,P form,SARI (including pneumonia),41,sari,,stageA_pass1
+idsp_tot_manual_2020,P form,Scrub Typhus,41,scrub_typhus,,stageA_pass1
+idsp_tot_manual_2020,P form,Any other State Specific Diseases (For e.g. Brucellosis/Chandipura virus disease),41,slot_state_specific_disease,,stageA_pass1
+idsp_tot_manual_2020,P form,Brucellosis,41,brucellosis,,stageA_pass1
+idsp_tot_manual_2020,P form,Chandipura virus disease,41,chandipura_virus_disease,,stageA_pass1
+idsp_tot_manual_2020,P form,Unusual Syndromes NOT Captured Above (Undiagnosed haemorrhagic fevers),41,slot_unusual_syndromes,,stageA_pass1
+idsp_tot_manual_2020,P form,Undiagnosed haemorrhagic fevers,41,,undiagnosed_haemorrhagic_fevers,stageA_pass1
+idsp_tot_manual_2020,L form,Anthrax,40,anthrax,,stageA_pass1
+idsp_tot_manual_2020,L form,Chikungunya,40,chikungunya,,stageA_pass1
+idsp_tot_manual_2020,L form,Cholera,40,cholera,,stageA_pass1
+idsp_tot_manual_2020,L form,Crimean Congo Haemorrhagic Fever,40,crimean_congo_haemorrhagic_fever,,stageA_pass1
+idsp_tot_manual_2020,L form,Dengue,40,dengue,,stageA_pass1
+idsp_tot_manual_2020,L form,Diphtheria,40,diphtheria,,stageA_pass1
+idsp_tot_manual_2020,L form,Typhoid,40,enteric_fever,,stageA_pass1
+idsp_tot_manual_2020,L form,Hepatitis A,41,hepatitis_a,,stageA_pass1
+idsp_tot_manual_2020,L form,Hepatitis E,41,hepatitis_e,,stageA_pass1
+idsp_tot_manual_2020,L form,Influenza,41,influenza,,stageA_pass1
+idsp_tot_manual_2020,L form,Japanese Encephalitis,41,japanese_encephalitis,,stageA_pass1
+idsp_tot_manual_2020,L form,Kyasanur Forest Disease,41,kyasanur_forest_disease,,stageA_pass1
+idsp_tot_manual_2020,L form,Leptospirosis,41,leptospirosis,,stageA_pass1
+idsp_tot_manual_2020,L form,Malaria,41,malaria,,stageA_pass1
+idsp_tot_manual_2020,L form,Measles,41,measles,,stageA_pass1
+idsp_tot_manual_2020,L form,Meningococcal meningitis,41,meningococcal_disease,,stageA_pass1
+idsp_tot_manual_2020,L form,Non Typhoidal Salmonellosis,41,non_typhoidal_salmonellosis,,stageA_pass1
+idsp_tot_manual_2020,L form,Pertussis,41,pertussis,,stageA_pass1
+idsp_tot_manual_2020,L form,Rubella,41,rubella,,stageA_pass1
+idsp_tot_manual_2020,L form,Scrub Typhus,41,scrub_typhus,,stageA_pass1
+idsp_tot_manual_2020,L form,Shigellosis,41,shigellosis,,stageA_pass1
+idsp_tot_manual_2020,L form,Two State Specific Diseases (For e.g. Brucellosis/Chandipura virus disease),41,slot_state_specific_disease,,stageA_pass1
+idsp_tot_manual_2020,L form,Brucellosis,41,brucellosis,,stageA_pass1
+idsp_tot_manual_2020,L form,Chandipura virus disease,41,chandipura_virus_disease,,stageA_pass1
+idsp_tot_manual_2020,L form,Any other,41,slot_any_other,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (a),Anthrax.,140,anthrax,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (a),Aujeszky’s disease.,140,aujeszkys_disease,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (a),Bluetongue.,140,bluetongue,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (a),Brucellosis.,140,brucellosis,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (a),Crimean Congo haemorrhagic fever.,140,crimean_congo_haemorrhagic_fever,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (a),Echinococcosis/hydatidosis/granulosis/multiloculosis.,140,,echinococcosis,stageA_pass1
+jan_vishwas_act_2026,Schedule group (a),Epizootice heamorrhagic disease virus.,140,,epizootic_haemorrhagic_disease,stageA_pass1
+jan_vishwas_act_2026,Schedule group (a),Foot and mouth disease.,140,,foot_and_mouth_disease,stageA_pass1
+jan_vishwas_act_2026,Schedule group (a),Heartwater.,140,heartwater,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (a),Japanese encephalitis.,140,japanese_encephalitis,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (a),Leishmaniasis,140,,leishmaniosis,stageA_pass1
+jan_vishwas_act_2026,Schedule group (a),Leptospirosis.,140,leptospirosis,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (a),Mycobacterium tuberculosis complex.,140,,mycobacterium_tuberculosis_complex_infection,stageA_pass1
+jan_vishwas_act_2026,Schedule group (a),New world screwworm (Cochliomyia hominivorax).,140,new_world_screwworm,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (a),Nipah Virus infection.,140,,nipah_virus_disease,stageA_pass1
+jan_vishwas_act_2026,Schedule group (a),Old world screwworm (Chrysomyabezziana).,140,,old_world_screwworm,stageA_pass1
+jan_vishwas_act_2026,Schedule group (a),Paratuberculosis.,140,paratuberculosis,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (a),Q fever.,141,q_fever,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (a),Rabies.,141,rabies,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (a),Rift Valley fever.,141,rift_valley_fever,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (a),Rinderpest.,141,rinderpest,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (a),Trichinellosis.,141,trichinellosis,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (a),Trypnosomiasis,141,,trypanosomosis,stageA_pass1
+jan_vishwas_act_2026,Schedule group (a),Tularemia.,141,tularemia,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (a),Vesicular stomatitis.,141,vesicular_stomatitis,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (a),West Nile fever.,141,west_nile_fever,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (b),Bovine anaplasmosis.,141,bovine_anaplasmosis,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (b),Bovine babesiosis.,141,bovine_babesiosis,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (b),Bovine genital campylobacteriosis.,141,bovine_genital_campylobacteriosis,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (b),Bovine spongiform encephalopathy.,141,bovine_spongiform_encephalopathy,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (b),Bovine viral diarrhoea.,141,bovine_viral_diarrhoea,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (b),Contagious bovine pleuropneumonia.,141,contagious_bovine_pleuropneumonia,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (b),Enzootic bovine leucosis.,141,enzootic_bovine_leucosis,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (b),Haemorrhagic septicaemia.,141,haemorrhagic_septicaemia,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (b),Infectious bovine rhinotracheitis/infectious pustular vulvovaginitis.,141,infectious_bovine_rhinotracheitis,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (b),Lumpy skin disease.,141,lumpy_skin_disease,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (b),Malignant catarrhal fever.,141,malignant_catarrhal_fever,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (b),Mycoplasmosis,141,,bovine_mycoplasmosis,stageA_pass1
+jan_vishwas_act_2026,Schedule group (b),Theileriosis.,141,theileriosis,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (b),Trichomonosis.,141,trichomonosis,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (c),Caprine arthritis/encephalitis.,141,caprine_arthritis_encephalitis,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (c),Contagious agalactia.,141,contagious_agalactia,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (c),Contagious caprine pleuropneumonia.,141,contagious_caprine_pleuropneumonia,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (c),Enzootic abortion of ewes (ovine chlamydiosis).,141,enzootic_abortion_of_ewes,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (c),Maedi-visna.,141,maedi_visna,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (c),Nairobi sheep disease.,141,nairobi_sheep_disease,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (c),Ovine epididymitis (Brucella ovis).,141,ovine_epididymitis,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (c),Peste des petits ruminants.,141,peste_des_petits_ruminants,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (c),Salmonellosis (S. abortusovis).,141,salmonellosis_abortusovis,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (c),Scrapie.,141,scrapie,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (c),Sheep pox and goat pox.,141,sheep_pox_and_goat_pox,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (c),Theileriosis.,142,theileriosis,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (d),African horse sickness.,142,african_horse_sickness,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (d),Contagious equine metritis.,142,contagious_equine_metritis,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (d),Dourine.,142,dourine,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (d),Equine encephalomyelitis (Eastern).,142,eastern_equine_encephalomyelitis,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (d),Equine encephalomyelitis (Westem).,142,,western_equine_encephalomyelitis,stageA_pass1
+jan_vishwas_act_2026,Schedule group (d),Equine infectious anaemia.,142,equine_infectious_anaemia,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (d),Equine Influenza.,142,equine_influenza,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (d),Equine piroplasmosis.,142,equine_piroplasmosis,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (d),Equine rhinopneumonitis.,142,equine_rhinopneumonitis,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (d),Equine viral arteritis.,142,equine_viral_arteritis,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (d),Glanders.,142,glanders,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (d),Surra (Trypanosoma evansi).,142,surra,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (d),Venezuelan equine encephalomyelitis.,142,venezuelan_equine_encephalomyelitis,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (e),African swine fever.,142,african_swine_fever,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (e),Classical swine fever.,142,classical_swine_fever,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (e),Nipah virus encephalitis.,142,nipah_virus_disease,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (e),Porcine cysticercosis.,142,porcine_cysticercosis,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (e),Porcine reproductive and respiratory syndrome.,142,porcine_reproductive_and_respiratory_syndrome,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (e),Swine vesicular disease.,142,swine_vesicular_disease,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (e),Transmissible gastroenteritis.,142,transmissible_gastroenteritis,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (f),Avian chlamydiosis.,142,avian_chlamydiosis,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (f),Avian infectious bronchitis.,142,avian_infectious_bronchitis,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (f),Avian infectious laryngotracheitis.,142,avian_infectious_laryngotracheitis,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (f),Avian mycoplasmosis (M. gallisepticum).,142,avian_mycoplasmosis_m_gallisepticum,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (f),Avian mycoplasmosis (M. synoviae).,142,avian_mycoplasmosis_m_synoviae,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (f),Duck virus hepatitis.,142,duck_virus_hepatitis,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (f),Fowl cholera.,142,fowl_cholera,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (f),Fowl typhoid.,142,fowl_typhoid,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (f),Highly pathogenic avian influenza and low pathogenic avian influenza in poultry.,142,avian_influenza,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (f),Infectious bursal disease (Gumboro disease).,142,infectious_bursal_disease,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (f),Marek’s disease.,142,mareks_disease,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (f),Newcastle disease.,142,newcastle_disease,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (f),Pullorum disease.,143,pullorum_disease,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (f),Turkey rhinotracheitis.,143,turkey_rhinotracheitis,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (g),Myxomatosis.,143,myxomatosis,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (g),Rabbit haemorrhagic disease.,143,rabbit_haemorrhagic_disease,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (h),Acarapisosis of honey bees.,143,acarapisosis,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (h),American foulbrood of honey bees.,143,american_foulbrood,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (h),European foulbrood of honey bees.,143,european_foulbrood,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (h),Small hive bettle infestation (Aethina tumida).,143,small_hive_beetle_infestation,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (h),Tropilaelaps infestation of honey bees.,143,tropilaelaps_infestation,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (h),Varroosis of honey bees.,143,varroosis,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (i),Epizootic haematopoietic necrosis.,143,epizootic_haematopoietic_necrosis,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (i),Infectious haematopoietic necrosis.,143,infectious_haematopoietic_necrosis,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (i),Spring viraemia of carp (SVC).,143,,spring_viraemia_of_carp,stageA_pass1
+jan_vishwas_act_2026,Schedule group (i),Viral haemorrhagic septicaemia (VHS).,143,,viral_haemorrhagic_septicaemia,stageA_pass1
+jan_vishwas_act_2026,Schedule group (i),Epizootic ulcerative syndrome (EUS).,143,,epizootic_ulcerative_syndrome,stageA_pass1
+jan_vishwas_act_2026,Schedule group (i),Red seabream iridoviral disease (RSID).,143,,red_sea_bream_iridoviral_disease,stageA_pass1
+jan_vishwas_act_2026,Schedule group (i),Koi herpesvirus disease (KHV).,143,,koi_herpesvirus_disease,stageA_pass1
+jan_vishwas_act_2026,Schedule group (i),Grouper iridoviral disease.,143,,grouper_iridoviral_disease,stageA_pass1
+jan_vishwas_act_2026,Schedule group (i),Viral encephalopathy and retinopathy.,143,,viral_encephalopathy_and_retinopathy,stageA_pass1
+jan_vishwas_act_2026,Schedule group (i),Enteric septicaemia of catfish.,143,,enteric_septicaemia_of_catfish,stageA_pass1
+jan_vishwas_act_2026,Schedule group (i),Infection with Aeromonas hydrophila.,143,,aeromonas_hydrophila_infection,stageA_pass1
+jan_vishwas_act_2026,Schedule group (i),lnfection with Edwardsiella tarda.,143,,edwardsiella_tarda_infection,stageA_pass1
+jan_vishwas_act_2026,Schedule group (i),Infection with Vibrio anguillarum.,143,,vibrio_anguillarum_infection,stageA_pass1
+jan_vishwas_act_2026,Schedule group (i),Infection with Flavobacterium columnare.,143,,flavobacterium_columnare_infection,stageA_pass1
+jan_vishwas_act_2026,Schedule group (i),Infection with Streptococus iniae in Tilapia.,143,,streptococcus_iniae_infection,stageA_pass1
+jan_vishwas_act_2026,Schedule group (i),Infectious pancreatic necrosis (cold water).,143,,infectious_pancreatic_necrosis,stageA_pass1
+jan_vishwas_act_2026,Schedule group (i),Infection with Myxobolus spp.,143,,myxobolus_infection,stageA_pass1
+jan_vishwas_act_2026,Schedule group (i),Infection with Ichthyophthirius multifilis.,143,,ichthyophthirius_multifiliis_infection,stageA_pass1
+jan_vishwas_act_2026,Schedule group (i),Infection with Saprolegnia parasitica.,143,,saprolegnia_parasitica_infection,stageA_pass1
+jan_vishwas_act_2026,Schedule group (i),Infestation with Argulus spp.,143,,argulus_infestation,stageA_pass1
+jan_vishwas_act_2026,Schedule group (i),Infestation with Dactylogyrus spp.,143,,dactylogyrus_infestation,stageA_pass1
+jan_vishwas_act_2026,Schedule group (i),Infestation with Lernaea spp.,143,,lernaea_infestation,stageA_pass1
+jan_vishwas_act_2026,Schedule group (i),Infestation with Caligus spp.,143,,caligus_infestation,stageA_pass1
+jan_vishwas_act_2026,Schedule group (j),Infection with Bonamia exitiosa.,144,bonamia_exitiosa_infection,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (j),Infection with Perkinsus olseni.,144,perkinsus_olseni_infection,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (j),lnfection with abalone herpesvirus.,144,,abalone_herpesvirus_infection,stageA_pass1
+jan_vishwas_act_2026,Schedule group (j),Infection with Xenohaliotis californiensis.,144,xenohaliotis_californiensis_infection,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (j),Infection with Marteilioides chungmuensis.,144,,marteilioides_chungmuensis_infection,stageA_pass1
+jan_vishwas_act_2026,Schedule group (j),Acute viral necrosis (in scallops).,144,,acute_viral_necrosis_of_scallops,stageA_pass1
+jan_vishwas_act_2026,Schedule group (j),Akoya oyster disease.,144,,akoya_oyster_disease,stageA_pass1
+jan_vishwas_act_2026,Schedule group (j),Infection with Bomania ostreae.,144,,bonamia_ostreae_infection,stageA_pass1
+jan_vishwas_act_2026,Schedule group (j),Infection with Marteilia regringens.,144,,marteilia_refringens_infection,stageA_pass1
+jan_vishwas_act_2026,Schedule group (j),Infection with Perkinsus marinus.,144,perkinsus_marinus_infection,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (j),Infection with ostreid herpes virus.,144,,ostreid_herpesvirus_infection,stageA_pass1
+jan_vishwas_act_2026,Schedule group (k),Taura syndrome (TS).,144,,taura_syndrome,stageA_pass1
+jan_vishwas_act_2026,Schedule group (k),White spot disease (WSD).,144,,white_spot_disease,stageA_pass1
+jan_vishwas_act_2026,Schedule group (k),Yellowhead disease (YHD).,144,,yellowhead_disease,stageA_pass1
+jan_vishwas_act_2026,Schedule group (k),Infectious hypodermal and haematopoietic necrosis (IHHN).,144,,infectious_hypodermal_and_haematopoietic_necrosis,stageA_pass1
+jan_vishwas_act_2026,Schedule group (k),Infectious myonecrosis (IMN).,144,,infectious_myonecrosis,stageA_pass1
+jan_vishwas_act_2026,Schedule group (k),White tail disease (MrNV).,144,,white_tail_disease,stageA_pass1
+jan_vishwas_act_2026,Schedule group (k),Necrotising hepatopancreatitis (NHP).,144,,necrotising_hepatopancreatitis,stageA_pass1
+jan_vishwas_act_2026,Schedule group (k),Milky haemolymph disease of spiny lobster (Panulirus spp.).,144,,milky_haemolymph_disease_of_spiny_lobster,stageA_pass1
+jan_vishwas_act_2026,Schedule group (k),Monodon slow growth syndrome.,144,,monodon_slow_growth_syndrome,stageA_pass1
+jan_vishwas_act_2026,Schedule group (k),Acute hepatopancreatic necrosis syndrome (AHPNS).,144,,acute_hepatopancreatic_necrosis_disease,stageA_pass1
+jan_vishwas_act_2026,Schedule group (k),Hepatopancreatic parvovirus.,144,,hepatopancreatic_parvovirus_infection,stageA_pass1
+jan_vishwas_act_2026,Schedule group (k),Monodon baculovirus.,144,,spherical_baculovirosis,stageA_pass1
+jan_vishwas_act_2026,Schedule group (k),Loose shell syndrome.,144,,loose_shell_syndrome,stageA_pass1
+jan_vishwas_act_2026,Schedule group (k),Soft shell syndrome.,144,,soft_shell_syndrome,stageA_pass1
+jan_vishwas_act_2026,Schedule group (k),Gaffkemia.,144,,gaffkemia,stageA_pass1
+jan_vishwas_act_2026,Schedule group (l),Infection with Ranavirus.,144,,ranavirus_infection,stageA_pass1
+jan_vishwas_act_2026,Schedule group (l),Infection with Batrachochytrium dendrobatidis.,144,,batrachochytrium_dendrobatidis_infection,stageA_pass1
+jan_vishwas_act_2026,Schedule group (m),Camel pox.,144,,camelpox,stageA_pass1
+jan_vishwas_act_2026,Schedule group (m),Leishmaniosis.,144,leishmaniosis,,stageA_pass1
+jan_vishwas_act_2026,Schedule group (m),Middle East respiratory syndrome coronavirus.,144,,mers,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (a),Anthrax.,12,anthrax,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (a),Aujeszky's disease.,12,aujeszkys_disease,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (a),Bluetongue.,12,bluetongue,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (a),Brucellosis.,12,brucellosis,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (a),Crimean Congo haemorrhagic fever.,12,crimean_congo_haemorrhagic_fever,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (a),Echinococcosis/hydatidosis.,12,echinococcosis,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (a),Foot and mouth disesase.,12,foot_and_mouth_disease,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (a),Heartwater.,12,heartwater,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (a),Japanese encephalitis.,12,japanese_encephalitis,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (a),Leptospirosis.,12,leptospirosis,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (a),New world screwworm (Cochliomyia hominivorax).,12,new_world_screwworm,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (a),Old world screwworm (Chrysomya bezziana).,12,old_world_screwworm,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (a),Paratuberculosis.,12,paratuberculosis,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (a),Q fever.,12,q_fever,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (a),Rabies.,12,rabies,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (a),Rift Valley fever.,12,rift_valley_fever,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (a),Rinderpest.,12,rinderpest,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (a),Trichinellosis.,12,trichinellosis,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (a),Tularemia.,12,tularemia,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (a),Vesicular stomatitis.,12,vesicular_stomatitis,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (a),West Nile fever.,12,west_nile_fever,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (b),Bovine anaplasmosis.,12,bovine_anaplasmosis,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (b),Bovine babesiosis.,12,bovine_babesiosis,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (b),Bovine genital campylobacteriosis.,12,bovine_genital_campylobacteriosis,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (b),Bovine spongiform encephalopathy.,12,bovine_spongiform_encephalopathy,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (b),Bovine tuberculosis.,12,bovine_tuberculosis,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (b),Bovine viral diarrhoea.,12,bovine_viral_diarrhoea,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (b),Contagious bovine pleuropneumonia.,12,contagious_bovine_pleuropneumonia,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (b),Enzootic bovine leucosis.,12,enzootic_bovine_leucosis,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (b),Haemorrhagic septicaemia.,12,haemorrhagic_septicaemia,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (b),Infectious bovine rhinotracheitis/infectious pustular vulvovaginitis.,12,infectious_bovine_rhinotracheitis,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (b),Lumpy skin disease.,12,lumpy_skin_disease,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (b),Malignant catarrhal fever.,12,malignant_catarrhal_fever,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (b),Theileriosis.,12,theileriosis,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (b),Trichomonosis.,12,trichomonosis,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (b),Trypanosomosis.,12,trypanosomosis,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (c),Caprine arthritis/encephalitis.,13,caprine_arthritis_encephalitis,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (c),Contagious agalactia.,13,contagious_agalactia,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (c),Contagious caprine pleuropneumonia.,13,contagious_caprine_pleuropneumonia,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (c),Enzootic abortion of ewes (ovine chlamydiosis).,13,enzootic_abortion_of_ewes,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (c),Maedi-visna.,13,maedi_visna,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (c),Nairobi sheep disease.,13,nairobi_sheep_disease,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (c),Ovine epididymitis (Brucella ovis).,13,ovine_epididymitis,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (c),Peste des petits ruminants.,13,peste_des_petits_ruminants,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (c),Salmonellosis (S. abortusovis).,13,salmonellosis_abortusovis,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (c),Scrapie.,13,scrapie,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (c),Sheep pox and goat pox.,13,sheep_pox_and_goat_pox,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (d),African horse sickness.,13,african_horse_sickness,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (d),Contagious equine metritis.,13,contagious_equine_metritis,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (d),Dourine.,13,dourine,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (d),Equine encephalomyelitis (Eastern).,13,eastern_equine_encephalomyelitis,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (d),Equine encephalomyelitis (Western).,13,western_equine_encephalomyelitis,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (d),Equine infectious anaemia.,13,equine_infectious_anaemia,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (d),Equine Influenza.,13,equine_influenza,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (d),Equine piroplasmosis.,13,equine_piroplasmosis,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (d),Equine rhinopneumonitis.,13,equine_rhinopneumonitis,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (d),Equine viral arteritis.,13,equine_viral_arteritis,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (d),Glanders.,13,glanders,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (d),Surra (Trypanosoma evansi).,13,surra,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (d),Venezuelan equine encephalomyelitis.,13,venezuelan_equine_encephalomyelitis,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (e),African swine fever.,13,african_swine_fever,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (e),Classical swine fever.,13,classical_swine_fever,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (e),Nipah virus encephalitis.,13,nipah_virus_disease,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (e),Porcine cysticercosis.,13,porcine_cysticercosis,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (e),Porcine reproductive and respiratory syndrome.,13,porcine_reproductive_and_respiratory_syndrome,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (e),Swine vesicular disease.,13,swine_vesicular_disease,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (e),Transmissible gastroenteritis.,13,transmissible_gastroenteritis,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (f),Avian chlamydiosis.,13,avian_chlamydiosis,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (f),Avian infectious bronchitis.,13,avian_infectious_bronchitis,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (f),Avian infectious laryngotracheitis.,13,avian_infectious_laryngotracheitis,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (f),Avian mycoplasmosis (M. gallisepticum).,13,avian_mycoplasmosis_m_gallisepticum,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (f),Avian mycoplasmosis (M. synoviae).,13,avian_mycoplasmosis_m_synoviae,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (f),Duck virus hepatitis.,13,duck_virus_hepatitis,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (f),Fowl cholera.,13,fowl_cholera,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (f),Fowl typhoid.,14,fowl_typhoid,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (f),Highly pathogenic avian influenza and low pathogenic avian influenza in poultry.,14,avian_influenza,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (f),Infectious bursal disease (Gumboro disease).,14,infectious_bursal_disease,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (f),Marek’s disease.,14,mareks_disease,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (f),Newcastle disease.,14,newcastle_disease,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (f),Pullorum disease.,14,pullorum_disease,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (f),Turkey rhinotracheitis.,14,turkey_rhinotracheitis,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (g),Myxomatosis.,14,myxomatosis,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (g),Rabbit haemorrhagic disease.,14,rabbit_haemorrhagic_disease,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (h),Acarapisosis of honey bees.,14,acarapisosis,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (h),American foulbrood of honey bees.,14,american_foulbrood,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (h),European foulbrood of honey bees.,14,european_foulbrood,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (h),Small hive bettle infestation (Aethina tumida).,14,small_hive_beetle_infestation,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (h),Tropilaelaps infestation of honey bees.,14,tropilaelaps_infestation,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (h),Varroosis of honey bees.,14,varroosis,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (i),Epizootic haematopoietic necrosis.,14,epizootic_haematopoietic_necrosis,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (i),Infectious haematopoietic necrosis.,14,infectious_haematopoietic_necrosis,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (i),Spring viraemia of carp.,14,spring_viraemia_of_carp,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (i),Viral haemorrhagic septicaemia.,14,viral_haemorrhagic_septicaemia,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (i),Infectious pancreatic necrosis.,14,infectious_pancreatic_necrosis,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (i),Infectious salmon anaemia.,14,infectious_salmon_anaemia,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (i),Epizootic ulcerative syndrome.,14,epizootic_ulcerative_syndrome,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (i),Bacterial kidney disease (Renibacterium salmoninarum).,14,bacterial_kidney_disease,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (i),Gyrodactylosis (Gyrodactylus salaris).,14,gyrodactylosis,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (i),Red sea bream iridoviral disease.,14,red_sea_bream_iridoviral_disease,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (j),Infection with Bonamia ostreae.,14,bonamia_ostreae_infection,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (j),Infection with Bonamia exitiosa.,14,bonamia_exitiosa_infection,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (j),Infection with Marteilia refringens.,14,marteilia_refringens_infection,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (j),Infection with Mikrocytos mackini.,14,mikrocytos_mackini_infection,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (j),Infection with Perkinsus marinus.,14,perkinsus_marinus_infection,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (j),Infection with Perkinsus olseni.,14,perkinsus_olseni_infection,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (j),Infection with Xenohaliotis californiensis.,14,xenohaliotis_californiensis_infection,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (k),Taura syndrome.,14,taura_syndrome,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (k),White spot disease.,14,white_spot_disease,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (k),Yellowhead disease.,14,yellowhead_disease,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (k),Tetrahedral baculovirosis (Baculovirus penaei).,14,tetrahedral_baculovirosis,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (k),Spherical baculovirosis (Penaeus monodon-type baculovirus).,15,spherical_baculovirosis,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (k),Infectious hypodermal and haematopoietic necrosis.,15,infectious_hypodermal_and_haematopoietic_necrosis,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (k),Crayfish plague (Aphanomyces astaci).,15,crayfish_plague,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (l),Camelpox.,15,camelpox,,stageA_pass1
+pcicda_act_2009_gazette,Schedule (2009) group (l),Leishmaniosis.,15,leishmaniosis,,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.1 multiple species,Anthrax,1,anthrax,,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.1 multiple species,Crimean Congo hemorrhagic fever,1,,crimean_congo_haemorrhagic_fever,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.1 multiple species,Equine encephalomyelitis (Eastern),1,eastern_equine_encephalomyelitis,,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.1 multiple species,Heartwater,1,heartwater,,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.1 multiple species,"Infection with Trypanosoma brucei, Trypanosoma congolense, Trypanosoma simiae and Trypanosoma vivax",1,,trypanosomosis,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.1 multiple species,Infection with Aujeszky's disease virus,1,,aujeszkys_disease,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.1 multiple species,Infection with bluetongue virus,1,,bluetongue,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.1 multiple species,"Infection with Brucella abortus, Brucella melitensis and Brucella suis",1,,brucellosis,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.1 multiple species,Infection with Echinococcus granulosus,1,,echinococcosis,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.1 multiple species,Infection with Echinococcus multilocularis,1,,echinococcosis,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.1 multiple species,Infection with epizootic hemorrhagic disease virus,1,,epizootic_haemorrhagic_disease,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.1 multiple species,Infection with foot and mouth disease virus,1,,foot_and_mouth_disease,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.1 multiple species,Infection with Mycobacterium tuberculosis complex,1,,mycobacterium_tuberculosis_complex_infection,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.1 multiple species,Infection with rabies virus,1,,rabies,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.1 multiple species,Infection with Rift Valley fever virus,1,,rift_valley_fever,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.1 multiple species,Infection with rinderpest virus,1,,rinderpest,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.1 multiple species,Infection with Trichinella spp.,2,,trichinellosis,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.1 multiple species,Japanese encephalitis,2,japanese_encephalitis,,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.1 multiple species,New World screwworm (Cochliomyia hominivorax),2,new_world_screwworm,,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.1 multiple species,Old World screwworm (Chrysomya bezziana),2,old_world_screwworm,,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.1 multiple species,Paratuberculosis,2,paratuberculosis,,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.1 multiple species,Q fever,2,q_fever,,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.1 multiple species,Surra (Trypanosoma evansi),2,surra,,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.1 multiple species,Tularemia,2,tularemia,,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.1 multiple species,West Nile fever.,2,west_nile_fever,,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.2 cattle,Bovine anaplasmosis,2,bovine_anaplasmosis,,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.2 cattle,Bovine babesiosis,2,bovine_babesiosis,,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.2 cattle,Bovine genital campylobacteriosis,2,bovine_genital_campylobacteriosis,,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.2 cattle,Bovine spongiform encephalopathy,2,bovine_spongiform_encephalopathy,,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.2 cattle,Bovine viral diarrhoea,2,bovine_viral_diarrhoea,,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.2 cattle,Enzootic bovine leukosis,2,,enzootic_bovine_leucosis,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.2 cattle,Haemorrhagic septicaemia,2,haemorrhagic_septicaemia,,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.2 cattle,Infection with lumpy skin disease virus,2,,lumpy_skin_disease,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.2 cattle,Infection with Mycoplasmamycoides subsp. mycoides SC (Contagious bovine pleuropneumonia),2,,contagious_bovine_pleuropneumonia,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.2 cattle,Infectious bovine rhinotracheitis/infectious pustular vulvovaginitis,2,infectious_bovine_rhinotracheitis,,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.2 cattle,"Infection with Theileria annulata, Theileria orientalis and Theileria parva",2,,theileriosis,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.2 cattle,Trichomonosis.,2,trichomonosis,,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.3 sheep and goat,Caprine arthritis/encephalitis,2,caprine_arthritis_encephalitis,,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.3 sheep and goat,Contagious agalactia,3,contagious_agalactia,,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.3 sheep and goat,Contagious caprine pleuropneumonia,3,contagious_caprine_pleuropneumonia,,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.3 sheep and goat,"Infection with Chlamydia abortus (Enzootic abortion of ewes, ovine chlamydiosis)",3,,enzootic_abortion_of_ewes,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.3 sheep and goat,Infection with peste des petits ruminants virus,3,,peste_des_petits_ruminants,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.3 sheep and goat,Maedi–visna,3,maedi_visna,,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.3 sheep and goat,Nairobi sheep disease,3,nairobi_sheep_disease,,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.3 sheep and goat,Ovine epididymitis (Brucella ovis),3,ovine_epididymitis,,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.3 sheep and goat,Salmonellosis (S. abortusovis),3,salmonellosis_abortusovis,,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.3 sheep and goat,Scrapie,3,scrapie,,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.3 sheep and goat,Sheep pox and goat pox.,3,sheep_pox_and_goat_pox,,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.4 equine,Contagious equine metritis,3,contagious_equine_metritis,,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.4 equine,Dourine,3,dourine,,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.4 equine,Equine encephalomyelitis (Western),3,western_equine_encephalomyelitis,,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.4 equine,Equine infectious anaemia,3,equine_infectious_anaemia,,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.4 equine,Equine piroplasmosis,3,equine_piroplasmosis,,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.4 equine,Infection with Burkholderia mallei (Glanders),3,,glanders,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.4 equine,Infection with African horse sickness virus,3,,african_horse_sickness,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.4 equine,Infection with equid herpesvirus-1 (Equine rhinopneumonitis),3,,equine_rhinopneumonitis,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.4 equine,Infection with equine arteritis virus,3,,equine_viral_arteritis,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.4 equine,Infection with equine influenza virus,3,,equine_influenza,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.4 equine,Venezuelan equine encephalomyelitis.,3,venezuelan_equine_encephalomyelitis,,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.5 swine,Infection with African swine fever virus,3,,african_swine_fever,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.5 swine,Infection with classical swine fever virus,4,,classical_swine_fever,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.5 swine,Infection with porcine reproductive and respiratory syndrome virus,4,,porcine_reproductive_and_respiratory_syndrome,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.5 swine,Infection with Taenia solium (Porcine cysticercosis),4,,porcine_cysticercosis,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.5 swine,Nipah virus encephalitis,4,nipah_virus_disease,,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.5 swine,Transmissible gastroenteritis.,4,transmissible_gastroenteritis,,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.6 avian,Avian chlamydiosis,4,avian_chlamydiosis,,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.6 avian,Avian infectious bronchitis,4,avian_infectious_bronchitis,,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.6 avian,Avian infectious laryngotracheitis,4,avian_infectious_laryngotracheitis,,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.6 avian,Duck virus hepatitis,4,duck_virus_hepatitis,,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.6 avian,Fowl typhoid,4,fowl_typhoid,,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.6 avian,Infection with high pathogenicity avian influenza viruses,4,,avian_influenza,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.6 avian,"Infection of birds other than poultry, including wild birds, with influenza A viruses of high pathogenicity",4,,avian_influenza,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.6 avian,Infection of domestic and captive wild birds with low pathogenicity avian influenza viruses having proven natural transmission to humans associated with severe consequences,4,,avian_influenza,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.6 avian,Infection with Mycoplasma gallisepticum (Avian mycoplasmosis),4,,avian_mycoplasmosis_m_gallisepticum,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.6 avian,Infection with Mycoplasma synoviae (Avian mycoplasmosis),4,,avian_mycoplasmosis_m_synoviae,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.6 avian,Infection with Newcastle disease virus,4,,newcastle_disease,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.6 avian,Infectious bursal disease (Gumboro disease),4,infectious_bursal_disease,,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.6 avian,Pullorum disease,4,pullorum_disease,,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.6 avian,Turkey rhinotracheitis.,4,turkey_rhinotracheitis,,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.7 lagomorph,Myxomatosis,4,myxomatosis,,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.7 lagomorph,Rabbit haemorrhagic disease.,4,rabbit_haemorrhagic_disease,,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.8 bee,Infection of honey bees with Melissococcus plutonius (European foulbrood),5,,european_foulbrood,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.8 bee,Infection of honey bees with Paenibacillus larvae (American foulbrood),5,,american_foulbrood,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.8 bee,Infestation of honey bees with Acarapis woodi,5,,acarapisosis,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.8 bee,Infestation of honey bees with Tropilaelaps spp.,5,,tropilaelaps_infestation,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.8 bee,Infestation of honey bees with Varroa spp. (Varroosis),5,,varroosis,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.8 bee,Infestation with Aethina tumida (Small hive beetle).,5,,small_hive_beetle_infestation,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.9 other,Camelpox,5,camelpox,,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.9 other,Infection of dromedary camels with Middle East respiratory syndrome coronavirus,5,,mers,stageA_pass1
+woah_tahc_ch1_3,Article 1.3.9 other,Leishmaniosis.,5,leishmaniosis,,stageA_pass1
+woah_aahc_ch1_3,Article 1.3.1 fish,Infection with Aphanomyces invadans (epizootic ulcerative syndrome),22,,epizootic_ulcerative_syndrome,stageA_pass1
+woah_aahc_ch1_3,Article 1.3.1 fish,Infection with epizootic haematopoietic necrosis virus,22,,epizootic_haematopoietic_necrosis,stageA_pass1
+woah_aahc_ch1_3,Article 1.3.1 fish,Infection with Gyrodactylus salaris,22,,gyrodactylosis,stageA_pass1
+woah_aahc_ch1_3,Article 1.3.1 fish,Infection with HPR-deleted or HPR0 infectious salmon anaemia virus,22,,infectious_salmon_anaemia,stageA_pass1
+woah_aahc_ch1_3,Article 1.3.1 fish,Infection with infectious haematopoietic necrosis virus,22,,infectious_haematopoietic_necrosis,stageA_pass1
+woah_aahc_ch1_3,Article 1.3.1 fish,Infection with koi herpesvirus,22,,koi_herpesvirus_disease,stageA_pass1
+woah_aahc_ch1_3,Article 1.3.1 fish,Infection with Megalocytivirus pagrus 1,22,,red_sea_bream_iridoviral_disease,stageA_pass1
+woah_aahc_ch1_3,Article 1.3.1 fish,Infection with salmonid alphavirus,22,,salmonid_alphavirus_infection,stageA_pass1
+woah_aahc_ch1_3,Article 1.3.1 fish,Infection with spring viraemia of carp virus,22,,spring_viraemia_of_carp,stageA_pass1
+woah_aahc_ch1_3,Article 1.3.1 fish,Infection with tilapia lake virus,22,,tilapia_lake_virus_infection,stageA_pass1
+woah_aahc_ch1_3,Article 1.3.1 fish,Infection with viral haemorrhagic septicaemia virus.,22,,viral_haemorrhagic_septicaemia,stageA_pass1
+woah_aahc_ch1_3,Article 1.3.2 molluscs,Infection with abalone herpesvirus,22,,abalone_herpesvirus_infection,stageA_pass1
+woah_aahc_ch1_3,Article 1.3.2 molluscs,Infection with Bonamia ostreae,22,bonamia_ostreae_infection,,stageA_pass1
+woah_aahc_ch1_3,Article 1.3.2 molluscs,Infection with Bonamia exitiosa,22,bonamia_exitiosa_infection,,stageA_pass1
+woah_aahc_ch1_3,Article 1.3.2 molluscs,Infection with Marteilia refringens,22,marteilia_refringens_infection,,stageA_pass1
+woah_aahc_ch1_3,Article 1.3.2 molluscs,Infection with Perkinsus marinus,22,perkinsus_marinus_infection,,stageA_pass1
+woah_aahc_ch1_3,Article 1.3.2 molluscs,Infection with Perkinsus olseni,22,perkinsus_olseni_infection,,stageA_pass1
+woah_aahc_ch1_3,Article 1.3.2 molluscs,Infection with Xenohaliotis californiensis.,22,xenohaliotis_californiensis_infection,,stageA_pass1
+woah_aahc_ch1_3,Article 1.3.3 crustaceans,Acute hepatopancreatic necrosis disease,22,,acute_hepatopancreatic_necrosis_disease,stageA_pass1
+woah_aahc_ch1_3,Article 1.3.3 crustaceans,Infection with Aphanomyces astaci (crayfish plague),22,,crayfish_plague,stageA_pass1
+woah_aahc_ch1_3,Article 1.3.3 crustaceans,Infection with decapod iridescent virus 1,22,,decapod_iridescent_virus_1_infection,stageA_pass1
+woah_aahc_ch1_3,Article 1.3.3 crustaceans,Infection with Hepatobacter penaei (necrotising hepatopancreatitis),22,,necrotising_hepatopancreatitis,stageA_pass1
+woah_aahc_ch1_3,Article 1.3.3 crustaceans,Infection with infectious hypodermal and haematopoietic necrosis virus,22,,infectious_hypodermal_and_haematopoietic_necrosis,stageA_pass1
+woah_aahc_ch1_3,Article 1.3.3 crustaceans,Infection with infectious myonecrosis virus,22,,infectious_myonecrosis,stageA_pass1
+woah_aahc_ch1_3,Article 1.3.3 crustaceans,Infection with Macrobrachium rosenbergii nodavirus (white tail disease),22,,white_tail_disease,stageA_pass1
+woah_aahc_ch1_3,Article 1.3.3 crustaceans,Infection with Taura syndrome virus,22,,taura_syndrome,stageA_pass1
+woah_aahc_ch1_3,Article 1.3.3 crustaceans,Infection with white spot syndrome virus,22,,white_spot_disease,stageA_pass1
+woah_aahc_ch1_3,Article 1.3.3 crustaceans,Infection with yellow head virus genotype 1.,22,,yellowhead_disease,stageA_pass1
+woah_aahc_ch1_3,Article 1.3.4 amphibians,Infection with Batrachochytrium dendrobatidis,23,,batrachochytrium_dendrobatidis_infection,stageA_pass1
+woah_aahc_ch1_3,Article 1.3.4 amphibians,Infection with Batrachochytrium salamandrivorans,23,,batrachochytrium_salamandrivorans_infection,stageA_pass1
+woah_aahc_ch1_3,Article 1.3.4 amphibians,Infection with Ranavirus species.,23,,ranavirus_infection,stageA_pass1
+who_ihr_2005_consolidated,Annex 2 left box (always notifiable),Smallpox,47,,smallpox,stageA_pass1
+who_ihr_2005_consolidated,Annex 2 left box (always notifiable),Poliomyelitis due to polioviruses,47,,poliomyelitis,stageA_pass1
+who_ihr_2005_consolidated,Annex 2 left box (always notifiable),Human influenza caused by a new subtype,47,,novel_influenza_a,stageA_pass1
+who_ihr_2005_consolidated,Annex 2 left box (always notifiable),Severe acute respiratory syndrome (SARS),47,,sars,stageA_pass1
+who_ihr_2005_consolidated,Annex 2 right box (always lead to the algorithm),Cholera,47,cholera,,stageA_pass1
+who_ihr_2005_consolidated,Annex 2 right box (always lead to the algorithm),Pneumonic plague,47,,plague,stageA_pass1
+who_ihr_2005_consolidated,Annex 2 right box (always lead to the algorithm),Yellow fever,47,yellow_fever,,stageA_pass1
+who_ihr_2005_consolidated,Annex 2 right box (always lead to the algorithm),Viral haemorrhagic fevers,47,,viral_haemorrhagic_fevers,stageA_pass1
+who_ihr_2005_consolidated,Annex 2 right box (always lead to the algorithm),Ebola,47,ebola_virus_disease,,stageA_pass1
+who_ihr_2005_consolidated,Annex 2 right box (always lead to the algorithm),Lassa,47,,lassa_fever,stageA_pass1
+who_ihr_2005_consolidated,Annex 2 right box (always lead to the algorithm),Marburg,47,,marburg_virus_disease,stageA_pass1
+who_ihr_2005_consolidated,Annex 2 right box (always lead to the algorithm),West Nile fever,47,west_nile_fever,,stageA_pass1
+who_ihr_2005_consolidated,Annex 2 right box (always lead to the algorithm),Other diseases that are of special national or regional concern,47,,slot_special_national_or_regional_concern,stageA_pass1
+who_ihr_2005_consolidated,Annex 2 right box (always lead to the algorithm),dengue fever,47,,dengue,stageA_pass1
+who_ihr_2005_consolidated,Annex 2 right box (always lead to the algorithm),Rift Valley fever,47,rift_valley_fever,,stageA_pass1
+who_ihr_2005_consolidated,Annex 2 right box (always lead to the algorithm),meningococcal disease,47,,meningococcal_disease,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Foot and mouth disease,4,,foot_and_mouth_disease,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Infection with rinderpest virus,4,,rinderpest,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Infection with Rift Valley fever virus,4,,rift_valley_fever,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,"Infection with Brucella abortus, B. melitensis, B. suis",4,,brucellosis,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,"Infection with Mycobacterium tuberculosis complex (M. bovis, M. caprae, M. tuberculosis)",4,,mycobacterium_tuberculosis_complex_infection,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Infection with rabies virus,4,,rabies,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Infestation with Echinococcus multilocularis,4,,echinococcosis,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Infection with bluetongue virus (serotypes 1-24),4,,bluetongue,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Infection with epizootic haemorrhagic disease virus,4,,epizootic_haemorrhagic_disease,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Anthrax,4,anthrax,,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Surra (Trypanosoma evansi),4,surra,,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Ebola virus disease,4,,ebola_virus_disease,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Paratuberculosis,4,paratuberculosis,,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Japanese encephalitis,5,japanese_encephalitis,,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,West Nile fever,5,west_nile_fever,,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Q fever,5,q_fever,,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Infection with lumpy skin disease virus,5,,lumpy_skin_disease,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Infection with Mycoplasma mycoides subsp. mycoides SC (Contagious bovine pleuropneumonia),5,,contagious_bovine_pleuropneumonia,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Infectious bovine rhinotracheitis/infectious pustular vulvovaginitis,5,infectious_bovine_rhinotracheitis,,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Bovine viral diarrhoea,5,bovine_viral_diarrhoea,,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Bovine genital campylobacteriosis,5,bovine_genital_campylobacteriosis,,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Trichomonosis,5,trichomonosis,,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Enzootic bovine leukosis,5,,enzootic_bovine_leucosis,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Sheep pox and goat pox,5,sheep_pox_and_goat_pox,,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Infection with peste des petits ruminants virus,5,,peste_des_petits_ruminants,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Contagious caprine pleuropneumonia,5,contagious_caprine_pleuropneumonia,,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Ovine epididymitis (Brucella ovis),5,ovine_epididymitis,,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,African horse sickness,5,african_horse_sickness,,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Infection with Burkholderia mallei (Glanders),5,,glanders,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Infection with equine arteritis virus,5,,equine_viral_arteritis,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Equine infectious anaemia,5,equine_infectious_anaemia,,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Dourine,6,dourine,,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Venezuelan equine encephalomyelitis,6,venezuelan_equine_encephalomyelitis,,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Contagious equine metritis,6,contagious_equine_metritis,,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Equine encephalomyelitis (Eastern and Western),6,,eastern_and_western_equine_encephalomyelitis,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Classical swine fever,6,classical_swine_fever,,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,African swine fever,6,african_swine_fever,,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Infection with Aujeszky's disease virus,6,,aujeszkys_disease,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Infection with porcine reproductive and respiratory syndrome virus,6,,porcine_reproductive_and_respiratory_syndrome,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Highly pathogenic avian influenza,6,,avian_influenza,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Infection with Newcastle disease virus,6,,newcastle_disease,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Avian mycoplasmosis (Mycoplasma gallisepticum and M. meleagridis),6,,avian_mycoplasmosis_m_gallisepticum_and_m_meleagridis,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,"Infection with Salmonella Pullorum, S. Gallinarum, S. arizonae",6,,salmonella_pullorum_gallinarum_arizonae_infection,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Infection with low pathogenic avian influenza viruses,6,,avian_influenza,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Avian chlamydiosis,6,avian_chlamydiosis,,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Infestation with Varroa spp. (Varroosis),6,,varroosis,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Infestation with Aethina tumida (Small hive beetle),6,,small_hive_beetle_infestation,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,American foulbrood,6,,american_foulbrood,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Infestation with Tropilaelaps spp.,6,,tropilaelaps_infestation,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Infection with Batrachochytrium salamandrivorans,6,,batrachochytrium_salamandrivorans_infection,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Epizootic haematopoietic necrosis,7,epizootic_haematopoietic_necrosis,,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Viral haemorrhagic septicaemia,7,viral_haemorrhagic_septicaemia,,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Infectious haematopoietic necrosis,7,infectious_haematopoietic_necrosis,,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Infection with HPR-deleted infectious salmon anaemia virus,7,,infectious_salmon_anaemia,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Koi herpes virus disease,7,,koi_herpesvirus_disease,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Infection with Mikrocytos mackini,8,mikrocytos_mackini_infection,,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Infection with Perkinsus marinus,8,perkinsus_marinus_infection,,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Infection with Bonamia exitiosa,8,bonamia_exitiosa_infection,,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Infection with Bonamia ostreae,8,bonamia_ostreae_infection,,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Infection with Marteilia refringens,8,marteilia_refringens_infection,,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Infection with Taura syndrome virus,8,,taura_syndrome,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Infection with yellow head virus,9,,yellowhead_disease,stageA_pass1
+eu_reg_2018_1882,Annex listed diseases,Infection with white spot syndrome virus,9,,white_spot_disease,stageA_pass1
+eu_dir_2003_99,Annex I part A,brucellosis and agents thereof,8,,brucellosis,stageA_pass1
+eu_dir_2003_99,Annex I part A,campylobacteriosis and agents thereof,8,,campylobacteriosis,stageA_pass1
+eu_dir_2003_99,Annex I part A,echinococcosis and agents thereof,8,,echinococcosis,stageA_pass1
+eu_dir_2003_99,Annex I part A,listeriosis and agents thereof,8,,listeriosis,stageA_pass1
+eu_dir_2003_99,Annex I part A,salmonellosis and agents thereof,8,,non_typhoidal_salmonellosis,stageA_pass1
+eu_dir_2003_99,Annex I part A,trichinellosis and agents thereof,8,,trichinellosis,stageA_pass1
+eu_dir_2003_99,Annex I part A,tuberculosis due to Mycobacterium bovis,8,,bovine_tuberculosis,stageA_pass1
+eu_dir_2003_99,Annex I part A,verotoxigenic Escherichia coli,8,,shiga_toxin_producing_e_coli,stageA_pass1
+eu_dir_2003_99,Annex I part B 1. Viral zoonoses,calicivirus,8,,calicivirus_infection,stageA_pass1
+eu_dir_2003_99,Annex I part B 1. Viral zoonoses,hepatitis A virus,8,,hepatitis_a,stageA_pass1
+eu_dir_2003_99,Annex I part B 1. Viral zoonoses,influenza virus,8,,influenza,stageA_pass1
+eu_dir_2003_99,Annex I part B 1. Viral zoonoses,rabies,8,rabies,,stageA_pass1
+eu_dir_2003_99,Annex I part B 1. Viral zoonoses,viruses transmitted by arthropods,8,,arboviral_infections,stageA_pass1
+eu_dir_2003_99,Annex I part B 2. Bacterial zoonoses,borreliosis and agents thereof,8,,borreliosis,stageA_pass1
+eu_dir_2003_99,Annex I part B 2. Bacterial zoonoses,botulism and agents thereof,8,,botulism,stageA_pass1
+eu_dir_2003_99,Annex I part B 2. Bacterial zoonoses,leptospirosis and agents thereof,8,,leptospirosis,stageA_pass1
+eu_dir_2003_99,Annex I part B 2. Bacterial zoonoses,psittacosis and agents thereof,8,,avian_chlamydiosis,stageA_pass1
+eu_dir_2003_99,Annex I part B 2. Bacterial zoonoses,tuberculosis other than in point A,8,,tuberculosis_other_than_m_bovis,stageA_pass1
+eu_dir_2003_99,Annex I part B 2. Bacterial zoonoses,vibriosis and agents thereof,8,,vibriosis,stageA_pass1
+eu_dir_2003_99,Annex I part B 2. Bacterial zoonoses,yersiniosis and agents thereof,8,,yersiniosis,stageA_pass1
+eu_dir_2003_99,Annex I part B 3. Parasitic zoonoses,anisakiasis and agents thereof,8,,anisakiasis,stageA_pass1
+eu_dir_2003_99,Annex I part B 3. Parasitic zoonoses,cryptosporidiosis and agents thereof,8,,cryptosporidiosis,stageA_pass1
+eu_dir_2003_99,Annex I part B 3. Parasitic zoonoses,cysticercosis and agents thereof,8,,cysticercosis,stageA_pass1
+eu_dir_2003_99,Annex I part B 3. Parasitic zoonoses,toxoplasmosis and agents thereof,8,,toxoplasmosis,stageA_pass1
+eu_dir_2003_99,Annex I part B 4. Other zoonoses and zoonotic agents,Other zoonoses and zoonotic agents,8,,slot_other_zoonoses_and_zoonotic_agents,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Anthrax,4,anthrax,,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Botulism,4,,botulism,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Brucellosis,4,brucellosis,,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Campylobacter enteritis,4,,campylobacteriosis,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Chikungunya virus disease,4,,chikungunya,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Chlamydial infection,4,,chlamydial_infection,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Chlamydial lymphogranuloma (venereum) (LGV),4,,lymphogranuloma_venereum,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Cholera,4,cholera,,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Creutzfeldt-Jakob disease,4,,creutzfeldt_jakob_disease,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Cryptosporidiosis,4,,cryptosporidiosis,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Dengue,4,dengue,,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Diphtheria,4,diphtheria,,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Echinococcosis,4,,echinococcosis,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Giardiasis (lambliasis),4,,giardiasis,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Gonococcal infection,4,,gonorrhoea,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,"Haemophilus influenzae infection, invasive disease",4,,invasive_haemophilus_influenzae_disease,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Acute hepatitis A,4,,hepatitis_a,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Hepatitis B,4,,hepatitis_b,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Hepatitis C,4,,hepatitis_c,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Human immunodeficiency virus (HIV) infection and Acquired immunodeficiency syndrome (AIDS),4,,hiv_infection,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Influenza,4,influenza,,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Influenza A/H5N1,4,,avian_influenza,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Legionnaires' disease,4,,legionellosis,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Leptospirosis,4,leptospirosis,,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Listeriosis,4,,listeriosis,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Lyme neuroborreliosis,4,,lyme_disease,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Malaria,4,malaria,,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Measles,4,measles,,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,"Meningococcal infection, invasive disease",4,,meningococcal_disease,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Mumps,4,mumps,,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Pertussis,4,pertussis,,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Plague,4,plague,,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,"Streptococcus pneumoniae infection, invasive disease",4,,invasive_pneumococcal_disease,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Acute poliomyelitis,4,,poliomyelitis,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Q fever,4,q_fever,,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Rabies,4,rabies,,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Rubella,4,rubella,,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Congenital rubella syndrome,5,,congenital_rubella_syndrome,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Salmonella enteritis,5,,non_typhoidal_salmonellosis,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Severe acute respiratory syndrome (SARS),5,,sars,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Shiga toxin/verocytotoxin-producing E. coli infection (STEC/VTEC),5,,shiga_toxin_producing_e_coli,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Haemolytic-uraemic syndrome (HUS),5,,haemolytic_uraemic_syndrome,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Shigellosis,5,shigellosis,,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Smallpox,5,,smallpox,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Syphilis,5,,syphilis,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Congenital syphilis,5,,congenital_syphilis,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Tetanus,5,,tetanus,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Tick-borne viral encephalitis,5,,tick_borne_encephalitis,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Congenital toxoplasmosis,5,,congenital_toxoplasmosis,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Trichinellosis,5,trichinellosis,,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Tuberculosis,5,,tuberculosis,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Tularaemia,5,,tularemia,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Typhoid and paratyphoid fevers,5,,enteric_fever,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Viral haemorrhagic fevers (VHF),5,,viral_haemorrhagic_fevers,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,West Nile virus infection,5,,west_nile_fever,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Yellow fever,5,yellow_fever,,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Enteritis due to Yersinia enterocolitica or Yersinia pseudotuberculosis,5,,yersiniosis,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Zika virus disease,5,zika_virus_disease,,stageA_pass1
+eu_dec_2018_945,Annex I 1. Diseases,Congenital Zika virus disease,5,,congenital_zika_virus_disease,stageA_pass1
+eu_dec_2018_945,Annex I 2. Special health issues,Nosocomial infections,5,,nosocomial_infections,stageA_pass1
+eu_dec_2018_945,Annex I 2. Special health issues,Antimicrobial resistance,5,,antimicrobial_resistance,stageA_pass1
+cdc_nndss_nnc_2026,"Immediately notifiable, extremely urgent",Anthrax¹,2,,anthrax,stageA_pass1
+cdc_nndss_nnc_2026,"Immediately notifiable, extremely urgent",Botulism,2,,botulism,stageA_pass1
+cdc_nndss_nnc_2026,"Immediately notifiable, extremely urgent",Plague,2,plague,,stageA_pass1
+cdc_nndss_nnc_2026,"Immediately notifiable, extremely urgent",SARS-associated coronavirus,2,,sars,stageA_pass1
+cdc_nndss_nnc_2026,"Immediately notifiable, extremely urgent",Smallpox,2,,smallpox,stageA_pass1
+cdc_nndss_nnc_2026,"Immediately notifiable, extremely urgent",Tularemia,2,tularemia,,stageA_pass1
+cdc_nndss_nnc_2026,"Immediately notifiable, extremely urgent",Viral hemorrhagic fevers²,2,,viral_haemorrhagic_fevers,stageA_pass1
+cdc_nndss_nnc_2026,"Immediately notifiable, urgent",Anthrax¹,2,,anthrax,stageA_pass1
+cdc_nndss_nnc_2026,"Immediately notifiable, urgent",Brucellosis,2,brucellosis,,stageA_pass1
+cdc_nndss_nnc_2026,"Immediately notifiable, urgent","Cronobacter invasive infection, infants",2,,cronobacter_invasive_infection,stageA_pass1
+cdc_nndss_nnc_2026,"Immediately notifiable, urgent",Diphtheria,2,diphtheria,,stageA_pass1
+cdc_nndss_nnc_2026,"Immediately notifiable, urgent",Novel influenza A virus infection,2,,novel_influenza_a,stageA_pass1
+cdc_nndss_nnc_2026,"Immediately notifiable, urgent",Measles,3,measles,,stageA_pass1
+cdc_nndss_nnc_2026,"Immediately notifiable, urgent",Melioidosis,3,,melioidosis,stageA_pass1
+cdc_nndss_nnc_2026,"Immediately notifiable, urgent",Mpox,3,,mpox,stageA_pass1
+cdc_nndss_nnc_2026,"Immediately notifiable, urgent",Paralytic poliomyelitis,3,,poliomyelitis,stageA_pass1
+cdc_nndss_nnc_2026,"Immediately notifiable, urgent","Poliovirus infection, nonparalytic",3,,poliomyelitis,stageA_pass1
+cdc_nndss_nnc_2026,"Immediately notifiable, urgent","Rabies, animal",3,,rabies,stageA_pass1
+cdc_nndss_nnc_2026,"Immediately notifiable, urgent","Rabies, human",3,,rabies,stageA_pass1
+cdc_nndss_nnc_2026,"Immediately notifiable, urgent",Rubella,3,rubella,,stageA_pass1
+cdc_nndss_nnc_2026,"Immediately notifiable, urgent",Viral hemorrhagic fevers²,3,,viral_haemorrhagic_fevers,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Anaplasmosis,3,,anaplasmosis,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Arboviral diseases,3,,arboviral_diseases,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Babesiosis,3,,babesiosis,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Botulism,3,,botulism,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Brucellosis,4,brucellosis,,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Campylobacteriosis,4,,campylobacteriosis,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Cancer⁴,4,,cancer,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,"Candida auris, clinical",4,,candida_auris,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,"Candida auris, screening",4,,candida_auris_screening,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,"Carbapenemase-Producing Organisms (CPO), clinical",4,,carbapenemase_producing_organisms,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,"Carbapenemase-Producing Organisms (CPO), screening",4,,carbapenemase_producing_organisms_screening,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Chancroid,4,,chancroid,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Chlamydia trachomatis infection,4,,chlamydial_infection,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Coccidioidomycosis⁵,4,,coccidioidomycosis,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,COVID-19-associated pediatric mortality,4,,covid_19_pediatric_mortality,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Cryptosporidiosis,4,,cryptosporidiosis,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Cyclosporiasis,4,,cyclosporiasis,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Dengue virus infections⁶,4,,dengue,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Ehrlichiosis,4,,ehrlichiosis,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,"Escherichia coli, Shiga toxin-producing (STEC)",4,,shiga_toxin_producing_e_coli,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Foodborne disease outbreaks⁷,4,,foodborne_disease_outbreaks,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Giardiasis,4,,giardiasis,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Gonorrhea,4,,gonorrhoea,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,"Haemophilus influenzae, invasive disease",4,,invasive_haemophilus_influenzae_disease,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Leprosy (Hansen’s disease),4,,leprosy,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Hantavirus pulmonary syndrome,4,,hantavirus_pulmonary_syndrome,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,"Hemolytic uremic syndrome, post-diarrheal",4,,haemolytic_uraemic_syndrome,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,"Hepatitis A, acute",4,,hepatitis_a,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,"Hepatitis B, acute",4,,hepatitis_b,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,"Hepatitis B, chronic",4,,hepatitis_b_chronic,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,"Hepatitis B, perinatal infection",4,,hepatitis_b_perinatal,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,"Hepatitis C, acute",4,,hepatitis_c,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,"Hepatitis C, chronic",4,,hepatitis_c_chronic,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,"Hepatitis C, perinatal infection",5,,hepatitis_c_perinatal,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,HIV infection,5,,hiv_infection,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,"Influenza-associated mortality, pediatric",5,,influenza_associated_pediatric_mortality,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Invasive pneumococcal disease (IPD),5,,invasive_pneumococcal_disease,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Lead in blood,5,,lead_in_blood,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Legionellosis,5,,legionellosis,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Leptospirosis,5,leptospirosis,,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Listeriosis,5,,listeriosis,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Lyme disease⁸,5,,lyme_disease,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Malaria,5,malaria,,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Meningococcal disease (Neisseria meningitidis),5,,meningococcal_disease,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Mumps,5,mumps,,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Oropouche,5,,oropouche_virus_disease,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,"Oropouche, congenital",5,,oropouche_virus_disease_congenital,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,"Oropouche, non-congenital",5,,oropouche_virus_disease,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Pertussis,5,pertussis,,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,"Pesticide-related illness, acute (non-occupational and occupational)",5,,pesticide_related_illness,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Plague,5,plague,,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Psittacosis,5,,avian_chlamydiosis,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Q Fever (acute and chronic),5,,q_fever,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,"Rabies, animal",6,,rabies,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,"Rickettsiosis, Spotted Fever",6,,spotted_fever_rickettsiosis,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,"Rubella, congenital syndrome",6,,congenital_rubella_syndrome,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,"Salmonella enterica serotypes Paratyphi A, B (tartrate negative) and C (S. Paratyphi infection)",6,,paratyphoid_fever,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Salmonella enterica Typhi (S. Typhi) infection,6,,enteric_fever,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Salmonellosis (excluding S. Typhi infection and S. Paratyphi infection),6,,non_typhoidal_salmonellosis,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Shigellosis,6,shigellosis,,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Silicosis,6,,silicosis,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Staphylococcus aureus infection,6,,staphylococcus_aureus_visa_vrsa,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Vancomycin-intermediate (VISA),6,,staphylococcus_aureus_visa,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Vancomycin-resistant (VRSA),6,,staphylococcus_aureus_vrsa,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Streptococcal toxic-shock syndrome (STSS),6,,streptococcal_toxic_shock_syndrome,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Syphilis,6,,syphilis,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,"Syphilis, primary",6,,syphilis,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,"Syphilis, secondary",6,,syphilis,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,"Syphilis, early non-primary non-secondary",6,,syphilis,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,"Syphilis, unknown duration or late",6,,syphilis,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,"Syphilis, congenital",6,,congenital_syphilis,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Tetanus,6,,tetanus,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Toxic-shock syndrome (non-Streptococcus),7,,toxic_shock_syndrome,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Trichinellosis (Trichinosis),7,,trichinellosis,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Tuberculosis,7,,tuberculosis,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Tularemia,7,tularemia,,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Varicella,7,,chickenpox,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Vibrio cholerae infection (cholera),7,,cholera,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Vibriosis,7,,vibriosis,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Waterborne disease outbreaks,7,,waterborne_disease_outbreaks,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Yellow Fever,7,yellow_fever,,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,Zika virus disease,7,zika_virus_disease,,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,"Zika virus disease,congenital",7,,congenital_zika_virus_disease,stageA_pass1
+cdc_nndss_nnc_2026,Routinely notifiable,"Zika virus disease,non-congenital",7,,zika_virus_disease,stageA_pass1
+cdc_nndss_nnc_2026,Anthrax subclassifications (footnote 1),cutaneous anthrax,7,,anthrax,stageA_pass1
+cdc_nndss_nnc_2026,Anthrax subclassifications (footnote 1),ingestion anthrax,7,,anthrax,stageA_pass1
+cdc_nndss_nnc_2026,Anthrax subclassifications (footnote 1),inhalation anthrax,7,,anthrax,stageA_pass1
+cdc_nndss_nnc_2026,Anthrax subclassifications (footnote 1),injection anthrax,7,,anthrax,stageA_pass1
+cdc_nndss_nnc_2026,Anthrax subclassifications (footnote 1),welder’s anthrax,7,,welders_anthrax,stageA_pass1
+cdc_nndss_nnc_2026,Viral hemorrhagic fever diseases (footnote 2),Chapare virus,7,,chapare_haemorrhagic_fever,stageA_pass1
+cdc_nndss_nnc_2026,Viral hemorrhagic fever diseases (footnote 2),Crimean-Congo,7,,crimean_congo_haemorrhagic_fever,stageA_pass1
+cdc_nndss_nnc_2026,Viral hemorrhagic fever diseases (footnote 2),Ebola,7,ebola_virus_disease,,stageA_pass1
+cdc_nndss_nnc_2026,Viral hemorrhagic fever diseases (footnote 2),Guanarito,7,,venezuelan_haemorrhagic_fever,stageA_pass1
+cdc_nndss_nnc_2026,Viral hemorrhagic fever diseases (footnote 2),Junín (Argentine),7,,argentine_haemorrhagic_fever,stageA_pass1
+cdc_nndss_nnc_2026,Viral hemorrhagic fever diseases (footnote 2),Lassa virus,7,,lassa_fever,stageA_pass1
+cdc_nndss_nnc_2026,Viral hemorrhagic fever diseases (footnote 2),Lujo virus,7,,lujo_haemorrhagic_fever,stageA_pass1
+cdc_nndss_nnc_2026,Viral hemorrhagic fever diseases (footnote 2),Machupo (Bolivian),7,,bolivian_haemorrhagic_fever,stageA_pass1
+cdc_nndss_nnc_2026,Viral hemorrhagic fever diseases (footnote 2),Marburg virus,7,,marburg_virus_disease,stageA_pass1
+cdc_nndss_nnc_2026,Viral hemorrhagic fever diseases (footnote 2),Rift Valley fever virus,7,,rift_valley_fever,stageA_pass1
+cdc_nndss_nnc_2026,Viral hemorrhagic fever diseases (footnote 2),Sabia- associated (Brazilian),7,,brazilian_haemorrhagic_fever,stageA_pass1
+cdc_nndss_nnc_2026,Arboviral diseases (footnote 3),California encephalitis virus disease,7,,california_encephalitis,stageA_pass1
+cdc_nndss_nnc_2026,Arboviral diseases (footnote 3),"California serogroup virus disease, neuroinvasive and non-neuroinvasive (Calif. Serogroup)",7,,california_serogroup_virus_disease,stageA_pass1
+cdc_nndss_nnc_2026,Arboviral diseases (footnote 3),Chikungunya virus disease,7,,chikungunya,stageA_pass1
+cdc_nndss_nnc_2026,Arboviral diseases (footnote 3),"Eastern equine encephalitis virus disease, neuroinvasive and non-neuroinvasive",7,,eastern_equine_encephalomyelitis,stageA_pass1
+cdc_nndss_nnc_2026,Arboviral diseases (footnote 3),"Jamestown Canyon virus disease, neuroinvasive and non- neuroinvasive",7,,jamestown_canyon_virus_disease,stageA_pass1
+cdc_nndss_nnc_2026,Arboviral diseases (footnote 3),Keystone virus disease,7,,keystone_virus_disease,stageA_pass1
+cdc_nndss_nnc_2026,Arboviral diseases (footnote 3),"La Crosse virus disease, neuroinvasive and non-neuroinvasive",7,,la_crosse_virus_disease,stageA_pass1
+cdc_nndss_nnc_2026,Arboviral diseases (footnote 3),"Powassan virus disease (Powassan), neuroinvasive and non- neuroinvasive",7,,powassan_virus_disease,stageA_pass1
+cdc_nndss_nnc_2026,Arboviral diseases (footnote 3),Snowshoe hare virus disease,7,,snowshoe_hare_virus_disease,stageA_pass1
+cdc_nndss_nnc_2026,Arboviral diseases (footnote 3),"St. Louis encephalitis virus disease, neuroinvasive and non- neuroinvasive",7,,st_louis_encephalitis,stageA_pass1
+cdc_nndss_nnc_2026,Arboviral diseases (footnote 3),Trivittatus virus disease,7,,trivittatus_virus_disease,stageA_pass1
+cdc_nndss_nnc_2026,Arboviral diseases (footnote 3),"Western equine encephalitis virus disease, neuroinvasive and non-neuroinvasive",7,,western_equine_encephalomyelitis,stageA_pass1
+cdc_nndss_nnc_2026,Arboviral diseases (footnote 3),"West Nile virus disease, neuroinvasive and non-neuroinvasive",7,,west_nile_fever,stageA_pass1
+cdc_nndss_nnc_2026,Dengue virus infections (footnote 6),dengue,7,dengue,,stageA_pass1
+cdc_nndss_nnc_2026,Dengue virus infections (footnote 6),severe dengue,7,,dengue,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Multi-Species,Anthrax (Bacillus anthracis),2,,anthrax,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Multi-Species,Bluetongue (Serotype 8),2,,bluetongue,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Multi-Species,"Brucellosis* (Brucella abortus, B. melitensis, B. suis)",2,,brucellosis,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Multi-Species,Crimean Congo hemorrhagic fever†,2,,crimean_congo_haemorrhagic_fever,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Multi-Species,Eastern equine encephalomyelitis,2,,eastern_equine_encephalomyelitis,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Multi-Species,Foot-and-mouth disease† (FMD),2,,foot_and_mouth_disease,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Multi-Species,Heartwater†,2,heartwater,,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Multi-Species,Japanese encephalitis†,2,japanese_encephalitis,,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Multi-Species,Leishmaniasis,2,,leishmaniosis,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Multi-Species,Melioidosis† (Burkholderia pseudomallei),2,,melioidosis,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Multi-Species,"Mycobacterium tuberculosis complex* (M. bovis, M. caprae, M. tuberculosis)",2,,mycobacterium_tuberculosis_complex_infection,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Multi-Species,New World screwworm† (Cochliomyia hominivorax),2,,new_world_screwworm,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Multi-Species,Old World screwworm† (Chrysomya bezziana),2,,old_world_screwworm,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Multi-Species,"Infection with orthobunyaviruses, Simbu serogroup† (Akabane virus, Schmallenberg virus)",2,,simbu_serogroup_orthobunyavirus_infection,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Multi-Species,Akabane virus,2,,akabane_disease,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Multi-Species,Schmallenberg virus,2,,schmallenberg_virus_infection,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Multi-Species,Pseudorabies* (Aujeszky’s disease),2,,aujeszkys_disease,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Multi-Species,Rabies,2,rabies,,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Multi-Species,Rift Valley fever†,2,rift_valley_fever,,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Multi-Species,Rinderpest†,2,rinderpest,,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Multi-Species,SARS-CoV-2^,2,,covid_19,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Multi-Species,Surra† (Trypanosoma evansi),2,,surra,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Multi-Species,Trichinellosis (Trichinella spp.),2,,trichinellosis,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Multi-Species,"Trypanosomosis† (tsetse-transmitted) (Trypanosoma congolense, T. vivax, T. brucei, T. simiae)",2,,trypanosomosis,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Multi-Species,Vesicular stomatitis†,2,vesicular_stomatitis,,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Multi-Species,West Nile fever/virus,2,,west_nile_fever,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Avian,Duck virus hepatitis† (domestic poultry),2,,duck_virus_hepatitis,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Avian,Fowl typhoid† (Salmonella enterica – Gallinarum),2,,fowl_typhoid,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Avian,Avian influenza† (including any influenza A in poultry; highly pathogenic avian influenza in any species; or potential human infection with avian influenza),2,,avian_influenza,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Avian,Pullorum disease (Salmonella enterica – Pullorum),2,,pullorum_disease,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Avian,Newcastle disease† (domestic poultry),2,,newcastle_disease,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Honey Bee,Tropilaelaps infestation of honey bees† (infestation with Tropilaelaps spp.),2,,tropilaelaps_infestation,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Bovine,"Bovine babesiosis† (Babesia bovis, B. bigemina, B. divergens)",2,,bovine_babesiosis,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Bovine,Bovine spongiform encephalopathy† (BSE),2,,bovine_spongiform_encephalopathy,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Bovine,Contagious bovine pleuropneumonia† (Mycoplasma mycoides mycoides),2,,contagious_bovine_pleuropneumonia,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Bovine,"Hemorrhagic septicemia† (Pasteurella multocida, serotypes B/Asian or E/African)",2,,haemorrhagic_septicaemia,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Bovine,Lumpy skin disease†,2,lumpy_skin_disease,,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Bovine,"Theileriosis (Theileria annulata, T. orientalis, T. parva)",2,,theileriosis,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Bovine,Trichomoniasis,2,,trichomonosis,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Caprine and Ovine,Contagious caprine pleuropneumonia† (Mycoplasma capricolum capripneumoniae),2,,contagious_caprine_pleuropneumonia,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Caprine and Ovine,"Mange (Sarcoptes scabiei var ovis, Chorioptes bovis, Psoroptes ovis, Psoroptes cuniculi, Psoregates ovis)",2,,mange_sheep_and_goats,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Caprine and Ovine,Nairobi sheep disease†,2,nairobi_sheep_disease,,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Caprine and Ovine,Peste des petits ruminants†,2,peste_des_petits_ruminants,,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Caprine and Ovine,"Infection with Theileria lestoquardi, T. luwenshuni or T. uilenbergi",2,,small_ruminant_theileriosis,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Caprine and Ovine,Scrapie*,2,scrapie,,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Caprine and Ovine,Sheep pox and goat pox†,2,sheep_pox_and_goat_pox,,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Equine,African horse sickness†,2,african_horse_sickness,,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Equine,"Contagious equine metritis† (CEM, Taylorella equigenitalis)",2,,contagious_equine_metritis,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Equine,Dourine† (Trypanosoma equiperdum),2,,dourine,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Equine,Equine infectious anemia* (EIA),2,,equine_infectious_anaemia,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Equine,"Equine piroplasmosis* (babesiosis, Theileria equi, Babesia caballi)",2,,equine_piroplasmosis,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Equine,Equine rhinopneumonitis/ equine herpesvirus-1 myeloencephalopathy (EHV1-EHM),2,,equine_herpesvirus_1_myeloencephalopathy,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Equine,Glanders† (Burkholderia mallei),2,,glanders,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Equine,Hendra†,2,,hendra_virus_infection,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Equine,Venezuelan Equine encephalomyelitis† (VEE),2,,venezuelan_equine_encephalomyelitis,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Equine,Western Equine encephalomyelitis† (WEE),2,,western_equine_encephalomyelitis,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Farmed Cervid,Chronic wasting disease* (CWD),3,,chronic_wasting_disease,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Lagomorph (Rabbits & Hares),Myxomatosis†,3,myxomatosis,,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Lagomorph (Rabbits & Hares),Rabbit hemorrhagic disease†,3,,rabbit_haemorrhagic_disease,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Porcine,African swine fever†,3,african_swine_fever,,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Porcine,Classical swine fever† (hog cholera),3,,classical_swine_fever,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Porcine,Nipah virus†,3,,nipah_virus_disease,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Porcine,Swine vesicular disease†,3,swine_vesicular_disease,,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Other,Camel pox†,3,,camelpox,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Terrestrial - Other,Infection of dromedary camels with Middle East respiratory syndrome coronavirus†,3,,mers,stageA_pass1
+usda_nlrad_2026,Monitored Diseases: Terrestrial - Multi-Species,Bluetongue (Serotypes other than 8),4,,bluetongue,stageA_pass1
+usda_nlrad_2026,Monitored Diseases: Terrestrial - Multi-Species,Echinococcus granulosus (Hydatidosis),4,,echinococcosis,stageA_pass1
+usda_nlrad_2026,Monitored Diseases: Terrestrial - Multi-Species,Echinococcus multilocularis (Alveolar echinococcosis),4,,echinococcosis,stageA_pass1
+usda_nlrad_2026,Monitored Diseases: Terrestrial - Multi-Species,Epizootic hemorrhagic disease (EHD),4,,epizootic_haemorrhagic_disease,stageA_pass1
+usda_nlrad_2026,Monitored Diseases: Terrestrial - Multi-Species,"Paratuberculosis (Johne’s disease, Mycobacterium avium paratuberculosis)",4,,paratuberculosis,stageA_pass1
+usda_nlrad_2026,Monitored Diseases: Terrestrial - Multi-Species,Q fever (Coxiella burnetti),4,,q_fever,stageA_pass1
+usda_nlrad_2026,Monitored Diseases: Terrestrial - Multi-Species,Tularemia (Francisella tularensis),4,,tularemia,stageA_pass1
+usda_nlrad_2026,Monitored Diseases: Terrestrial - Avian,Avian chlamydiosis (Chlamydia psittaci),4,,avian_chlamydiosis,stageA_pass1
+usda_nlrad_2026,Monitored Diseases: Terrestrial - Avian,Avian infectious bronchitis,4,avian_infectious_bronchitis,,stageA_pass1
+usda_nlrad_2026,Monitored Diseases: Terrestrial - Avian,Avian infectious laryngotracheitis,4,avian_infectious_laryngotracheitis,,stageA_pass1
+usda_nlrad_2026,Monitored Diseases: Terrestrial - Avian,Avian metapneumovirus (domestic poultry),4,,turkey_rhinotracheitis,stageA_pass1
+usda_nlrad_2026,Monitored Diseases: Terrestrial - Avian,Avian mycoplasmosis (Mycoplasma gallisepticum),4,,avian_mycoplasmosis_m_gallisepticum,stageA_pass1
+usda_nlrad_2026,Monitored Diseases: Terrestrial - Avian,Avian mycoplasmosis (Mycoplasma synoviae),4,,avian_mycoplasmosis_m_synoviae,stageA_pass1
+usda_nlrad_2026,Monitored Diseases: Terrestrial - Avian,Infectious bursal disease (Gumboro disease),4,infectious_bursal_disease,,stageA_pass1
+usda_nlrad_2026,Monitored Diseases: Terrestrial - Honey Bee,Acarapisosis of honey bees (infestation with Acarapis woodi),4,,acarapisosis,stageA_pass1
+usda_nlrad_2026,Monitored Diseases: Terrestrial - Honey Bee,American foulbrood of honey bees (infection with Paenibacillus larvae),4,,american_foulbrood,stageA_pass1
+usda_nlrad_2026,Monitored Diseases: Terrestrial - Honey Bee,"Deformed wing virus, variant C (DWV-C)",4,,deformed_wing_virus_variant_c,stageA_pass1
+usda_nlrad_2026,Monitored Diseases: Terrestrial - Honey Bee,European foulbrood of honey bees (infection with Melissococcus plutonius),4,,european_foulbrood,stageA_pass1
+usda_nlrad_2026,Monitored Diseases: Terrestrial - Honey Bee,Slow bee paralysis virus (SBPV),4,,slow_bee_paralysis_virus,stageA_pass1
+usda_nlrad_2026,Monitored Diseases: Terrestrial - Honey Bee,Small hive beetle infestation (Aethina tumida),4,,small_hive_beetle_infestation,stageA_pass1
+usda_nlrad_2026,Monitored Diseases: Terrestrial - Honey Bee,Varroosis of honey bees (infestation with Varroa spp.),4,,varroosis,stageA_pass1
+usda_nlrad_2026,Monitored Diseases: Terrestrial - Bovine,"Anaplasmosis (Anaplasma marginale, A. centrale)",4,,bovine_anaplasmosis,stageA_pass1
+usda_nlrad_2026,Monitored Diseases: Terrestrial - Bovine,Bovine genital campylobacteriosis (Campylobacter fetus venerealis),4,,bovine_genital_campylobacteriosis,stageA_pass1
+usda_nlrad_2026,Monitored Diseases: Terrestrial - Bovine,"Bovine viral diarrhea (BVD, mucosal disease)",4,,bovine_viral_diarrhoea,stageA_pass1
+usda_nlrad_2026,Monitored Diseases: Terrestrial - Bovine,Enzootic bovine leucosis (BLV),4,,enzootic_bovine_leucosis,stageA_pass1
+usda_nlrad_2026,Monitored Diseases: Terrestrial - Bovine,Infectious bovine rhinotracheitis/infectious pustular vulvovaginitis (IBR/IPV),4,,infectious_bovine_rhinotracheitis,stageA_pass1
+usda_nlrad_2026,Monitored Diseases: Terrestrial - Bovine,Malignant catarrhal fever,4,malignant_catarrhal_fever,,stageA_pass1
+usda_nlrad_2026,Monitored Diseases: Terrestrial - Caprine and Ovine,Caprine arthritis/encephalitis (CAE),4,,caprine_arthritis_encephalitis,stageA_pass1
+usda_nlrad_2026,Monitored Diseases: Terrestrial - Caprine and Ovine,"Contagious agalactia (Mycoplasma agalactiae, M. capricolum capricolum, M. putrefaciens, M. mycoides capri, M. mycoides mycoides LC)",4,,contagious_agalactia,stageA_pass1
+usda_nlrad_2026,Monitored Diseases: Terrestrial - Caprine and Ovine,"Enzootic abortion of ewes (ovine chlamydiosis, Chlamydophila abortus)",4,,enzootic_abortion_of_ewes,stageA_pass1
+usda_nlrad_2026,Monitored Diseases: Terrestrial - Caprine and Ovine,Maedi-visna/ovine progressive pneumonia,4,,maedi_visna,stageA_pass1
+usda_nlrad_2026,Monitored Diseases: Terrestrial - Caprine and Ovine,Ovine epididymitis (Brucella ovis infection),4,,ovine_epididymitis,stageA_pass1
+usda_nlrad_2026,Monitored Diseases: Terrestrial - Caprine and Ovine,Salmonellosis (Salmonella abortusovis),4,,salmonellosis_abortusovis,stageA_pass1
+usda_nlrad_2026,Monitored Diseases: Terrestrial - Equine,Equine influenza (virus type A),4,,equine_influenza,stageA_pass1
+usda_nlrad_2026,Monitored Diseases: Terrestrial - Equine,Equine rhinopneumonitis EHV-1 (non-EHM),4,,equine_rhinopneumonitis,stageA_pass1
+usda_nlrad_2026,Monitored Diseases: Terrestrial - Equine,Equine viral arteritis (EVA),4,,equine_viral_arteritis,stageA_pass1
+usda_nlrad_2026,Monitored Diseases: Terrestrial - Equine,"Pigeon fever (Corynebacterium pseudotuberculosis, ulcerative lymphangitis)",4,,pigeon_fever,stageA_pass1
+usda_nlrad_2026,Monitored Diseases: Terrestrial - Equine,Strangles (Streptococcus equi equi),4,,strangles,stageA_pass1
+usda_nlrad_2026,Monitored Diseases: Terrestrial - Porcine,Infection with Taenia solium (Porcine cysticercosis),4,,porcine_cysticercosis,stageA_pass1
+usda_nlrad_2026,Monitored Diseases: Terrestrial - Porcine,Porcine reproductive and respiratory syndrome (PRRS),4,,porcine_reproductive_and_respiratory_syndrome,stageA_pass1
+usda_nlrad_2026,Monitored Diseases: Terrestrial - Porcine,Transmissible gastroenteritis (TGE),4,,transmissible_gastroenteritis,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Aquatic - Amphibian,Infection with Batrachochytrium salamandrivorans† (Bsal),5,,batrachochytrium_salamandrivorans_infection,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Aquatic - Crustacean,Acute hepatopancreatic necrosis disease† (Vibrio parahaemolyticus pVA-1 plasmid),5,,acute_hepatopancreatic_necrosis_disease,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Aquatic - Crustacean,Infection with decapod iridescent virus† (DIV1),5,,decapod_iridescent_virus_1_infection,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Aquatic - Crustacean,Infection with Enterocytozoon hepatopenaei^ (EHP),5,,enterocytozoon_hepatopenaei_infection,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Aquatic - Crustacean,Infection with infectious hypodermal and hematopoietic necrosis virus† (IHHN),5,,infectious_hypodermal_and_haematopoietic_necrosis,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Aquatic - Crustacean,Infection with infectious myonecrosis virus† (IMN),5,,infectious_myonecrosis,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Aquatic - Crustacean,Infection with Hepatobacter penaei (necrotizing hepatopancreatitis)† (NHP),5,,necrotising_hepatopancreatitis,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Aquatic - Crustacean,Infection with Taura syndrome virus† (TS),5,,taura_syndrome,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Aquatic - Crustacean,Infection with white spot syndrome virus (WSSV),5,,white_spot_disease,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Aquatic - Crustacean,Infection with Macrobrachium rosenbergii nodavirus† (white tail disease),5,,white_tail_disease,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Aquatic - Crustacean,Infection with yellow head virus genotype1† (yellow head),5,,yellowhead_disease,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Aquatic - Fish,Infection with epizootic hematopoietic necrosis virus† (EHN),5,,epizootic_haematopoietic_necrosis,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Aquatic - Fish,Infection with Gyrodactylus salaris†,5,,gyrodactylosis,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Aquatic - Fish,Infection with infectious hematopoietic necrosis virus (IHN),5,,infectious_haematopoietic_necrosis,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Aquatic - Fish,Infection with HPR-deleted or HPR0 infectious salmon anemia* (ISA),5,,infectious_salmon_anaemia,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Aquatic - Fish,"Infection with Megalocytivirus pagrus 1 (infectious spleen and kidney necrosis virus [ISKNV], turbot reddish body iridovirus [TRBIV]†, red sea bream iridovirus [RSIV]†)",5,,red_sea_bream_iridoviral_disease,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Aquatic - Fish,infectious spleen and kidney necrosis virus [ISKNV],5,,infectious_spleen_and_kidney_necrosis,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Aquatic - Fish,turbot reddish body iridovirus [TRBIV]†,5,,turbot_reddish_body_iridovirus_infection,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Aquatic - Fish,red sea bream iridovirus [RSIV]†,5,,red_sea_bream_iridoviral_disease,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Aquatic - Fish,Infection with salmonid alphavirus† (SAV),5,,salmonid_alphavirus_infection,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Aquatic - Fish,Infection with spring viremia of carp virus* (SVC),5,,spring_viraemia_of_carp,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Aquatic - Fish,Infection with tilapia Lake Virus* (TiLV),5,,tilapia_lake_virus_infection,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Aquatic - Fish,Infection with viral hemorrhagic septicemia virus (VHS),5,,viral_haemorrhagic_septicaemia,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Aquatic - Mollusk,Infection with abalone herpesvirus†,5,,abalone_herpesvirus_infection,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Aquatic - Mollusk,Infection with Bonamia exitiosa,5,bonamia_exitiosa_infection,,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Aquatic - Mollusk,Infection with Bonamia ostreae,5,bonamia_ostreae_infection,,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Aquatic - Mollusk,Infection with Marteilia refringens†,5,marteilia_refringens_infection,,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Aquatic - Mollusk,Infection with Marteilioides chungmuensis^,5,,marteilioides_chungmuensis_infection,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Aquatic - Mollusk,Infection with Ostreid herpsesvirus-1^,5,,ostreid_herpesvirus_infection,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Aquatic - Mollusk,Infection with Perkinsus marinus,5,perkinsus_marinus_infection,,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Aquatic - Mollusk,Infection with Perkinsus olseni†,5,perkinsus_olseni_infection,,stageA_pass1
+usda_nlrad_2026,Notifiable Diseases: Aquatic - Mollusk,Infection with Xenohaliotis californiensis,5,xenohaliotis_californiensis_infection,,stageA_pass1
+usda_nlrad_2026,Monitored Diseases: Aquatic - Amphibian,Infection with Batrachochytrium dendrobatidis (Bd),6,,batrachochytrium_dendrobatidis_infection,stageA_pass1
+usda_nlrad_2026,Monitored Diseases: Aquatic - Amphibian,Infection with Ranavirus (Ranavirus species),6,,ranavirus_infection,stageA_pass1
+usda_nlrad_2026,Monitored Diseases: Aquatic - Crustacean,Infection with Aphanomyces astaci (crayfish plague),6,,crayfish_plague,stageA_pass1
+usda_nlrad_2026,Monitored Diseases: Aquatic - Fish,Infection with Aphanomyces invadans (epizootic ulcerative syndrome – EUS),6,,epizootic_ulcerative_syndrome,stageA_pass1
+usda_nlrad_2026,Monitored Diseases: Aquatic - Fish,Infection with koi herpesvirus disease,6,,koi_herpesvirus_disease,stageA_pass1
+usda_nlrad_2026,Monitored Diseases: Aquatic - Mollusk,Infection with Haplosporidian nelsoni (Hp),6,,haplosporidium_nelsoni_infection,stageA_pass1
+usda_nlrad_2026,Monitored Diseases: Aquatic - Mollusk,Infection with Mikrocytos mackini,6,mikrocytos_mackini_infection,,stageA_pass1

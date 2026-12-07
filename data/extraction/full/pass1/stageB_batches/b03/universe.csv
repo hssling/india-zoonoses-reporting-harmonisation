@@ -1,0 +1,11 @@
+disease_id,zoonotic_ref,on_priority,on_idsp_p,on_idsp_l,on_animal_schedule,schedule_group,benchmark_flags,endemicity,host_stratum,in_scope,exclusion_reason,extractor
+argulus_infestation,woah=no_page;taylor=no,no,no,no,yes,i,none,sporadic,not_classified,no,not_zoonotic,pass1
+ari_ili,woah=no_page;taylor=no,no,no,no,no,,none,not_classified,not_classified,no,syndrome_or_slot,pass1
+aujeszkys_disease,woah=no;taylor=yes,no,no,no,yes,a,woah;eu_ah;us_nlrad,exotic,both,no,not_zoonotic,pass1
+avian_chlamydiosis,woah=yes;taylor=not_checked,no,no,no,yes,f,woah;eu_ah;eu_zoo;us_nndss;us_nlrad,sporadic,both,yes,,pass1
+avian_infectious_bronchitis,woah=no;taylor=no,no,no,no,yes,f,woah;us_nlrad,exotic,domestic,no,not_zoonotic,pass1
+avian_infectious_laryngotracheitis,woah=no;taylor=no,no,no,no,yes,f,woah;us_nlrad,exotic,domestic,no,not_zoonotic,pass1
+avian_influenza,woah=yes;taylor=not_checked,yes,no,no,yes,f,woah;ihr;eu_ah;eu_hum;us_nndss;us_nlrad,endemic,both,yes,,pass1
+avian_mycoplasmosis_m_gallisepticum,woah=no;taylor=no,no,no,no,yes,f,woah;eu_ah;us_nlrad,sporadic,domestic,no,not_zoonotic,pass1
+avian_mycoplasmosis_m_synoviae,woah=no;taylor=no,no,no,no,yes,f,woah;us_nlrad,sporadic,domestic,no,not_zoonotic,pass1
+babesiosis,not_classified,no,no,no,no,,us_nndss,sporadic,not_classified,not_classified,not_classified,pass1

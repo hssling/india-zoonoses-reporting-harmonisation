@@ -1,0 +1,10 @@
+argulus_infestation
+ari_ili
+aujeszkys_disease
+avian_chlamydiosis
+avian_infectious_bronchitis
+avian_infectious_laryngotracheitis
+avian_influenza
+avian_mycoplasmosis_m_gallisepticum
+avian_mycoplasmosis_m_synoviae
+babesiosis

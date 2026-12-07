@@ -1,0 +1,21 @@
+## Disease names without a synonym row
+none (Taylor 2001 prints the former name "Enterobacter sakazakii"; it has no synonym row, so it was not used to write any row, but see the Taylor item below).
+
+## Registered governing sources not available to me, and cells made unlocated
+Universe cells only, so no facts or ratings cells. Not among my folders: ihip_casedef_manual (registered, no text folder), idsp_pform_casedef_2024_v20240627, and section-38 notifications (none registered). The current P and L lists were read from idsp_pform_casedef_2024 and idsp_lform_casedef_2024 (manual 9.1), so no on_idsp_p / on_idsp_l cell is affected.
+
+## Sources whose absence made universe cells not_classified
+- covid_19_paediatric_mortality: the WOAH disease page and the PubMed capture for COVID-19 are not among my folders (the WOAH index lists a "SARS-CoV-2" page but its text is not available to me, and the disease_id's own name appears only in the CDC list). zoonotic_ref, endemicity, host_stratum, in_scope and exclusion_reason are therefore not_classified (9.1 not_classified; 9.2 cannot be decided).
+- host_stratum is not_classified for crayfish_plague, creutzfeldt_jakob_disease, cronobacter_invasive_infection, dactylogyrus_infestation, decapod_iridescent_virus_1_infection (no WOAH Terrestrial Manual chapter or WOAH disease description among my folders; 9.5 source order) and for cyclosporiasis (see rule item below).
+
+## Cases where a manual rule did not settle a value
+- 9.5, cyclosporiasis: the agent (Cyclospora cayetanensis) is human-adapted in the PubMed capture and no domestic-animal maintenance host or source of human infection is stated; "wildlife_vector_only" (maintained only in wildlife and/or arthropod vectors) does not fit either. 9.5 offers no value for this case, so host_stratum is not_classified.
+- 9.5, cysticercosis: the Terrestrial Manual chapter 3.10.2 covers several Taenia species including wild canid and mustelid cycles; I coded `domestic` from its text on Taenia saginata and T. solium (cattle and pigs). 9.5 does not say which agent of a generic disease_id decides.
+- 9.3 Taylor, cronobacter_invasive_infection: Taylor 2001 lists "Enterobacter sakazakii" (zoonotic, bold), the former name of the Cronobacter agent. The synonym table has no row for it. I coded taylor=yes on the registered PubMed capture query for this disease_id, which also searches "Enterobacter sakazakii"; 9.3 does not say how to match a former taxonomic name. With taylor=no the row would be not_zoonotic instead of benchmark_only_exotic.
+- 9.3 Taylor, creutzfeldt_jakob_disease: Taylor lists only the "BSE agent" among prions; I coded taylor=no (no CJD entry, 9.3 "absent"). Variant CJD is linked to the BSE agent, but that link is not in my sources.
+- 9.3 (DEV-11), crayfish_plague and decapod_iridescent_virus_1_infection: their WOAH pages carry Code and Manual chapter links but no description, so they count as pages and I coded woah=no (page makes no statement that humans are infected). Cryptosporidiosis and cysticercosis pages have the heading but no chapter link and were treated as empty stubs; cysticercosis was decided from the Terrestrial Manual chapter 3.10.2.
+- 9.1 benchmark_flags, crimean_congo_haemorrhagic_fever: eu_hum (Decision 2018/945) lists "Viral haemorrhagic fevers (VHF)" as a group without naming CCHF, so I did not flag eu_hum. The CDC NNDSS list names "Crimean-Congo" inside its VHF footnote (cdc_nndss_nnc_2026 p007), so I flagged us_nndss. 9.1 does not say whether a group entry counts.
+- 9.1 benchmark_flags, cysticercosis: the WOAH and USDA lists carry "Infection with Taenia solium (Porcine cysticercosis)", which the synonym table maps to the separate id porcine_cysticercosis (manual 8.3, no merge), so woah and us_nlrad were not flagged for cysticercosis; only eu_zoo (Directive 2003/99/EC Annex I "cysticercosis and agents thereof") was.
+- 9.4, cysticercosis: WAHIS gives Absent for Taenia solium in pigs, but human reports in India are in 3 calendar years, so the human leg gives endemic (9.4 "WAHIS absent never overrides human cases").
+- 9.4, creutzfeldt_jakob_disease: "locally acquired" does not fit sporadic or familial prion disease; I coded endemic from human case reports in India in 3 calendar years.
+- 9.2, covid_19_paediatric_mortality: not decidable, both columns not_classified.

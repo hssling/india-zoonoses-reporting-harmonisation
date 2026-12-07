@@ -1,0 +1,11 @@
+disease_id,zoonotic_ref,on_priority,on_idsp_p,on_idsp_l,on_animal_schedule,schedule_group,benchmark_flags,endemicity,host_stratum,in_scope,exclusion_reason,extractor
+slow_bee_paralysis_virus,woah=no_page;taylor=no,no,no,no,no,,us_nlrad,exotic,not_classified,no,not_zoonotic,pass2
+small_hive_beetle_infestation,woah=no;taylor=no,no,no,no,yes,h,woah;eu_ah;us_nlrad,exotic,not_classified,no,not_zoonotic,pass2
+smallpox,woah=no_page;taylor=no,no,no,no,no,,ihr;eu_hum;us_nndss,exotic,not_classified,no,not_zoonotic,pass2
+snake_bite,woah=no_page;taylor=no,no,no,no,no,,none,not_classified,not_classified,no,not_zoonotic,pass2
+snowshoe_hare_virus_disease,woah=no_page;taylor=no,no,no,no,no,,us_nndss,exotic,not_classified,no,not_zoonotic,pass2
+soft_shell_syndrome,woah=no_page;taylor=no,no,no,no,yes,k,none,exotic,not_classified,no,not_zoonotic,pass2
+spherical_baculovirosis,woah=no_page;taylor=no,no,no,no,yes,k,none,sporadic,not_classified,no,not_zoonotic,pass2
+spotted_fever_rickettsiosis,woah=no_page;taylor=yes,no,no,no,no,,us_nndss,endemic,not_classified,yes,,pass2
+spring_viraemia_of_carp,woah=no;taylor=no,no,no,no,yes,i,woah;us_nlrad,exotic,not_classified,no,not_zoonotic,pass2
+st_louis_encephalitis,woah=no_page;taylor=yes,no,no,no,no,,us_nndss,exotic,not_classified,no,benchmark_only_exotic,pass2

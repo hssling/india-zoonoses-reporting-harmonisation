@@ -1,0 +1,10 @@
+african_swine_fever
+akabane_disease
+akoya_oyster_disease
+american_foulbrood
+anaplasmosis
+anisakiasis
+anthrax
+antimicrobial_resistance
+arboviral_diseases
+argentine_haemorrhagic_fever

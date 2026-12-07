@@ -1,0 +1,11 @@
+disease_id,zoonotic_ref,on_priority,on_idsp_p,on_idsp_l,on_animal_schedule,schedule_group,benchmark_flags,endemicity,host_stratum,in_scope,exclusion_reason,extractor
+hepatitis_e,woah=no_page;taylor=yes,no,no,yes,no,,none,endemic,domestic,yes,,pass1
+hepatopancreatic_parvovirus_infection,woah=no_page;taylor=no,no,no,no,yes,k,none,sporadic,not_classified,no,not_zoonotic,pass1
+hiv_infection,woah=no_page;taylor=no,no,no,no,no,,eu_hum;us_nndss,endemic,not_classified,no,not_zoonotic,pass1
+ichthyophthirius_multifiliis_infection,woah=no_page;taylor=no,no,no,no,yes,i,none,sporadic,not_classified,no,not_zoonotic,pass1
+ili,woah=no_page;taylor=no,no,yes,no,no,,none,not_classified,not_classified,no,syndrome_or_slot,pass1
+infectious_bovine_rhinotracheitis,woah=no;taylor=no,no,no,no,yes,b,woah;eu_ah;us_nlrad,sporadic,domestic,no,not_zoonotic,pass1
+infectious_bursal_disease,woah=no;taylor=no,no,no,no,yes,f,woah;us_nlrad,endemic,domestic,no,not_zoonotic,pass1
+infectious_haematopoietic_necrosis,woah=no;taylor=no,no,no,no,yes,i,woah;eu_ah;us_nlrad,exotic,not_classified,no,not_zoonotic,pass1
+infectious_hypodermal_and_haematopoietic_necrosis,woah=no;taylor=no,no,no,no,yes,k,woah;us_nlrad,endemic,not_classified,no,not_zoonotic,pass1
+infectious_myonecrosis,woah=no;taylor=no,no,no,no,yes,k,woah;us_nlrad,endemic,not_classified,no,not_zoonotic,pass1

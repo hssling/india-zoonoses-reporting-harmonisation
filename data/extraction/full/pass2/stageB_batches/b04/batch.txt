@@ -1,0 +1,10 @@
+bacterial_kidney_disease
+batrachochytrium_dendrobatidis_infection
+batrachochytrium_salamandrivorans_infection
+bluetongue
+bolivian_haemorrhagic_fever
+bonamia_exitiosa_infection
+bonamia_ostreae_infection
+borreliosis
+botulism
+bovine_anaplasmosis

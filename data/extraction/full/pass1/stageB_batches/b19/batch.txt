@@ -1,0 +1,10 @@
+mange
+marburg_virus_disease
+mareks_disease
+marteilia_refringens_infection
+marteilioides_chungmuensis_infection
+measles
+melioidosis
+meningitis
+meningococcal_disease
+mers

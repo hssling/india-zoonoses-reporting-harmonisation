@@ -1,0 +1,10 @@
+disease_id,zoonotic_ref,on_priority,on_idsp_p,on_idsp_l,on_animal_schedule,schedule_group,benchmark_flags,endemicity,host_stratum,in_scope,exclusion_reason,extractor
+west_nile_fever,woah=yes;taylor=not_checked,no,no,yes,yes,a,woah;ihr;eu_ah;eu_hum;us_nndss;us_nlrad,endemic,wildlife_vector_only,yes,,pass1
+western_equine_encephalomyelitis,woah=yes;taylor=not_checked,no,no,no,yes,d,woah;us_nndss;us_nlrad,exotic,wildlife_vector_only,yes,,pass1
+white_spot_disease,woah=no_page;taylor=no,no,no,no,yes,k,woah;eu_ah;us_nlrad,endemic,not_classified,no,not_zoonotic,pass1
+white_tail_disease,woah=no_page;taylor=no,no,no,no,yes,k,woah;us_nlrad,exotic,not_classified,no,not_zoonotic,pass1
+xenohaliotis_californiensis_infection,woah=no_page;taylor=no,no,no,no,yes,j,woah;us_nlrad,exotic,not_classified,no,not_zoonotic,pass1
+yellow_fever,woah=no;taylor=yes,no,yes,yes,no,,ihr;eu_hum;us_nndss,exotic,not_classified,no,not_zoonotic,pass1
+yellowhead_disease,woah=no_page;taylor=no,no,no,no,yes,k,woah;eu_ah;us_nlrad,exotic,not_classified,no,not_zoonotic,pass1
+yersiniosis,woah=no;taylor=yes,no,no,no,no,,eu_zoo;eu_hum,exotic,not_classified,no,not_zoonotic,pass1
+zika_virus_disease,woah=no_page;taylor=yes,no,yes,yes,no,,eu_hum;us_nndss,endemic,wildlife_vector_only,yes,,pass1

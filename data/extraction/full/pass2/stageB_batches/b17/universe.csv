@@ -1,0 +1,11 @@
+disease_id,zoonotic_ref,on_priority,on_idsp_p,on_idsp_l,on_animal_schedule,schedule_group,benchmark_flags,endemicity,host_stratum,in_scope,exclusion_reason,extractor
+keystone_virus_disease,woah=no_page;taylor=no,no,no,no,no,,us_nndss,exotic,not_classified,no,not_zoonotic,pass2
+koi_herpesvirus_disease,woah=no_page;taylor=no,no,no,no,yes,i,woah;eu_ah;us_nlrad,exotic,not_classified,no,not_zoonotic,pass2
+kyasanur_forest_disease,woah=no_page;taylor=yes,no,yes,yes,no,,none,endemic,wildlife_vector_only,yes,,pass2
+la_crosse_virus_disease,woah=no_page;taylor=no,no,no,no,no,,us_nndss,exotic,not_classified,no,not_zoonotic,pass2
+lassa_fever,woah=no_page;taylor=yes,no,no,no,no,,ihr;us_nndss,exotic,not_classified,no,benchmark_only_exotic,pass2
+lead_in_blood,woah=no_page;taylor=no,no,no,no,no,,us_nndss,not_classified,not_classified,no,not_zoonotic,pass2
+legionellosis,woah=no_page;taylor=no,no,no,no,no,,eu_hum;us_nndss,endemic,not_classified,no,not_zoonotic,pass2
+leishmaniosis,woah=yes;taylor=not_checked,no,no,no,yes,a+m,woah;us_nlrad,endemic,both,yes,,pass2
+leprosy,woah=no_page;taylor=yes,no,no,no,no,,us_nndss,endemic,not_classified,yes,,pass2
+leptospirosis,woah=yes;taylor=not_checked,yes,yes,yes,yes,a,eu_zoo;eu_hum;us_nndss,endemic,both,yes,,pass2

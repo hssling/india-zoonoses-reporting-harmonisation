@@ -1,0 +1,9 @@
+west_nile_fever
+western_equine_encephalomyelitis
+white_spot_disease
+white_tail_disease
+xenohaliotis_californiensis_infection
+yellow_fever
+yellowhead_disease
+yersiniosis
+zika_virus_disease

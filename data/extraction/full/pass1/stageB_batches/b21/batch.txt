@@ -1,0 +1,10 @@
+newcastle_disease
+nipah_virus_disease
+non_typhoidal_salmonellosis
+nosocomial_infections
+old_world_screwworm
+oropouche_virus_disease
+ostreid_herpesvirus_infection
+ovine_epididymitis
+paratuberculosis
+perinatal_hepatitis_b

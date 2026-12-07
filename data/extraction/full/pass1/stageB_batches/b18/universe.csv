@@ -1,0 +1,11 @@
+disease_id,zoonotic_ref,on_priority,on_idsp_p,on_idsp_l,on_animal_schedule,schedule_group,benchmark_flags,endemicity,host_stratum,in_scope,exclusion_reason,extractor
+lernaea_infestation,woah=no_page;taylor=no,no,no,no,yes,i,none,exotic,not_classified,no,not_zoonotic,pass1
+listeriosis,not_classified,no,no,no,no,,eu_ah;eu_zoo;eu_hum;us_nndss,endemic,not_classified,not_classified,not_classified,pass1
+loose_shell_syndrome,woah=no_page;taylor=no,no,no,no,yes,k,none,exotic,not_classified,no,not_zoonotic,pass1
+lujo_haemorrhagic_fever,woah=no_page;taylor=no,no,no,no,no,,us_nndss,exotic,not_classified,no,not_zoonotic,pass1
+lumpy_skin_disease,woah=no;taylor=no,no,no,no,yes,b,woah;eu_ah;us_nlrad,endemic,both,no,not_zoonotic,pass1
+lyme_disease,woah=no;taylor=yes,no,no,no,no,,eu_hum;us_nndss,endemic,not_classified,no,not_zoonotic,pass1
+lymphogranuloma_venereum,woah=no_page;taylor=yes,no,no,no,no,,eu_hum,sporadic,not_classified,yes,,pass1
+maedi_visna,woah=no;taylor=no,no,no,no,yes,c,woah;us_nlrad,exotic,domestic,no,not_zoonotic,pass1
+malaria,woah=no;taylor=yes,no,yes,yes,no,,eu_hum;us_nndss,endemic,not_classified,no,not_zoonotic,pass1
+malignant_catarrhal_fever,woah=no_page;taylor=no,no,no,no,yes,b,us_nlrad,endemic,domestic,no,not_zoonotic,pass1

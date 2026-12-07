@@ -1,0 +1,10 @@
+hepatitis_e
+hepatopancreatic_parvovirus_infection
+hiv_infection
+ichthyophthirius_multifiliis_infection
+ili
+infectious_bovine_rhinotracheitis
+infectious_bursal_disease
+infectious_haematopoietic_necrosis
+infectious_hypodermal_and_haematopoietic_necrosis
+infectious_myonecrosis

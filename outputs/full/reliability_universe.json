@@ -1,0 +1,11 @@
+{
+  "n_cells": 2519,
+  "percent_agreement": 0.9285430726478762,
+  "alpha_nominal": 0.9039113219331051,
+  "n_pairable": 2419,
+  "n_one_side_absent": 100,
+  "n_both_blank": 235,
+  "n_missing_key": 0,
+  "n_cells_ordinal_endemicity": 229,
+  "alpha_ordinal_endemicity": 0.9850239618846383
+}

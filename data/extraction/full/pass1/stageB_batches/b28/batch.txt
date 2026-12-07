@@ -1,0 +1,10 @@
+tetanus
+tetrahedral_baculovirosis
+theileriosis
+tick_borne_encephalitis
+tilapia_lake_virus_infection
+toxic_shock_syndrome
+toxoplasmosis
+transmissible_gastroenteritis
+trichinellosis
+trichomonosis

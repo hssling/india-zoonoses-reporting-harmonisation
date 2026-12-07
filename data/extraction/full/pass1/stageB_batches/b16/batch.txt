@@ -1,0 +1,10 @@
+infectious_pancreatic_necrosis
+infectious_salmon_anaemia
+infectious_spleen_and_kidney_necrosis
+influenza
+influenza_paediatric_mortality
+invasive_haemophilus_influenzae_disease
+invasive_pneumococcal_disease
+jamestown_canyon_virus_disease
+japanese_encephalitis
+kala_azar

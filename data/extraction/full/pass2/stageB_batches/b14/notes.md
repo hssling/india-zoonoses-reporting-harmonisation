@@ -1,0 +1,20 @@
+# Notes, stage B batch b14 (pass2)
+
+## Disease names without a synonym row
+none
+
+## Registered governing sources not available to me, and cells made unlocated
+Not applicable to the universe stage (no facts or ratings coded). All sources the universe cells needed were among my folders. Not among my folders: ihip_casedef_manual (no text registered), pcicda_act_2009_gazette is present as OCR only, and the Aquatic Animal Health Manual and Aquatic Code disease pages are not registered, which matters for haplosporidium_nelsoni_infection (see below).
+
+## Sources whose absence made universe cells not_classified
+No source was missing for a cell. I wrote not_classified in `endemicity` and `host_stratum` where manual 9.2 does not need them: they decide nothing for an out-of-scope disease (not_zoonotic), and I did not code them to save checking cases that cannot change in_scope. These cells are not findings. Affected: endemicity for hantavirus_pulmonary_syndrome, haplosporidium_nelsoni_infection, heartwater, hepatitis_b, hepatitis_c; host_stratum for the same five and for hepatitis_a.
+- hepatitis_a host_stratum: manual 9.5 (domestic / both / wildlife_vector_only) does not settle a human-maintained agent that Taylor 2001 records as zoonotic; no WOAH page or chapter exists and no peer-reviewed source on domestic-animal hosts was found in my folders, so I wrote not_classified.
+
+## Cases where a manual rule did not settle a value or rating
+- heartwater, zoonotic_ref (manual 9.3): the WOAH page and Manual chapter say E. ruminantium was "strongly suspected" in several cases of fatal human encephalitis (molecular evidence only) and that isolation is needed before it can be considered a human pathogen. 9.3 gives no rule for suspected human infection. I coded woah=no (no statement that humans are infected), which makes the disease not_zoonotic under the primary rule. If the author reads the text as stating human infection, woah=yes and heartwater (on Schedule group a, serial 65(O) item 9) would be in scope.
+- hantavirus_pulmonary_syndrome, zoonotic_ref (9.3): the WOAH page (Hantavirosis) exists and describes a non-listed wildlife disease; it says nothing about human infection, so woah=no and the primary rule (woah=yes, or woah=no_page and taylor=yes) gives not zoonotic although taylor=yes. S1(b) would count it. The agent link (Sin Nombre virus, Andes virus) comes from the PubMed query translation, not from Taylor or WOAH.
+- haplosporidium_nelsoni_infection (9.3): coded woah=no_page from the WOAH animal-diseases index and Manual contents; the Aquatic Manual is not registered, so a WOAH aquatic page or chapter cannot be excluded beyond the index. USDA NLRAD lists the disease (flag us_nlrad); WOAH Aquatic Code chapter 1.3 in my folder does not name Haplosporidium nelsoni.
+- hendra_virus_disease, host_stratum (9.5): the agent is not reported from India; the question is phrased "in India". I coded `both` from the WOAH text on the agent (horses amplify and infect humans; fruit bats are the reservoir). The WOAH index also lists a separate page "Hendra Virus (HeV) Infection" that is not among my folders.
+- hendra_virus_disease, endemicity (9.4): WAHIS India export has no Hendra row, so no WAHIS status; coded exotic from the absence of any peer-reviewed local report.
+- hepatitis_a: in scope because woah=no_page and taylor=yes make it zoonotic under the primary rule (9.3) and it is its own entry on the 2024 L-form (idsp_lform_casedef_2024 p002). It is not an entry on the 2024 P form (only the syndrome "Acute Viral Hepatitis" appears, 6.1), so on_idsp_p=no. "Duck virus hepatitis" on the Schedule (group for poultry) and in WOAH/USDA lists is a different disease and was not counted for hepatitis_a.
+- benchmark_flags: all seven benchmark texts (woah_tahc_ch1_3, woah_aahc_ch1_3, who_ihr_2005_consolidated, eu_reg_2016_429 with eu_reg_2018_1882, eu_dir_2003_99, eu_dec_2018_945, cdc_nndss_nnc_2026, usda_nlrad_2026) were in my folders; flags are from text searches of those pages (hepatitis A: eu_dir_2003_99 p008 Annex I part B; eu_dec_2018_945 p004; cdc p004).

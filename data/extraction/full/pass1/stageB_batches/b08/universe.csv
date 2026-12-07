@@ -1,0 +1,11 @@
+disease_id,zoonotic_ref,on_priority,on_idsp_p,on_idsp_l,on_animal_schedule,schedule_group,benchmark_flags,endemicity,host_stratum,in_scope,exclusion_reason,extractor
+congenital_oropouche_virus_disease,woah=no_page;taylor=yes,no,no,no,no,,us_nndss,exotic,not_classified,no,benchmark_only_exotic,pass1
+congenital_rubella_syndrome,woah=no_page;taylor=no,no,no,no,no,,eu_hum;us_nndss,endemic,not_classified,no,not_zoonotic,pass1
+congenital_syphilis,woah=no_page;taylor=no,no,no,no,no,,eu_hum;us_nndss,sporadic,not_classified,no,not_zoonotic,pass1
+congenital_toxoplasmosis,woah=no_page;taylor=yes,no,no,no,no,,eu_hum,sporadic,domestic,yes,,pass1
+congenital_zika_virus_disease,woah=no_page;taylor=yes,no,no,no,no,,eu_hum;us_nndss,sporadic,wildlife_vector_only,yes,,pass1
+contagious_agalactia,woah=no;taylor=no,no,no,no,yes,c,woah;us_nlrad,exotic,domestic,no,not_zoonotic,pass1
+contagious_bovine_pleuropneumonia,woah=no;taylor=no,no,no,no,yes,b,woah;eu_ah;us_nlrad,exotic,domestic,no,not_zoonotic,pass1
+contagious_caprine_pleuropneumonia,woah=no;taylor=no,no,no,no,yes,c,woah;eu_ah;us_nlrad,endemic,domestic,no,not_zoonotic,pass1
+contagious_equine_metritis,woah=no;taylor=no,no,no,no,yes,d,woah;eu_ah;us_nlrad,exotic,domestic,no,not_zoonotic,pass1
+covid_19,woah=yes;taylor=not_checked,no,no,no,no,,us_nlrad,endemic,not_classified,yes,,pass1

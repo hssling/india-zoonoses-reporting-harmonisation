@@ -1,0 +1,11 @@
+disease_id,zoonotic_ref,on_priority,on_idsp_p,on_idsp_l,on_animal_schedule,schedule_group,benchmark_flags,endemicity,host_stratum,in_scope,exclusion_reason,extractor
+edwardsiella_tarda_infection,woah=no_page;taylor=yes,no,no,no,yes,i,none,sporadic,not_classified,yes,,pass1
+ehrlichiosis,woah=no_page;taylor=yes,no,no,no,no,,us_nndss,endemic,both,yes,,pass1
+enteric_fever,woah=no_page;taylor=no,no,yes,yes,no,,eu_hum;us_nndss,endemic,not_classified,no,not_zoonotic,pass1
+enteric_septicaemia_of_catfish,woah=no_page;taylor=no,no,no,no,yes,i,none,sporadic,not_classified,no,not_zoonotic,pass1
+enterocytozoon_hepatopenaei_infection,woah=no_page;taylor=no,no,no,no,no,,us_nlrad,endemic,not_classified,no,not_zoonotic,pass1
+enzootic_abortion_of_ewes,woah=yes;taylor=no,no,no,no,yes,c,woah;us_nlrad,sporadic,domestic,yes,,pass1
+enzootic_bovine_leucosis,woah=no;taylor=no,no,no,no,yes,b,woah;eu_ah;us_nlrad,exotic,domestic,no,not_zoonotic,pass1
+epizootic_haematopoietic_necrosis,woah=no;taylor=no,no,no,no,yes,i,woah;eu_ah;us_nlrad,exotic,not_classified,no,not_zoonotic,pass1
+epizootic_haemorrhagic_disease,woah=no;taylor=no,no,no,no,yes,a,woah;eu_ah;us_nlrad,exotic,both,no,not_zoonotic,pass1
+epizootic_ulcerative_syndrome,woah=no;taylor=no,no,no,no,yes,i,woah;eu_ah;us_nlrad,endemic,not_classified,no,not_zoonotic,pass1

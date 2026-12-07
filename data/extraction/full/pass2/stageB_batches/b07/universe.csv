@@ -1,0 +1,11 @@
+disease_id,zoonotic_ref,on_priority,on_idsp_p,on_idsp_l,on_animal_schedule,schedule_group,benchmark_flags,endemicity,host_stratum,in_scope,exclusion_reason,extractor
+chancroid,woah=no_page;taylor=no,no,no,no,no,,us_nndss,not_classified,not_classified,no,not_zoonotic,pass2
+chandipura_virus_disease,woah=no_page;taylor=yes,no,no,no,no,,none,endemic,wildlife_vector_only,no,not_classified,pass2
+chapare_haemorrhagic_fever,woah=no_page;taylor=no,no,no,no,no,,us_nndss,not_classified,not_classified,no,not_zoonotic,pass2
+chickenpox,woah=no_page;taylor=no,no,yes,yes,no,,us_nndss,not_classified,not_classified,no,not_zoonotic,pass2
+chikungunya,woah=no_page;taylor=yes,no,yes,yes,no,,eu_hum;us_nndss,endemic,wildlife_vector_only,yes,,pass2
+chlamydia_trachomatis_infection,woah=no_page;taylor=yes,no,no,no,no,,eu_hum;us_nndss,endemic,not_classified,yes,,pass2
+cholera,woah=no_page;taylor=no,no,no,yes,no,,ihr;eu_hum;us_nndss,not_classified,not_classified,no,not_zoonotic,pass2
+chronic_wasting_disease,woah=no;taylor=no,no,no,no,no,,us_nlrad,not_classified,not_classified,no,not_zoonotic,pass2
+classical_swine_fever,woah=no;taylor=no,no,no,no,yes,e,woah;eu_ah;us_nlrad,not_classified,not_classified,no,not_zoonotic,pass2
+coccidioidomycosis,woah=no_page;taylor=yes,no,no,no,no,,us_nndss,exotic,not_classified,no,benchmark_only_exotic,pass2

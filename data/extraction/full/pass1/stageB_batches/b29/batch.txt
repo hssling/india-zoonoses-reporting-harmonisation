@@ -1,0 +1,10 @@
+trivittatus_virus_disease
+tropilaelaps_infestation
+trypanosomosis
+tuberculosis
+tuberculosis_other_than_m_bovis
+tularemia
+turbot_reddish_body_iridovirus_infection
+turkey_rhinotracheitis
+undiagnosed_haemorrhagic_fevers
+varroosis

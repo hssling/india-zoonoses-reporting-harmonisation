@@ -1,0 +1,10 @@
+fowl_cholera
+fowl_typhoid
+gaffkemia
+giardiasis
+glanders
+gonorrhoea
+grouper_iridoviral_disease
+gyrodactylosis
+haemolytic_uraemic_syndrome
+haemorrhagic_septicaemia

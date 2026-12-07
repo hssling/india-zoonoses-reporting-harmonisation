@@ -1,0 +1,10 @@
+porcine_cysticercosis
+porcine_reproductive_and_respiratory_syndrome
+powassan_virus_disease
+pullorum_disease
+q_fever
+rabbit_haemorrhagic_disease
+rabies
+ranavirus_infection
+red_sea_bream_iridoviral_disease
+rift_valley_fever

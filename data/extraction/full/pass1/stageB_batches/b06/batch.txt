@@ -1,0 +1,10 @@
+california_serogroup_virus_disease
+caligus_infestation
+camelpox
+campylobacteriosis
+cancer
+candida_auris
+candida_auris_screening
+caprine_arthritis_encephalitis
+carbapenemase_producing_organisms
+carbapenemase_producing_organisms_screening

@@ -1,0 +1,10 @@
+staphylococcus_aureus_infection
+staphylococcus_aureus_visa
+staphylococcus_aureus_vrsa
+strangles
+streptococcal_toxic_shock_syndrome
+streptococcus_iniae_infection
+surra
+swine_vesicular_disease
+syphilis
+taura_syndrome

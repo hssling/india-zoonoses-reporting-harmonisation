@@ -1,0 +1,11 @@
+disease_id,zoonotic_ref,on_priority,on_idsp_p,on_idsp_l,on_animal_schedule,schedule_group,benchmark_flags,endemicity,host_stratum,in_scope,exclusion_reason,extractor
+fowl_cholera,woah=no_page;taylor=yes,no,no,no,yes,f,none,not_classified,not_classified,yes,,pass2
+fowl_typhoid,woah=no;taylor=no,no,no,no,yes,f,woah;us_nlrad,sporadic,domestic,no,not_zoonotic,pass2
+gaffkemia,not_classified,no,no,no,yes,k,none,exotic,not_classified,not_classified,not_classified,pass2
+giardiasis,woah=no_page;taylor=yes,no,no,no,no,,eu_hum;us_nndss,endemic,not_classified,yes,,pass2
+glanders,woah=yes;taylor=not_checked,no,no,no,yes,d,woah;eu_ah;us_nlrad,endemic,domestic,yes,,pass2
+gonorrhoea,woah=no_page;taylor=no,no,no,no,no,,eu_hum;us_nndss,endemic,not_classified,no,not_zoonotic,pass2
+grouper_iridoviral_disease,woah=no_page;taylor=no,no,no,no,yes,i,none,exotic,not_classified,no,not_zoonotic,pass2
+gyrodactylosis,woah=no_page;taylor=no,no,no,no,no,,woah;us_nlrad,exotic,not_classified,no,not_zoonotic,pass2
+haemolytic_uraemic_syndrome,woah=no_page;taylor=yes,no,no,no,no,,eu_hum;us_nndss,not_classified,not_classified,not_classified,not_classified,pass2
+haemorrhagic_septicaemia,woah=no;taylor=yes,no,no,no,yes,b,woah;us_nlrad,endemic,domestic,no,not_zoonotic,pass2

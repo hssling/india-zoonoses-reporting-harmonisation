@@ -1,0 +1,11 @@
+disease_id,zoonotic_ref,on_priority,on_idsp_p,on_idsp_l,on_animal_schedule,schedule_group,benchmark_flags,endemicity,host_stratum,in_scope,exclusion_reason,extractor
+bacterial_kidney_disease,woah=no_page;taylor=no,no,no,no,no,,none,exotic,not_classified,no,not_zoonotic,pass1
+batrachochytrium_dendrobatidis_infection,woah=no_page;taylor=no,no,no,no,yes,l,woah;us_nlrad,exotic,not_classified,no,not_zoonotic,pass1
+batrachochytrium_salamandrivorans_infection,woah=no_page;taylor=no,no,no,no,no,,woah;eu_ah;us_nlrad,exotic,not_classified,no,not_zoonotic,pass1
+bluetongue,woah=no;taylor=no,no,no,no,yes,a,woah;eu_ah;us_nlrad,endemic,both,no,not_zoonotic,pass1
+bolivian_haemorrhagic_fever,woah=no_page;taylor=yes,no,no,no,no,,us_nndss,exotic,not_classified,no,benchmark_only_exotic,pass1
+bonamia_exitiosa_infection,woah=no_page;taylor=no,no,no,no,yes,j,woah;eu_ah;us_nlrad,exotic,not_classified,no,not_zoonotic,pass1
+bonamia_ostreae_infection,woah=no_page;taylor=no,no,no,no,yes,j,woah;eu_ah;us_nlrad,exotic,not_classified,no,not_zoonotic,pass1
+borreliosis,woah=no;taylor=yes,no,no,no,no,,eu_zoo,endemic,not_classified,no,not_zoonotic,pass1
+botulism,woah=no;taylor=yes,no,no,no,no,,eu_zoo;eu_hum;us_nndss,exotic,not_classified,no,not_zoonotic,pass1
+bovine_anaplasmosis,woah=no;taylor=no,no,no,no,yes,b,woah;us_nlrad,endemic,both,no,not_zoonotic,pass1

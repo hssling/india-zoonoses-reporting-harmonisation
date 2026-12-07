@@ -1,0 +1,10 @@
+bovine_babesiosis
+bovine_genital_campylobacteriosis
+bovine_mycoplasmosis
+bovine_spongiform_encephalopathy
+bovine_tuberculosis
+bovine_viral_diarrhoea
+brazilian_haemorrhagic_fever
+brucellosis
+calicivirus_infection
+california_encephalitis_virus_disease

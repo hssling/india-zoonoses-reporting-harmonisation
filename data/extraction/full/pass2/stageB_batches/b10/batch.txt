@@ -1,0 +1,10 @@
+deformed_wing_virus_variant_c
+dengue
+diphtheria
+dog_bite
+dourine
+duck_virus_hepatitis
+dysentery
+eastern_equine_encephalomyelitis
+ebola_virus_disease
+echinococcosis

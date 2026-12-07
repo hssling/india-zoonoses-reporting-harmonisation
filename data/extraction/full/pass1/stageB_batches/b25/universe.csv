@@ -1,0 +1,11 @@
+disease_id,zoonotic_ref,on_priority,on_idsp_p,on_idsp_l,on_animal_schedule,schedule_group,benchmark_flags,endemicity,host_stratum,in_scope,exclusion_reason,extractor
+sheep_pox_and_goat_pox,woah=no;taylor=no,no,no,no,yes,c,woah;eu_ah;us_nlrad,endemic,domestic,no,not_zoonotic,pass1
+shiga_toxin_producing_e_coli_infection,woah=yes;taylor=not_checked,no,no,no,no,,eu_ah;eu_zoo;eu_hum;us_nndss,endemic,domestic,yes,,pass1
+shigellosis,woah=no_page;taylor=yes,no,no,yes,no,,eu_hum;us_nndss,endemic,not_classified,yes,,pass1
+silicosis,woah=no_page;taylor=no,no,no,no,no,,us_nndss,not_classified,not_classified,no,not_zoonotic,pass1
+simbu_serogroup_orthobunyavirus_infection,woah=no;taylor=no,no,no,no,no,,us_nlrad,sporadic,both,no,not_zoonotic,pass1
+slot_any_other,not_classified,no,no,no,no,,none,not_classified,not_classified,no,syndrome_or_slot,pass1
+slot_national_or_regional_concern,not_classified,no,no,no,no,,ihr,not_classified,not_classified,no,syndrome_or_slot,pass1
+slot_other_zoonoses,not_classified,no,no,no,no,,eu_zoo,not_classified,not_classified,no,syndrome_or_slot,pass1
+slot_state_specific_disease,not_classified,no,no,no,no,,none,not_classified,not_classified,no,syndrome_or_slot,pass1
+slot_unusual_syndromes,not_classified,no,no,no,no,,none,not_classified,not_classified,no,syndrome_or_slot,pass1

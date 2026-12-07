@@ -1,0 +1,10 @@
+covid_19_paediatric_mortality
+crayfish_plague
+creutzfeldt_jakob_disease
+crimean_congo_haemorrhagic_fever
+cronobacter_invasive_infection
+cryptosporidiosis
+cyclosporiasis
+cysticercosis
+dactylogyrus_infestation
+decapod_iridescent_virus_1_infection

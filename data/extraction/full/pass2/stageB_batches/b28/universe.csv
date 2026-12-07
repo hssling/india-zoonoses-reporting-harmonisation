@@ -1,0 +1,11 @@
+disease_id,zoonotic_ref,on_priority,on_idsp_p,on_idsp_l,on_animal_schedule,schedule_group,benchmark_flags,endemicity,host_stratum,in_scope,exclusion_reason,extractor
+tetanus,woah=no_page;taylor=yes,no,no,no,no,,eu_hum;us_nndss,endemic,not_classified,yes,,pass2
+tetrahedral_baculovirosis,woah=no_page;taylor=no,no,no,no,no,,none,exotic,not_classified,no,not_zoonotic,pass2
+theileriosis,woah=no;taylor=no,no,no,no,yes,b+c,woah;us_nlrad,endemic,both,no,not_zoonotic,pass2
+tick_borne_encephalitis,woah=no;taylor=yes,no,no,no,no,,eu_hum,exotic,wildlife_vector_only,no,not_zoonotic,pass2
+tilapia_lake_virus_infection,woah=no_page;taylor=no,no,no,no,no,,woah;us_nlrad,sporadic,not_classified,no,not_zoonotic,pass2
+toxic_shock_syndrome,not_classified,no,no,no,no,,us_nndss,not_classified,not_classified,not_classified,not_classified,pass2
+toxoplasmosis,woah=no_page;taylor=yes,no,no,no,no,,eu_zoo,endemic,domestic,yes,,pass2
+transmissible_gastroenteritis,woah=no;taylor=no,no,no,no,yes,e,woah;us_nlrad,exotic,domestic,no,not_zoonotic,pass2
+trichinellosis,woah=yes;taylor=not_checked,no,no,no,yes,a,woah;eu_ah;eu_zoo;eu_hum;us_nndss;us_nlrad,sporadic,both,yes,,pass2
+trichomonosis,woah=yes;taylor=not_checked,no,no,no,yes,b,woah;eu_ah;us_nlrad,exotic,domestic,yes,,pass2

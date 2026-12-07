@@ -1,0 +1,10 @@
+venezuelan_equine_encephalomyelitis
+venezuelan_haemorrhagic_fever
+vesicular_stomatitis
+vibrio_anguillarum_infection
+vibriosis
+viral_encephalopathy_and_retinopathy
+viral_haemorrhagic_fevers
+viral_haemorrhagic_septicaemia
+waterborne_disease_outbreaks
+welders_anthrax

@@ -1,0 +1,10 @@
+sheep_pox_and_goat_pox
+shiga_toxin_producing_e_coli_infection
+shigellosis
+silicosis
+simbu_serogroup_orthobunyavirus_infection
+slot_any_other
+slot_national_or_regional_concern
+slot_other_zoonoses
+slot_state_specific_disease
+slot_unusual_syndromes
