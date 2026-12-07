@@ -6,7 +6,7 @@ Exit code 0 when clean, 1 otherwise. Run from the repository root.
 Without --stage: the six-file check of docs/EXTRACTION_PROMPT.md (zrh.passcheck.check_pass), unchanged.
 --stage universe: the universe stage B check of docs/UNIVERSE_STAGE_B_PROMPT.md (Task 4d, ruling P2-R48; addendum
 ADD-3; zrh.passcheck.check_universe_stage): universe.csv, universe_sources.csv and notes.md only, and in a full run
-universe.csv holds exactly the ids of the folder's batch.txt; a facts, ratings or state_matrix file is a problem.
+universe.csv holds exactly the ids of the folder's batch.txt (the universe's pass-level file; facts and ratings use batch_facts.txt, checked by 02_compare_passes and 05_batches); a facts, ratings or state_matrix file is a problem.
 """
 import sys
 from pathlib import Path

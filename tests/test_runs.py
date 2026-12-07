@@ -111,8 +111,27 @@ def _full_root(tmp_path, p1_ids, p2_ids, batch):
         d = run_paths(tmp_path, "full").pass_dir(name)
         d.mkdir(parents=True)
         pd.DataFrame([_fact(i, "weekly", name) for i in ids]).to_csv(d / "facts.csv", index=False)
-        (d / "batch.txt").write_text("\n".join(batch) + "\n", encoding="utf-8")
+        (d / "batch_facts.txt").write_text("\n".join(batch) + "\n", encoding="utf-8")
     return tmp_path
+
+
+def test_facts_checks_read_batch_facts(tmp_path):
+    """P2-R88: facts and ratings read batch_facts.txt; the universe reads batch.txt (306 ids stays valid)."""
+    from zrh.runs import run_batch
+    root = _full_root(tmp_path, ["disease_a", "disease_b"], ["disease_a", "disease_b"], ["disease_a", "disease_b"])
+    full = run_paths(root, "full")
+    for name in ("pass1", "pass2"):
+        (full.pass_dir(name) / "batch.txt").write_text("disease_a\ndisease_b\ndisease_x\n", encoding="utf-8")
+        (full.pass_dir(name) / "batch_facts.txt").write_text("disease_a\ndisease_b\n", encoding="utf-8")
+    assert run_batch(full, "universe") == {"disease_a", "disease_b", "disease_x"}
+    assert run_batch(full, "facts") == run_batch(full, "ratings") == {"disease_a", "disease_b"}
+    assert COMPARE.main(root=root, run="full", table="facts") == 0
+    (tmp_path / "other").mkdir()
+    root2 = _full_root(tmp_path / "other", ["disease_a"], ["disease_a"], ["disease_a"])
+    (run_paths(root2, "full").pass_dir("pass1") / "batch.txt").write_text("disease_a\n", encoding="utf-8")
+    (run_paths(root2, "full").pass_dir("pass1") / "batch_facts.txt").unlink()
+    with pytest.raises(SystemExit, match="batch_facts.txt"):  # the universe's batch.txt is not read for facts
+        COMPARE.main(root=root2, run="full", table="facts")
 
 
 def test_full_compare_refuses_batch_mismatch(tmp_path):
@@ -129,8 +148,8 @@ def test_full_compare_refuses_batch_mismatch(tmp_path):
 
 def test_full_compare_refuses_a_missing_batch_file(tmp_path):
     root = _full_root(tmp_path, ["disease_a"], ["disease_a"], ["disease_a"])
-    (run_paths(root, "full").pass_dir("pass1") / "batch.txt").unlink()
-    with pytest.raises(SystemExit, match="batch.txt"):
+    (run_paths(root, "full").pass_dir("pass1") / "batch_facts.txt").unlink()
+    with pytest.raises(SystemExit, match="batch_facts.txt"):
         COMPARE.main(root=root, run="full", table="facts")
 
 
@@ -306,10 +325,10 @@ def test_ratings_keep_exact_batch_equality(tmp_path):
 def test_the_two_batch_files_must_be_identical(tmp_path):
     root = _full_root(tmp_path, ["disease_a"], ["disease_a"], ["disease_a"])
     _with_ratings(root, ["disease_a"])
-    (run_paths(root, "full").pass_dir("pass2") / "batch.txt").write_text("disease_a\ndisease_c\n", encoding="utf-8")
-    (run_paths(root, "full").pass_dir("pass1") / "batch.txt").write_text("disease_a\ndisease_b\n", encoding="utf-8")
+    (run_paths(root, "full").pass_dir("pass2") / "batch_facts.txt").write_text("disease_a\ndisease_c\n", encoding="utf-8")
+    (run_paths(root, "full").pass_dir("pass1") / "batch_facts.txt").write_text("disease_a\ndisease_b\n", encoding="utf-8")
     for table in ("facts", "ratings"):
         with pytest.raises(SystemExit) as e:
             COMPARE.main(root=root, run="full", table=table)
         msg = str(e.value)
-        assert "batch.txt" in msg and "disease_b" in msg and "disease_c" in msg and "differ" in msg
+        assert "batch_facts.txt" in msg and "disease_b" in msg and "disease_c" in msg and "differ" in msg

@@ -249,6 +249,32 @@ def test_split_facts_goes_to_the_task5_batches_folder(tmp_path):
     assert (p1.parent / "batches_facts.csv").exists()
 
 
+def test_split_facts_coexists_with_universe_batch(tmp_path):
+    """P2-R88: the pass-level batch file is table-specific; the universe's batch.txt (306 ids) is left byte-identical."""
+    root = _root(tmp_path, ["a", "b", "c"])
+    p1, p2 = _passes(root)
+    for p in (p1, p2):
+        p.mkdir(parents=True)
+        (p / "batch.txt").write_bytes(b"a\nb\nc\nz\n")
+    before = {p.name: (p / "batch.txt").read_bytes() for p in (p1, p2)}
+    B.split(root, "facts", ["a", "b"], (p1, p2), max_ids=1)
+    for p in (p1, p2):
+        assert (p / "batch.txt").read_bytes() == before[p.name]
+        assert (p / "batch_facts.txt").read_bytes() == b"a\nb\n"
+        assert (p / "batches" / "b01" / "batch.txt").read_bytes() == b"a\n"
+    assert B.split(root, "facts", ["a", "b"], (p1, p2), max_ids=1) == [["a"], ["b"]]  # re-run is allowed
+    with pytest.raises(SystemExit, match="batch_facts.txt"):
+        B.split(root, "facts", ["a", "c"], (p1, p2), max_ids=1)
+
+
+def test_pass_batch_file_mapping():
+    from zrh.runs import pass_batch_file
+    assert pass_batch_file("universe") == "batch.txt"
+    assert pass_batch_file("facts") == pass_batch_file("ratings") == "batch_facts.txt"
+    with pytest.raises(ValueError):
+        pass_batch_file("state_matrix")
+
+
 @pytest.mark.parametrize("case", ["other_file", "different_batch", "pass_batch", "stray_batch", "plan_file"])
 def test_split_refuses_to_overwrite_and_writes_nothing(tmp_path, case):
     ids = ["a", "b", "c"]
@@ -479,6 +505,18 @@ def test_concat_facts_takes_only_facts_and_ratings(tmp_path):
     assert list(f["disease_id"]) == ["a", "b"]               # c is G1: no facts row (P2-R5)
     r = pd.read_csv(p1 / "ratings.csv", dtype=str, keep_default_na=False)
     assert list(r["disease_id"].unique()) == ["a", "b", "c"] and len(r) == 30
+
+
+def test_concat_facts_against_batch_facts(tmp_path):
+    root, p1, _ = _facts_staged(tmp_path)
+    (p1 / "batch.txt").write_text("a\nb\nc\nd\ne\n", encoding="utf-8")  # a universe file: ignored for facts
+    assert sorted(x.name for x in B.concat(root, "facts", p1)) == ["facts.csv", "ratings.csv"]
+    (p1 / "facts.csv").unlink()
+    (p1 / "ratings.csv").unlink()
+    (p1 / "batch_facts.txt").write_text("a\nb\nc\nd\n", encoding="utf-8")
+    _refused(root, "facts", p1, r"batch_facts\.txt.*\['d'\]")
+    (p1 / "batch_facts.txt").unlink()
+    _refused(root, "facts", p1, "batch_facts.txt")
 
 
 def test_concat_facts_refuses_a_batch_that_fails_the_pass_check(tmp_path):

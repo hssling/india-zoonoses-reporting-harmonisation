@@ -29,6 +29,10 @@ RECHECK_STEM = "recheck_author_check"
 UNIVERSE_RECHECK_STEM = "recheck_universe"
 RELEASE_COLS = ["table", "event", "file", "sha256", "utc_time"]
 BATCH_FILE = "batch.txt"
+# The pass-level batch file is table-specific (ruling P2-R88): the universe keeps `batch.txt` (all candidate ids);
+# facts and ratings (the in-scope ids, Task 5) use `batch_facts.txt`, so both tables live in the same pass folders.
+# A batch folder (batches/bNN, stageB_batches/bNN) always has its own `batch.txt`.
+PASS_BATCH_FILES = {"universe": BATCH_FILE, "facts": "batch_facts.txt", "ratings": "batch_facts.txt"}
 PENDING = "pending"
 # The entry a blind unit needs for a documented blinded claim: the author typed the value into the file directly.
 AUTHOR_DIRECT = "author_direct"
@@ -109,9 +113,20 @@ def resolve_run(run: str | None, pilot: bool = False) -> str:
 
 # ---------------------------------------------------------------- full-run batch check
 
-def read_batch(pass_dir: Path) -> set[str]:
-    """The disease_ids of a pass's batch (`batch.txt`, one id per line, written by the controller)."""
-    path = Path(pass_dir) / BATCH_FILE
+def pass_batch_file(table: str) -> str:
+    """The pass-level batch file name of a table: universe -> batch.txt; facts and ratings -> batch_facts.txt."""
+    try:
+        return PASS_BATCH_FILES[table]
+    except KeyError:
+        raise ValueError(f"no pass-level batch file for table {table!r} (one of {', '.join(PASS_BATCH_FILES)})") \
+            from None
+
+
+def read_batch(pass_dir: Path, table: str = "universe") -> set[str]:
+    """The disease_ids of a pass's batch (the table's pass-level file, `pass_batch_file(table)`: batch.txt for the
+    universe and for any folder that is not a pass folder, batch_facts.txt for facts and ratings; one id per line,
+    written by the controller)."""
+    path = Path(pass_dir) / pass_batch_file(table)
     if not path.exists():
         raise SystemExit(f"missing {path}: a full run compares a pass only against its batch (one disease_id per "
                          "line, written by the controller)")
@@ -127,12 +142,12 @@ def batch_problems(batch: set[str], ids, name: str) -> list[str]:
     return [f"{name}: missing from the pass {missing}; not in the batch {extra}"]
 
 
-def run_batch(paths: RunPaths) -> set[str]:
-    """The run's batch: pass1's and pass2's `batch.txt` must list the same disease_ids (fix round 1), else
-    SystemExit naming the ids found in one file only."""
-    b1, b2 = read_batch(paths.pass_dir("pass1")), read_batch(paths.pass_dir("pass2"))
+def run_batch(paths: RunPaths, table: str = "universe") -> set[str]:
+    """The run's batch for `table`: pass1's and pass2's pass-level batch file (`pass_batch_file(table)`) must list
+    the same disease_ids (fix round 1), else SystemExit naming the ids found in one file only."""
+    b1, b2 = read_batch(paths.pass_dir("pass1"), table), read_batch(paths.pass_dir("pass2"), table)
     if b1 != b2:
-        raise SystemExit(f"the two batch.txt files differ: only in pass1 {sorted(b1 - b2)}; only in pass2 "
+        raise SystemExit(f"the two {pass_batch_file(table)} files differ: only in pass1 {sorted(b1 - b2)}; only in pass2 "
                          f"{sorted(b2 - b1)}; both passes must be given the same batch")
     return b1
 

@@ -2,7 +2,7 @@
 
 Stage B (P2-R64) is run in batch subfolders, `<pass>/stageB_batches/bNN/`, one fresh dispatch per batch with the
 unchanged docs/UNIVERSE_STAGE_B_PROMPT.md; Task 5 runs in `<pass>/batches/bNN/` (plan Task 5 step 1). `split` writes
-the same `batch.txt` into each batch folder of BOTH passes, the pass's `batch.txt` (all ids) and the plan file
+the same `batch.txt` into each batch folder of BOTH passes, the pass's batch file (all ids; batch.txt for the universe, batch_facts.txt for facts) and the plan file
 `<run dir>/batches_<table>.csv` (`batch,disease_id,literature_records`). `concat` joins ONE pass's batch outputs into
 that pass's folder: stage B's universe.csv and universe_sources.csv, and notes.md under a `## Batch bNN` header each;
 Task 5's facts.csv and ratings.csv only (P2-R51: the batch folders' universe, State and notes files stay where they
@@ -33,7 +33,7 @@ import pandas as pd
 
 from zrh.capture import LITERATURE_SOURCES, read_captures
 from zrh.passcheck import check_pass, check_universe_stage
-from zrh.runs import BATCH_FILE, batch_problems, facts_batch_problems
+from zrh.runs import BATCH_FILE, batch_problems, facts_batch_problems, pass_batch_file
 
 MAX_IDS = 10
 MAX_RECORDS = 1500
@@ -173,9 +173,10 @@ def _check_target(path: Path, data: bytes, what: str) -> list[str]:
 def split(root: Path, table: str, ids, pass_dirs, max_ids: int = MAX_IDS,
           max_records: int = MAX_RECORDS) -> list[list[str]]:
     """Plan the batches of `ids` (plan_batches with the literature record counts) and write, for BOTH passes, each
-    batch's `batch.txt` into `<pass>/<stageB_batches|batches>/bNN/` and the pass's `batch.txt` (all ids), plus the
-    plan file `<run dir>/batches_<table>.csv`. Refuses (nothing written) if a batch folder holds any file other than
-    an identical batch.txt, a batch folder outside the plan exists, or a pass batch.txt or the plan file differs.
+    batch's `batch.txt` into `<pass>/<stageB_batches|batches>/bNN/` and the pass's table-specific batch file (all
+    ids; zrh.runs.pass_batch_file: batch.txt for the universe, batch_facts.txt for facts; P2-R88), plus the plan
+    file `<run dir>/batches_<table>.csv`. Refuses (nothing written) if a batch folder holds any file other than
+    an identical batch.txt, a batch folder outside the plan exists, or the pass batch file or the plan file differs.
     Returns the plan."""
     if table not in BATCH_ROOTS:
         raise SystemExit(f"unknown table {table!r} (one of {', '.join(BATCH_ROOTS)})")
@@ -213,8 +214,9 @@ def split(root: Path, table: str, ids, pass_dirs, max_ids: int = MAX_IDS,
             problems.extend(_check_target(folder / BATCH_FILE, data, "batch.txt"))
             writes.append((folder / BATCH_FILE, data))
         data = _ids_text(sorted(ids)).encode("utf-8")
-        problems.extend(_check_target(p / BATCH_FILE, data, "the pass's batch.txt"))
-        writes.append((p / BATCH_FILE, data))
+        pass_file = pass_batch_file(table)
+        problems.extend(_check_target(p / pass_file, data, f"the pass's {pass_file}"))
+        writes.append((p / pass_file, data))
     plan_path = p1.resolve().parent / f"batches_{table}.csv"
     data = _plan_csv(plan, names, records).encode("utf-8")
     problems.extend(_check_target(plan_path, data, "the batch plan"))
@@ -273,7 +275,8 @@ def concat(root: Path, table: str, pass_dir: Path) -> list[Path]:
     notes.md; Task 5: facts.csv and ratings.csv only). Refuses, writing nothing, when a batch lacks a required file
     or its batch.txt, fails its pass check (zrh.passcheck.check_universe_stage / check_pass, as 02b runs them) or its
     batch rule, holds rows of a disease outside its batch.txt or of another extractor than the pass, when two
-    batches hold the same disease_id, when the union of the batch ids differs from the pass's batch.txt, when a
+    batches hold the same disease_id, when the union of the batch ids differs from the pass's batch file (batch.txt for the universe, batch_facts.txt
+    for facts), when a
     file's header differs between batches, or when a target exists with different content. Rows go in batch order,
     then file order; same inputs give the same bytes (UTF-8, LF, minimal quoting). Returns the files written (an
     identical existing target is left as it is)."""
@@ -284,9 +287,10 @@ def concat(root: Path, table: str, pass_dir: Path) -> list[Path]:
         raise SystemExit(f"{pass_dir}: the pass folder must be pass1 or pass2")
     ex = pass_dir.name
     problems: list[str] = []
-    if not (pass_dir / BATCH_FILE).exists():
-        raise SystemExit(f"concat refused: {pass_dir / BATCH_FILE} is missing (split writes it)")
-    pass_ids = set(_read_ids(pass_dir / BATCH_FILE))
+    pass_file = pass_batch_file(table)
+    if not (pass_dir / pass_file).exists():
+        raise SystemExit(f"concat refused: {pass_dir / pass_file} is missing (split writes it)")
+    pass_ids = set(_read_ids(pass_dir / pass_file))
     dirs, problems = _batch_dirs(pass_dir / BATCH_ROOTS[table])
     if not dirs:
         raise SystemExit("concat refused (nothing written):\n" + "\n".join(problems))
@@ -314,7 +318,7 @@ def concat(root: Path, table: str, pass_dir: Path) -> list[Path]:
                 problems.extend(f"{b.name}: {p}" for p in batch_problems(set(ids), ratings["disease_id"],
                                                                          "ratings.csv"))
     if not problems and set(owner) != pass_ids:
-        problems.append(f"the batches' ids differ from {pass_dir / BATCH_FILE}: in batch.txt only "
+        problems.append(f"the batches' ids differ from {pass_dir / pass_file}: in {pass_file} only "
                         f"{sorted(pass_ids - set(owner))}; in the batches only {sorted(set(owner) - pass_ids)}")
     outputs: list[tuple[Path, bytes]] = []
     if not problems:

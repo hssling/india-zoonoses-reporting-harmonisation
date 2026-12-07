@@ -63,7 +63,7 @@ def _root(tmp_path):
     for name, df in zip(("pass1", "pass2"), _passes()):
         full.pass_dir(name).mkdir(parents=True)
         df.to_csv(full.pass_dir(name) / "facts.csv", index=False)
-        (full.pass_dir(name) / "batch.txt").write_text("disease_a\ndisease_b\n", encoding="utf-8")
+        (full.pass_dir(name) / "batch_facts.txt").write_text("disease_a\ndisease_b\n", encoding="utf-8")
     return tmp_path
 
 

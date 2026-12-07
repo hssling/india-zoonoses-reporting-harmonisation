@@ -11,7 +11,7 @@ data_local/author/<table>_author_check.xlsx (never overwritten once the author h
 the pilot run therefore stops at that step, its compare CSV and reliability JSON already written).
 
 Full run (Phase 2): reads data/extraction/full/pass1|pass2/<table>.csv under every check (strict). For facts and
-ratings each pass must hold exactly the diseases of its batch (`batch.txt` in the pass folder, one disease_id per
+ratings each pass must hold exactly the diseases of its batch (`batch_facts.txt` in the pass folder, P2-R88; the universe uses `batch.txt`, one disease_id per
 line, written by the controller): otherwise it stops and names each pass's missing and extra disease_ids, and never
 compares the intersection. Writes data/extraction/full/compare_<table>.csv, outputs/full/reliability_<table>.json
 and ONLY the blind workbook data_local/author/full/<table>_blind.xlsx (sheet `blind_sample`: key and pass 1's

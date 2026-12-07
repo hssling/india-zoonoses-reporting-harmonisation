@@ -5,10 +5,11 @@ design: zrh.batches).
           Plan the batches of the ids in FILE (one disease_id per line) by the P2-R64 rule (alphabetical, greedy, at
           most N ids (10) and N captured literature records (1,500) a batch; an id over the record cap alone) and
           write, identically for pass1 and pass2, <pass>/stageB_batches/bNN/batch.txt (universe; stage B) or
-          <pass>/batches/bNN/batch.txt (facts; Task 5), <pass>/batch.txt (all ids), and the plan
+          <pass>/batches/bNN/batch.txt (facts; Task 5), <pass>/batch.txt (universe) or
+          <pass>/batch_facts.txt (facts) (all ids; P2-R88), and the plan
           <run dir>/batches_<table>.csv (batch,disease_id,literature_records). The pass folders default to the full
           run's data/extraction/full/pass1 and pass2. Refuses, writing nothing, if a batch folder already holds pass
-          output or a different batch.txt, or the pass batch.txt or the plan file differs.
+          output or a different batch.txt, or the pass batch file or the plan file differs.
 
   concat  --table universe|facts --pass-dir PASS
           Concatenate ONE pass's batches into its folder: universe -> universe.csv, universe_sources.csv and notes.md

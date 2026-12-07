@@ -68,7 +68,7 @@ def _root(tmp_path):
                       _fact("disease_a", "5", "tier", "confirmed", name, quote=OCR_QUOTE, page="2"),
                       _fact("disease_b", "4", "", b, name)]).to_csv(d / "facts.csv", index=False)
         _ratings(name).to_csv(d / "ratings.csv", index=False)
-        (d / "batch.txt").write_text("disease_a\ndisease_b\n", encoding="utf-8")
+        (d / "batch_facts.txt").write_text("disease_a\ndisease_b\n", encoding="utf-8")
     return tmp_path
 
 

@@ -242,7 +242,7 @@ BATCH_TABLES = ("facts", "ratings")
 def load_pass_pair(root: Path, table: str, run: str, with_quote_check: bool = False):
     """Both passes of `run` under load_checked_pass (strict in a full run, flag-only on the released pilot, R65).
 
-    Full run, facts and ratings (Review Focus 1): the two `batch.txt` files must be identical (zrh.runs.run_batch);
+    Full run, facts and ratings (Review Focus 1): the two `batch_facts.txt` files must be identical (zrh.runs.run_batch; P2-R88);
     ratings must hold exactly the batch's disease_ids; facts may not hold an id outside the batch, and may lack a
     batch disease only if the same pass rates it G1 (ruling P2-R5; zrh.runs.facts_batch_problems). Any problem is a
     SystemExit naming the pass and the ids; the intersection is never compared. Returns (pass1, pass2), each as
@@ -264,7 +264,7 @@ def load_pass_pair(root: Path, table: str, run: str, with_quote_check: bool = Fa
                              + "\n".join(problems))
     if strict and table in BATCH_TABLES:
         paths = run_paths(root, run)
-        batch = run_batch(paths)
+        batch = run_batch(paths, table)
         problems = []
         for name, got in zip(("pass1", "pass2"), out):
             df = got[0] if with_quote_check else got
