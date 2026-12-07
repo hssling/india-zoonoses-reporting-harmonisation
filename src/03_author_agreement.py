@@ -11,6 +11,16 @@ disagreements_written line for it), logs `disagreements_returned` (once per retu
 data/extraction/full/adjudicated/<table>.csv and outputs/full/author_agreement_<table>.json with
 `blinding_documented` (zrh.runs.blinding_documented: the log shows the blind file returned before the disagreements
 were released, unchanged since, every blind entry author_direct).
+Universe re-check (Hold C2, ruling P2-R80): `--run full --table universe --recheck` applies every returned
+recheck_universe[_<k>].xlsx (03b_recheck_workbook.py --run full --table universe; later cycle wins for the same
+cell; a blank author_value / author_note / decision_entry, or an author_value not valid for its column, refuses naming
+the file), each logged `recheck_returned` with its sha256. A re-checked cell takes `author_value` (`not_classified` =
+blank; `none` = blank exclusion_reason) and its row's `adjudication` becomes `author_recheck`; outputs/full/
+author_agreement_universe.json gains `recheck` (n_cells, n_changed, decision_entry_counts, files with sha256) and the
+usual `changes`. Final-table gate: any row with in_scope not yes/no, `no` without an exclusion_reason, or `yes` with
+one is held in adjudicated/pending/universe.csv with pending/universe_flags.json (exit non-zero, next command
+named); otherwise the final table is written. Without --recheck the universe path is as before; a bare --recheck
+(no --table) applies the universe cycles only once they exist.
 Flags in a full run (ruling P2-R6): any flag below keeps that table out of the final folder: the provisional table
 goes to data/extraction/full/adjudicated/pending/<table>.csv with its flags in pending/<table>_flags.json, the other
 tables are still processed, and the run exits non-zero naming the flags and the next command
@@ -61,8 +71,8 @@ import pandas as pd  # noqa: E402
 
 from zrh import REPO_ROOT  # noqa: E402
 from zrh.adjudication import (ENTRY_PROVENANCE, adjudicate, apply_facts_recheck, apply_recheck,  # noqa: E402
-                              author_agreement, full_entry_provenance, ocr_unconfirmed, rating_fact_mismatches,
-                              recheck_changes)
+                              apply_universe_recheck, author_agreement, full_entry_provenance, ocr_unconfirmed,
+                              rating_fact_mismatches, recheck_changes, universe_scope_problems)
 from zrh.capture import read_captures  # noqa: E402
 from zrh.governing import governing_issues  # noqa: E402
 from zrh.passcheck import load_pass_pair, read_register  # noqa: E402
@@ -73,7 +83,7 @@ from zrh.schema import validate_table  # noqa: E402
 from zrh.sources import sha256_file  # noqa: E402
 from zrh.workbook import (FACT_KEY, read_author_workbook, read_blind_workbook,  # noqa: E402
                           read_disagreement_workbook, read_ocr_confirmations, read_recheck_facts,
-                          read_recheck_workbook)
+                          read_recheck_workbook, read_universe_recheck_workbook)
 
 TABLES = ("facts", "ratings", "universe")
 # The re-check workbook's decision_entry cells are blank; the author stated on 2026-12-06 that they entered the
@@ -176,8 +186,8 @@ def _apply_full_recheck(adj: pd.DataFrame, table: str, paths):
     Returns (table, metadata or None, OCR confirmations kept on the workbooks or None). Ratings:
     zrh.adjudication.apply_recheck (the author's rating applied, P2-R7); facts: apply_facts_recheck (every full-run
     workbook must have its `recheck_facts` sheet, P2-R10)."""
-    if table not in ("facts", "ratings"):
-        return adj, None, None  # the universe has no I3/I5/I7 checks, so nothing of it is re-checked
+    if table == "universe":
+        return _apply_universe_recheck(adj, paths)
     books = paths.recheck_cycles()
     if not books:
         raise ValueError(f"re-check workbook not found: {paths.recheck_book(1).name} (run 03b_recheck_workbook.py "
@@ -210,6 +220,30 @@ def _apply_full_recheck(adj: pd.DataFrame, table: str, paths):
                           for _, r in rows.iterrows()],
                  "changes": changes})
     return out, meta, conf
+
+
+def _apply_universe_recheck(adj: pd.DataFrame, paths):
+    """Full run, universe `--recheck` (Hold C2, ruling P2-R80): every returned recheck_universe[_<k>].xlsx applied in
+    order, a later cycle overriding an earlier one for the same cell; the cells take the author's value and their
+    rows `author_recheck`. Every cycle is read (blank or invalid: refused, naming the file) before any is logged
+    (`recheck_returned`, sha256). Returns (table, metadata, None)."""
+    books = paths.universe_recheck_cycles()
+    if not books:
+        raise ValueError(f"universe re-check workbook not found: {paths.universe_recheck_book(1).name} (run "
+                         "03b_recheck_workbook.py --run full --table universe and return it filled)")
+    key = ["disease_id", "column"]
+    for book in books:
+        read_universe_recheck_workbook(book)
+    rows, cycle = _merged_cycles(books, read_universe_recheck_workbook, key)
+    out, changes = apply_universe_recheck(adj, rows)
+    for book in books:
+        _log_event(paths, "universe", book, "recheck_returned")
+    entries = rows["decision_entry"].value_counts()
+    meta = {"n_cells": len(rows), "n_changed": len(changes),
+            "decision_entry_counts": {k: int(v) for k, v in entries.items()},
+            "files": [{"name": b.name, "sha256": sha256_file(b)} for b in books],
+            "changes": [{**c, "cycle": cycle[(c["disease_id"], c["column"])]} for c in changes]}
+    return out, meta, None
 
 
 def _hold_pending(paths, table: str, adj: pd.DataFrame, raised: dict) -> None:
@@ -266,6 +300,15 @@ def _next_step(paths, recheck: bool) -> str:
             f"(applies cycles 1-{n + 1} in order, a later cycle overriding an earlier one)")
 
 
+def _next_step_universe(paths) -> str:
+    """What to run after the re-checked universe is held (P2-R80): the next universe re-check cycle."""
+    n = len(paths.universe_recheck_cycles())
+    return (f"Next: python -I src/03b_recheck_workbook.py --run full --table universe writes universe re-check "
+            f"cycle {n + 1} ({paths.universe_recheck_book(n + 1).name}) for the rows still pending; return it "
+            f"filled, then python -I src/03_author_agreement.py --run full --table universe --recheck (applies "
+            f"cycles 1-{n + 1} in order, a later cycle overriding an earlier one)")
+
+
 def main(root: Path = REPO_ROOT, tables=TABLES, run: str | None = None, pilot: bool = False,
          recheck: bool = False) -> int:
     root = Path(root)
@@ -275,7 +318,8 @@ def main(root: Path = REPO_ROOT, tables=TABLES, run: str | None = None, pilot: b
         paths = run_paths(root, run)
         pending = paths.pending_dir.relative_to(root).as_posix()
         raise SystemExit(f"flags raised, final tables not written for {sorted(held)}: {held}. Provisional tables and "
-                         f"flags are in {pending}/. " + _next_step(paths, recheck))
+                         f"flags are in {pending}/. "
+                         + (_next_step_universe(paths) if set(held) == {"universe"} else _next_step(paths, recheck)))
     return 0
 
 
@@ -299,12 +343,18 @@ def adjudicate_tables(root: Path, tables, run: str, recheck: bool = False) -> di
             agreement = author_agreement(blind, p1, p2, table)
             adj, decisions = adjudicate(p1, p2, dis, table)
             recheck_meta = kept = None
-            if recheck and strict:  # the provenance is the workbook's own decision_entry, never the pilot's statement
+            # P2-R80: the universe is re-checked when asked for alone (--table universe) or once its cycles exist;
+            # otherwise a bare --recheck leaves it as before (facts and ratings only)
+            do_recheck = recheck and strict and (table != "universe" or tuple(tables) == ("universe",)
+                                                 or bool(paths.universe_recheck_cycles()))
+            if do_recheck:  # the provenance is the workbook's own decision_entry, never the pilot's statement
                 adj, recheck_meta, kept = _apply_full_recheck(adj, table, paths)
-            elif recheck and table == "ratings":
+            elif recheck and not strict and table == "ratings":
                 rbook, redits = recheck_paths(paths)
                 adj, recheck_meta = apply_recheck_file(adj, rbook, edits=redits)
             flags = _flags(root, table, adj, book, out_dir, kept)
+            if do_recheck and table == "universe":  # P2-R80: the final-table gate of the re-checked universe
+                flags = {"scope_unresolved": universe_scope_problems(adj)}
         except ValueError as e:
             raise SystemExit(f"{table}: {e}")
         problems = validate_table(adj.drop(columns="adjudication"), table, synonyms)

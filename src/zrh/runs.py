@@ -7,7 +7,8 @@ Release log (full run only; plan section 6, R60): data/extraction/full/author_re
 `table,event,file,sha256,utc_time`, appended, never rewritten. `file` is relative to the log's folder (no local
 paths in the public log). Events: blind_written (02_compare_passes), blind_returned and disagreements_written
 (02c_release_disagreements), disagreements_returned and recheck_returned (03_author_agreement; one line per
-re-check cycle applied, ruling P2-R9). A blinded author-vs-AI claim is made only
+re-check cycle applied, ruling P2-R9), and recheck_written (03b --table universe: the universe re-check workbook
+written, ruling P2-R80). A blinded author-vs-AI claim is made only
 when blinding_documented() is true.
 """
 from __future__ import annotations
@@ -21,10 +22,11 @@ from pathlib import Path
 
 RUNS = ("pilot", "full")
 RELEASE_EVENTS = ("blind_written", "blind_returned", "disagreements_written", "disagreements_returned",
-                  "recheck_returned")
+                  "recheck_returned", "recheck_written")
 # Re-check workbooks of a full run, one per cycle (ruling P2-R9): cycle 1 keeps the Phase 1 name, cycle k >= 2 is
 # recheck_author_check_<k>.xlsx; all in the run's author folder.
 RECHECK_STEM = "recheck_author_check"
+UNIVERSE_RECHECK_STEM = "recheck_universe"
 RELEASE_COLS = ["table", "event", "file", "sha256", "utc_time"]
 BATCH_FILE = "batch.txt"
 PENDING = "pending"
@@ -48,6 +50,18 @@ class RunPaths:
     def recheck_book(self, cycle: int) -> Path:
         """The re-check workbook of `cycle` (1-based; P2-R9)."""
         return self.author_dir / (f"{RECHECK_STEM}.xlsx" if cycle == 1 else f"{RECHECK_STEM}_{cycle}.xlsx")
+
+    def universe_recheck_book(self, cycle: int) -> Path:
+        """The universe re-check workbook of `cycle` (1-based; P2-R80, same naming rule as P2-R9)."""
+        return self.author_dir / (f"{UNIVERSE_RECHECK_STEM}.xlsx" if cycle == 1
+                                  else f"{UNIVERSE_RECHECK_STEM}_{cycle}.xlsx")
+
+    def universe_recheck_cycles(self) -> list[Path]:
+        """The universe re-check workbooks written so far, cycle 1, 2, ... up to the first that does not exist."""
+        out = []
+        while self.universe_recheck_book(len(out) + 1).exists():
+            out.append(self.universe_recheck_book(len(out) + 1))
+        return out
 
     def recheck_cycles(self) -> list[Path]:
         """The re-check workbooks written so far, cycle 1, 2, ... up to the first one that does not exist."""

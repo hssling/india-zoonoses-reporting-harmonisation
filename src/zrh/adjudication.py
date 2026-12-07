@@ -11,8 +11,9 @@ import pandas as pd
 from zrh.quotes import normalise
 from zrh.reliability import reliability_summary
 from zrh.schema import ELEMENT_NOT_SUPPORTED, NOT_CLASSIFIED, RATINGS, TABLES
-from zrh.workbook import (SET_UNIT_DIMENSIONS, TABLE_KEYS, UNIVERSE_COMPARED, blank_universe_cells, compare,
-                          long_universe, norm_set_value, set_unit_value)
+from zrh.workbook import (NO_EXCLUSION_REASON, SET_UNIT_DIMENSIONS, TABLE_KEYS, UNIVERSE_COMPARED,
+                          blank_universe_cells, compare, long_universe, norm_set_value, set_unit_value,
+                          universe_author_value_problems)
 
 ENTRY_PROVENANCE = ("author-attested judgements, tool-entered; entry session had access to AI pass values; "
                     "blinding not verifiable (R60)")
@@ -334,4 +335,64 @@ def ocr_unconfirmed(facts: pd.DataFrame, quote_check: pd.Series, confirmations: 
             out.append({"disease_id": r["disease_id"], "side": r["side"], "dimension": r["dimension"],
                         "element": r["element"], "source_id": r["source_id"], "pdf_page": r["pdf_page"],
                         "status": "rejected" if answer == "no" else "unconfirmed"})
+    return out
+
+
+# ---------------------------------------------------------------- universe re-check (Hold C2, ruling P2-R80)
+
+def _stored_universe_value(column: str, value: str) -> str:
+    """The cell an author's universe re-check entry becomes: `not_classified` is a blank cell, as in the passes and
+    in the author's disagreement entries (long_universe); `none` is a blank `exclusion_reason`."""
+    value = value.strip()
+    if value == NOT_CLASSIFIED or (column == "exclusion_reason" and value == NO_EXCLUSION_REASON):
+        return ""
+    return value
+
+
+def apply_universe_recheck(universe: pd.DataFrame, recheck: pd.DataFrame) -> tuple[pd.DataFrame, list[dict]]:
+    """Apply the author's universe re-check: each re-checked cell takes `author_value` (stored form) and its row's
+    `adjudication` becomes `author_recheck`. Returns (a copy, the cells it changed as dicts of disease_id, column,
+    old_value, new_value, author_note). ValueError if a re-check row names a disease not in the table, a column it
+    lacks, an invalid value, or repeats a cell."""
+    out = universe.copy().astype(str)
+    idx = {d: i for i, d in out["disease_id"].items()}
+    problems, seen, changes = [], set(), []
+    for _, r in recheck.astype(str).iterrows():
+        k = (r["disease_id"], r["column"])
+        if k in seen:
+            problems.append(f"{k}: repeated re-check row")
+        seen.add(k)
+        if k[0] not in idx or k[1] not in out.columns:
+            problems.append(f"{k}: not a cell of the adjudicated universe")
+            continue
+        bad = universe_author_value_problems(k[1], r["author_value"].strip())
+        if bad or not r["author_value"].strip():
+            problems.append(f"{k}: {'; '.join(bad) or 'blank author_value'}")
+            continue
+        new, old = _stored_universe_value(k[1], r["author_value"]), out.loc[idx[k[0]], k[1]]
+        if new != old:
+            changes.append({"disease_id": k[0], "column": k[1], "old_value": old, "new_value": new,
+                            "author_note": r["author_note"].strip()})
+        out.loc[idx[k[0]], k[1]] = new
+        out.loc[idx[k[0]], "adjudication"] = "author_recheck"
+    if problems:
+        raise ValueError("universe re-check not applied: " + "; ".join(problems))
+    return out, changes
+
+
+def universe_scope_problems(universe: pd.DataFrame) -> list[dict]:
+    """The final-table gate of the universe after the re-check (P2-R6 pattern): rows whose `in_scope` is not yes or
+    no, `no` with a blank or `not_classified` `exclusion_reason`, or `yes` with any `exclusion_reason`."""
+    out = []
+    for _, r in universe.astype(str).iterrows():
+        scope, why = r["in_scope"].strip(), r["exclusion_reason"].strip()
+        if scope not in ("yes", "no"):
+            issue = f"in_scope {scope!r} is not yes or no"
+        elif scope == "no" and why in ("", NOT_CLASSIFIED):
+            issue = "in_scope no needs an exclusion_reason"
+        elif scope == "yes" and why:
+            issue = f"in_scope yes with exclusion_reason {why!r}"
+        else:
+            continue
+        out.append({"disease_id": r["disease_id"], "in_scope": scope, "exclusion_reason": why, "issue": issue})
     return out

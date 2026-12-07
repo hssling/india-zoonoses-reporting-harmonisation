@@ -12,6 +12,15 @@ every returned cycle (03_author_agreement.py --run full --recheck; a cycle still
 writes the next cycle only from the flags still pending, through the same writer and guards, or nothing when none is
 pending; it never rewrites or edits an existing workbook. The list below is the pilot's only.
 
+Universe re-check (Hold C2, ruling P2-R80): `--run full --table universe` writes data_local/author/full/
+recheck_universe.xlsx (cycle k >= 2: recheck_universe_<k>.xlsx) from the controller's committed flag list
+data/extraction/full/adjudicated/universe_recheck_flags.csv (read only; disease_id, column, flag, rule, evidence):
+sheet `recheck_universe`, one row per flagged cell with its adjudicated value, author cells blank, written through
+zrh.xlsafe, once (never overwritten), logged `recheck_written` with its sha256. It refuses, writing nothing, on a flag
+naming an unknown disease_id, a column that is not a universe re-check column (the compared columns and
+`exclusion_reason`) or a repeated cell. 03_author_agreement.py --run full --table universe --recheck applies the
+returned cycles; cycle k >= 2 asks only for the `in_scope` / `exclusion_reason` cells the final-table gate still holds.
+
 Reads the adjudicated pilot tables (data/extraction/pilot/adjudicated/facts.csv, ratings.csv) and the two ratings
 passes, and writes a NEW workbook data_local/author/recheck_author_check.xlsx (sheet `recheck`, author cells
 blank). It is written once: an existing file is never overwritten (zrh.workbook.write_recheck_workbook; R17, R59).
@@ -35,8 +44,10 @@ import pandas as pd  # noqa: E402
 
 from zrh import REPO_ROOT  # noqa: E402
 from zrh.adjudication import rating_fact_mismatches  # noqa: E402
-from zrh.runs import add_run_argument, run_paths  # noqa: E402
-from zrh.workbook import recheck_fact_rows, recheck_rows, write_recheck_workbook  # noqa: E402
+from zrh.runs import add_run_argument, log_release, run_paths  # noqa: E402
+from zrh.schema import NOT_CLASSIFIED  # noqa: E402
+from zrh.workbook import (UNIVERSE_FLAG_COLS, recheck_fact_rows, recheck_rows, universe_flag_problems,  # noqa: E402
+                          universe_recheck_rows, write_recheck_workbook, write_universe_recheck_workbook)
 
 I7_ITEMS = (("scrub_typhus", "6"), ("rabies", "8"))
 NAPRE_ITEMS = (("rabies", "5"), ("rabies", "6"), ("rabies", "7"), ("rabies", "9"))
@@ -162,8 +173,61 @@ def main_full(root: Path, out: Path | None = None) -> int:
     return 0
 
 
-def main(root: Path = REPO_ROOT, out: Path | None = None, run: str = "pilot") -> int:
+UNIVERSE_FLAGS = "universe_recheck_flags.csv"
+SCOPE_COLUMNS = ("in_scope", "exclusion_reason")
+
+
+def main_universe(root: Path, out: Path | None = None) -> int:
+    """Full run, `--table universe` (Hold C2, ruling P2-R80): apply every returned universe re-check cycle first
+    (03_author_agreement --run full --table universe --recheck; a cycle still blank refuses, naming it), then write
+    the next cycle's workbook. Cycle 1 holds every row of the controller's flag CSV
+    (data/extraction/full/adjudicated/universe_recheck_flags.csv, read only) with the cell's adjudicated value;
+    cycle k >= 2 holds only the `in_scope` / `exclusion_reason` cells of the diseases the final-table gate still
+    holds in adjudicated/pending/universe_flags.json (their flag rows, else a gate row), or nothing when none is
+    held. A flag naming an unknown disease_id, a column that is not a universe re-check column or a repeated cell
+    refuses before anything is written. An existing workbook is never rewritten; the write is logged
+    (`recheck_written`, sha256)."""
+    if out is not None:
+        raise SystemExit("--out is for the pilot; a full run names its cycles itself (recheck_universe[_<k>].xlsx)")
+    paths = run_paths(root, "full")
+    cycles = paths.universe_recheck_cycles()
+    if cycles:  # the pending flags must be those left after every returned cycle
+        _agreement_runner().adjudicate_tables(root, ("universe",), "full", recheck=True)
+    flags_path = paths.adjudicated_dir / UNIVERSE_FLAGS
+    if not flags_path.exists():
+        raise SystemExit(f"no {flags_path.relative_to(root).as_posix()}; the controller lists the cells to re-check there")
+    flags = _read(flags_path)
+    universe = _table(paths, "universe")
+    problems = universe_flag_problems(flags, universe)
+    if problems:
+        raise SystemExit(f"{flags_path.name} cannot be used, nothing written:\n" + "\n".join(problems))
+    if cycles:
+        held_path = paths.pending_dir / "universe_flags.json"
+        if not held_path.exists():
+            print(f"no pending universe flags after {len(cycles)} re-check cycle(s); no re-check workbook written")
+            return 0
+        held = {g["disease_id"] for g in json.loads(held_path.read_text(encoding="utf-8"))["flags"]["scope_unresolved"]}
+        keep = flags[flags["disease_id"].isin(held) & flags["column"].isin(SCOPE_COLUMNS)]
+        have = set(zip(keep["disease_id"], keep["column"]))
+        extra = [{"disease_id": d, "column": c, "flag": "G_scope_gate", "rule": "universe final-table gate",
+                  "evidence": "in_scope must be yes or no; no needs an exclusion_reason, yes has none "
+                              f"(enter `none` for a blank reason; `{NOT_CLASSIFIED}` leaves it blank)"}
+                 for d in sorted(held) for c in SCOPE_COLUMNS if (d, c) not in have]
+        flags = pd.concat([keep, pd.DataFrame(extra, columns=UNIVERSE_FLAG_COLS)], ignore_index=True)
+    rows = universe_recheck_rows(flags, universe)
+    book = paths.universe_recheck_book(len(cycles) + 1)
+    write_universe_recheck_workbook(rows, book)
+    log_release(paths.release_log, "universe", "recheck_written", book)
+    print(f"wrote universe re-check cycle {len(cycles) + 1}, {book.name} ({len(rows)} cells)")
+    return 0
+
+
+def main(root: Path = REPO_ROOT, out: Path | None = None, run: str = "pilot", table: str | None = None) -> int:
     root, paths = Path(root), run_paths(root, run)
+    if table == "universe":
+        if run != "full":
+            raise SystemExit("--table universe is for the full run (--run full)")
+        return main_universe(root, out)
     if run == "full":
         return main_full(root, out)
     out = default_out(root, run) if out is None else Path(out)
@@ -181,10 +245,12 @@ def parse_args(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path,
                     help=f"default: <repo>/{OUT.as_posix()} (full run: data_local/author/full/{OUT.name})")
+    ap.add_argument("--table", choices=("universe",),
+                    help="universe re-check (full run only, ruling P2-R80); without it the facts/ratings re-check")
     add_run_argument(ap, default="pilot")
     return ap.parse_args(argv)
 
 
 if __name__ == "__main__":
     a = parse_args()
-    sys.exit(main(out=a.out, run=a.run))
+    sys.exit(main(out=a.out, run=a.run, table=a.table))

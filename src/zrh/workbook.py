@@ -597,3 +597,99 @@ def read_recheck_workbook(path: Path, require_complete: bool = True) -> pd.DataF
     if problems:
         raise ValueError(f"{path.name}: invalid re-check entries:\n" + "\n".join(problems))
     return df.reset_index(drop=True)
+
+
+# ---------------------------------------------------------------- universe re-check (Hold C2, ruling P2-R80)
+
+UNIVERSE_RECHECK_SHEET = "recheck_universe"
+UNIVERSE_RECHECK_COLS = ["disease_id", "column", "flag", "rule", "evidence", "adjudicated_value"]
+UNIVERSE_FLAG_COLS = ["disease_id", "column", "flag", "rule", "evidence"]
+# The cells a Hold C ruling can touch: the compared columns and the `exclusion_reason` written beside `in_scope`.
+UNIVERSE_RECHECK_COLUMNS = tuple(UNIVERSE_COMPARED) + ("exclusion_reason",)
+# An author entry for `exclusion_reason` that means "no reason" (an in-scope disease): stored as a blank cell.
+NO_EXCLUSION_REASON = "none"
+
+
+def universe_flag_problems(flags: pd.DataFrame, universe: pd.DataFrame) -> list[str]:
+    """Why a universe re-check flag table cannot be written: a missing column, a disease_id not in the adjudicated
+    universe, a column that is not a re-checkable universe column, or a repeated (disease_id, column)."""
+    missing = [c for c in UNIVERSE_FLAG_COLS if c not in flags.columns]
+    if missing:
+        return [f"flags table lacks column(s) {missing}"]
+    flags = flags.astype(str)
+    ids = set(universe["disease_id"].astype(str))
+    out = []
+    for i, r in flags.iterrows():
+        tag = f"flags csv_line {i + 2} ({r['disease_id']}, {r['column']})"
+        if r["disease_id"] not in ids:
+            out.append(f"{tag}: disease_id not in the adjudicated universe")
+        if r["column"] not in UNIVERSE_RECHECK_COLUMNS:
+            out.append(f"{tag}: column is not a universe re-check column (one of: "
+                       f"{', '.join(UNIVERSE_RECHECK_COLUMNS)})")
+    dup = flags[flags.duplicated(["disease_id", "column"], keep=False)]
+    out.extend(f"flags csv_line {i + 2} ({r['disease_id']}, {r['column']}): duplicate (disease_id, column)"
+               for i, r in dup.iterrows())
+    return out
+
+
+def universe_recheck_rows(flags: pd.DataFrame, universe: pd.DataFrame) -> pd.DataFrame:
+    """One re-check row per flag, with the cell's current adjudicated value. ValueError on any
+    universe_flag_problems item."""
+    problems = universe_flag_problems(flags, universe)
+    if problems:
+        raise ValueError("; ".join(problems))
+    cur = universe.astype(str).set_index("disease_id")
+    rows = flags.astype(str).copy()
+    rows["adjudicated_value"] = [cur.loc[r.disease_id, r.column] for r in rows.itertuples()]
+    return rows[UNIVERSE_RECHECK_COLS].reset_index(drop=True)
+
+
+def write_universe_recheck_workbook(rows: pd.DataFrame, path: Path) -> None:
+    """Write the universe re-check workbook (sheet `recheck_universe`, author cells blank), once: an existing file
+    is never overwritten (same guards as write_recheck_workbook)."""
+    layout = {UNIVERSE_RECHECK_SHEET: UNIVERSE_RECHECK_COLS + RECHECK_AUTHOR_COLS}
+    _refuse_existing(path, layout, {UNIVERSE_RECHECK_SHEET: RECHECK_AUTHOR_COLS}, "universe re-check workbook")
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with pd.ExcelWriter(path, engine="openpyxl") as xw:
+        _with_author_cols(rows[UNIVERSE_RECHECK_COLS], RECHECK_AUTHOR_COLS).to_excel(
+            xw, sheet_name=UNIVERSE_RECHECK_SHEET, index=False)
+
+
+def universe_author_value_problems(column: str, value: str) -> list[str]:
+    """Closed-list check of one universe re-check entry (zrh.schema.check_universe_value; `none` is also accepted
+    for `exclusion_reason`)."""
+    if column == "exclusion_reason" and value == NO_EXCLUSION_REASON:
+        return []
+    if column not in UNIVERSE_RECHECK_COLUMNS:
+        return [f"unknown universe re-check column {column!r}"]
+    return check_universe_value(column, value)
+
+
+def read_universe_recheck_workbook(path: Path) -> pd.DataFrame:
+    """The filled universe re-check workbook (read only), author cells stripped. Fails closed (ValueError, every
+    offending row listed, csv_line = row number, header = line 1) on a missing file, sheet or column, a blank author
+    cell, an `author_value` that is not valid for its column, a column that is not re-checkable, or a repeated
+    (disease_id, column)."""
+    path = Path(path)
+    if not path.exists():
+        raise ValueError(f"universe re-check workbook not found: {path}")
+    cols = UNIVERSE_RECHECK_COLS + RECHECK_AUTHOR_COLS
+    problems = _layout_problems(path, {UNIVERSE_RECHECK_SHEET: cols})
+    if problems:
+        raise ValueError(f"{path.name} " + "; ".join(problems))
+    df = pd.read_excel(path, sheet_name=UNIVERSE_RECHECK_SHEET, dtype=str, keep_default_na=False)
+    df = df[cols].apply(lambda s: s.str.strip())
+    problems = []
+    for i, r in df.iterrows():
+        tag = f"{UNIVERSE_RECHECK_SHEET} csv_line {i + 2} ({r['disease_id']}, {r['column']})"
+        blank = [c for c in RECHECK_AUTHOR_COLS if r[c] == ""]
+        if blank:
+            problems.append(f"{tag}: blank author cell(s) {blank}")
+        else:
+            problems.extend(f"{tag}: {p}" for p in universe_author_value_problems(r["column"], r["author_value"]))
+    dup = df[df.duplicated(["disease_id", "column"], keep=False)]
+    problems.extend(f"{UNIVERSE_RECHECK_SHEET} csv_line {i + 2}: duplicate (disease_id, column)" for i in dup.index)
+    if problems:
+        raise ValueError(f"{path.name}: invalid universe re-check entries:\n" + "\n".join(problems))
+    return df.reset_index(drop=True)
