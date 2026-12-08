@@ -831,14 +831,39 @@
       "new_value": "woah=yes;taylor=yes",
       "author_note": "The card calls tick-borne encephalitis virus zoonotic and says it infects people annually. WOAH is yes. Taylor was consulted earlier and remains yes. Sources: woah_disease_cards__tick_borne_encephalitis p001; taylor_2001__pathogen_database_bold.",
       "cycle": 3
+    },
+    {
+      "disease_id": "babesiosis",
+      "column": "host_stratum",
+      "old_value": "",
+      "new_value": "both",
+      "author_note": "WOAH says B. bigemina is principally maintained by cattle and lists wild felids and rodent Babesia reservoirs; India records document Babesia in bovines. Sources: woah_disease_pages__babesiosis, pp. 1\u20132; pubmed_india_2016_2026__bovine_babesiosis, pp. 1\u20132.",
+      "cycle": 4
+    },
+    {
+      "disease_id": "tuberculosis_other_than_m_bovis",
+      "column": "host_stratum",
+      "old_value": "",
+      "new_value": "both",
+      "author_note": "The WOAH manual identifies M. orygis and other non-bovis MTBC agents in domestic and wild hosts and describes M. orygis as a major cause of cattle TB in South Asia; Indian records document M. orygis in cattle, buffalo and deer. Sources: woah_terrestrial_manual__tuberculosis_other_than_m_bovis, pp. 2\u20133; pubmed_india_2016_2026__tuberculosis_other_than_m_bovis, pp. 1\u20132.",
+      "cycle": 4
+    },
+    {
+      "disease_id": "yellow_fever",
+      "column": "host_stratum",
+      "old_value": "",
+      "new_value": "wildlife_vector_only",
+      "author_note": "The WOAH card describes yellow fever maintenance in non-human primates and transmission by mosquitoes through sylvatic and urban cycles; it names no domestic animal as a maintenance or amplifying host. Sources: woah_disease_cards__yellow_fever, pp. 1\u20134; pubmed_india_2016_2026__yellow_fever, pp. 1\u20132.",
+      "cycle": 4
     }
   ],
-  "cells_changed_by_author": 73,
+  "cells_changed_by_author": 76,
   "recheck": {
-    "n_cells": 124,
-    "n_changed": 73,
+    "n_cells": 128,
+    "n_changed": 76,
     "decision_entry_counts": {
-      "sidda_entered": 124
+      "sidda_entered": 124,
+      "author_direct": 4
     },
     "files": [
       {
@@ -852,6 +877,10 @@
       {
         "name": "recheck_universe_3.xlsx",
         "sha256": "08002dbeaa0f36fd606903ac6b9ea8e419de30f919a3a49d2589d06753e1ceaa"
+      },
+      {
+        "name": "recheck_universe_4.xlsx",
+        "sha256": "5a06f793ba095582acd782c906b65b32031279c315fe464c92beeebb314ae616"
       }
     ]
   },

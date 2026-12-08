@@ -1,0 +1,91 @@
+disease_id,g2_applied,reason
+aeromonas_hydrophila_infection,False,
+american_foulbrood,False,
+anisakiasis,True,"host_stratum wildlife_vector_only and not on the animal Schedule (manual 5, G2): dimensions 1-8 not_applicable, 9-10 from the human side alone"
+anthrax,False,
+avian_chlamydiosis,False,
+avian_influenza,False,
+babesiosis,False,
+borreliosis,True,"host_stratum not_classified (author: no domestic host established) and not on the animal Schedule (DEVIATIONS DEV-16, rule of G2): dimensions 1-8 not_applicable, 9-10 from the human side alone"
+bovine_babesiosis,False,
+bovine_spongiform_encephalopathy,False,
+bovine_tuberculosis,False,
+brucellosis,False,
+camelpox,False,
+campylobacteriosis,False,
+chikungunya,True,"host_stratum wildlife_vector_only and not on the animal Schedule (manual 5, G2): dimensions 1-8 not_applicable, 9-10 from the human side alone"
+chlamydia_trachomatis_infection,True,"host_stratum not_classified (author: no domestic host established) and not on the animal Schedule (DEVIATIONS DEV-16, rule of G2): dimensions 1-8 not_applicable, 9-10 from the human side alone"
+congenital_toxoplasmosis,False,
+congenital_zika_virus_disease,True,"host_stratum wildlife_vector_only and not on the animal Schedule (manual 5, G2): dimensions 1-8 not_applicable, 9-10 from the human side alone"
+covid_19,True,"host_stratum not_classified (author: no domestic host established) and not on the animal Schedule (DEVIATIONS DEV-16, rule of G2): dimensions 1-8 not_applicable, 9-10 from the human side alone"
+crimean_congo_haemorrhagic_fever,False,
+cryptosporidiosis,False,
+cyclosporiasis,True,"host_stratum not_classified (author: no domestic host established) and not on the animal Schedule (DEVIATIONS DEV-16, rule of G2): dimensions 1-8 not_applicable, 9-10 from the human side alone"
+cysticercosis,False,
+dengue,True,"host_stratum not_classified (author: no domestic host established) and not on the animal Schedule (DEVIATIONS DEV-16, rule of G2): dimensions 1-8 not_applicable, 9-10 from the human side alone"
+eastern_equine_encephalomyelitis,False,
+ebola_virus_disease,True,"host_stratum wildlife_vector_only and not on the animal Schedule (manual 5, G2): dimensions 1-8 not_applicable, 9-10 from the human side alone"
+echinococcosis,False,
+edwardsiella_tarda_infection,False,
+ehrlichiosis,False,
+enzootic_abortion_of_ewes,False,
+equine_influenza,False,
+fowl_cholera,False,
+giardiasis,True,"host_stratum not_classified (author: no domestic host established) and not on the animal Schedule (DEVIATIONS DEV-16, rule of G2): dimensions 1-8 not_applicable, 9-10 from the human side alone"
+glanders,False,
+hantavirus_pulmonary_syndrome,True,"host_stratum wildlife_vector_only and not on the animal Schedule (manual 5, G2): dimensions 1-8 not_applicable, 9-10 from the human side alone"
+hepatitis_a,True,"host_stratum not_classified (author: no domestic host established) and not on the animal Schedule (DEVIATIONS DEV-16, rule of G2): dimensions 1-8 not_applicable, 9-10 from the human side alone"
+hepatitis_e,False,
+influenza,False,
+invasive_pneumococcal_disease,True,"host_stratum not_classified (author: no domestic host established) and not on the animal Schedule (DEVIATIONS DEV-16, rule of G2): dimensions 1-8 not_applicable, 9-10 from the human side alone"
+japanese_encephalitis,False,
+kala_azar,True,"host_stratum wildlife_vector_only and not on the animal Schedule (manual 5, G2): dimensions 1-8 not_applicable, 9-10 from the human side alone"
+kyasanur_forest_disease,True,"host_stratum wildlife_vector_only and not on the animal Schedule (manual 5, G2): dimensions 1-8 not_applicable, 9-10 from the human side alone"
+leishmaniosis,False,
+leprosy,True,"host_stratum not_classified (author: no domestic host established) and not on the animal Schedule (DEVIATIONS DEV-16, rule of G2): dimensions 1-8 not_applicable, 9-10 from the human side alone"
+leptospirosis,False,
+listeriosis,False,
+lyme_disease,True,"host_stratum wildlife_vector_only and not on the animal Schedule (manual 5, G2): dimensions 1-8 not_applicable, 9-10 from the human side alone"
+lymphogranuloma_venereum,True,"host_stratum not_classified (author: no domestic host established) and not on the animal Schedule (DEVIATIONS DEV-16, rule of G2): dimensions 1-8 not_applicable, 9-10 from the human side alone"
+malaria,True,"host_stratum wildlife_vector_only and not on the animal Schedule (manual 5, G2): dimensions 1-8 not_applicable, 9-10 from the human side alone"
+marburg_virus_disease,True,"host_stratum wildlife_vector_only and not on the animal Schedule (manual 5, G2): dimensions 1-8 not_applicable, 9-10 from the human side alone"
+measles,True,"host_stratum not_classified (author: no domestic host established) and not on the animal Schedule (DEVIATIONS DEV-16, rule of G2): dimensions 1-8 not_applicable, 9-10 from the human side alone"
+melioidosis,True,"host_stratum not_classified (author: no domestic host established) and not on the animal Schedule (DEVIATIONS DEV-16, rule of G2): dimensions 1-8 not_applicable, 9-10 from the human side alone"
+mers,False,
+mpox,True,"host_stratum wildlife_vector_only and not on the animal Schedule (manual 5, G2): dimensions 1-8 not_applicable, 9-10 from the human side alone"
+new_world_screwworm,False,
+newcastle_disease,False,
+nipah_virus_disease,False,
+non_typhoidal_salmonellosis,False,
+old_world_screwworm,False,
+pigeon_fever,False,
+plague,True,"host_stratum wildlife_vector_only and not on the animal Schedule (manual 5, G2): dimensions 1-8 not_applicable, 9-10 from the human side alone"
+porcine_cysticercosis,False,
+q_fever,False,
+rabies,False,
+rift_valley_fever,False,
+scrub_typhus,True,"host_stratum wildlife_vector_only and not on the animal Schedule (manual 5, G2): dimensions 1-8 not_applicable, 9-10 from the human side alone"
+shiga_toxin_producing_e_coli_infection,False,
+shigellosis,True,"host_stratum not_classified (author: no domestic host established) and not on the animal Schedule (DEVIATIONS DEV-16, rule of G2): dimensions 1-8 not_applicable, 9-10 from the human side alone"
+spotted_fever_rickettsiosis,True,"host_stratum not_classified (author: no domestic host established) and not on the animal Schedule (DEVIATIONS DEV-16, rule of G2): dimensions 1-8 not_applicable, 9-10 from the human side alone"
+staphylococcus_aureus_infection,False,
+staphylococcus_aureus_visa,False,
+staphylococcus_aureus_vrsa,False,
+strangles,False,
+surra,False,
+swine_vesicular_disease,False,
+tetanus,True,"host_stratum not_classified (author: no domestic host established) and not on the animal Schedule (DEVIATIONS DEV-16, rule of G2): dimensions 1-8 not_applicable, 9-10 from the human side alone"
+toxoplasmosis,False,
+trichinellosis,False,
+trichomonosis,False,
+trypanosomosis,False,
+tuberculosis,False,
+tuberculosis_other_than_m_bovis,False,
+tularemia,False,
+venezuelan_equine_encephalomyelitis,False,
+vesicular_stomatitis,False,
+vibriosis,True,"host_stratum not_classified (author: no domestic host established) and not on the animal Schedule (DEVIATIONS DEV-16, rule of G2): dimensions 1-8 not_applicable, 9-10 from the human side alone"
+west_nile_fever,False,
+western_equine_encephalomyelitis,False,
+yellow_fever,True,"host_stratum wildlife_vector_only and not on the animal Schedule (manual 5, G2): dimensions 1-8 not_applicable, 9-10 from the human side alone"
+zika_virus_disease,True,"host_stratum wildlife_vector_only and not on the animal Schedule (manual 5, G2): dimensions 1-8 not_applicable, 9-10 from the human side alone"

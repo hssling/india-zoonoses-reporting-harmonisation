@@ -1,0 +1,40 @@
+{
+  "all": {
+    "n_in_scope": 90,
+    "both": {
+      "n": 9,
+      "share": 0.1
+    },
+    "human_only": {
+      "n": 17,
+      "share": 0.1889
+    },
+    "animal_only": {
+      "n": 31,
+      "share": 0.3444
+    },
+    "neither": {
+      "n": 33,
+      "share": 0.3667
+    }
+  },
+  "priority": {
+    "n_in_scope": 10,
+    "both": {
+      "n": 6,
+      "share": 0.6
+    },
+    "human_only": {
+      "n": 3,
+      "share": 0.3
+    },
+    "animal_only": {
+      "n": 1,
+      "share": 0.1
+    },
+    "neither": {
+      "n": 0,
+      "share": 0.0
+    }
+  }
+}
