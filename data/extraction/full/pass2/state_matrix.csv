@@ -1,0 +1,122 @@
+state,disease_id,status,instrument,instrument_date,source_id,pdf_page,quote,search_log_ref
+Andhra Pradesh,rabies,not_located,,,,,,SL-andhra_pradesh-rabies
+Andhra Pradesh,brucellosis,not_located,,,,,,SL-andhra_pradesh-brucellosis
+Andhra Pradesh,scrub_typhus,not_located,,,,,,SL-andhra_pradesh-scrub_typhus
+Arunachal Pradesh,rabies,not_located,,,,,,SL-arunachal_pradesh-rabies
+Arunachal Pradesh,brucellosis,not_located,,,,,,SL-arunachal_pradesh-brucellosis
+Arunachal Pradesh,scrub_typhus,not_located,,,,,,SL-arunachal_pradesh-scrub_typhus
+Assam,rabies,not_located,,,,,,SL-assam-rabies
+Assam,brucellosis,not_located,,,,,,SL-assam-brucellosis
+Assam,scrub_typhus,not_located,,,,,,SL-assam-scrub_typhus
+Bihar,rabies,not_located,,,,,,SL-bihar-rabies
+Bihar,brucellosis,not_located,,,,,,SL-bihar-brucellosis
+Bihar,scrub_typhus,not_located,,,,,,SL-bihar-scrub_typhus
+Chhattisgarh,rabies,not_located,,,,,,SL-chhattisgarh-rabies
+Chhattisgarh,brucellosis,not_located,,,,,,SL-chhattisgarh-brucellosis
+Chhattisgarh,scrub_typhus,not_located,,,,,,SL-chhattisgarh-scrub_typhus
+Goa,rabies,notified,"Notification 13/144/87-I/PHD under the Goa, Daman and Diu Public Health Act, 1985 (Official Gazette Series I No. 51, 21 March 1996)",1996-03-04,state_goa_01,3,"hereby declares the 
+following diseases to be notified, diseases for the 
+purposes of part II of the chapteT' VII Qf ""t.h.e, said 
+Act, throughout the State of Goa. 
+. (1) Acute influenza! pneumonia. ' 
+--~- (2) . ~th~ax' 
+(3) . Cerebrespinal fevet. 
+(4) Chickenpox. 
+(5) Cholel'la. 
+(61) Diphtheria . 
+. (7) Enteric fever. ' 
+(8) Leprosy. 
+,(9) Plague. 
+(10) Rabies ..",SL-goa-rabies
+Goa,brucellosis,not_located,,,,,,SL-goa-brucellosis
+Goa,scrub_typhus,not_located,,,,,,SL-goa-scrub_typhus
+Gujarat,rabies,not_located,,,,,,SL-gujarat-rabies
+Gujarat,brucellosis,not_located,,,,,,SL-gujarat-brucellosis
+Gujarat,scrub_typhus,not_located,,,,,,SL-gujarat-scrub_typhus
+Haryana,rabies,not_located,,,,,,SL-haryana-rabies
+Haryana,brucellosis,not_located,,,,,,SL-haryana-brucellosis
+Haryana,scrub_typhus,not_located,,,,,,SL-haryana-scrub_typhus
+Himachal Pradesh,rabies,notified,Notification No. NHMHP-IDSPORC/2/2019-12315,2023-01-24,state_himachal_pradesh_01,1,the Governor of Himachal Pradesh is pleased to declare Human Rabies as a notifiable disease and instruct all the Government and private health institutes in the State of Himachal Pradesh to report the human rabies cases,SL-himachal_pradesh-rabies
+Himachal Pradesh,brucellosis,not_located,,,,,,SL-himachal_pradesh-brucellosis
+Himachal Pradesh,scrub_typhus,not_located,,,,,,SL-himachal_pradesh-scrub_typhus
+Jharkhand,rabies,not_located,,,,,,SL-jharkhand-rabies
+Jharkhand,brucellosis,not_located,,,,,,SL-jharkhand-brucellosis
+Jharkhand,scrub_typhus,not_located,,,,,,SL-jharkhand-scrub_typhus
+Karnataka,rabies,not_located,,,,,,SL-karnataka-rabies
+Karnataka,brucellosis,not_located,,,,,,SL-karnataka-brucellosis
+Karnataka,scrub_typhus,not_located,,,,,,SL-karnataka-scrub_typhus
+Kerala,rabies,not_located,,,,,,SL-kerala-rabies
+Kerala,brucellosis,not_located,,,,,,SL-kerala-brucellosis
+Kerala,scrub_typhus,not_located,,,,,,SL-kerala-scrub_typhus
+Madhya Pradesh,rabies,not_located,,,,,,SL-madhya_pradesh-rabies
+Madhya Pradesh,brucellosis,not_located,,,,,,SL-madhya_pradesh-brucellosis
+Madhya Pradesh,scrub_typhus,not_located,,,,,,SL-madhya_pradesh-scrub_typhus
+Maharashtra,rabies,not_located,,,,,,SL-maharashtra-rabies
+Maharashtra,brucellosis,not_located,,,,,,SL-maharashtra-brucellosis
+Maharashtra,scrub_typhus,not_located,,,,,,SL-maharashtra-scrub_typhus
+Manipur,rabies,not_located,,,,,,SL-manipur-rabies
+Manipur,brucellosis,not_located,,,,,,SL-manipur-brucellosis
+Manipur,scrub_typhus,not_located,,,,,,SL-manipur-scrub_typhus
+Meghalaya,rabies,notified,Notification No. Health.19/2014/101,2023-03-03,state_meghalaya_01,1,shall notify every Human Rabies Case and/or death to the Director of Health Services (Research) through the concerned District Medical and Health Officer,SL-meghalaya-rabies
+Meghalaya,brucellosis,not_located,,,,,,SL-meghalaya-brucellosis
+Meghalaya,scrub_typhus,not_located,,,,,,SL-meghalaya-scrub_typhus
+Mizoram,rabies,not_located,,,,,,SL-mizoram-rabies
+Mizoram,brucellosis,not_located,,,,,,SL-mizoram-brucellosis
+Mizoram,scrub_typhus,not_located,,,,,,SL-mizoram-scrub_typhus
+Nagaland,rabies,notified,Notification No. HFW-17/B-2/RAB/2014 (Annexure I of the State Action Plan),2022-03-30,state_nagaland_01,78,"the Government of Nagaland in exercise of the power conferred by Section 10 of Nagaland Health Care Establishments Act 1997, and section 2 of the Epidemic Disease Act, 1897, hereby declare Human Rabies a Notifiable Disease.",SL-nagaland-rabies
+Nagaland,brucellosis,not_located,,,,,,SL-nagaland-brucellosis
+Nagaland,scrub_typhus,not_located,,,,,,SL-nagaland-scrub_typhus
+Odisha,rabies,not_located,,,,,,SL-odisha-rabies
+Odisha,brucellosis,not_located,,,,,,SL-odisha-brucellosis
+Odisha,scrub_typhus,not_located,,,,,,SL-odisha-scrub_typhus
+Punjab,rabies,not_located,,,,,,SL-punjab-rabies
+Punjab,brucellosis,not_located,,,,,,SL-punjab-brucellosis
+Punjab,scrub_typhus,not_located,,,,,,SL-punjab-scrub_typhus
+Rajasthan,rabies,not_located,,,,,,SL-rajasthan-rabies
+Rajasthan,brucellosis,not_located,,,,,,SL-rajasthan-brucellosis
+Rajasthan,scrub_typhus,not_located,,,,,,SL-rajasthan-scrub_typhus
+Sikkim,rabies,not_located,,,,,,SL-sikkim-rabies
+Sikkim,brucellosis,not_located,,,,,,SL-sikkim-brucellosis
+Sikkim,scrub_typhus,not_located,,,,,,SL-sikkim-scrub_typhus
+Tamil Nadu,rabies,not_located,,,,,,SL-tamil_nadu-rabies
+Tamil Nadu,brucellosis,not_located,,,,,,SL-tamil_nadu-brucellosis
+Tamil Nadu,scrub_typhus,not_located,,,,,,SL-tamil_nadu-scrub_typhus
+Telangana,rabies,not_located,,,,,,SL-telangana-rabies
+Telangana,brucellosis,not_located,,,,,,SL-telangana-brucellosis
+Telangana,scrub_typhus,not_located,,,,,,SL-telangana-scrub_typhus
+Tripura,rabies,not_located,,,,,,SL-tripura-rabies
+Tripura,brucellosis,not_located,,,,,,SL-tripura-brucellosis
+Tripura,scrub_typhus,not_located,,,,,,SL-tripura-scrub_typhus
+Uttar Pradesh,rabies,not_located,,,,,,SL-uttar_pradesh-rabies
+Uttar Pradesh,brucellosis,not_located,,,,,,SL-uttar_pradesh-brucellosis
+Uttar Pradesh,scrub_typhus,not_located,,,,,,SL-uttar_pradesh-scrub_typhus
+Uttarakhand,rabies,not_located,,,,,,SL-uttarakhand-rabies
+Uttarakhand,brucellosis,not_located,,,,,,SL-uttarakhand-brucellosis
+Uttarakhand,scrub_typhus,not_located,,,,,,SL-uttarakhand-scrub_typhus
+West Bengal,rabies,not_located,,,,,,SL-west_bengal-rabies
+West Bengal,brucellosis,not_located,,,,,,SL-west_bengal-brucellosis
+West Bengal,scrub_typhus,not_located,,,,,,SL-west_bengal-scrub_typhus
+Andaman and Nicobar Islands,rabies,not_located,,,,,,SL-andaman_and_nicobar_islands-rabies
+Andaman and Nicobar Islands,brucellosis,not_located,,,,,,SL-andaman_and_nicobar_islands-brucellosis
+Andaman and Nicobar Islands,scrub_typhus,not_located,,,,,,SL-andaman_and_nicobar_islands-scrub_typhus
+Chandigarh,rabies,not_located,,,,,,SL-chandigarh-rabies
+Chandigarh,brucellosis,not_located,,,,,,SL-chandigarh-brucellosis
+Chandigarh,scrub_typhus,not_located,,,,,,SL-chandigarh-scrub_typhus
+Dadra and Nagar Haveli and Daman and Diu,rabies,not_located,,,,,,SL-dadra_and_nagar_haveli_and_daman_and_diu-rabies
+Dadra and Nagar Haveli and Daman and Diu,brucellosis,not_located,,,,,,SL-dadra_and_nagar_haveli_and_daman_and_diu-brucellosis
+Dadra and Nagar Haveli and Daman and Diu,scrub_typhus,not_located,,,,,,SL-dadra_and_nagar_haveli_and_daman_and_diu-scrub_typhus
+Delhi,rabies,not_located,,,,,,SL-delhi-rabies
+Delhi,brucellosis,not_located,,,,,,SL-delhi-brucellosis
+Delhi,scrub_typhus,not_located,,,,,,SL-delhi-scrub_typhus
+Jammu and Kashmir,rabies,notified,"Notification SO-315, Health and Medical Education Department (J&K Official Gazette Extraordinary, Vol. 137 No. 8-d)",2024-05-29,state_jammu_and_kashmir_01,2,the Lieutenant Governor of Jammu and Kashmir hereby declares ‘Human Rabies’ as a ‘Notifiable Disease’ in the Union Territory of Jammu and Kashmir.,SL-jammu_and_kashmir-rabies
+Jammu and Kashmir,brucellosis,not_located,,,,,,SL-jammu_and_kashmir-brucellosis
+Jammu and Kashmir,scrub_typhus,not_located,,,,,,SL-jammu_and_kashmir-scrub_typhus
+Ladakh,rabies,notified,"Notification S.O. 18, File No. M-13/6/2025-OFFICE OF SNO(NPCCHH)/1281-88",2025-02-19,state_ladakh_01,1,the Lieutenant Governor of Union territory of Ladakh hereby declares 'Human Rabies' as a 'Notifiable Disease' in the Union territory of Ladakh.,SL-ladakh-rabies
+Ladakh,brucellosis,not_located,,,,,,SL-ladakh-brucellosis
+Ladakh,scrub_typhus,not_located,,,,,,SL-ladakh-scrub_typhus
+Lakshadweep,rabies,not_located,,,,,,SL-lakshadweep-rabies
+Lakshadweep,brucellosis,not_located,,,,,,SL-lakshadweep-brucellosis
+Lakshadweep,scrub_typhus,not_located,,,,,,SL-lakshadweep-scrub_typhus
+Puducherry,rabies,not_located,,,,,,SL-puducherry-rabies
+Puducherry,brucellosis,not_located,,,,,,SL-puducherry-brucellosis
+Puducherry,scrub_typhus,not_located,,,,,,SL-puducherry-scrub_typhus

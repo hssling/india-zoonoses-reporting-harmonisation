@@ -1,0 +1,109 @@
+state,disease_id,pass1,pass2,agree
+Andaman and Nicobar Islands,brucellosis,not_located,not_located,True
+Andaman and Nicobar Islands,rabies,not_located,not_located,True
+Andaman and Nicobar Islands,scrub_typhus,not_located,not_located,True
+Andhra Pradesh,brucellosis,not_located,not_located,True
+Andhra Pradesh,rabies,not_located,not_located,True
+Andhra Pradesh,scrub_typhus,not_located,not_located,True
+Arunachal Pradesh,brucellosis,not_located,not_located,True
+Arunachal Pradesh,rabies,not_located,not_located,True
+Arunachal Pradesh,scrub_typhus,not_located,not_located,True
+Assam,brucellosis,not_located,not_located,True
+Assam,rabies,not_located,not_located,True
+Assam,scrub_typhus,not_located,not_located,True
+Bihar,brucellosis,not_located,not_located,True
+Bihar,rabies,not_located,not_located,True
+Bihar,scrub_typhus,not_located,not_located,True
+Chandigarh,brucellosis,not_located,not_located,True
+Chandigarh,rabies,not_located,not_located,True
+Chandigarh,scrub_typhus,not_located,not_located,True
+Chhattisgarh,brucellosis,not_located,not_located,True
+Chhattisgarh,rabies,not_located,not_located,True
+Chhattisgarh,scrub_typhus,not_located,not_located,True
+Dadra and Nagar Haveli and Daman and Diu,brucellosis,not_located,not_located,True
+Dadra and Nagar Haveli and Daman and Diu,rabies,not_located,not_located,True
+Dadra and Nagar Haveli and Daman and Diu,scrub_typhus,not_located,not_located,True
+Delhi,brucellosis,not_located,not_located,True
+Delhi,rabies,not_located,not_located,True
+Delhi,scrub_typhus,not_located,not_located,True
+Goa,brucellosis,not_located,not_located,True
+Goa,rabies,notified,notified,True
+Goa,scrub_typhus,not_located,not_located,True
+Gujarat,brucellosis,not_located,not_located,True
+Gujarat,rabies,not_located,not_located,True
+Gujarat,scrub_typhus,not_located,not_located,True
+Haryana,brucellosis,not_located,not_located,True
+Haryana,rabies,not_located,not_located,True
+Haryana,scrub_typhus,not_located,not_located,True
+Himachal Pradesh,brucellosis,not_located,not_located,True
+Himachal Pradesh,rabies,notified,notified,True
+Himachal Pradesh,scrub_typhus,not_located,not_located,True
+Jammu and Kashmir,brucellosis,not_located,not_located,True
+Jammu and Kashmir,rabies,notified,notified,True
+Jammu and Kashmir,scrub_typhus,not_located,not_located,True
+Jharkhand,brucellosis,not_located,not_located,True
+Jharkhand,rabies,not_located,not_located,True
+Jharkhand,scrub_typhus,not_located,not_located,True
+Karnataka,brucellosis,not_located,not_located,True
+Karnataka,rabies,not_located,not_located,True
+Karnataka,scrub_typhus,not_located,not_located,True
+Kerala,brucellosis,not_located,not_located,True
+Kerala,rabies,not_located,not_located,True
+Kerala,scrub_typhus,not_located,not_located,True
+Ladakh,brucellosis,not_located,not_located,True
+Ladakh,rabies,notified,notified,True
+Ladakh,scrub_typhus,not_located,not_located,True
+Lakshadweep,brucellosis,not_located,not_located,True
+Lakshadweep,rabies,not_located,not_located,True
+Lakshadweep,scrub_typhus,not_located,not_located,True
+Madhya Pradesh,brucellosis,not_located,not_located,True
+Madhya Pradesh,rabies,not_located,not_located,True
+Madhya Pradesh,scrub_typhus,not_located,not_located,True
+Maharashtra,brucellosis,not_located,not_located,True
+Maharashtra,rabies,not_located,not_located,True
+Maharashtra,scrub_typhus,not_located,not_located,True
+Manipur,brucellosis,not_located,not_located,True
+Manipur,rabies,not_located,not_located,True
+Manipur,scrub_typhus,not_located,not_located,True
+Meghalaya,brucellosis,not_located,not_located,True
+Meghalaya,rabies,notified,notified,True
+Meghalaya,scrub_typhus,not_located,not_located,True
+Mizoram,brucellosis,not_located,not_located,True
+Mizoram,rabies,not_located,not_located,True
+Mizoram,scrub_typhus,not_located,not_located,True
+Nagaland,brucellosis,not_located,not_located,True
+Nagaland,rabies,not_located,notified,False
+Nagaland,scrub_typhus,not_located,not_located,True
+Odisha,brucellosis,not_located,not_located,True
+Odisha,rabies,not_located,not_located,True
+Odisha,scrub_typhus,not_located,not_located,True
+Puducherry,brucellosis,not_located,not_located,True
+Puducherry,rabies,not_located,not_located,True
+Puducherry,scrub_typhus,not_located,not_located,True
+Punjab,brucellosis,not_located,not_located,True
+Punjab,rabies,not_located,not_located,True
+Punjab,scrub_typhus,not_located,not_located,True
+Rajasthan,brucellosis,not_located,not_located,True
+Rajasthan,rabies,not_located,not_located,True
+Rajasthan,scrub_typhus,not_located,not_located,True
+Sikkim,brucellosis,not_located,not_located,True
+Sikkim,rabies,not_located,not_located,True
+Sikkim,scrub_typhus,not_located,not_located,True
+Tamil Nadu,brucellosis,not_located,not_located,True
+Tamil Nadu,rabies,not_located,not_located,True
+Tamil Nadu,scrub_typhus,not_located,not_located,True
+Telangana,brucellosis,not_located,not_located,True
+Telangana,rabies,not_located,not_located,True
+Telangana,scrub_typhus,not_located,not_located,True
+Tripura,brucellosis,not_located,not_located,True
+Tripura,rabies,not_located,not_located,True
+Tripura,scrub_typhus,not_located,not_located,True
+Uttar Pradesh,brucellosis,not_located,not_located,True
+Uttar Pradesh,rabies,not_located,not_located,True
+Uttar Pradesh,scrub_typhus,not_located,not_located,True
+Uttarakhand,brucellosis,not_located,not_located,True
+Uttarakhand,rabies,not_located,not_located,True
+Uttarakhand,scrub_typhus,not_located,not_located,True
+West Bengal,brucellosis,not_located,not_located,True
+West Bengal,rabies,not_located,not_located,True
+West Bengal,scrub_typhus,not_located,not_located,True
