@@ -467,3 +467,17 @@ def test_g1_check_alone_refuses_an_unknown_in_scope_value(universe, ratings):
         u.loc[u["disease_id"] == "anthrax", "in_scope"] = bad
         with pytest.raises(ValueError, match=r"anthrax.*in_scope"):
             check_g1(ratings, u)
+
+
+# ---------------------------------------------------------------- plan section 7: blank endemicity stops the run
+
+@pytest.mark.parametrize("mode", ["stop", "exempt"])
+@pytest.mark.parametrize("val", ["", "not_classified", "endemic "])
+def test_in_scope_endemicity_must_be_classified(universe, val, mode):
+    u = _set(universe.copy(), "q_fever", "endemicity", val)
+    with pytest.raises(ValueError, match=r"q_fever.*endemicity"):
+        flow_counts(u, host_unclassified=mode)
+
+
+def test_out_of_scope_endemicity_not_checked(universe):
+    flow_counts(_set(universe.copy(), "bluetongue", "endemicity", ""))

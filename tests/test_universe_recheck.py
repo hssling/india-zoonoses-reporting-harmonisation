@@ -313,3 +313,40 @@ def test_cycle_k_nothing_when_all_flag_rows_covered_and_gate_clear(tmp_path, mon
     assert RECHECK.main(root=root, run="full", table="universe") == 0
     assert "no pending universe flags" in capsys.readouterr().out
     assert not _book(full, 2).exists()
+
+
+# ---------------------------------------------------------------- re-ask (cells already asked in an earlier cycle)
+
+def test_reask_writes_next_cycle_with_exactly_the_listed_cells(tmp_path, monkeypatch):
+    root, full = _cycle1_applied(tmp_path, monkeypatch)
+    reask = tmp_path / "reask.csv"
+    pd.DataFrame([("d_a", "in_scope", "R_reask", "manual 9.2", "re-ask")], columns=FLAG_COLS).to_csv(reask, index=False)
+    assert RECHECK.main(root=root, run="full", table="universe", reask=reask) == 0
+    cells, df = _cell_set(_book(full, 2))
+    assert cells == [("d_a", "in_scope")]          # asked in cycle 1, asked again
+    assert df["adjudicated_value"].tolist() == ["no"]  # the value after cycle 1
+    ev = [e for e in release_events(full.release_log, "universe") if e["event"] == "recheck_written"]
+    assert len(ev) == 2 and ev[1]["file"].endswith("recheck_universe_2.xlsx")
+    _fill(_book(full, 2), lambda rec: "no", note="re-asked")
+    assert _apply(root) == 0  # cycles 1-2 apply; the re-asked cell takes cycle 2's entry
+    meta = json.loads((full.outputs_dir / "author_agreement_universe.json").read_text(encoding="utf-8"))
+    assert meta["recheck"]["n_cells"] == 4  # 4 cells: the re-asked one counted once
+
+
+@pytest.mark.parametrize("rows,msg", [([], "empty"), ([("d_x", "in_scope", "R", "r", "")], "d_x")])
+def test_reask_refuses_empty_or_unknown(tmp_path, monkeypatch, rows, msg):
+    root, full = _cycle1_applied(tmp_path, monkeypatch)
+    reask = tmp_path / "reask.csv"
+    pd.DataFrame(rows, columns=FLAG_COLS).to_csv(reask, index=False)
+    with pytest.raises(SystemExit, match=msg):
+        RECHECK.main(root=root, run="full", table="universe", reask=reask)
+    assert not _book(full, 2).exists()
+
+
+def test_reask_needs_an_earlier_cycle(tmp_path, monkeypatch):
+    root, full = _root(tmp_path)
+    _stub_agreement(monkeypatch, root)
+    reask = tmp_path / "reask.csv"
+    pd.DataFrame([("d_a", "in_scope", "R", "r", "")], columns=FLAG_COLS).to_csv(reask, index=False)
+    with pytest.raises(SystemExit, match="earlier cycle"):
+        RECHECK.main(root=root, run="full", table="universe", reask=reask)

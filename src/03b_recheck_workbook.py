@@ -179,7 +179,7 @@ UNIVERSE_FLAGS = "universe_recheck_flags.csv"
 SCOPE_COLUMNS = ("in_scope", "exclusion_reason")
 
 
-def main_universe(root: Path, out: Path | None = None) -> int:
+def main_universe(root: Path, out: Path | None = None, reask: Path | None = None) -> int:
     """Full run, `--table universe` (Hold C2, ruling P2-R80): apply every returned universe re-check cycle first
     (03_author_agreement --run full --table universe --recheck; a cycle still blank refuses, naming it), then write
     the next cycle's workbook. Cycle 1 holds every row of the controller's flag CSV
@@ -189,7 +189,9 @@ def main_universe(root: Path, out: Path | None = None) -> int:
     still holds in adjudicated/pending/universe_flags.json (their flag rows, else a gate row), de-duplicated against
     (a); nothing when both are empty. A flag naming an unknown disease_id, a column that is not a universe re-check column or a repeated cell
     refuses before anything is written. An existing workbook is never rewritten; the write is logged
-    (`recheck_written`, sha256)."""
+    (`recheck_written`, sha256). With `reask` (a committed CSV in the flag CSV's columns): the next cycle holds
+    exactly those cells, which may have been asked in an earlier cycle (the later cycle wins when applied); at
+    least one earlier cycle must exist and an empty file is refused."""
     if out is not None:
         raise SystemExit("--out is for the pilot; a full run names its cycles itself (recheck_universe[_<k>].xlsx)")
     paths = run_paths(root, "full")
@@ -201,6 +203,22 @@ def main_universe(root: Path, out: Path | None = None) -> int:
         raise SystemExit(f"no {flags_path.relative_to(root).as_posix()}; the controller lists the cells to re-check there")
     flags = _read(flags_path)
     universe = _table(paths, "universe")
+    if reask is not None:
+        if not cycles:
+            raise SystemExit("--reask needs an earlier cycle; write cycle 1 from the flag CSV first")
+        flags = _read(Path(reask))
+        if flags.empty:
+            raise SystemExit(f"{Path(reask).name} is empty; nothing to re-ask")
+        problems = universe_flag_problems(flags, universe)
+        if problems:
+            raise SystemExit(f"{Path(reask).name} cannot be used, nothing written:\n" + "\n".join(problems))
+        cycles_written = len(cycles)
+        rows = universe_recheck_rows(flags, universe)
+        book = paths.universe_recheck_book(cycles_written + 1)
+        write_universe_recheck_workbook(rows, book)
+        log_release(paths.release_log, "universe", "recheck_written", book)
+        print(f"wrote universe re-check cycle {cycles_written + 1} (re-ask), {book.name} ({len(rows)} cells)")
+        return 0
     problems = universe_flag_problems(flags, universe)
     if problems:
         raise SystemExit(f"{flags_path.name} cannot be used, nothing written:\n" + "\n".join(problems))
@@ -237,12 +255,13 @@ def main_universe(root: Path, out: Path | None = None) -> int:
     return 0
 
 
-def main(root: Path = REPO_ROOT, out: Path | None = None, run: str = "pilot", table: str | None = None) -> int:
+def main(root: Path = REPO_ROOT, out: Path | None = None, run: str = "pilot", table: str | None = None,
+         reask: Path | None = None) -> int:
     root, paths = Path(root), run_paths(root, run)
     if table == "universe":
         if run != "full":
             raise SystemExit("--table universe is for the full run (--run full)")
-        return main_universe(root, out)
+        return main_universe(root, out, reask)
     if run == "full":
         return main_full(root, out)
     out = default_out(root, run) if out is None else Path(out)
@@ -262,10 +281,15 @@ def parse_args(argv=None):
                     help=f"default: <repo>/{OUT.as_posix()} (full run: data_local/author/full/{OUT.name})")
     ap.add_argument("--table", choices=("universe",),
                     help="universe re-check (full run only, ruling P2-R80); without it the facts/ratings re-check")
+    ap.add_argument("--reask", type=Path,
+                    help="universe only: a CSV (flag CSV columns) of cells to ask again as the next cycle")
     add_run_argument(ap, default="pilot")
-    return ap.parse_args(argv)
+    a = ap.parse_args(argv)
+    if a.reask is not None and a.table != "universe":
+        ap.error("--reask is for --table universe")
+    return a
 
 
 if __name__ == "__main__":
     a = parse_args()
-    sys.exit(main(out=a.out, run=a.run, table=a.table))
+    sys.exit(main(out=a.out, run=a.run, table=a.table, reask=a.reask))

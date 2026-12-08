@@ -1,0 +1,5 @@
+disease_id,column,flag,rule,evidence
+staphylococcus_aureus_vrsa,endemicity,R_reask_scope_rule,manual 9.4; 9.2 benchmark-only entry,"Benchmark-only (us_nndss). Cycle 1 set endemicity not_classified while in_scope stayed yes; 9.2 admits a benchmark-only zoonosis only if endemic or sporadic. Choose endemic, sporadic or exotic."
+staphylococcus_aureus_vrsa,in_scope,R_reask_scope_rule,manual 9.2,Follows from your endemicity entry by 9.2: yes if endemic or sporadic; no if exotic.
+staphylococcus_aureus_vrsa,exclusion_reason,R_reask_scope_rule,manual 9.2,none if in scope; benchmark_only_exotic if exotic.
+cronobacter_invasive_infection,exclusion_reason,R_reask_scope_rule,manual 9.2; P2-R83,"Hold C chose taylor=yes (zoonotic); benchmark-only and exotic, so 9.2 gives benchmark_only_exotic. The cell kept pass 1's not_zoonotic because exclusion_reason is not a compared column (P2-R83). Author decision of 9 Dec 2026: apply the 9.2 value."

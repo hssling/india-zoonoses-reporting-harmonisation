@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import pandas as pd
 
-from zrh.schema import (DIMENSIONS, HOST_STRATA, NO_BENCHMARK, NOT_CLASSIFIED, RATINGS, TABLES,
+from zrh.schema import (DIMENSIONS, ENDEMICITY, HOST_STRATA, NO_BENCHMARK, NOT_CLASSIFIED, RATINGS, TABLES,
                         check_benchmark_flags)
 
 LIST_COLUMNS = ("on_priority", "on_idsp_p", "on_idsp_l", "on_animal_schedule")
@@ -89,6 +89,10 @@ def _check_universe(universe: pd.DataFrame, host_unclassified: str = "stop") -> 
         probs = check_benchmark_flags(r.benchmark_flags)
         if probs:
             raise ValueError(f"{r.disease_id}.benchmark_flags: {probs[0]}")
+    bad = _unclassified(universe, ~out, "endemicity", ENDEMICITY)  # plan section 7; DEV-16 does not relax it
+    if bad:
+        raise ValueError(f"endemicity is blank, not_classified or invalid for in-scope {bad[:5]} "
+                         f"(one of {', '.join(ENDEMICITY)}); the run stops, never a guess")
     bad = _bad_host(universe[~out], exempt)
     if bad:
         raise ValueError(f"host_stratum is blank, not_classified or invalid for in-scope {bad[:5]} "
