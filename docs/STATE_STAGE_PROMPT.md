@@ -7,7 +7,7 @@ differ, because the State matrix is coded in a separate stage after the search (
 The controller fills the two placeholders `{SOURCE_TEXT_DIRS}` and `{OUTPUT_DIR}` by plain text replacement and
 gives everything below the line to the coder. Nothing else is added: no examples, no other pass's output and no
 hints. `{SOURCE_TEXT_DIRS}` lists the `data_local/text/<source_id>/` folders of every registered source whose side is
-`state`. `{OUTPUT_DIR}` is `data/extraction/full/pass1` or `data/extraction/full/pass2`.
+`state`. `{OUTPUT_DIR}` is `data/extraction/full/state_pass1` or `data/extraction/full/state_pass2`; the controller copies the checked `state_matrix.csv` unchanged into `pass1/` or `pass2/` for the comparison.
 
 ---
 
