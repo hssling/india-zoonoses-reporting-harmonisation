@@ -18,3 +18,4 @@ ratings,disagreements_written,../../../data_local/author/full/ratings_disagreeme
 facts,disagreements_returned,../../../data_local/author/full/facts_disagreements.xlsx,c0744763567a3a140fca2cbf5e1e2209d18c2a824dda38b142f44bd175f38ba4,2026-12-08T15:18:23.515083+00:00
 ratings,disagreements_returned,../../../data_local/author/full/ratings_disagreements.xlsx,70be0b5acd16df88df318c66c3a6dc18917bc28602a7bfec9259cf13e9f2b194,2026-12-08T15:18:32.565583+00:00
 ratings,recheck_returned,../../../data_local/author/full/recheck_author_check.xlsx,27b37208b4ad4362691c7ec4d0bb392746ee403ea7c2ee4c92f181dd6a54bc42,2026-12-08T15:41:44.184696+00:00
+universe,recheck_written,../../../data_local/author/full/recheck_universe_4.xlsx,c4ed60f877f46470896c45f6d99eb74acf0fc4eab727329b6f5c156e9f85e3c9,2026-12-08T17:57:14.307544+00:00

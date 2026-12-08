@@ -261,16 +261,75 @@ def test_c1_apply_g2_refuses_bad_animal_list(universe, ratings):
         apply_g2(ratings, u)
 
 
-def test_c1_runner_writes_nothing(tmp_path, ratings, universe):
+def _runner_root(tmp_path, universe, ratings, run):
     root = tmp_path / "repo"
-    adj = root / "data" / "extraction" / "full" / "adjudicated"
+    adj = root / "data" / "extraction" / run / "adjudicated"
     adj.mkdir(parents=True)
-    _set(universe.copy(), "scrub_typhus", "host_stratum", "not_classified").to_csv(adj / "universe.csv", index=False)
+    universe.to_csv(adj / "universe.csv", index=False)
     ratings.to_csv(adj / "ratings.csv", index=False)
-    res = subprocess.run([sys.executable, "-I", str(REPO_ROOT / "src" / "10_primary.py"), "--run", "full",
-                          "--root", str(root)], capture_output=True, text=True)
+    return root
+
+
+def _run_as(root, run):
+    return subprocess.run([sys.executable, "-I", str(REPO_ROOT / "src" / "10_primary.py"), "--run", run,
+                           "--root", str(root)], capture_output=True, text=True)
+
+
+@pytest.mark.parametrize("run,val", [("pilot", "not_classified"), ("pilot", ""), ("full", "wildlife_vector")])
+def test_c1_runner_writes_nothing(tmp_path, ratings, universe, run, val):
+    # the pilot keeps the pre-registered stop (plan section 7); the full run still refuses an invalid stratum
+    root = _runner_root(tmp_path, _set(universe.copy(), "scrub_typhus", "host_stratum", val), ratings, run)
+    res = _run_as(root, run)
     assert res.returncode != 0 and "scrub_typhus" in res.stderr and "host_stratum" in res.stderr
     assert not (root / "outputs").exists()
+
+
+# ---------------------------------------------------------------- DEV-16: host_stratum not_classified (full run)
+
+@pytest.mark.parametrize("val", ["", "not_classified"])
+def test_dev16_exempt_accepts_unclassified_host(universe, ratings, val):
+    u = _set(universe.copy(), "q_fever", "host_stratum", val)  # in scope, not on the animal Schedule
+    for fn in (lambda: flow_counts(u, host_unclassified="exempt"), lambda: coverage(u, host_unclassified="exempt"),
+               lambda: crosswalk(u, host_unclassified="exempt")):
+        fn()
+    out = apply_g2(ratings, u, host_unclassified="exempt").query("disease_id == 'q_fever'").copy()
+    out.index = out["dimension"].astype(int)
+    assert out["g2_applied"].all()
+    assert all(out.loc[d, "rating"] == "not_applicable" for d in range(1, 9))
+
+
+def test_dev16_exempt_rows_named_in_g2_table(universe, ratings):
+    u = _set(universe.copy(), "q_fever", "host_stratum", "")
+    t = g2_table(apply_g2(ratings, u, host_unclassified="exempt")).set_index("disease_id")
+    assert t.loc["q_fever", "g2_applied"] and "DEV-16" in t.loc["q_fever", "reason"]
+    assert "DEV-16" not in t.loc["scrub_typhus", "reason"] and "wildlife_vector_only" in t.loc["scrub_typhus", "reason"]
+
+
+def test_dev16_exempt_not_for_animal_listed(universe, ratings):
+    u = _set(universe.copy(), "rabies", "host_stratum", "")  # on the animal Schedule: rated normally
+    out = apply_g2(ratings, u, host_unclassified="exempt")
+    assert not out[out["disease_id"] == "rabies"]["g2_applied"].any()
+
+
+def test_dev16_exempt_still_refuses_invalid_value(universe, ratings):
+    u = _set(universe.copy(), "q_fever", "host_stratum", "wildlife_vector")
+    with pytest.raises(ValueError, match=r"q_fever.*host_stratum"):
+        apply_g2(ratings, u, host_unclassified="exempt")
+    with pytest.raises(ValueError, match=r"q_fever.*host_stratum"):
+        flow_counts(u, host_unclassified="exempt")
+
+
+def test_dev16_bad_mode_refused(universe):
+    with pytest.raises(ValueError, match="host_unclassified"):
+        flow_counts(universe, host_unclassified="guess")
+
+
+def test_dev16_full_runner_exempts_and_writes(tmp_path, ratings, universe):
+    root = _runner_root(tmp_path, _set(universe.copy(), "q_fever", "host_stratum", ""), ratings, "full")
+    res = _run_as(root, "full")
+    assert res.returncode == 0, res.stderr
+    g = pd.read_csv(root / "outputs" / "full" / "p3_g2_diseases.csv", dtype=str, keep_default_na=False)
+    assert sorted(g[g["g2_applied"] == "True"]["disease_id"]) == ["q_fever", "scrub_typhus"]
 
 
 @pytest.mark.parametrize("disease,val", [("rabies", ""), ("q_fever", "nonee"), ("q_fever", ""),

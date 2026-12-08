@@ -18,6 +18,11 @@ from zrh.schema import (DIMENSIONS, HOST_STRATA, NO_BENCHMARK, NOT_CLASSIFIED, R
 
 LIST_COLUMNS = ("on_priority", "on_idsp_p", "on_idsp_l", "on_animal_schedule")
 EXCLUSION_REASONS = ("not_zoonotic", "syndrome_or_slot", "benchmark_only_exotic")
+# DEVIATIONS DEV-16 (author decision, 8 Dec 2026): in the full run an in-scope disease whose host_stratum the
+# author reviewed and left `not_classified` (stored blank, manual 9.1) is treated as G2 treats
+# `wildlife_vector_only`. "stop" (default; the pilot, plan section 7) refuses it; "exempt" (10_primary --run full)
+# accepts it. A non-blank value outside HOST_STRATA is refused in both modes.
+HOST_UNCLASSIFIED_MODES = ("stop", "exempt")
 CROSSWALK_COLUMNS = ["disease_id", *LIST_COLUMNS, "benchmark_flags", "in_scope", "exclusion_reason"]
 CATEGORIES = ("both", "human_only", "animal_only", "neither")
 DIMS = tuple(DIMENSIONS)  # 1..10
@@ -40,11 +45,26 @@ def _check_columns(df: pd.DataFrame, kind: str) -> None:
         raise ValueError(f"{kind} table: missing column(s) {missing}")
 
 
-def _check_universe(universe: pd.DataFrame) -> None:
+def _host_mode(mode: str) -> bool:
+    if mode not in HOST_UNCLASSIFIED_MODES:
+        raise ValueError(f"host_unclassified={mode!r}: one of {', '.join(HOST_UNCLASSIFIED_MODES)}")
+    return mode == "exempt"
+
+
+def _bad_host(rows: pd.DataFrame, exempt: bool) -> list[str]:
+    """In-scope rows whose host_stratum is not usable: outside HOST_STRATA, unless `exempt` and blank or
+    `not_classified` (DEV-16)."""
+    return [f"{r.disease_id}.host_stratum={r.host_stratum!r}" for r in rows.itertuples()
+            if r.host_stratum not in HOST_STRATA and not (exempt and _blank(r.host_stratum))]
+
+
+def _check_universe(universe: pd.DataFrame, host_unclassified: str = "stop") -> None:
     """Refuse a universe that is not fully classified (blank or `not_classified`) or has a bad value. Checked:
     in_scope and the four list columns on every row; exclusion_reason; benchmark_flags on every row (DEV-2: blank
     means not yet classified; schema.check_benchmark_flags); host_stratum on every in-scope row (plan section 7:
-    "an in-scope row with a blank or unknown endemicity or host stratum stops the run")."""
+    "an in-scope row with a blank or unknown endemicity or host stratum stops the run"; DEV-16: with
+    host_unclassified="exempt" a blank or `not_classified` host stratum is accepted)."""
+    exempt = _host_mode(host_unclassified)
     _check_columns(universe, "universe")
     allrows = universe.index.to_series().notna()
     bad = _unclassified(universe, allrows, "in_scope", ("yes", "no"))
@@ -69,7 +89,7 @@ def _check_universe(universe: pd.DataFrame) -> None:
         probs = check_benchmark_flags(r.benchmark_flags)
         if probs:
             raise ValueError(f"{r.disease_id}.benchmark_flags: {probs[0]}")
-    bad = _unclassified(universe, ~out, "host_stratum", HOST_STRATA)
+    bad = _bad_host(universe[~out], exempt)
     if bad:
         raise ValueError(f"host_stratum is blank, not_classified or invalid for in-scope {bad[:5]} "
                          f"(one of {', '.join(HOST_STRATA)}); the run stops, never a guess")
@@ -89,10 +109,10 @@ def _no_indian_list(universe: pd.DataFrame) -> pd.Series:
     return ~(_yes(universe, "on_priority") | _human(universe) | _yes(universe, "on_animal_schedule"))
 
 
-def flow_counts(universe: pd.DataFrame) -> dict:
+def flow_counts(universe: pd.DataFrame, host_unclassified: str = "stop") -> dict:
     """P1 flow counts. `benchmark_only` = candidates on no Indian list (priority, IDSP, Schedule) that a benchmark
     lists (benchmark_flags other than `none`); `candidates_other_route` = on no list column and no benchmark."""
-    _check_universe(universe)
+    _check_universe(universe, host_unclassified)
     no_ind = _no_indian_list(universe)
     bench = no_ind & (universe["benchmark_flags"] != NO_BENCHMARK)
     # A candidate on no list column and on no benchmark entered by a route with no universe column (e.g. the IDSP
@@ -110,9 +130,9 @@ def flow_counts(universe: pd.DataFrame) -> dict:
     }
 
 
-def crosswalk(universe: pd.DataFrame) -> pd.DataFrame:
+def crosswalk(universe: pd.DataFrame, host_unclassified: str = "stop") -> pd.DataFrame:
     """P1 crosswalk: one row per candidate with the list columns, benchmark_flags, in_scope, exclusion_reason."""
-    _check_universe(universe)
+    _check_universe(universe, host_unclassified)
     return universe[CROSSWALK_COLUMNS].reset_index(drop=True)
 
 
@@ -124,12 +144,12 @@ def _block(u: pd.DataFrame) -> dict:
                                  for k, m in cats.items()}}
 
 
-def coverage(universe: pd.DataFrame) -> dict:
+def coverage(universe: pd.DataFrame, host_unclassified: str = "stop") -> dict:
     """P2 over in_scope == yes only. Human side = on_idsp_p or on_idsp_l; animal side = on_animal_schedule. The
     `priority` block is the same split over in-scope diseases with on_priority == yes, its shares taken over that
     subset's own size (`n_in_scope` there is the subset size); an empty subset gives `share: null` (never 0).
     No intervals."""
-    _check_universe(universe)
+    _check_universe(universe, host_unclassified)
     ins = universe[universe["in_scope"] == "yes"]
     return {"all": _block(ins), "priority": _block(ins[ins["on_priority"] == "yes"])}
 
@@ -197,7 +217,7 @@ def _h_conf(rationale: str, disease: str, dim: int, allowed: tuple[str, ...]) ->
     return toks[0]
 
 
-def apply_g2(ratings: pd.DataFrame, universe: pd.DataFrame) -> pd.DataFrame:
+def apply_g2(ratings: pd.DataFrame, universe: pd.DataFrame, host_unclassified: str = "stop") -> pd.DataFrame:
     """Manual G2: "If the universe table classifies the disease `wildlife_vector_only` and the animal side does
     not list it, dimensions 1-8 are set to `not_applicable` in the primary analysis ..., and dimensions 9-10 are
     recomputed from the human side alone with rules D9/D10."
@@ -206,20 +226,30 @@ def apply_g2(ratings: pd.DataFrame, universe: pd.DataFrame) -> pd.DataFrame:
     = not_determinable, "any side undetermined"). A disease listed on neither side keeps its G1 dimension 9
     ("G1 still applies first"). D10 (6.10) from the human side alone: skipped = not_applicable ("both sides
     skipped"); undetermined = not_determinable; conforms = aligned; does_not = not_aligned; partly = partly_aligned.
-    Reads `H_conf=` exactly as written in the rationale. Returns a copy with `g2_applied`; the input is unchanged."""
+    Reads `H_conf=` exactly as written in the rationale. Returns a copy with `g2_applied` and `g2_reason`; the
+    input is unchanged. DEV-16: with host_unclassified="exempt" an in-scope disease with a blank or
+    `not_classified` host stratum that the animal side does not list is treated the same way."""
+    exempt = _host_mode(host_unclassified)
     _check_columns(universe, "universe")
     got = _rating_of(ratings)  # validates columns, dimensions and duplicates
     ins = universe[universe["in_scope"] == "yes"]
-    bad = _unclassified(ins, ins.index.to_series().notna(), "host_stratum", HOST_STRATA)
+    bad = _bad_host(ins, exempt)
     bad += _unclassified(ins, ins.index.to_series().notna(), "on_animal_schedule", ("yes", "no"))
     if bad:
         raise ValueError(f"G2: host_stratum / on_animal_schedule blank, not_classified or invalid for in-scope "
                          f"{bad[:5]}; G2 is never guessed")
     out = ratings.copy(deep=True)
     out["g2_applied"] = False
+    out["g2_reason"] = ""
     d10_map = {**_D9_MAP, "skipped": "not_applicable"}
     for _, u in universe.iterrows():
-        if u["host_stratum"] != "wildlife_vector_only" or u["on_animal_schedule"] != "no":
+        if u["on_animal_schedule"] != "no":
+            continue
+        if u["host_stratum"] == "wildlife_vector_only":
+            reason = G2_REASON
+        elif exempt and u["in_scope"] == "yes" and _blank(u["host_stratum"]):
+            reason = G2_DEV15_REASON
+        else:
             continue
         d = u["disease_id"]
         rows = out["disease_id"] == d
@@ -229,6 +259,7 @@ def apply_g2(ratings: pd.DataFrame, universe: pd.DataFrame) -> pd.DataFrame:
             continue
         dim = out["dimension"].astype(int)
         out.loc[rows, "g2_applied"] = True
+        out.loc[rows, "g2_reason"] = reason
         out.loc[rows & dim.between(1, 8), "rating"] = "not_applicable"
         if not _is_g1(u):
             for i in out.index[rows & (dim == 9)]:
@@ -266,11 +297,16 @@ def heatmap(ratings: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
 
 G2_REASON = ("host_stratum wildlife_vector_only and not on the animal Schedule (manual 5, G2): dimensions 1-8 "
              "not_applicable, 9-10 from the human side alone")
+G2_DEV15_REASON = ("host_stratum not_classified (author: no domestic host established) and not on the animal "
+                   "Schedule (DEVIATIONS DEV-16, rule of G2): dimensions 1-8 not_applicable, 9-10 from the human "
+                   "side alone")
 
 
 def g2_table(rated: pd.DataFrame) -> pd.DataFrame:
     """The diseases of an `apply_g2` result with whether G2 was applied (the finding "no sector owns the reservoir",
     manual 10), columns disease_id, g2_applied, reason."""
     flag = rated.groupby("disease_id")["g2_applied"].any()
+    why = rated.groupby("disease_id")["g2_reason"].first() if "g2_reason" in rated else None
     return pd.DataFrame({"disease_id": flag.index, "g2_applied": flag.values,
-                         "reason": [G2_REASON if v else "" for v in flag.values]})
+                         "reason": [(why[d] if why is not None else G2_REASON) if v else ""
+                                    for d, v in flag.items()]})
