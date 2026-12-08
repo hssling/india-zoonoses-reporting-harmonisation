@@ -1,4 +1,6 @@
-"""Self-check for an extraction pass: python -I src/02b_check_pass.py [--stage universe] <output folder>
+"""Self-check for an extraction pass: python -I src/02b_check_pass.py [--stage universe|state] <output folder>
+
+--stage state: the State stage check of docs/STATE_STAGE_PROMPT.md (Phase 3; ADD-10; zrh.passcheck.check_state_stage).
 
 Prints every validation and quote problem (quotes are checked only on rows that validate), or OK.
 Exit code 0 when clean, 1 otherwise. Run from the repository root.
@@ -14,10 +16,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from zrh import REPO_ROOT  # noqa: E402
-from zrh.passcheck import check_pass, check_universe_stage  # noqa: E402
+from zrh.passcheck import check_pass, check_state_stage, check_universe_stage  # noqa: E402
 
-STAGES = {"universe": check_universe_stage}
-USAGE = "usage: python -I src/02b_check_pass.py [--stage universe] <output folder>"
+STAGES = {"universe": check_universe_stage, "state": check_state_stage}
+USAGE = "usage: python -I src/02b_check_pass.py [--stage universe|state] <output folder>"
 
 
 def main(argv=None, root: Path = REPO_ROOT) -> int:

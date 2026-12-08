@@ -363,3 +363,64 @@ def check_universe_stage(out_dir: Path, root: Path) -> list[str]:
             problems.extend(universe_batch_problems(out_dir, df, root))
     problems.extend(capture_file_problems(out_dir, root))
     return problems
+
+
+# State stage (Phase 3 Task 4; addendum ADD-10; docs/STATE_STAGE_PROMPT.md): a pass writes state_matrix.csv and
+# notes.md only, one row per State x tracer (108).
+STATE_STAGE_FILES = ("state_matrix.csv", "notes.md")
+
+
+def check_state_stage(out_dir: Path, root: Path) -> list[str]:
+    """The State stage self-check of one pass folder: state_matrix.csv validates (schema); exactly one row per State
+    x tracer of docs/SEARCH_PROTOCOL.md (108); `search_log_ref` = SL-<stem>-<disease_id>; a located row cites a
+    registered source of side `state` whose jurisdiction is the row's State, and its quote is on the cited page;
+    notes.md present; no other table file."""
+    from zrh.state_layer import STATES, TRACERS, search_log_ref
+
+    out_dir, root = Path(out_dir), Path(root)
+    problems = [f"{t}: {t}.csv is present; the State stage writes only {', '.join(STATE_STAGE_FILES)}"
+                for t in TABLES if t != "state_matrix" and (out_dir / f"{t}.csv").exists()]
+    if not (out_dir / "notes.md").exists():
+        problems.append("notes.md: missing file notes.md")
+    path = out_dir / "state_matrix.csv"
+    if not path.exists():
+        return problems + ["state_matrix: missing file state_matrix.csv"]
+    df = _read(path)
+    synonyms = _read(root / "data" / "disease_synonyms.csv")
+    table_problems = validate_table(df, "state_matrix", synonyms)
+    problems.extend(f"state_matrix: {p}" for p in table_problems)
+    if any(p.startswith("columns mismatch") for p in table_problems):
+        return problems
+    keys = list(zip(df["state"], df["disease_id"]))
+    want = {(s, d) for s in STATES for d in TRACERS}
+    if len(keys) != 108 or set(keys) != want:
+        extra = sorted(set(keys) - want)
+        lack = sorted(want - set(keys))
+        dup = sorted({k for k in keys if keys.count(k) > 1})
+        problems.append(f"state_matrix: needs exactly one row per State x tracer (108); has {len(keys)} rows; "
+                        f"missing {lack[:5]}, unknown {extra[:5]}, repeated {dup[:5]}")
+    reg = read_register(root).set_index("source_id")
+    good = [i for i in df.index if not validate_table(df.loc[[i]], "state_matrix", synonyms)]
+    located = []
+    for i in good:
+        r = df.loc[i]
+        tag = f"state_matrix row {i} ({r['state']}, {r['disease_id']})"
+        if r["state"] in STATES and r["search_log_ref"] != search_log_ref(r["state"], r["disease_id"]):
+            problems.append(f"{tag}: search_log_ref {r['search_log_ref']!r} should be "
+                            f"{search_log_ref(r['state'], r['disease_id'])!r}")
+        if r["status"] == "not_located":
+            continue
+        sid = r["source_id"]
+        if sid not in reg.index or reg.at[sid, "side"] != "state":
+            problems.append(f"{tag}: source_id {sid!r} is not a registered state source (register side `state`)")
+            continue
+        if reg.at[sid, "jurisdiction"] != r["state"]:
+            problems.append(f"{tag}: source {sid!r} is an instrument of {reg.at[sid, 'jurisdiction']!r}, "
+                            f"not of {r['state']!r}")
+            continue
+        located.append(i)
+    if located:
+        checked = verify_facts(df.loc[located], root / "data_local" / "text")
+        problems.extend(f"state_matrix row {i}: quote {q}" for i, q in checked["quote_check"].items()
+                        if q not in ("ok", "ok_ocr"))
+    return problems
