@@ -129,19 +129,48 @@ def extract_text(source_id: str, path: Path, out_dir: Path) -> int:
         return doc.page_count
 
 
-def recheck(register: pd.DataFrame, dest_dir: Path) -> pd.DataFrame:
+def cutoff_copy_path(local_file: Path) -> Path:
+    """`<id>.cutoff.<ext>` beside the archived file (plan Task 6): the archived file itself is never replaced."""
+    local_file = Path(local_file)
+    return local_file.with_name(f"{local_file.stem}.cutoff{local_file.suffix}")
+
+
+def recheck_items(items: pd.DataFrame, root: Path, fetcher=None, save: bool = True) -> pd.DataFrame:
+    """Re-fetch each item (columns id, url, local_file, sha256; local_file relative to `root` or absolute) and
+    compare the sha256 of the bytes with the archived one: `unchanged`, `changed` or `unreachable` (any fetch
+    error). For `changed` with `save`, the new bytes go to `cutoff_copy_path(local_file)` (an existing copy is
+    kept, never rewritten) and `new_file` names it as `local_file` does; the archived file is never touched.
+    `fetcher(url) -> bytes` defaults to `_download`. Returns id, old_sha256, new_sha256, status, new_file."""
+    fetch_ = fetcher or _download
     rows = []
-    for _, r in register[register["fetch_method"] == "script"].iterrows():
-        old = r["sha256"]
+    for _, r in items.iterrows():
+        old, new, status, new_file = str(r["sha256"]), "", "unreachable", ""
         try:
-            data = _download(r["url"])
+            data = fetch_(str(r["url"]))
+        except Exception:
+            data = None
+        if data is not None:
             new = hashlib.sha256(data).hexdigest()
             status = "unchanged" if new == old else "changed"
-        except Exception:
-            new, status = "", "unreachable"
-        rows.append({"source_id": r["source_id"], "old_sha256": old,
-                     "new_sha256": new, "status": status})
-    return pd.DataFrame(rows, columns=["source_id", "old_sha256", "new_sha256", "status"])
+            if status == "changed" and save and str(r["local_file"]).strip():
+                rel = cutoff_copy_path(Path(str(r["local_file"])))
+                dest = Path(root) / rel
+                if not dest.exists():
+                    dest.parent.mkdir(parents=True, exist_ok=True)
+                    dest.write_bytes(data)
+                new_file = rel.as_posix()
+        rows.append({"id": r["id"], "old_sha256": old, "new_sha256": new, "status": status, "new_file": new_file})
+    return pd.DataFrame(rows, columns=["id", "old_sha256", "new_sha256", "status", "new_file"])
+
+
+def recheck(register: pd.DataFrame, dest_dir: Path, fetcher=None, save: bool = True) -> pd.DataFrame:
+    """Re-check every `script` row of the register (`recheck_items`; a changed file's new copy is saved beside the
+    archived one). `dest_dir` is the root that relative `local_file` paths resolve against."""
+    reg = register[register["fetch_method"] == "script"]
+    items = pd.DataFrame({"id": reg["source_id"], "url": reg["url"], "local_file": reg["local_file"],
+                          "sha256": reg["sha256"]})
+    out = recheck_items(items, Path(dest_dir), fetcher=fetcher, save=save)
+    return out.rename(columns={"id": "source_id"})[["source_id", "old_sha256", "new_sha256", "status"]]
 
 
 def validate_register(df: pd.DataFrame, root: Path = REPO_ROOT) -> list[str]:
