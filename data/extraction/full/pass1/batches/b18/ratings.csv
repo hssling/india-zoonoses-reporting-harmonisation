@@ -1,0 +1,51 @@
+disease_id,dimension,rating,rationale,extractor
+vesicular_stomatitis,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass1
+vesicular_stomatitis,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass1
+vesicular_stomatitis,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4",pass1
+vesicular_stomatitis,4,not_aligned,H=absent; A=none; rule=G4,pass1
+vesicular_stomatitis,5,not_aligned,H=absent; A=absent; rule=G5,pass1
+vesicular_stomatitis,6,not_aligned,H=absent; A=absent; rule=G5,pass1
+vesicular_stomatitis,7,not_aligned,H=absent; A=absent; rule=G5,pass1
+vesicular_stomatitis,8,not_aligned,"H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located; cite=pcicda_act_2009 p3 ""(2) The Village Officer shall visit the area falling within his jurisdiction for reporting any outbreak of the disease.""",pass1
+vesicular_stomatitis,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1
+vesicular_stomatitis,10,not_applicable,H=absent; A=route:national_route; rule=D10; H_conf=skipped; A_conf=skipped,pass1
+vibriosis,1,not_applicable,H=absent; A=absent; rule=G1,pass1
+vibriosis,2,not_applicable,H=absent; A=absent; rule=G1,pass1
+vibriosis,3,not_applicable,H=absent; A=absent; rule=G1,pass1
+vibriosis,4,not_applicable,H=absent; A=absent; rule=G1,pass1
+vibriosis,5,not_applicable,H=absent; A=absent; rule=G1,pass1
+vibriosis,6,not_applicable,H=absent; A=absent; rule=G1,pass1
+vibriosis,7,not_applicable,H=absent; A=absent; rule=G1,pass1
+vibriosis,8,not_applicable,H=absent; A=absent; rule=G1,pass1
+vibriosis,9,not_applicable,H=absent; A=absent; rule=G1,pass1
+vibriosis,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1
+west_nile_fever,1,aligned,H=idsp_l:listed; A=schedule:listed; rule=D1,pass1
+west_nile_fever,2,partly_aligned,H=executive_instrument; A=statute_names_disease; rule=D2,pass1
+west_nile_fever,3,not_aligned,"H=institution:own_sector_authority,laboratory:own_sector_authority; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=D3",pass1
+west_nile_fever,4,not_aligned,H=immediate; A=none; rule=D4,pass1
+west_nile_fever,5,not_aligned,H=tier:confirmed; A=absent; rule=G4,pass1
+west_nile_fever,6,not_aligned,H=clinical:neurological; A=absent; rule=G4,pass1
+west_nile_fever,7,not_aligned,H=test:antibody_single+culture+nucleic_acid; A=absent; rule=G4; lower_rank=ncdc_sssz_operational_guidelines_2023 p37,pass1
+west_nile_fever,8,partly_aligned,"H=unit:aggregate_count+individual_case,platform:ihip; A=unit:individual_case+outbreak; rule=D8; link=planned_link; cite=pcicda_act_2009 p3 ""(2) The Village Officer shall visit the area falling within his jurisdiction for reporting any outbreak of the disease.""",pass1
+west_nile_fever,9,partly_aligned,H=mandatory; A=absent; rule=D9; H_conf=conforms; A_conf=does_not,pass1
+west_nile_fever,10,partly_aligned,"H=route:national_route,obligation:applies; A=route:national_route,obligation:applies; rule=D10; H_conf=partly; A_conf=partly",pass1
+western_equine_encephalomyelitis,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass1
+western_equine_encephalomyelitis,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass1
+western_equine_encephalomyelitis,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4",pass1
+western_equine_encephalomyelitis,4,not_aligned,H=absent; A=none; rule=G4,pass1
+western_equine_encephalomyelitis,5,not_aligned,H=absent; A=absent; rule=G5,pass1
+western_equine_encephalomyelitis,6,not_aligned,H=absent; A=absent; rule=G5,pass1
+western_equine_encephalomyelitis,7,not_aligned,H=absent; A=absent; rule=G5,pass1
+western_equine_encephalomyelitis,8,not_aligned,"H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located; cite=pcicda_act_2009 p3 ""(2) The Village Officer shall visit the area falling within his jurisdiction for reporting any outbreak of the disease.""",pass1
+western_equine_encephalomyelitis,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1
+western_equine_encephalomyelitis,10,partly_aligned,"H=absent; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass1
+yellow_fever,1,not_aligned,"H=idsp_p:listed,idsp_l:listed; A=absent; rule=G4",pass1
+yellow_fever,2,not_aligned,H=executive_instrument; A=absent; rule=G4,pass1
+yellow_fever,3,not_determinable,H=unlocated; A=absent; rule=G3; not_transferred=idsp_tot_manual_2020 p41,pass1
+yellow_fever,4,not_determinable,H=unlocated; A=absent; rule=G3; not_transferred=idsp_tot_manual_2020 p41,pass1
+yellow_fever,5,not_aligned,H=tier:confirmed+probable; A=absent; rule=G4,pass1
+yellow_fever,6,not_aligned,"H=clinical:fever+visceral,epi_link:area_or_travel; A=absent; rule=G4",pass1
+yellow_fever,7,not_aligned,"H=specimen:blood+tissue,test:antibody_paired+antibody_single+antigen_detection+culture+histopathology+nucleic_acid; A=absent; rule=G4",pass1
+yellow_fever,8,not_determinable,H=unlocated; A=absent; rule=G3; link=none_located; not_transferred=idsp_tot_manual_2020 p41,pass1
+yellow_fever,9,not_determinable,H=unlocated; A=absent; rule=D9; H_conf=undetermined; A_conf=does_not; not_transferred=idsp_tot_manual_2020 p41,pass1
+yellow_fever,10,not_determinable,H=obligation:applies; A=absent; rule=D10; H_conf=undetermined; A_conf=skipped; not_transferred=idsp_tot_manual_2020 p41,pass1

@@ -1,0 +1,51 @@
+disease_id,dimension,rating,rationale,extractor
+bovine_babesiosis,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass2
+bovine_babesiosis,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass2
+bovine_babesiosis,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""report the matter to the Veterinary Officer, State Government and Central Government in such form and manner as may be prescribed by the Central Government""",pass2
+bovine_babesiosis,4,not_aligned,H=absent; A=immediate; rule=G4,pass2
+bovine_spongiform_encephalopathy,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass2
+bovine_spongiform_encephalopathy,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass2
+bovine_spongiform_encephalopathy,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""report the matter to the Veterinary Officer, State Government and Central Government in such form and manner as may be prescribed by the Central Government""",pass2
+bovine_spongiform_encephalopathy,4,not_aligned,H=absent; A=immediate; rule=G4,pass2
+avian_influenza,1,not_aligned,H=absent; A=schedule:listed_restricted; rule=G4,pass2
+avian_influenza,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass2
+avian_influenza,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""report the matter to the Veterinary Officer, State Government and Central Government in such form and manner as may be prescribed by the Central Government""",pass2
+avian_influenza,4,not_aligned,H=absent; A=immediate; rule=G4,pass2
+bovine_babesiosis,5,not_aligned,H=absent; A=absent; rule=G5,pass2
+bovine_babesiosis,6,not_aligned,H=absent; A=absent; rule=G5,pass2
+bovine_babesiosis,7,not_aligned,H=absent; A=absent; rule=G5,pass2
+bovine_babesiosis,8,not_aligned,H=absent; A=unit:outbreak; rule=G4,pass2
+bovine_babesiosis,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass2
+bovine_babesiosis,10,partly_aligned,"H=absent; A=obligation:applies,route:national_route; rule=D10; H_conf=skipped; A_conf=partly",pass2
+bovine_spongiform_encephalopathy,5,not_aligned,H=absent; A=absent; rule=G5,pass2
+bovine_spongiform_encephalopathy,6,not_aligned,H=absent; A=absent; rule=G5,pass2
+bovine_spongiform_encephalopathy,7,not_aligned,H=absent; A=absent; rule=G5,pass2
+bovine_spongiform_encephalopathy,8,not_aligned,H=absent; A=unit:outbreak; rule=G4,pass2
+bovine_spongiform_encephalopathy,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass2
+bovine_spongiform_encephalopathy,10,partly_aligned,"H=absent; A=obligation:applies,route:national_route; rule=D10; H_conf=skipped; A_conf=partly",pass2
+avian_influenza,5,partly_aligned,"H=tier:confirmed+probable+suspected; A=tier:confirmed+suspected; rule=D5; cite=dahd_avian_influenza_action_plan_2021 p21 ""ACTION PLAN TO DEAL WITH CONFIRMED OUTBREAK OF AVIAN INFLUENZA (AI)""",pass2
+avian_influenza,6,not_aligned,"H=clinical:fever+musculoskeletal+respiratory,epi_link:human_case+infected_animal_or_herd; A=absent; rule=G4",pass2
+avian_influenza,7,partly_aligned,"H=specimen:blood+secretion_or_swab,test:antibody_single+culture+nucleic_acid; A=specimen:blood+faeces+secretion_or_swab,test:animal_inoculation+nucleic_acid; rule=D7; cite=dahd_avian_influenza_action_plan_2021 p17 ""Serum samples from at least 10 birds showing acute signs of disease""",pass2
+avian_influenza,8,not_aligned,H=absent; A=unit:outbreak; rule=G4,pass2
+avian_influenza,9,partly_aligned,H=absent; A=mandatory; rule=D9; H_conf=does_not; A_conf=conforms,pass2
+avian_influenza,10,partly_aligned,"H=obligation:applies; A=obligation:applies,route:national_route; rule=D10; H_conf=does_not; A_conf=partly; lower_rank=dahd_avian_influenza_action_plan_2021 p21",pass2
+babesiosis,1,not_applicable,H=absent; A=absent; rule=G1,pass2
+babesiosis,2,not_applicable,H=absent; A=absent; rule=G1,pass2
+babesiosis,3,not_applicable,H=absent; A=absent; rule=G1,pass2
+babesiosis,4,not_applicable,H=absent; A=absent; rule=G1,pass2
+babesiosis,5,not_applicable,H=absent; A=absent; rule=G1,pass2
+babesiosis,6,not_applicable,H=absent; A=absent; rule=G1,pass2
+babesiosis,7,not_applicable,H=absent; A=absent; rule=G1,pass2
+babesiosis,8,not_applicable,H=absent; A=absent; rule=G1,pass2
+babesiosis,9,not_applicable,H=absent; A=absent; rule=G1,pass2
+babesiosis,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass2
+borreliosis,1,not_applicable,H=absent; A=absent; rule=G1,pass2
+borreliosis,2,not_applicable,H=absent; A=absent; rule=G1,pass2
+borreliosis,3,not_applicable,H=absent; A=absent; rule=G1,pass2
+borreliosis,4,not_applicable,H=absent; A=absent; rule=G1,pass2
+borreliosis,5,not_applicable,H=absent; A=absent; rule=G1,pass2
+borreliosis,6,not_applicable,H=absent; A=absent; rule=G1,pass2
+borreliosis,7,not_applicable,H=absent; A=absent; rule=G1,pass2
+borreliosis,8,not_applicable,H=absent; A=absent; rule=G1,pass2
+borreliosis,9,not_applicable,H=absent; A=absent; rule=G1,pass2
+borreliosis,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass2

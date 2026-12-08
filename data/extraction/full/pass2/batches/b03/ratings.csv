@@ -1,0 +1,51 @@
+disease_id,dimension,rating,rationale,extractor
+brucellosis,1,aligned,"H=idsp_p:listed,idsp_l:listed; A=schedule:listed; rule=D1",pass2
+brucellosis,2,partly_aligned,H=executive_instrument; A=statute_names_disease; rule=D2,pass2
+brucellosis,3,not_aligned,"H=laboratory:own_sector_authority; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=D3",pass2
+brucellosis,4,aligned,H=immediate; A=immediate; rule=D4; lower_rank=dahd_lhdcp_operational_guidelines_2025 p14,pass2
+brucellosis,5,not_aligned,"H=tier:confirmed+probable; A=absent; rule=G4; cite=idsp_lform_casedef_2024 p12 ""Brucellosis A case compatible with the clinical description of brucellosis with at least one of the following:""",pass2
+brucellosis,6,not_aligned,"H=clinical:constitutional+fever+musculoskeletal+neurological+other_sign+reproductive+visceral,epi_link:animal_contact+animal_product; A=absent; rule=G4",pass2
+brucellosis,7,not_aligned,"H=specimen:blood,test:antibody_paired+antibody_single+culture+nucleic_acid; A=absent; rule=G4; cite=idsp_lform_casedef_2024 p12 ""Isolation and Validated PCR can be done in patients who have not received antibiotic and in early stage of diseases""",pass2
+brucellosis,8,partly_aligned,"H=unit:individual_case,platform:ihip; A=unit:individual_case+outbreak; rule=D8; link=planned_link; lower_rank=dahd_lhdcp_operational_guidelines_2025 p38",pass2
+brucellosis,9,partly_aligned,H=discretionary; A=absent; rule=D9; H_conf=partly; A_conf=does_not,pass2
+brucellosis,10,partly_aligned,"H=route:national_route; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly; lower_rank=dahd_lhdcp_operational_guidelines_2025 p14",pass2
+bovine_tuberculosis,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass2
+bovine_tuberculosis,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass2
+bovine_tuberculosis,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4",pass2
+bovine_tuberculosis,4,not_aligned,H=absent; A=immediate; rule=G4,pass2
+bovine_tuberculosis,5,not_aligned,H=absent; A=absent; rule=G5,pass2
+bovine_tuberculosis,6,not_aligned,H=absent; A=absent; rule=G5,pass2
+bovine_tuberculosis,7,not_aligned,H=absent; A=absent; rule=G5,pass2
+bovine_tuberculosis,8,not_aligned,H=absent; A=unit:individual_case+outbreak; rule=G4; link=planned_link,pass2
+bovine_tuberculosis,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass2
+bovine_tuberculosis,10,partly_aligned,"H=absent; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass2
+camelpox,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass2
+camelpox,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass2
+camelpox,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4",pass2
+camelpox,4,not_aligned,H=absent; A=immediate; rule=G4,pass2
+camelpox,5,not_aligned,H=absent; A=absent; rule=G5,pass2
+camelpox,6,not_aligned,H=absent; A=absent; rule=G5,pass2
+camelpox,7,not_aligned,H=absent; A=absent; rule=G5,pass2
+camelpox,8,not_aligned,H=absent; A=unit:individual_case+outbreak; rule=G4; link=planned_link,pass2
+camelpox,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass2
+camelpox,10,partly_aligned,"H=absent; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass2
+chikungunya,1,not_aligned,"H=idsp_p:listed,idsp_l:listed; A=absent; rule=G4",pass2
+chikungunya,2,not_aligned,H=executive_instrument; A=absent; rule=G4,pass2
+chikungunya,3,not_aligned,H=laboratory:local_body+own_sector_authority; A=absent; rule=G4,pass2
+chikungunya,4,not_aligned,H=weekly; A=absent; rule=G4,pass2
+chikungunya,5,not_aligned,"H=tier:confirmed+probable; A=absent; rule=G4; cite=idsp_lform_casedef_2024 p8 ""Chikungunya A patient meeting both the clinical and laboratory criteria:""",pass2
+chikungunya,6,not_aligned,"H=clinical:fever+musculoskeletal+skin_or_mucosa,epi_link:area_or_travel; A=absent; rule=G4",pass2
+chikungunya,7,not_aligned,"H=specimen:blood,test:antibody_paired+antibody_single+culture+nucleic_acid; A=absent; rule=G4",pass2
+chikungunya,8,not_aligned,"H=unit:aggregate_count+individual_case,platform:ihip+other_named_system+paper_or_email; A=absent; rule=G4; cite=idsp_tot_manual_2020 p53 ""Complete line list of all lab confirmed cases except malaria is also to be reported in 'L' form.""; cite=idsp_tot_manual_2020 p82 ""IDSP-IHIP is a near real time, case based surveillance platform.""",pass2
+chikungunya,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass2
+chikungunya,10,not_applicable,H=route:national_route; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass2
+campylobacteriosis,1,not_applicable,H=absent; A=absent; rule=G1,pass2
+campylobacteriosis,2,not_applicable,H=absent; A=absent; rule=G1,pass2
+campylobacteriosis,3,not_applicable,H=absent; A=absent; rule=G1,pass2
+campylobacteriosis,4,not_applicable,H=absent; A=absent; rule=G1,pass2
+campylobacteriosis,5,not_applicable,H=absent; A=absent; rule=G1,pass2
+campylobacteriosis,6,not_applicable,H=absent; A=absent; rule=G1,pass2
+campylobacteriosis,7,not_applicable,H=absent; A=absent; rule=G1,pass2
+campylobacteriosis,8,not_applicable,H=absent; A=absent; rule=G1,pass2
+campylobacteriosis,9,not_applicable,H=absent; A=absent; rule=G1,pass2
+campylobacteriosis,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass2

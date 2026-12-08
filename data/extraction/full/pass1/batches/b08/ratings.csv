@@ -1,0 +1,51 @@
+disease_id,dimension,rating,rationale,extractor
+hepatitis_a,1,not_aligned,H=idsp_l:listed; A=absent; rule=G4,pass1
+hepatitis_a,2,not_aligned,H=executive_instrument; A=absent; rule=G4,pass1
+hepatitis_a,3,not_aligned,"H=institution:own_sector_authority,practitioner:own_sector_authority; A=absent; rule=G4; cite=nvhcp_national_action_plan_2019 p28 ""at the district level through the District Surveillance Unit (DSU) which interact with the peripheral reporting unit""",pass1
+hepatitis_a,4,not_aligned,H=weekly; A=absent; rule=G4,pass1
+hepatitis_a,5,not_aligned,H=tier:confirmed+probable; A=absent; rule=G4,pass1
+hepatitis_a,6,not_aligned,H=clinical:visceral; A=absent; rule=G4,pass1
+hepatitis_a,7,not_aligned,"H=specimen:blood,test:antibody_single; A=absent; rule=G4",pass1
+hepatitis_a,8,not_aligned,"H=platform:ihip+other_named_system+paper_or_email,unit:aggregate_count+individual_case+outbreak; A=absent; rule=G4; link=none_located; cite=idsp_tot_manual_2020 p53 ""Complete line list of all lab confirmed cases except malaria is also to be reported in ‘L’ form""; cite=idsp_tot_manual_2020 p82 ""IDSP-IHIP is a near real time, case based surveillance platform""",pass1
+hepatitis_a,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1
+hepatitis_a,10,not_applicable,H=route:national_route; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1
+hepatitis_e,1,not_aligned,H=idsp_l:listed; A=absent; rule=G4,pass1
+hepatitis_e,2,not_aligned,H=executive_instrument; A=absent; rule=G4,pass1
+hepatitis_e,3,not_aligned,"H=institution:own_sector_authority,practitioner:own_sector_authority; A=absent; rule=G4; cite=nvhcp_national_action_plan_2019 p28 ""at the district level through the District Surveillance Unit (DSU) which interact with the peripheral reporting unit""",pass1
+hepatitis_e,4,not_aligned,H=weekly; A=absent; rule=G4,pass1
+hepatitis_e,5,not_aligned,H=tier:confirmed+probable; A=absent; rule=G4,pass1
+hepatitis_e,6,not_aligned,H=clinical:visceral; A=absent; rule=G4,pass1
+hepatitis_e,7,not_aligned,"H=specimen:blood,test:antibody_single; A=absent; rule=G4",pass1
+hepatitis_e,8,not_aligned,"H=platform:ihip+other_named_system+paper_or_email,unit:aggregate_count+individual_case+outbreak; A=absent; rule=G4; link=none_located; cite=idsp_tot_manual_2020 p53 ""Complete line list of all lab confirmed cases except malaria is also to be reported in ‘L’ form""; cite=idsp_tot_manual_2020 p82 ""IDSP-IHIP is a near real time, case based surveillance platform""",pass1
+hepatitis_e,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1
+hepatitis_e,10,not_applicable,H=route:national_route; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1
+influenza,1,not_aligned,H=idsp_l:listed; A=absent; rule=G4,pass1
+influenza,2,not_aligned,H=executive_instrument; A=absent; rule=G4,pass1
+influenza,3,not_aligned,"H=laboratory:own_sector_authority,practitioner:own_sector_authority; A=absent; rule=G4; cite=idsp_tot_manual_2020 p51 ""Ideally every Monday, the filled hard copy of S, P and L form from each RU under the District has to reach District surveillance Unit""",pass1
+influenza,4,not_aligned,H=weekly; A=absent; rule=G4,pass1
+influenza,5,not_aligned,H=tier:confirmed+probable; A=absent; rule=G4,pass1
+influenza,6,not_aligned,"H=clinical:fever+respiratory; A=absent; rule=G4; cite=idsp_lform_casedef_2024 p1 ""Influenza A presumptive case of ILI or SARI with""",pass1
+influenza,7,not_aligned,H=test:nucleic_acid; A=absent; rule=G4,pass1
+influenza,8,not_aligned,"H=platform:ihip+other_named_system+paper_or_email,unit:aggregate_count+individual_case+outbreak; A=absent; rule=G4; link=none_located; cite=idsp_tot_manual_2020 p53 ""Complete line list of all lab confirmed cases except malaria is also to be reported in ‘L’ form""; cite=idsp_tot_manual_2020 p82 ""IDSP-IHIP is a near real time, case based surveillance platform""",pass1
+influenza,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1
+influenza,10,not_applicable,H=route:national_route; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1
+invasive_pneumococcal_disease,1,not_applicable,H=absent; A=absent; rule=G1,pass1
+invasive_pneumococcal_disease,2,not_applicable,H=absent; A=absent; rule=G1,pass1
+invasive_pneumococcal_disease,3,not_applicable,H=absent; A=absent; rule=G1,pass1
+invasive_pneumococcal_disease,4,not_applicable,H=absent; A=absent; rule=G1,pass1
+invasive_pneumococcal_disease,5,not_applicable,H=absent; A=absent; rule=G1,pass1
+invasive_pneumococcal_disease,6,not_applicable,H=absent; A=absent; rule=G1,pass1
+invasive_pneumococcal_disease,7,not_applicable,H=absent; A=absent; rule=G1,pass1
+invasive_pneumococcal_disease,8,not_applicable,H=absent; A=absent; rule=G1,pass1
+invasive_pneumococcal_disease,9,not_applicable,H=absent; A=absent; rule=G1,pass1
+invasive_pneumococcal_disease,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1
+japanese_encephalitis,1,aligned,H=idsp_l:listed; A=schedule:listed; rule=D1,pass1
+japanese_encephalitis,2,partly_aligned,H=executive_instrument; A=statute_names_disease; rule=D2,pass1
+japanese_encephalitis,3,partly_aligned,"H=institution:own_sector_authority,practitioner:own_sector_authority; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=D3; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""report the matter to the Veterinary Officer, State Government and Central Government in such form and manner as may be prescribed by the Central Government""",pass1
+japanese_encephalitis,4,not_aligned,H=immediate; A=none; rule=D4,pass1
+japanese_encephalitis,5,not_aligned,H=tier:confirmed+suspected; A=absent; rule=G4,pass1
+japanese_encephalitis,6,not_aligned,"H=clinical:fever+neurological; A=absent; rule=G4; cite=idsp_lform_casedef_2024 p9 ""Every AES is a Suspect case of JE and it has to be laboratory confirmed""",pass1
+japanese_encephalitis,7,not_aligned,"H=specimen:blood+csf+tissue,test:antibody_paired+antibody_single+antigen_detection+culture+nucleic_acid; A=absent; rule=G4; cite=idsp_lform_casedef_2024 p9 ""Virus isolation from brain tissue""; cite=idsp_lform_casedef_2024 p9 ""Fourfold difference in IgM antibody titre in paired sera""; cite=idsp_lform_casedef_2024 p9 ""Presence of IgM antibody in serum and/ or CSF to JE Virus""",pass1
+japanese_encephalitis,8,partly_aligned,"H=data_link:planned_link,platform:ihip,unit:aggregate_count+individual_case+outbreak; A=unit:individual_case+outbreak; rule=D8; link=planned_link; cite=ncvbdc_nppcja_operational_guidelines_2014 p20 ""a line list of these cases should be prepared on the standardized reporting format""; cite=pcicda_act_2009 p3 ""The Village Officer shall visit the area falling within his jurisdiction for reporting any outbreak of the disease""",pass1
+japanese_encephalitis,9,partly_aligned,H=discretionary; A=absent; rule=D9; H_conf=partly; A_conf=does_not; lower_rank=idsp_tot_manual_2020 p181,pass1
+japanese_encephalitis,10,partly_aligned,"H=route:national_route; A=obligation:applies,route:national_route; rule=D10; H_conf=skipped; A_conf=partly",pass1

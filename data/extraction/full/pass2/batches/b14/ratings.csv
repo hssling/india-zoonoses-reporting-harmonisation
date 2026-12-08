@@ -1,0 +1,41 @@
+disease_id,dimension,rating,rationale,extractor
+scrub_typhus,1,not_aligned,"H=idsp_p:listed,idsp_l:listed; A=absent; rule=G4",pass2
+scrub_typhus,2,not_aligned,H=executive_instrument; A=absent; rule=G4,pass2
+scrub_typhus,3,not_aligned,H=institution:own_sector_authority; A=absent; rule=G4,pass2
+scrub_typhus,4,not_aligned,H=immediate; A=absent; rule=G4,pass2
+scrub_typhus,5,not_aligned,"H=tier:confirmed+probable; A=absent; rule=G4; cite=idsp_lform_casedef_2024 p11 ""Scrub Typhus A case compatible with the clinical description of scrub typhus with at least one of the following:""",pass2
+scrub_typhus,6,not_aligned,H=clinical:constitutional+fever+lymph_node+neurological+other_sign+skin_or_mucosa; A=absent; rule=G4,pass2
+scrub_typhus,7,not_aligned,"H=specimen:blood,test:antibody_paired+antibody_single+culture+nucleic_acid; A=absent; rule=G4",pass2
+scrub_typhus,8,not_aligned,"H=unit:aggregate_count+individual_case,platform:ihip,data_link:planned_link; A=absent; rule=G4; link=planned_link",pass2
+scrub_typhus,9,partly_aligned,H=mandatory; A=absent; rule=D9; H_conf=conforms; A_conf=does_not,pass2
+scrub_typhus,10,not_determinable,"H=route:national_route; A=absent; rule=D10; H_conf=undetermined; A_conf=skipped; who_ihr_2005_consolidated (IHR Annex 2 text) was not available, so the human obligation is undetermined",pass2
+shigellosis,1,not_aligned,H=idsp_l:listed; A=absent; rule=G4,pass2
+shigellosis,2,not_aligned,H=executive_instrument; A=absent; rule=G4,pass2
+shigellosis,3,not_aligned,"H=institution:own_sector_authority,laboratory:own_sector_authority,practitioner:not_stated; A=absent; rule=G4",pass2
+shigellosis,4,not_aligned,H=weekly; A=absent; rule=G4,pass2
+shigellosis,5,not_aligned,H=tier:confirmed; A=absent; rule=G4,pass2
+shigellosis,6,not_aligned,H=clinical:gastrointestinal; A=absent; rule=G4,pass2
+shigellosis,7,not_aligned,"H=specimen:faeces,test:culture+nucleic_acid; A=absent; rule=G4",pass2
+shigellosis,8,not_aligned,"H=unit:aggregate_count+individual_case+outbreak,platform:ihip+other_named_system+paper_or_email,data_link:planned_link; A=absent; rule=G4; link=planned_link; cite=idsp_tot_manual_2020 p53 ""Complete line list of all lab confirmed cases except malaria is also to be reported in""; cite=idsp_tot_manual_2020 p81 ""In IHIP, user ID provided to health care workers grants hierarchy-based access to the portal for data-entry and other functions.""",pass2
+shigellosis,9,not_determinable,H=unlocated; A=absent; rule=D9; H_conf=undetermined; A_conf=does_not; not_transferred=ncdc_nohp_pcz_operational_guidelines p21; not_transferred=idsp_tot_manual_2020 p39,pass2
+shigellosis,10,not_determinable,"H=route:national_route; A=absent; rule=D10; H_conf=undetermined; A_conf=skipped; who_ihr_2005_consolidated (IHR Annex 2 text) was not available, so the human obligation is undetermined",pass2
+shiga_toxin_producing_e_coli_infection,1,not_applicable,H=absent; A=absent; rule=G1,pass2
+shiga_toxin_producing_e_coli_infection,2,not_applicable,H=absent; A=absent; rule=G1,pass2
+shiga_toxin_producing_e_coli_infection,3,not_applicable,H=absent; A=absent; rule=G1,pass2
+shiga_toxin_producing_e_coli_infection,4,not_applicable,H=absent; A=absent; rule=G1,pass2
+shiga_toxin_producing_e_coli_infection,5,not_applicable,H=absent; A=absent; rule=G1,pass2
+shiga_toxin_producing_e_coli_infection,6,not_applicable,H=absent; A=absent; rule=G1,pass2
+shiga_toxin_producing_e_coli_infection,7,not_applicable,H=absent; A=absent; rule=G1,pass2
+shiga_toxin_producing_e_coli_infection,8,not_applicable,H=absent; A=absent; rule=G1,pass2
+shiga_toxin_producing_e_coli_infection,9,not_applicable,H=absent; A=absent; rule=G1,pass2
+shiga_toxin_producing_e_coli_infection,10,not_determinable,"H=absent; A=absent; rule=D10; H_conf=undetermined; A_conf=skipped; who_ihr_2005_consolidated (IHR Annex 2 text) was not available, so the human obligation is undetermined",pass2
+spotted_fever_rickettsiosis,1,not_applicable,H=absent; A=absent; rule=G1,pass2
+spotted_fever_rickettsiosis,2,not_applicable,H=absent; A=absent; rule=G1,pass2
+spotted_fever_rickettsiosis,3,not_applicable,H=absent; A=absent; rule=G1,pass2
+spotted_fever_rickettsiosis,4,not_applicable,H=absent; A=absent; rule=G1,pass2
+spotted_fever_rickettsiosis,5,not_applicable,H=absent; A=absent; rule=G1,pass2
+spotted_fever_rickettsiosis,6,not_applicable,H=absent; A=absent; rule=G1,pass2
+spotted_fever_rickettsiosis,7,not_applicable,H=absent; A=absent; rule=G1,pass2
+spotted_fever_rickettsiosis,8,not_applicable,H=absent; A=absent; rule=G1,pass2
+spotted_fever_rickettsiosis,9,not_applicable,H=absent; A=absent; rule=G1,pass2
+spotted_fever_rickettsiosis,10,not_determinable,"H=absent; A=absent; rule=D10; H_conf=undetermined; A_conf=skipped; who_ihr_2005_consolidated (IHR Annex 2 text) was not available, so the human obligation is undetermined",pass2

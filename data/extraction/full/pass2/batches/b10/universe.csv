@@ -1,0 +1,6 @@
+disease_id,zoonotic_ref,on_priority,on_idsp_p,on_idsp_l,on_animal_schedule,schedule_group,benchmark_flags,endemicity,host_stratum,in_scope,exclusion_reason,extractor
+listeriosis,woah=no_page;taylor=yes,no,no,no,no,,eu_ah;eu_zoo;eu_hum;us_nndss,endemic,domestic,yes,,pass2
+lyme_disease,woah=yes;taylor=not_checked,no,no,no,no,,eu_hum;us_nndss,endemic,wildlife_vector_only,yes,,pass2
+lymphogranuloma_venereum,woah=no_page;taylor=yes,no,no,no,no,,eu_hum,sporadic,not_classified,yes,,pass2
+malaria,woah=yes;taylor=not_checked,no,yes,yes,no,,eu_hum;us_nndss,endemic,wildlife_vector_only,yes,,pass2
+marburg_virus_disease,woah=yes;taylor=not_checked,no,yes,yes,no,,ihr;us_nndss,exotic,wildlife_vector_only,yes,,pass2

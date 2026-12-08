@@ -1,0 +1,6 @@
+disease_id,zoonotic_ref,on_priority,on_idsp_p,on_idsp_l,on_animal_schedule,schedule_group,benchmark_flags,endemicity,host_stratum,in_scope,exclusion_reason,extractor
+cryptosporidiosis,woah=no_page;taylor=yes,no,no,no,no,,eu_zoo;eu_hum;us_nndss,endemic,domestic,yes,,pass1
+cyclosporiasis,woah=no_page;taylor=yes,no,no,no,no,,us_nndss,endemic,not_classified,yes,,pass1
+cysticercosis,woah=yes;taylor=not_checked,no,no,no,no,,eu_zoo,endemic,both,yes,,pass1
+dengue,woah=no_page;taylor=yes,yes,yes,yes,no,,ihr;eu_hum;us_nndss,endemic,not_classified,yes,,pass1
+eastern_equine_encephalomyelitis,woah=yes;taylor=not_checked,no,no,no,yes,d,woah;eu_ah;us_nndss;us_nlrad,exotic,wildlife_vector_only,yes,,pass1

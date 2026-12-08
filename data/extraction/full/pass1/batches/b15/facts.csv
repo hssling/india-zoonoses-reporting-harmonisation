@@ -1,0 +1,8 @@
+disease_id,side,dimension,element,value,quote,source_id,pdf_page,extractor
+surra,animal,1,schedule,listed,11. Glanders. 12. Surra (Trypanosoma evansi). 13. Venezuelan equine encephalomyelitis.,jan_vishwas_act_2026,142,pass1
+surra,animal,2,,statute_names_disease,"which he or it has reason to believe to be infective of a scheduled disease shall report the fact to the Village Officer or village panchayat in-charge, who may report the same in writing to the nearest available Veterinarian.",indiacode_pcicda_2009_as_on_2026_07_01,7,pass1
+surra,animal,3,owner_or_public,local_body,"which he or it has reason to believe to be infective of a scheduled disease shall report the fact to the Village Officer or village panchayat in-charge, who may report the same in writing to the nearest available Veterinarian.",indiacode_pcicda_2009_as_on_2026_07_01,7,pass1
+surra,animal,3,practitioner,own_sector_authority,"Every Veterinarian shall, on receipt of a report under sub-section (1), or otherwise, if he has reason to believe that any animal is infected with a scheduled disease,",indiacode_pcicda_2009_as_on_2026_07_01,7,pass1
+surra,animal,8,unit,individual_case+outbreak,which he or it has reason to believe to be infective of a scheduled disease shall report the fact to the Village Officer,indiacode_pcicda_2009_as_on_2026_07_01,7,pass1
+surra,animal,10,route,national_route,"report the matter to the Veterinary Officer, State Government and Central Government in such form and manner as may be prescribed by the Central Government",indiacode_pcicda_2009_as_on_2026_07_01,7,pass1
+surra,animal,10,obligation,applies,Paratuberculosis Q fever Surra (Trypanosoma evansi) Tularemia,woah_tahc_ch1_3,2,pass1

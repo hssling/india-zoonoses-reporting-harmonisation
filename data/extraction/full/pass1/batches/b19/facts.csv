@@ -1,0 +1,12 @@
+disease_id,side,dimension,element,value,quote,source_id,pdf_page,extractor
+zika_virus_disease,human,1,idsp_p,listed,Zika Virus Disease Any person residing in a community of a confirmed Zika Virus Disease outbreak,idsp_pform_casedef_2024,11,pass1
+zika_virus_disease,human,1,idsp_l,listed,Zika Virus Disease A presumptive case with positive result for the specific detection of ZIKV by Reverse Transcription,idsp_lform_casedef_2024,13,pass1
+zika_virus_disease,human,2,,executive_instrument,Zika Virus Disease Any person residing in a community of a confirmed Zika Virus Disease outbreak,idsp_pform_casedef_2024,11,pass1
+zika_virus_disease,human,3,owner_or_public,own_sector_authority,Travelers having febrile illness within two weeks of return from an affected country should report to the nearest health facility.,ncdc_cd_alert_zika_2016,6,pass1
+zika_virus_disease,human,5,tier,confirmed+probable,Zika Virus Disease A presumptive case with positive result for the specific detection of ZIKV by Reverse Transcription,idsp_lform_casedef_2024,13,pass1
+zika_virus_disease,human,6,clinical,constitutional+fever+musculoskeletal+ocular+skin_or_mucosa,has skin rash or elevation of body temperature ≥37.2 degrees with one or more of the following symptoms (not explained by other medical conditions):  Arthralgia or myalgia  Non purulent conjunctivitis or conjunctival hyperaemia  Headache or malaise,idsp_pform_casedef_2024,11,pass1
+zika_virus_disease,human,6,epi_link,human_case,Any person residing in a community of a confirmed Zika Virus Disease outbreak,idsp_pform_casedef_2024,11,pass1
+zika_virus_disease,human,7,test,nucleic_acid,positive result for the specific detection of ZIKV by Reverse Transcription Polymerase Chain Reaction,idsp_lform_casedef_2024,13,pass1
+zika_virus_disease,human,8,unit,individual_case,Clinical & Epidemiological record proforma Sample to be sent to : Outbreak Monitoring Cell,ncdc_cd_alert_zika_2016,7,pass1
+zika_virus_disease,human,8,platform,paper_or_email,Information may be sent on: nicdzoonosis@yahoo.com.,ncdc_cd_alert_zika_2016,7,pass1
+zika_virus_disease,human,10,route,national_route,"Zoonosis Division, National Centre for Disease Control, 22-Sham Nath Marg, Delhi – 110054. Information may be sent on: nicdzoonosis@yahoo.com.",ncdc_cd_alert_zika_2016,7,pass1

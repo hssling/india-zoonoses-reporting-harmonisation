@@ -1,0 +1,6 @@
+disease_id,zoonotic_ref,on_priority,on_idsp_p,on_idsp_l,on_animal_schedule,schedule_group,benchmark_flags,endemicity,host_stratum,in_scope,exclusion_reason,extractor
+staphylococcus_aureus_infection,woah=no_page;taylor=yes,no,no,no,no,,us_nndss,endemic,domestic,yes,,pass2
+staphylococcus_aureus_visa,woah=no_page;taylor=yes,no,no,no,no,,us_nndss,endemic,domestic,yes,,pass2
+staphylococcus_aureus_vrsa,woah=no_page;taylor=yes,no,no,no,no,,us_nndss,endemic,domestic,yes,,pass2
+strangles,woah=no_page;taylor=yes,no,no,no,no,,us_nlrad,sporadic,domestic,yes,,pass2
+surra,woah=yes;taylor=no,no,no,no,yes,d,woah;eu_ah;us_nlrad,endemic,domestic,yes,,pass2

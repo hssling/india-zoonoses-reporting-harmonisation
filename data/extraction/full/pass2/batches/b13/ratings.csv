@@ -1,0 +1,51 @@
+disease_id,dimension,rating,rationale,extractor
+plague,1,not_aligned,"H=idsp_p:listed,idsp_l:listed; A=absent; rule=G4",pass2
+plague,2,not_aligned,H=executive_instrument; A=absent; rule=G4,pass2
+plague,3,not_determinable,H=unlocated; A=absent; rule=G3; not_transferred=idsp_tot_manual_2020 p41,pass2
+plague,4,not_determinable,H=unlocated; A=absent; rule=G3; not_transferred=idsp_tot_manual_2020 p41,pass2
+plague,5,not_aligned,"H=tier:confirmed+probable+suspected; A=absent; rule=G4; cite=idsp_lform_casedef_2024 p10 ""22. Plague A presumptive case with an isolate from a clinical sample identified as Y. pestis""",pass2
+plague,6,not_aligned,"H=clinical:constitutional+fever+lymph_node+other_sign+respiratory,epi_link:area_or_travel+human_case+infected_animal_or_herd+vector; A=absent; rule=G4",pass2
+plague,7,not_aligned,"H=specimen:blood+other_specimen,test:antibody_paired+antigen_detection+culture+nucleic_acid+other_test; A=absent; rule=G4",pass2
+plague,8,not_aligned,"H=unit:outbreak,platform:ihip; A=absent; rule=G4; link=none_located",pass2
+plague,9,partly_aligned,H=discretionary; A=absent; rule=D9; H_conf=partly; A_conf=does_not,pass2
+plague,10,aligned,"H=route:international_route,obligation:applies; A=absent; rule=D10; H_conf=conforms; A_conf=skipped",pass2
+porcine_cysticercosis,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass2
+porcine_cysticercosis,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass2
+porcine_cysticercosis,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""report the matter to the Veterinary Officer, State Government and Central Government in such form and manner as may be prescribed by the Central Government""",pass2
+porcine_cysticercosis,4,not_aligned,H=absent; A=immediate; rule=G4,pass2
+porcine_cysticercosis,5,not_aligned,H=absent; A=absent; rule=G5,pass2
+porcine_cysticercosis,6,not_aligned,H=absent; A=absent; rule=G5,pass2
+porcine_cysticercosis,7,not_aligned,H=absent; A=absent; rule=G5,pass2
+porcine_cysticercosis,8,not_aligned,H=absent; A=unit:outbreak; rule=G4; link=none_located,pass2
+porcine_cysticercosis,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass2
+porcine_cysticercosis,10,partly_aligned,"H=absent; A=obligation:applies,route:national_route; rule=D10; H_conf=skipped; A_conf=partly",pass2
+q_fever,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass2
+q_fever,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass2
+q_fever,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""report the matter to the Veterinary Officer, State Government and Central Government in such form and manner as may be prescribed by the Central Government""",pass2
+q_fever,4,not_aligned,H=absent; A=immediate; rule=G4,pass2
+q_fever,5,not_aligned,H=absent; A=absent; rule=G5,pass2
+q_fever,6,not_aligned,H=absent; A=absent; rule=G5,pass2
+q_fever,7,not_aligned,H=absent; A=absent; rule=G5,pass2
+q_fever,8,not_aligned,H=absent; A=unit:outbreak; rule=G4; link=none_located,pass2
+q_fever,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass2
+q_fever,10,partly_aligned,"H=absent; A=obligation:applies,route:national_route; rule=D10; H_conf=skipped; A_conf=partly",pass2
+rabies,1,aligned,"H=idsp_l:listed,idsp_p:listed; A=schedule:listed; rule=D1",pass2
+rabies,2,partly_aligned,H=executive_instrument; A=statute_names_disease; rule=D2; lower_rank=idsp_tot_manual_2020 p41,pass2
+rabies,3,partly_aligned,"H=laboratory:not_stated,practitioner:not_stated; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=D3; lower_rank=idsp_tot_manual_2020 p38; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""report the matter to the Veterinary Officer, State Government and Central Government in such form and manner as may be prescribed by the Central Government""",pass2
+rabies,4,not_aligned,H=longer_than_weekly; A=immediate; rule=D4; lower_rank=idsp_tot_manual_2020 p38,pass2
+rabies,5,aligned,"H=tier:confirmed+probable+suspected; A=tier:confirmed+probable+suspected; rule=D5; cite=idsp_lform_casedef_2024 p10 ""A suspected or probable case that is laboratory-confirmed""",pass2
+rabies,6,partly_aligned,"H=clinical:neurological+other_sign,epi_link:animal_contact+infected_animal_or_herd; A=clinical:constitutional+neurological+other_sign,epi_link:infected_animal_or_herd; rule=D6; cite=idsp_pform_casedef_2024 p6 ""Whenever the history of these signs cannot be elicited, the history of exposure to rabies-susceptible animal would be considered as adequate""",pass2
+rabies,7,partly_aligned,"H=specimen:blood+csf+secretion_or_swab+tissue+urine,test:antibody_paired+antibody_single+antigen_detection+culture+nucleic_acid; A=specimen:tissue,test:antigen_detection; rule=D7",pass2
+rabies,8,partly_aligned,"H=unit:aggregate_count+individual_case+outbreak,platform:ihip; A=unit:outbreak; rule=D8; link=planned_link",pass2
+rabies,9,aligned,H=mandatory; A=mandatory; rule=D9; H_conf=conforms; A_conf=conforms,pass2
+rabies,10,partly_aligned,"H=route:national_route; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass2
+rift_valley_fever,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass2
+rift_valley_fever,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass2
+rift_valley_fever,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""report the matter to the Veterinary Officer, State Government and Central Government in such form and manner as may be prescribed by the Central Government""",pass2
+rift_valley_fever,4,not_aligned,H=absent; A=immediate; rule=G4,pass2
+rift_valley_fever,5,not_aligned,H=absent; A=absent; rule=G5,pass2
+rift_valley_fever,6,not_aligned,H=absent; A=absent; rule=G5,pass2
+rift_valley_fever,7,not_aligned,H=absent; A=absent; rule=G5,pass2
+rift_valley_fever,8,not_aligned,H=absent; A=unit:outbreak; rule=G4; link=none_located,pass2
+rift_valley_fever,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass2
+rift_valley_fever,10,partly_aligned,"H=obligation:applies; A=obligation:applies,route:national_route; rule=D10; H_conf=does_not; A_conf=partly",pass2

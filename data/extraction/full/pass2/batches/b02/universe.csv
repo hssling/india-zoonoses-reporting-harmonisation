@@ -1,0 +1,6 @@
+disease_id,zoonotic_ref,on_priority,on_idsp_p,on_idsp_l,on_animal_schedule,schedule_group,benchmark_flags,endemicity,host_stratum,in_scope,exclusion_reason,extractor
+avian_influenza,woah=yes;taylor=not_checked,yes,no,no,yes,f,woah;ihr;eu_ah;eu_hum;us_nndss;us_nlrad,endemic,both,yes,,pass2
+babesiosis,woah=yes;taylor=not_checked,no,no,no,no,,us_nndss,sporadic,both,yes,,pass2
+borreliosis,woah=yes;taylor=not_checked,no,no,no,no,,eu_zoo,endemic,wildlife_vector_only,yes,,pass2
+bovine_babesiosis,woah=yes;taylor=not_checked,no,no,no,yes,b,woah;us_nlrad,endemic,both,yes,,pass2
+bovine_spongiform_encephalopathy,woah=yes;taylor=not_checked,no,no,no,yes,b,woah;us_nlrad,exotic,domestic,yes,,pass2

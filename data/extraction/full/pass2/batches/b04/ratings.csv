@@ -1,0 +1,51 @@
+disease_id,dimension,rating,rationale,extractor
+chlamydia_trachomatis_infection,1,not_applicable,H=absent; A=absent; rule=G1,pass2
+chlamydia_trachomatis_infection,2,not_applicable,H=absent; A=absent; rule=G1,pass2
+chlamydia_trachomatis_infection,3,not_applicable,H=absent; A=absent; rule=G1,pass2
+chlamydia_trachomatis_infection,4,not_applicable,H=absent; A=absent; rule=G1,pass2
+chlamydia_trachomatis_infection,5,not_applicable,H=absent; A=absent; rule=G1,pass2
+chlamydia_trachomatis_infection,6,not_applicable,H=absent; A=absent; rule=G1,pass2
+chlamydia_trachomatis_infection,7,not_applicable,H=absent; A=absent; rule=G1,pass2
+chlamydia_trachomatis_infection,8,not_applicable,H=absent; A=absent; rule=G1,pass2
+chlamydia_trachomatis_infection,9,not_applicable,H=absent; A=absent; rule=G1,pass2
+chlamydia_trachomatis_infection,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass2
+congenital_toxoplasmosis,1,not_applicable,H=absent; A=absent; rule=G1,pass2
+congenital_toxoplasmosis,2,not_applicable,H=absent; A=absent; rule=G1,pass2
+congenital_toxoplasmosis,3,not_applicable,H=absent; A=absent; rule=G1,pass2
+congenital_toxoplasmosis,4,not_applicable,H=absent; A=absent; rule=G1,pass2
+congenital_toxoplasmosis,5,not_applicable,H=absent; A=absent; rule=G1,pass2
+congenital_toxoplasmosis,6,not_applicable,H=absent; A=absent; rule=G1,pass2
+congenital_toxoplasmosis,7,not_applicable,H=absent; A=absent; rule=G1,pass2
+congenital_toxoplasmosis,8,not_applicable,H=absent; A=absent; rule=G1,pass2
+congenital_toxoplasmosis,9,not_applicable,H=absent; A=absent; rule=G1,pass2
+congenital_toxoplasmosis,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass2
+congenital_zika_virus_disease,1,not_applicable,H=absent; A=absent; rule=G1,pass2
+congenital_zika_virus_disease,2,not_applicable,H=absent; A=absent; rule=G1,pass2
+congenital_zika_virus_disease,3,not_applicable,H=absent; A=absent; rule=G1,pass2
+congenital_zika_virus_disease,4,not_applicable,H=absent; A=absent; rule=G1,pass2
+congenital_zika_virus_disease,5,not_applicable,H=absent; A=absent; rule=G1,pass2
+congenital_zika_virus_disease,6,not_applicable,H=absent; A=absent; rule=G1,pass2
+congenital_zika_virus_disease,7,not_applicable,H=absent; A=absent; rule=G1,pass2
+congenital_zika_virus_disease,8,not_applicable,H=absent; A=absent; rule=G1,pass2
+congenital_zika_virus_disease,9,not_applicable,H=absent; A=absent; rule=G1,pass2
+congenital_zika_virus_disease,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass2
+covid_19,1,not_applicable,H=absent; A=absent; rule=G1,pass2
+covid_19,2,not_applicable,H=absent; A=absent; rule=G1,pass2
+covid_19,3,not_applicable,H=absent; A=absent; rule=G1,pass2
+covid_19,4,not_applicable,H=absent; A=absent; rule=G1,pass2
+covid_19,5,not_applicable,H=absent; A=absent; rule=G1,pass2
+covid_19,6,not_applicable,H=absent; A=absent; rule=G1,pass2
+covid_19,7,not_applicable,H=absent; A=absent; rule=G1,pass2
+covid_19,8,not_applicable,H=absent; A=absent; rule=G1,pass2
+covid_19,9,not_applicable,H=absent; A=absent; rule=G1,pass2
+covid_19,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass2
+crimean_congo_haemorrhagic_fever,1,aligned,"H=idsp_l:listed,idsp_p:listed; A=schedule:listed; rule=D1",pass2
+crimean_congo_haemorrhagic_fever,2,partly_aligned,H=executive_instrument; A=statute_names_disease; rule=D2,pass2
+crimean_congo_haemorrhagic_fever,3,not_aligned,"H=laboratory:own_sector_authority; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=D3; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""which he or it has reason to believe to be infective of a scheduled disease shall report the fact to the Village Officer or village panchayat in-charge""; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""report the matter to the Veterinary Officer, State Government and Central Government in such form and manner as may be prescribed by the""",pass2
+crimean_congo_haemorrhagic_fever,4,aligned,H=immediate; A=immediate; rule=D4,pass2
+crimean_congo_haemorrhagic_fever,5,not_aligned,"H=tier:confirmed+probable+suspected; A=absent; rule=G4; cite=idsp_lform_casedef_2024 p12 ""CCHF (Crimean Congo Hemorrhagic Fever) A presumptive case with:  Detection of CCHF virus genome by validated RT - PCR in a clinical specimen""",pass2
+crimean_congo_haemorrhagic_fever,6,not_aligned,"H=clinical:constitutional+fever+gastrointestinal+haemorrhagic+musculoskeletal,epi_link:human_case+infected_animal_or_herd+vector; A=absent; rule=G4",pass2
+crimean_congo_haemorrhagic_fever,7,not_aligned,"H=specimen:other_specimen,test:antibody_paired+antibody_single+culture+nucleic_acid; A=absent; rule=G4",pass2
+crimean_congo_haemorrhagic_fever,8,partly_aligned,"H=unit:aggregate_count+individual_case+outbreak,platform:ihip; A=unit:individual_case+outbreak; rule=D8; link=planned_link; cite=ncdc_technical_guidance_zoonotic_disease p66 ""Outbreak should be reported under the existing monitoring system [(IDSP-IHIP (for Human cases)""",pass2
+crimean_congo_haemorrhagic_fever,9,partly_aligned,H=discretionary; A=absent; rule=D9; H_conf=partly; A_conf=does_not,pass2
+crimean_congo_haemorrhagic_fever,10,partly_aligned,"H=route:international_route; A=obligation:applies,route:national_route; rule=D10; H_conf=skipped; A_conf=partly",pass2

@@ -1,0 +1,126 @@
+{
+  "table": "facts",
+  "entry_provenance": "author entries typed directly into the released workbooks (decision_entry = author_direct); the release log shows the blind workbook returned, unchanged since, before the disagreements were released: blinded (plan section 6, R60)",
+  "decision_entry_counts": {
+    "author_direct": 247
+  },
+  "blind_sample": {
+    "n_units": 88,
+    "n_element_not_supported": 0,
+    "author_vs_pass1": {
+      "n_cells": 88,
+      "percent_agreement": 0.8977272727272727,
+      "alpha_nominal": 0.8929227003875179,
+      "n_pairable": 88,
+      "n_one_side_absent": 0,
+      "n_cells_ordinal_timeframe": 9,
+      "alpha_ordinal_timeframe": 0.6190476190476191
+    },
+    "author_vs_pass2": {
+      "n_cells": 88,
+      "percent_agreement": 0.8977272727272727,
+      "alpha_nominal": 0.8929227003875179,
+      "n_pairable": 88,
+      "n_one_side_absent": 0,
+      "n_cells_ordinal_timeframe": 9,
+      "alpha_ordinal_timeframe": 0.6190476190476191
+    },
+    "disagreeing_units": [
+      {
+        "disease_id": "anthrax",
+        "side": "human",
+        "dimension": "5",
+        "element": "tier",
+        "author": "confirmed",
+        "pass1": "confirmed+probable",
+        "pass2": "confirmed+probable"
+      },
+      {
+        "disease_id": "avian_chlamydiosis",
+        "side": "animal",
+        "dimension": "1",
+        "element": "",
+        "author": "schedule=listed",
+        "pass1": "schedule=listed_restricted",
+        "pass2": "schedule=listed_restricted"
+      },
+      {
+        "disease_id": "avian_influenza",
+        "side": "human",
+        "dimension": "6",
+        "element": "epi_link",
+        "author": "human_case+infected_animal_or_herd+other_link",
+        "pass1": "human_case+infected_animal_or_herd",
+        "pass2": "human_case+infected_animal_or_herd"
+      },
+      {
+        "disease_id": "crimean_congo_haemorrhagic_fever",
+        "side": "human",
+        "dimension": "8",
+        "element": "",
+        "author": "data_link=planned_link | platform=ihip | unit=aggregate_count+individual_case",
+        "pass1": "data_link=planned_link | platform=ihip | unit=aggregate_count+individual_case+outbreak",
+        "pass2": "data_link=planned_link | platform=ihip | unit=aggregate_count+individual_case+outbreak"
+      },
+      {
+        "disease_id": "dengue",
+        "side": "human",
+        "dimension": "3",
+        "element": "",
+        "author": "laboratory=own_sector_authority",
+        "pass1": "laboratory=local_body+own_sector_authority",
+        "pass2": "laboratory=local_body+own_sector_authority"
+      },
+      {
+        "disease_id": "hepatitis_a",
+        "side": "human",
+        "dimension": "5",
+        "element": "tier",
+        "author": "confirmed",
+        "pass1": "confirmed+probable",
+        "pass2": "confirmed+probable"
+      },
+      {
+        "disease_id": "kyasanur_forest_disease",
+        "side": "human",
+        "dimension": "6",
+        "element": "epi_link",
+        "author": "area_or_travel+vector+wildlife_source",
+        "pass1": "area_or_travel+vector",
+        "pass2": "area_or_travel+vector"
+      },
+      {
+        "disease_id": "mers",
+        "side": "human",
+        "dimension": "5",
+        "element": "tier",
+        "author": "confirmed",
+        "pass1": "confirmed+probable",
+        "pass2": "confirmed+probable"
+      },
+      {
+        "disease_id": "porcine_cysticercosis",
+        "side": "animal",
+        "dimension": "4",
+        "element": "",
+        "author": "none",
+        "pass1": "immediate",
+        "pass2": "immediate"
+      }
+    ]
+  },
+  "disagreements": {
+    "n": 159,
+    "author_chose_pass1": 122,
+    "author_chose_pass2": 37,
+    "element_not_supported": 0,
+    "author_other": 0
+  },
+  "blinding_documented": true,
+  "changes": [],
+  "cells_changed_by_author": 0,
+  "flags": {
+    "governing_source": [],
+    "ocr_unconfirmed": []
+  }
+}

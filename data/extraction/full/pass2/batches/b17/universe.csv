@@ -1,0 +1,6 @@
+disease_id,zoonotic_ref,on_priority,on_idsp_p,on_idsp_l,on_animal_schedule,schedule_group,benchmark_flags,endemicity,host_stratum,in_scope,exclusion_reason,extractor
+trypanosomosis,woah=yes;taylor=not_checked,no,no,no,yes,a,woah;us_nlrad,sporadic,both,yes,,pass2
+tuberculosis,woah=yes;taylor=not_checked,no,no,no,no,,eu_hum;us_nndss,endemic,both,yes,,pass2
+tuberculosis_other_than_m_bovis,woah=yes;taylor=not_checked,no,no,no,no,,eu_zoo,endemic,both,yes,,pass2
+tularemia,woah=yes;taylor=not_checked,no,no,no,yes,a,woah;eu_hum;us_nndss;us_nlrad,exotic,both,yes,,pass2
+venezuelan_equine_encephalomyelitis,woah=yes;taylor=not_checked,no,no,no,yes,d,woah;eu_ah;us_nlrad,exotic,both,yes,,pass2

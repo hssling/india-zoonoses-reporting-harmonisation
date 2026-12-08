@@ -1,0 +1,51 @@
+disease_id,dimension,rating,rationale,extractor
+listeriosis,1,not_applicable,H=absent; A=absent; rule=G1,pass2
+listeriosis,2,not_applicable,H=absent; A=absent; rule=G1,pass2
+listeriosis,3,not_applicable,H=absent; A=absent; rule=G1,pass2
+listeriosis,4,not_applicable,H=absent; A=absent; rule=G1,pass2
+listeriosis,5,not_applicable,H=absent; A=absent; rule=G1,pass2
+listeriosis,6,not_applicable,H=absent; A=absent; rule=G1,pass2
+listeriosis,7,not_applicable,H=absent; A=absent; rule=G1,pass2
+listeriosis,8,not_applicable,H=absent; A=absent; rule=G1,pass2
+listeriosis,9,not_applicable,H=absent; A=absent; rule=G1,pass2
+listeriosis,10,not_applicable,H=absent; A=absent; H_conf=skipped; A_conf=skipped; rule=D10,pass2
+lyme_disease,1,not_applicable,H=absent; A=absent; rule=G1,pass2
+lyme_disease,2,not_applicable,H=absent; A=absent; rule=G1,pass2
+lyme_disease,3,not_applicable,H=absent; A=absent; rule=G1,pass2
+lyme_disease,4,not_applicable,H=absent; A=absent; rule=G1,pass2
+lyme_disease,5,not_applicable,H=absent; A=absent; rule=G1,pass2
+lyme_disease,6,not_applicable,H=absent; A=absent; rule=G1,pass2
+lyme_disease,7,not_applicable,H=absent; A=absent; rule=G1,pass2
+lyme_disease,8,not_applicable,H=absent; A=absent; rule=G1,pass2
+lyme_disease,9,not_applicable,H=absent; A=absent; rule=G1,pass2
+lyme_disease,10,not_applicable,H=absent; A=absent; H_conf=skipped; A_conf=skipped; rule=D10,pass2
+lymphogranuloma_venereum,1,not_applicable,H=absent; A=absent; rule=G1,pass2
+lymphogranuloma_venereum,2,not_applicable,H=absent; A=absent; rule=G1,pass2
+lymphogranuloma_venereum,3,not_applicable,H=absent; A=absent; rule=G1,pass2
+lymphogranuloma_venereum,4,not_applicable,H=absent; A=absent; rule=G1,pass2
+lymphogranuloma_venereum,5,not_applicable,H=absent; A=absent; rule=G1,pass2
+lymphogranuloma_venereum,6,not_applicable,H=absent; A=absent; rule=G1,pass2
+lymphogranuloma_venereum,7,not_applicable,H=absent; A=absent; rule=G1,pass2
+lymphogranuloma_venereum,8,not_applicable,H=absent; A=absent; rule=G1,pass2
+lymphogranuloma_venereum,9,not_applicable,H=absent; A=absent; rule=G1,pass2
+lymphogranuloma_venereum,10,not_applicable,H=absent; A=absent; H_conf=skipped; A_conf=skipped; rule=D10,pass2
+malaria,1,not_aligned,"H=idsp_p:listed,idsp_l:listed; A=absent; rule=G4",pass2
+malaria,2,not_aligned,H=executive_instrument; A=absent; rule=G4,pass2
+malaria,3,not_aligned,"H=institution:not_stated,practitioner:own_sector_authority; A=absent; rule=G4",pass2
+malaria,4,not_aligned,H=immediate; A=absent; rule=G4,pass2
+malaria,5,not_aligned,"H=tier:confirmed+probable+suspected; A=absent; rule=G4; cite=idsp_lform_casedef_2024 p7 ""A confirmed malaria case (or infection) is one in which the parasite has been detected by a diagnostic test""",pass2
+malaria,6,not_aligned,"H=clinical:fever,epi_link:area_or_travel; A=absent; rule=G4",pass2
+malaria,7,not_aligned,H=test:microscopy+nucleic_acid+other_test; A=absent; rule=G4,pass2
+malaria,8,not_aligned,"H=unit:aggregate_count+individual_case+outbreak,platform:ihip+paper_or_email; A=absent; rule=G4; link=none_located; cite=ncvbdc_malaria_nsp_2023_27 p48 ""Ensure that malaria workers get information about population movements and occurrences of fever outbreaks, which requires immediate reporting and investigation.""; cite=ncvbdc_malaria_nsp_2023_27 p48 ""Consider IHIP as the primary data reporting platform and for near real time malaria monitoring, which should be expanded quickly.""",pass2
+malaria,9,not_aligned,H=absent; A=absent; H_conf=does_not; A_conf=does_not; rule=D9,pass2
+malaria,10,not_applicable,H=route:national_route; A=absent; H_conf=skipped; A_conf=skipped; rule=D10,pass2
+marburg_virus_disease,1,not_aligned,"H=idsp_p:listed,idsp_l:listed; A=absent; rule=G4",pass2
+marburg_virus_disease,2,not_aligned,H=executive_instrument; A=absent; rule=G4,pass2
+marburg_virus_disease,3,not_aligned,H=owner_or_public:own_sector_authority; A=absent; rule=G4,pass2
+marburg_virus_disease,4,not_aligned,H=immediate; A=absent; rule=G4,pass2
+marburg_virus_disease,5,not_aligned,H=tier:confirmed+probable; A=absent; rule=G4,pass2
+marburg_virus_disease,6,not_aligned,"H=clinical:constitutional+fever+gastrointestinal+haemorrhagic+musculoskeletal+skin_or_mucosa,epi_link:area_or_travel+human_case+other_link+wildlife_source; A=absent; rule=G4",pass2
+marburg_virus_disease,7,not_aligned,H=test:antibody_single+culture; A=absent; rule=G4,pass2
+marburg_virus_disease,8,not_determinable,H=unlocated; A=absent; rule=G3; not_transferred=idsp_tot_manual_2020 p41,pass2
+marburg_virus_disease,9,not_determinable,H=unlocated; A=absent; H_conf=undetermined; A_conf=does_not; rule=D9; not_transferred=idsp_tot_manual_2020 p105,pass2
+marburg_virus_disease,10,not_determinable,H=obligation:applies; A=absent; H_conf=undetermined; A_conf=skipped; rule=D10; not_transferred=idsp_tot_manual_2020 p41,pass2

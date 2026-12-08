@@ -1,0 +1,479 @@
+{
+  "table": "ratings",
+  "entry_provenance": "author entries typed directly into the released workbooks (decision_entry = author_direct); the release log shows the blind workbook returned, unchanged since, before the disagreements were released: blinded (plan section 6, R60)",
+  "decision_entry_counts": {
+    "author_direct": 208
+  },
+  "blind_sample": {
+    "n_units": 173,
+    "n_element_not_supported": 0,
+    "author_vs_pass1": {
+      "n_cells": 173,
+      "percent_agreement": 0.9364161849710982,
+      "alpha_nominal": 0.8938015950748566,
+      "n_pairable": 173,
+      "n_one_side_absent": 0,
+      "n_cells_ordinal": 96,
+      "alpha_ordinal": 0.9379940153568203
+    },
+    "author_vs_pass2": {
+      "n_cells": 173,
+      "percent_agreement": 0.9364161849710982,
+      "alpha_nominal": 0.8938015950748566,
+      "n_pairable": 173,
+      "n_one_side_absent": 0,
+      "n_cells_ordinal": 96,
+      "alpha_ordinal": 0.9379940153568203
+    },
+    "disagreeing_units": [
+      {
+        "disease_id": "anthrax",
+        "dimension": "3",
+        "author": "partly_aligned",
+        "pass1": "not_aligned",
+        "pass2": "not_aligned"
+      },
+      {
+        "disease_id": "brucellosis",
+        "dimension": "3",
+        "author": "partly_aligned",
+        "pass1": "not_aligned",
+        "pass2": "not_aligned"
+      },
+      {
+        "disease_id": "echinococcosis",
+        "dimension": "9",
+        "author": "not_aligned",
+        "pass1": "not_determinable",
+        "pass2": "not_determinable"
+      },
+      {
+        "disease_id": "kyasanur_forest_disease",
+        "dimension": "5",
+        "author": "not_applicable",
+        "pass1": "not_aligned",
+        "pass2": "not_aligned"
+      },
+      {
+        "disease_id": "kyasanur_forest_disease",
+        "dimension": "7",
+        "author": "not_applicable",
+        "pass1": "not_aligned",
+        "pass2": "not_aligned"
+      },
+      {
+        "disease_id": "mers",
+        "dimension": "8",
+        "author": "not_aligned",
+        "pass1": "not_determinable",
+        "pass2": "not_determinable"
+      },
+      {
+        "disease_id": "tuberculosis",
+        "dimension": "1",
+        "author": "not_aligned",
+        "pass1": "not_applicable",
+        "pass2": "not_applicable"
+      },
+      {
+        "disease_id": "tuberculosis",
+        "dimension": "9",
+        "author": "not_aligned",
+        "pass1": "not_applicable",
+        "pass2": "not_applicable"
+      },
+      {
+        "disease_id": "tuberculosis_other_than_m_bovis",
+        "dimension": "3",
+        "author": "not_aligned",
+        "pass1": "not_applicable",
+        "pass2": "not_applicable"
+      },
+      {
+        "disease_id": "tuberculosis_other_than_m_bovis",
+        "dimension": "8",
+        "author": "not_aligned",
+        "pass1": "not_applicable",
+        "pass2": "not_applicable"
+      },
+      {
+        "disease_id": "yellow_fever",
+        "dimension": "8",
+        "author": "not_aligned",
+        "pass1": "not_determinable",
+        "pass2": "not_determinable"
+      }
+    ]
+  },
+  "disagreements": {
+    "n": 35,
+    "author_chose_pass1": 17,
+    "author_chose_pass2": 18,
+    "element_not_supported": 0,
+    "author_other": 0
+  },
+  "blinding_documented": true,
+  "changes": [
+    {
+      "disease_id": "crimean_congo_haemorrhagic_fever",
+      "dimension": "3",
+      "old_value": "not_aligned",
+      "new_value": "partly_aligned",
+      "author_note": "H=laboratory:own_sector_authority,owner_or_public:own_sector_authority; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=D3",
+      "cycle": 1
+    },
+    {
+      "disease_id": "crimean_congo_haemorrhagic_fever",
+      "dimension": "4",
+      "old_value": "aligned",
+      "new_value": "not_aligned",
+      "author_note": "H=immediate; A=none; rule=D4",
+      "cycle": 1
+    },
+    {
+      "disease_id": "echinococcosis",
+      "dimension": "4",
+      "old_value": "not_determinable",
+      "new_value": "not_aligned",
+      "author_note": "H=absent; A=immediate; rule=G4",
+      "cycle": 1
+    },
+    {
+      "disease_id": "edwardsiella_tarda_infection",
+      "dimension": "4",
+      "old_value": "not_determinable",
+      "new_value": "not_aligned",
+      "author_note": "H=absent; A=immediate; rule=G4",
+      "cycle": 1
+    },
+    {
+      "disease_id": "enzootic_abortion_of_ewes",
+      "dimension": "4",
+      "old_value": "not_determinable",
+      "new_value": "not_aligned",
+      "author_note": "H=absent; A=immediate; rule=G4",
+      "cycle": 1
+    },
+    {
+      "disease_id": "nipah_virus_disease",
+      "dimension": "3",
+      "old_value": "not_determinable",
+      "new_value": "partly_aligned",
+      "author_note": "H=owner_or_public:own_sector_authority; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=D3",
+      "cycle": 1
+    },
+    {
+      "disease_id": "nipah_virus_disease",
+      "dimension": "4",
+      "old_value": "not_determinable",
+      "new_value": "aligned",
+      "author_note": "H=immediate; A=immediate; rule=D4",
+      "cycle": 1
+    },
+    {
+      "disease_id": "plague",
+      "dimension": "10",
+      "old_value": "aligned",
+      "new_value": "partly_aligned",
+      "author_note": "H=obligation:applies,route:national_route; A=absent; rule=D10; H_conf=partly; A_conf=skipped",
+      "cycle": 1
+    },
+    {
+      "disease_id": "plague",
+      "dimension": "3",
+      "old_value": "not_determinable",
+      "new_value": "not_aligned",
+      "author_note": "H=institution:own_sector_authority,laboratory:own_sector_authority; A=absent; rule=G4",
+      "cycle": 1
+    },
+    {
+      "disease_id": "plague",
+      "dimension": "4",
+      "old_value": "not_determinable",
+      "new_value": "not_aligned",
+      "author_note": "H=immediate; A=absent; rule=G4",
+      "cycle": 1
+    },
+    {
+      "disease_id": "west_nile_fever",
+      "dimension": "3",
+      "old_value": "not_determinable",
+      "new_value": "not_aligned",
+      "author_note": "H=institution:own_sector_authority,laboratory:own_sector_authority; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=D3",
+      "cycle": 1
+    },
+    {
+      "disease_id": "west_nile_fever",
+      "dimension": "4",
+      "old_value": "not_determinable",
+      "new_value": "aligned",
+      "author_note": "H=immediate; A=immediate; rule=D4",
+      "cycle": 1
+    },
+    {
+      "disease_id": "zika_virus_disease",
+      "dimension": "3",
+      "old_value": "not_determinable",
+      "new_value": "not_aligned",
+      "author_note": "H=owner_or_public:own_sector_authority; A=absent; rule=G4",
+      "cycle": 1
+    },
+    {
+      "disease_id": "zika_virus_disease",
+      "dimension": "8",
+      "old_value": "not_determinable",
+      "new_value": "not_aligned",
+      "author_note": "H=platform:paper_or_email,unit:individual_case; A=absent; rule=G4; link=none_located",
+      "cycle": 1
+    }
+  ],
+  "cells_changed_by_author": 14,
+  "recheck": {
+    "n_ratings": 47,
+    "ratings_changed": 14,
+    "workbooks": [
+      "recheck_author_check.xlsx"
+    ],
+    "entry_provenance": "author_direct",
+    "rows": [
+      {
+        "disease_id": "aeromonas_hydrophila_infection",
+        "dimension": "8",
+        "cycle": 1
+      },
+      {
+        "disease_id": "american_foulbrood",
+        "dimension": "8",
+        "cycle": 1
+      },
+      {
+        "disease_id": "anthrax",
+        "dimension": "7",
+        "cycle": 1
+      },
+      {
+        "disease_id": "avian_chlamydiosis",
+        "dimension": "8",
+        "cycle": 1
+      },
+      {
+        "disease_id": "avian_influenza",
+        "dimension": "7",
+        "cycle": 1
+      },
+      {
+        "disease_id": "avian_influenza",
+        "dimension": "8",
+        "cycle": 1
+      },
+      {
+        "disease_id": "bovine_tuberculosis",
+        "dimension": "8",
+        "cycle": 1
+      },
+      {
+        "disease_id": "camelpox",
+        "dimension": "8",
+        "cycle": 1
+      },
+      {
+        "disease_id": "crimean_congo_haemorrhagic_fever",
+        "dimension": "3",
+        "cycle": 1
+      },
+      {
+        "disease_id": "crimean_congo_haemorrhagic_fever",
+        "dimension": "4",
+        "cycle": 1
+      },
+      {
+        "disease_id": "crimean_congo_haemorrhagic_fever",
+        "dimension": "7",
+        "cycle": 1
+      },
+      {
+        "disease_id": "crimean_congo_haemorrhagic_fever",
+        "dimension": "8",
+        "cycle": 1
+      },
+      {
+        "disease_id": "echinococcosis",
+        "dimension": "4",
+        "cycle": 1
+      },
+      {
+        "disease_id": "edwardsiella_tarda_infection",
+        "dimension": "4",
+        "cycle": 1
+      },
+      {
+        "disease_id": "enzootic_abortion_of_ewes",
+        "dimension": "4",
+        "cycle": 1
+      },
+      {
+        "disease_id": "hepatitis_a",
+        "dimension": "3",
+        "cycle": 1
+      },
+      {
+        "disease_id": "hepatitis_a",
+        "dimension": "8",
+        "cycle": 1
+      },
+      {
+        "disease_id": "hepatitis_e",
+        "dimension": "3",
+        "cycle": 1
+      },
+      {
+        "disease_id": "hepatitis_e",
+        "dimension": "8",
+        "cycle": 1
+      },
+      {
+        "disease_id": "influenza",
+        "dimension": "3",
+        "cycle": 1
+      },
+      {
+        "disease_id": "influenza",
+        "dimension": "8",
+        "cycle": 1
+      },
+      {
+        "disease_id": "japanese_encephalitis",
+        "dimension": "8",
+        "cycle": 1
+      },
+      {
+        "disease_id": "kyasanur_forest_disease",
+        "dimension": "3",
+        "cycle": 1
+      },
+      {
+        "disease_id": "kyasanur_forest_disease",
+        "dimension": "9",
+        "cycle": 1
+      },
+      {
+        "disease_id": "leptospirosis",
+        "dimension": "8",
+        "cycle": 1
+      },
+      {
+        "disease_id": "malaria",
+        "dimension": "3",
+        "cycle": 1
+      },
+      {
+        "disease_id": "melioidosis",
+        "dimension": "7",
+        "cycle": 1
+      },
+      {
+        "disease_id": "mpox",
+        "dimension": "8",
+        "cycle": 1
+      },
+      {
+        "disease_id": "nipah_virus_disease",
+        "dimension": "3",
+        "cycle": 1
+      },
+      {
+        "disease_id": "nipah_virus_disease",
+        "dimension": "4",
+        "cycle": 1
+      },
+      {
+        "disease_id": "plague",
+        "dimension": "3",
+        "cycle": 1
+      },
+      {
+        "disease_id": "plague",
+        "dimension": "4",
+        "cycle": 1
+      },
+      {
+        "disease_id": "plague",
+        "dimension": "7",
+        "cycle": 1
+      },
+      {
+        "disease_id": "plague",
+        "dimension": "10",
+        "cycle": 1
+      },
+      {
+        "disease_id": "rift_valley_fever",
+        "dimension": "10",
+        "cycle": 1
+      },
+      {
+        "disease_id": "scrub_typhus",
+        "dimension": "8",
+        "cycle": 1
+      },
+      {
+        "disease_id": "shigellosis",
+        "dimension": "8",
+        "cycle": 1
+      },
+      {
+        "disease_id": "swine_vesicular_disease",
+        "dimension": "4",
+        "cycle": 1
+      },
+      {
+        "disease_id": "trichinellosis",
+        "dimension": "4",
+        "cycle": 1
+      },
+      {
+        "disease_id": "trichomonosis",
+        "dimension": "4",
+        "cycle": 1
+      },
+      {
+        "disease_id": "vesicular_stomatitis",
+        "dimension": "4",
+        "cycle": 1
+      },
+      {
+        "disease_id": "west_nile_fever",
+        "dimension": "3",
+        "cycle": 1
+      },
+      {
+        "disease_id": "west_nile_fever",
+        "dimension": "4",
+        "cycle": 1
+      },
+      {
+        "disease_id": "west_nile_fever",
+        "dimension": "7",
+        "cycle": 1
+      },
+      {
+        "disease_id": "western_equine_encephalomyelitis",
+        "dimension": "4",
+        "cycle": 1
+      },
+      {
+        "disease_id": "zika_virus_disease",
+        "dimension": "3",
+        "cycle": 1
+      },
+      {
+        "disease_id": "zika_virus_disease",
+        "dimension": "8",
+        "cycle": 1
+      }
+    ]
+  },
+  "flags": {
+    "rationale_vs_facts": []
+  }
+}

@@ -1,0 +1,3 @@
+disease_id,field,value,basis,reference,note
+zika_virus_disease,zoonotic_ref,woah=no_page;taylor=yes,9.3 fallback: WOAH has no disease page or Manual chapter for Zika; Taylor 2001 records Zika virus as zoonotic (yes),woah_disease_pages__index; woah_terrestrial_manual__contents; taylor_2001__pathogen_database_bold p8,no Zika entry in the WOAH disease index or Terrestrial Manual contents
+zika_virus_disease,endemicity,endemic,"9.4 human leg: locally acquired human cases reported in 3 or more calendar years (outbreaks 2018 Rajasthan, 2021 Kerala/Uttar Pradesh/Maharashtra, 2024 Pune)",pubmed_india_2016_2026__zika_virus_disease p3 PMID 33172818; p5 PMID 35756041; p7 PMID 40043420,animal leg not needed; no WAHIS Zika status

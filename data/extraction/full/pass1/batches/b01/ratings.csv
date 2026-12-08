@@ -1,0 +1,51 @@
+disease_id,dimension,rating,rationale,extractor
+aeromonas_hydrophila_infection,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass1
+aeromonas_hydrophila_infection,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass1
+aeromonas_hydrophila_infection,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""Every owner, any other person, non-governmental organisation or local authority, in-charge of any animal,""; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""Every Veterinarian shall, on receipt of a report under sub-section (1), or otherwise, if he has reason to believe that any animal is infected with a scheduled disease,""",pass1
+aeromonas_hydrophila_infection,4,not_aligned,H=absent; A=immediate; rule=G4,pass1
+aeromonas_hydrophila_infection,5,not_aligned,H=absent; A=absent; rule=G5,pass1
+aeromonas_hydrophila_infection,6,not_aligned,H=absent; A=absent; rule=G5,pass1
+aeromonas_hydrophila_infection,7,not_aligned,H=absent; A=absent; rule=G5,pass1
+aeromonas_hydrophila_infection,8,not_aligned,"H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located; cite=pcicda_act_2009 p3 ""(2) The Village Officer shall visit the area falling within his jurisdiction for reporting any outbreak of the disease.""",pass1
+aeromonas_hydrophila_infection,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1
+aeromonas_hydrophila_infection,10,not_applicable,H=absent; A=route:national_route; rule=D10; H_conf=skipped; A_conf=skipped,pass1
+american_foulbrood,1,not_aligned,H=absent; A=schedule:listed_restricted; rule=G4,pass1
+american_foulbrood,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass1
+american_foulbrood,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""Every owner, any other person, non-governmental organisation or local authority, in-charge of any animal,""; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""Every Veterinarian shall, on receipt of a report under sub-section (1), or otherwise, if he has reason to believe that any animal is infected with a scheduled disease,""",pass1
+american_foulbrood,4,not_aligned,H=absent; A=immediate; rule=G4,pass1
+american_foulbrood,5,not_aligned,H=absent; A=absent; rule=G5,pass1
+american_foulbrood,6,not_aligned,H=absent; A=absent; rule=G5,pass1
+american_foulbrood,7,not_aligned,H=absent; A=absent; rule=G5,pass1
+american_foulbrood,8,not_aligned,"H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located; cite=pcicda_act_2009 p3 ""(2) The Village Officer shall visit the area falling within his jurisdiction for reporting any outbreak of the disease.""",pass1
+american_foulbrood,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1
+american_foulbrood,10,partly_aligned,"H=absent; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass1
+anisakiasis,1,not_applicable,H=absent; A=absent; rule=G1,pass1
+anisakiasis,2,not_applicable,H=absent; A=absent; rule=G1,pass1
+anisakiasis,3,not_applicable,H=absent; A=absent; rule=G1,pass1
+anisakiasis,4,not_applicable,H=absent; A=absent; rule=G1,pass1
+anisakiasis,5,not_applicable,H=absent; A=absent; rule=G1,pass1
+anisakiasis,6,not_applicable,H=absent; A=absent; rule=G1,pass1
+anisakiasis,7,not_applicable,H=absent; A=absent; rule=G1,pass1
+anisakiasis,8,not_applicable,H=absent; A=absent; rule=G1,pass1
+anisakiasis,9,not_applicable,H=absent; A=absent; rule=G1,pass1
+anisakiasis,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1
+anthrax,1,aligned,"H=idsp_p:listed,idsp_l:listed; A=schedule:listed; rule=D1",pass1
+anthrax,2,partly_aligned,H=executive_instrument; A=statute_names_disease; rule=D2,pass1
+anthrax,3,not_aligned,"H=institution:own_sector_authority,laboratory:own_sector_authority; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=D3; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""Every owner, any other person, non-governmental organisation or local authority, in-charge of any animal,""; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""Every Veterinarian shall, on receipt of a report under sub-section (1), or otherwise, if he has reason to believe that any animal is infected with a scheduled disease,""",pass1
+anthrax,4,aligned,H=immediate; A=immediate; rule=D4,pass1
+anthrax,5,not_aligned,H=tier:confirmed+probable; A=absent; rule=G4,pass1
+anthrax,6,not_aligned,"H=clinical:constitutional+fever+gastrointestinal+haemorrhagic+lymph_node+other_sign+respiratory+skin_or_mucosa,epi_link:animal_product+infected_animal_or_herd; A=absent; rule=G4; cite=idsp_pform_casedef_2024 p9 ""Gastrointestinal anthrax: There are two clinical forms of intestinal anthrax - Symptoms include nausea, vomiting, fever, abdominal pain, hematemesis, bloody diarrhea and ascites.""; cite=idsp_pform_casedef_2024 p9 ""Pulmonary (inhalation): brief prodrome resembling acute respiratory illness, rapid onset of hypoxia, dyspnea and high temperature.""",pass1
+anthrax,7,not_aligned,"H=test:culture+microscopy+nucleic_acid+other_test; A=absent; rule=G4; cite=idsp_lform_casedef_2024 p12 ""Gamma phage lysis OR Validated PCR (Toxin and capsule genes) may be used for final confirmation""",pass1
+anthrax,8,partly_aligned,"H=unit:aggregate_count+individual_case+outbreak,platform:ihip; A=unit:individual_case+outbreak; rule=D8; link=planned_link; cite=ncdc_technical_guidance_zoonotic_disease p66 ""Outbreak should be reported under the existing monitoring system""; cite=pcicda_act_2009 p3 ""(2) The Village Officer shall visit the area falling within his jurisdiction for reporting any outbreak of the disease.""; lower_rank=dahd_lhdcp_operational_guidelines_2025 p38",pass1
+anthrax,9,partly_aligned,H=mandatory; A=absent; rule=D9; H_conf=conforms; A_conf=does_not,pass1
+anthrax,10,partly_aligned,"H=route:national_route; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass1
+avian_chlamydiosis,1,not_aligned,H=absent; A=schedule:listed_restricted; rule=G4,pass1
+avian_chlamydiosis,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass1
+avian_chlamydiosis,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""Every owner, any other person, non-governmental organisation or local authority, in-charge of any animal,""; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""Every Veterinarian shall, on receipt of a report under sub-section (1), or otherwise, if he has reason to believe that any animal is infected with a scheduled disease,""",pass1
+avian_chlamydiosis,4,not_aligned,H=absent; A=immediate; rule=G4,pass1
+avian_chlamydiosis,5,not_aligned,H=absent; A=absent; rule=G5,pass1
+avian_chlamydiosis,6,not_aligned,H=absent; A=absent; rule=G5,pass1
+avian_chlamydiosis,7,not_aligned,H=absent; A=absent; rule=G5,pass1
+avian_chlamydiosis,8,not_aligned,"H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located; cite=pcicda_act_2009 p3 ""(2) The Village Officer shall visit the area falling within his jurisdiction for reporting any outbreak of the disease.""",pass1
+avian_chlamydiosis,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1
+avian_chlamydiosis,10,partly_aligned,"H=absent; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass1

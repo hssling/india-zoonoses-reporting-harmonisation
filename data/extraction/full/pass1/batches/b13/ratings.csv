@@ -1,0 +1,51 @@
+disease_id,dimension,rating,rationale,extractor
+plague,1,not_aligned,"H=idsp_p:listed,idsp_l:listed; A=absent; rule=G4",pass1
+plague,2,not_aligned,H=executive_instrument; A=absent; rule=G4,pass1
+plague,3,not_aligned,"H=institution:own_sector_authority,laboratory:own_sector_authority; A=absent; rule=G4",pass1
+plague,4,not_aligned,H=immediate; A=absent; rule=G4,pass1
+plague,5,not_aligned,"H=tier:confirmed+probable+suspected; A=absent; rule=G4; cite=idsp_lform_casedef_2024 p10 ""22. Plague A presumptive case with an isolate from a clinical sample identified as Y. pestis""",pass1
+plague,6,not_aligned,"H=clinical:constitutional+fever+haemorrhagic+lymph_node+other_sign+respiratory,epi_link:area_or_travel+human_case+infected_animal_or_herd+vector; A=absent; rule=G4",pass1
+plague,7,not_aligned,"H=specimen:blood,test:antibody_paired+antigen_detection+culture+nucleic_acid+other_test; A=absent; rule=G4",pass1
+plague,8,not_aligned,"H=unit:aggregate_count+individual_case,platform:ihip; A=absent; rule=G4; link=planned_link",pass1
+plague,9,partly_aligned,H=mandatory; A=absent; rule=D9; H_conf=conforms; A_conf=does_not,pass1
+plague,10,partly_aligned,"H=route:national_route,obligation:applies; A=absent; rule=D10; H_conf=partly; A_conf=skipped",pass1
+rabies,1,aligned,"H=idsp_p:listed,idsp_l:listed; A=schedule:listed; rule=D1",pass1
+rabies,2,partly_aligned,H=executive_instrument; A=statute_names_disease; rule=D2,pass1
+rabies,3,partly_aligned,"H=institution:own_sector_authority,laboratory:not_stated,practitioner:not_stated; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=D3; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""report the matter to the Veterinary Officer, State Government and Central Government in such form and manner as may be prescribed by the Central Government""",pass1
+rabies,4,not_aligned,H=longer_than_weekly; A=immediate; rule=D4,pass1
+rabies,5,aligned,"H=tier:confirmed+probable+suspected; A=tier:confirmed+probable+suspected; rule=D5; cite=idsp_lform_casedef_2024 p10 ""21. Human Rabies A suspected or probable case that is laboratory-confirmed""",pass1
+rabies,6,partly_aligned,"H=clinical:neurological+other_sign,epi_link:animal_contact+infected_animal_or_herd; A=clinical:constitutional+neurological+other_sign,epi_link:infected_animal_or_herd; rule=D6",pass1
+rabies,7,partly_aligned,"H=specimen:blood+csf+secretion_or_swab+tissue+urine,test:antibody_paired+antibody_single+antigen_detection+culture+nucleic_acid; A=specimen:tissue,test:antigen_detection; rule=D7",pass1
+rabies,8,partly_aligned,"H=unit:aggregate_count+individual_case+outbreak,platform:other_named_system+paper_or_email; A=unit:individual_case+outbreak; rule=D8; link=planned_link; cite=napre_2021 p86 ""Animal bite exposure register Rabies PEP card in duplicate""",pass1
+rabies,9,aligned,H=mandatory; A=mandatory; rule=D9; H_conf=conforms; A_conf=conforms,pass1
+rabies,10,partly_aligned,"H=route:national_route; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass1
+porcine_cysticercosis,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass1
+porcine_cysticercosis,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass1
+porcine_cysticercosis,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""report the matter to the Veterinary Officer, State Government and Central Government in such form and manner as may be prescribed by the Central Government""",pass1
+porcine_cysticercosis,4,not_aligned,H=absent; A=immediate; rule=G4,pass1
+porcine_cysticercosis,5,not_aligned,H=absent; A=absent; rule=G5,pass1
+porcine_cysticercosis,6,not_aligned,H=absent; A=absent; rule=G5,pass1
+porcine_cysticercosis,7,not_aligned,H=absent; A=absent; rule=G5,pass1
+porcine_cysticercosis,8,not_aligned,H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located,pass1
+porcine_cysticercosis,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1
+porcine_cysticercosis,10,partly_aligned,"H=absent; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass1
+q_fever,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass1
+q_fever,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass1
+q_fever,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""report the matter to the Veterinary Officer, State Government and Central Government in such form and manner as may be prescribed by the Central Government""",pass1
+q_fever,4,not_aligned,H=absent; A=immediate; rule=G4,pass1
+q_fever,5,not_aligned,H=absent; A=absent; rule=G5,pass1
+q_fever,6,not_aligned,H=absent; A=absent; rule=G5,pass1
+q_fever,7,not_aligned,H=absent; A=absent; rule=G5,pass1
+q_fever,8,not_aligned,H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located,pass1
+q_fever,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1
+q_fever,10,partly_aligned,"H=absent; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass1
+rift_valley_fever,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass1
+rift_valley_fever,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass1
+rift_valley_fever,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""report the matter to the Veterinary Officer, State Government and Central Government in such form and manner as may be prescribed by the Central Government""",pass1
+rift_valley_fever,4,not_aligned,H=absent; A=immediate; rule=G4,pass1
+rift_valley_fever,5,not_aligned,H=absent; A=absent; rule=G5,pass1
+rift_valley_fever,6,not_aligned,H=absent; A=absent; rule=G5,pass1
+rift_valley_fever,7,not_aligned,H=absent; A=absent; rule=G5,pass1
+rift_valley_fever,8,not_aligned,H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located,pass1
+rift_valley_fever,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1
+rift_valley_fever,10,partly_aligned,"H=absent; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass1

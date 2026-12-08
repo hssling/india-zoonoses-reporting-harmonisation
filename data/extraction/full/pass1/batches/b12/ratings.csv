@@ -1,0 +1,51 @@
+disease_id,dimension,rating,rationale,extractor
+newcastle_disease,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass1
+newcastle_disease,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass1
+newcastle_disease,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4",pass1
+newcastle_disease,4,not_aligned,H=absent; A=immediate; rule=G4,pass1
+newcastle_disease,5,not_aligned,H=absent; A=absent; rule=G5,pass1
+newcastle_disease,6,not_aligned,H=absent; A=absent; rule=G5,pass1
+newcastle_disease,7,not_aligned,H=absent; A=absent; rule=G5,pass1
+newcastle_disease,8,not_aligned,H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located,pass1
+newcastle_disease,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1
+newcastle_disease,10,partly_aligned,"H=absent; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass1
+old_world_screwworm,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass1
+old_world_screwworm,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass1
+old_world_screwworm,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4",pass1
+old_world_screwworm,4,not_aligned,H=absent; A=immediate; rule=G4,pass1
+old_world_screwworm,5,not_aligned,H=absent; A=absent; rule=G5,pass1
+old_world_screwworm,6,not_aligned,H=absent; A=absent; rule=G5,pass1
+old_world_screwworm,7,not_aligned,H=absent; A=absent; rule=G5,pass1
+old_world_screwworm,8,not_aligned,H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located,pass1
+old_world_screwworm,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1
+old_world_screwworm,10,partly_aligned,"H=absent; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass1
+nipah_virus_disease,1,aligned,"H=idsp_p:listed,idsp_l:listed; A=schedule:listed; rule=D1",pass1
+nipah_virus_disease,2,partly_aligned,H=executive_instrument; A=statute_names_disease; rule=D2,pass1
+nipah_virus_disease,3,partly_aligned,"H=owner_or_public:own_sector_authority; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=D3",pass1
+nipah_virus_disease,4,aligned,H=immediate; A=immediate; rule=D4,pass1
+nipah_virus_disease,5,not_aligned,"H=tier:confirmed+probable+suspected; A=absent; rule=G4; cite=ncdc_nipah_case_definitions p1 ""Suspect Nipah Case Person from a community affected by a Nipah virus (NiV) disease outbreak who has:""",pass1
+nipah_virus_disease,6,not_aligned,"H=clinical:constitutional+fever+neurological+respiratory,epi_link:area_or_travel+human_case; A=absent; rule=G4",pass1
+nipah_virus_disease,7,not_aligned,"H=specimen:csf+secretion_or_swab+urine,test:culture+nucleic_acid; A=absent; rule=G4",pass1
+nipah_virus_disease,8,partly_aligned,"H=unit:individual_case,platform:ihip; A=unit:individual_case+outbreak; rule=D8; link=planned_link",pass1
+nipah_virus_disease,9,partly_aligned,H=discretionary; A=absent; rule=D9; H_conf=partly; A_conf=does_not,pass1
+nipah_virus_disease,10,partly_aligned,"H=absent; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass1
+non_typhoidal_salmonellosis,1,not_applicable,H=absent; A=absent; rule=G1,pass1
+non_typhoidal_salmonellosis,2,not_applicable,H=executive_instrument; A=absent; rule=G1,pass1
+non_typhoidal_salmonellosis,3,not_applicable,"H=practitioner:own_sector_authority,laboratory:own_sector_authority; A=absent; rule=G1; cite=idsp_tot_manual_2020 p51 ""the filled hard copy of S, P and L form from each RU under the District has to reach District surveillance Unit (DSU).""",pass1
+non_typhoidal_salmonellosis,4,not_applicable,H=weekly; A=absent; rule=G1,pass1
+non_typhoidal_salmonellosis,5,not_applicable,H=absent; A=absent; rule=G1,pass1
+non_typhoidal_salmonellosis,6,not_applicable,H=absent; A=absent; rule=G1,pass1
+non_typhoidal_salmonellosis,7,not_applicable,H=absent; A=absent; rule=G1,pass1
+non_typhoidal_salmonellosis,8,not_applicable,"H=unit:aggregate_count+individual_case+outbreak,platform:ihip+other_named_system+paper_or_email; A=absent; rule=G1; link=none_located; cite=idsp_tot_manual_2020 p53 ""Complete line list of all lab confirmed cases except malaria is also to be reported in""; cite=idsp_tot_manual_2020 p82 ""IDSP-IHIP is a near real time, case based surveillance platform.""",pass1
+non_typhoidal_salmonellosis,9,not_applicable,H=absent; A=absent; rule=G1,pass1
+non_typhoidal_salmonellosis,10,not_applicable,H=route:national_route; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1
+pigeon_fever,1,not_applicable,H=absent; A=absent; rule=G1,pass1
+pigeon_fever,2,not_applicable,H=absent; A=absent; rule=G1,pass1
+pigeon_fever,3,not_applicable,H=absent; A=absent; rule=G1,pass1
+pigeon_fever,4,not_applicable,H=absent; A=absent; rule=G1,pass1
+pigeon_fever,5,not_applicable,H=absent; A=absent; rule=G1,pass1
+pigeon_fever,6,not_applicable,H=absent; A=absent; rule=G1,pass1
+pigeon_fever,7,not_applicable,H=absent; A=absent; rule=G1,pass1
+pigeon_fever,8,not_applicable,H=absent; A=absent; rule=G1; link=none_located,pass1
+pigeon_fever,9,not_applicable,H=absent; A=absent; rule=G1,pass1
+pigeon_fever,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1

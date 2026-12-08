@@ -1,0 +1,41 @@
+disease_id,dimension,rating,rationale,extractor
+scrub_typhus,1,not_aligned,"H=idsp_l:listed,idsp_p:listed; A=absent; rule=G4",pass1
+scrub_typhus,2,not_aligned,H=executive_instrument; A=absent; rule=G4,pass1
+scrub_typhus,3,not_aligned,H=institution:own_sector_authority; A=absent; rule=G4,pass1
+scrub_typhus,4,not_aligned,H=immediate; A=absent; rule=G4,pass1
+scrub_typhus,5,not_aligned,"H=tier:confirmed+probable; A=absent; rule=G4; cite=idsp_lform_casedef_2024 p11 ""Scrub Typhus A case compatible with the clinical description of scrub typhus""",pass1
+scrub_typhus,6,not_aligned,H=clinical:constitutional+fever+lymph_node+neurological+other_sign+skin_or_mucosa; A=absent; rule=G4,pass1
+scrub_typhus,7,not_aligned,"H=specimen:blood,test:antibody_paired+antibody_single+culture+nucleic_acid; A=absent; rule=G4",pass1
+scrub_typhus,8,not_aligned,"H=unit:aggregate_count+individual_case+outbreak,platform:ihip,data_link:planned_link; A=absent; rule=G4; link=planned_link; cite=ncdc_technical_guidance_zoonotic_disease p66 ""Outbreak should be reported under the existing monitoring system""",pass1
+scrub_typhus,9,partly_aligned,H=mandatory; A=absent; rule=D9; H_conf=conforms; A_conf=does_not,pass1
+scrub_typhus,10,not_applicable,H=route:national_route; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1
+shiga_toxin_producing_e_coli_infection,1,not_applicable,H=absent; A=absent; rule=G1,pass1
+shiga_toxin_producing_e_coli_infection,2,not_applicable,H=absent; A=absent; rule=G1,pass1
+shiga_toxin_producing_e_coli_infection,3,not_applicable,H=absent; A=absent; rule=G1,pass1
+shiga_toxin_producing_e_coli_infection,4,not_applicable,H=absent; A=absent; rule=G1,pass1
+shiga_toxin_producing_e_coli_infection,5,not_applicable,H=absent; A=absent; rule=G1,pass1
+shiga_toxin_producing_e_coli_infection,6,not_applicable,H=absent; A=absent; rule=G1,pass1
+shiga_toxin_producing_e_coli_infection,7,not_applicable,H=absent; A=absent; rule=G1,pass1
+shiga_toxin_producing_e_coli_infection,8,not_applicable,H=absent; A=absent; rule=G1,pass1
+shiga_toxin_producing_e_coli_infection,9,not_applicable,H=absent; A=absent; rule=G1,pass1
+shiga_toxin_producing_e_coli_infection,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1
+shigellosis,1,not_aligned,H=idsp_l:listed; A=absent; rule=G4,pass1
+shigellosis,2,not_aligned,H=executive_instrument; A=absent; rule=G4,pass1
+shigellosis,3,not_aligned,"H=institution:own_sector_authority,laboratory:own_sector_authority,practitioner:not_stated; A=absent; rule=G4",pass1
+shigellosis,4,not_aligned,H=weekly; A=absent; rule=G4,pass1
+shigellosis,5,not_aligned,H=tier:confirmed; A=absent; rule=G4,pass1
+shigellosis,6,not_aligned,H=clinical:gastrointestinal; A=absent; rule=G4,pass1
+shigellosis,7,not_aligned,"H=specimen:faeces,test:culture+nucleic_acid; A=absent; rule=G4",pass1
+shigellosis,8,not_aligned,"H=unit:aggregate_count+individual_case+outbreak,platform:ihip+other_named_system+paper_or_email; A=absent; rule=G4; link=none_located; cite=idsp_tot_manual_2020 p53 ""Complete line list of all lab confirmed cases except malaria is also to be reported in ‘L’ form.""; cite=idsp_tot_manual_2020 p82 ""IDSP-IHIP is a near real time, case based surveillance platform.""",pass1
+shigellosis,9,not_determinable,H=unlocated; A=absent; rule=D9; H_conf=undetermined; A_conf=does_not; not_transferred=ncdc_technical_guidance_zoonotic_disease p35; not_transferred=idsp_tot_manual_2020 p180,pass1
+shigellosis,10,not_applicable,H=route:national_route; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1
+spotted_fever_rickettsiosis,1,not_applicable,H=absent; A=absent; rule=G1,pass1
+spotted_fever_rickettsiosis,2,not_applicable,H=absent; A=absent; rule=G1,pass1
+spotted_fever_rickettsiosis,3,not_applicable,H=absent; A=absent; rule=G1,pass1
+spotted_fever_rickettsiosis,4,not_applicable,H=absent; A=absent; rule=G1,pass1
+spotted_fever_rickettsiosis,5,not_applicable,H=absent; A=absent; rule=G1,pass1
+spotted_fever_rickettsiosis,6,not_applicable,H=absent; A=absent; rule=G1,pass1
+spotted_fever_rickettsiosis,7,not_applicable,H=absent; A=absent; rule=G1,pass1
+spotted_fever_rickettsiosis,8,not_applicable,H=absent; A=absent; rule=G1,pass1
+spotted_fever_rickettsiosis,9,not_applicable,H=absent; A=absent; rule=G1,pass1
+spotted_fever_rickettsiosis,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1

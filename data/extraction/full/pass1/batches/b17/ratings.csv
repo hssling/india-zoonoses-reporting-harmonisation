@@ -1,0 +1,51 @@
+disease_id,dimension,rating,rationale,extractor
+trypanosomosis,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass1
+trypanosomosis,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass1
+trypanosomosis,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4",pass1
+trypanosomosis,4,not_aligned,H=absent; A=immediate; rule=G4,pass1
+trypanosomosis,5,not_aligned,H=absent; A=absent; rule=G5,pass1
+trypanosomosis,6,not_aligned,H=absent; A=absent; rule=G5,pass1
+trypanosomosis,7,not_aligned,H=absent; A=absent; rule=G5,pass1
+trypanosomosis,8,not_aligned,H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located,pass1
+trypanosomosis,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1
+trypanosomosis,10,partly_aligned,"H=absent; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass1
+tularemia,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass1
+tularemia,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass1
+tularemia,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4",pass1
+tularemia,4,not_aligned,H=absent; A=immediate; rule=G4,pass1
+tularemia,5,not_aligned,H=absent; A=absent; rule=G5,pass1
+tularemia,6,not_aligned,H=absent; A=absent; rule=G5,pass1
+tularemia,7,not_aligned,H=absent; A=absent; rule=G5,pass1
+tularemia,8,not_aligned,H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located,pass1
+tularemia,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1
+tularemia,10,partly_aligned,"H=absent; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass1
+venezuelan_equine_encephalomyelitis,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass1
+venezuelan_equine_encephalomyelitis,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass1
+venezuelan_equine_encephalomyelitis,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4",pass1
+venezuelan_equine_encephalomyelitis,4,not_aligned,H=absent; A=immediate; rule=G4,pass1
+venezuelan_equine_encephalomyelitis,5,not_aligned,H=absent; A=absent; rule=G5,pass1
+venezuelan_equine_encephalomyelitis,6,not_aligned,H=absent; A=absent; rule=G5,pass1
+venezuelan_equine_encephalomyelitis,7,not_aligned,H=absent; A=absent; rule=G5,pass1
+venezuelan_equine_encephalomyelitis,8,not_aligned,H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located,pass1
+venezuelan_equine_encephalomyelitis,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1
+venezuelan_equine_encephalomyelitis,10,partly_aligned,"H=absent; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass1
+tuberculosis,1,not_applicable,H=absent; A=absent; rule=G1,pass1
+tuberculosis,2,not_applicable,H=executive_instrument; A=absent; rule=G1,pass1
+tuberculosis,3,not_applicable,"H=institution:local_body+own_sector_authority,laboratory:own_sector_authority,practitioner:local_body+own_sector_authority; A=absent; rule=G1; cite=ntep_revised_technical_operational_guidelines p9 ""A Government Order issued by the GOI in May 2012 mandates all healthcare providers to notify every TB case diagnosed and/or treated, to local authorities.""; cite=ntep_revised_technical_operational_guidelines p116 ""All TB cases irrespective of method ofdiagnosis (microbiologically confirmed or clinical), initiation of treatment (whether on treatment or not), source of treatment (Government or non- government), type of patients (TB or DR-TB), type of regimen used for treatment (daily or intermittent) should be notified to public health system.""",pass1
+tuberculosis,4,not_applicable,H=24h; A=absent; rule=G1,pass1
+tuberculosis,5,not_applicable,H=tier:confirmed+probable; A=absent; rule=G1,pass1
+tuberculosis,6,not_applicable,"H=clinical:constitutional+fever+haemorrhagic+lymph_node+musculoskeletal+neurological+other_sign+respiratory,epi_link:human_case; A=absent; rule=G1",pass1
+tuberculosis,7,not_applicable,"H=specimen:other_specimen+secretion_or_swab,test:culture+microscopy+nucleic_acid; A=absent; rule=G1; cite=ntep_revised_technical_operational_guidelines p19 ""the acceptable methods for microbiological diagnosis of TB are: Sputum Smear Microscopy (for AFB)""",pass1
+tuberculosis,8,not_applicable,"H=unit:individual_case,platform:other_named_system+paper_or_email; A=absent; rule=G1; link=none_located; cite=ntep_revised_technical_operational_guidelines p105 ""A TB notification register is maintained at each peripheral health facility""",pass1
+tuberculosis,9,not_applicable,H=absent; A=absent; rule=G1,pass1
+tuberculosis,10,not_applicable,H=route:national_route; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1
+tuberculosis_other_than_m_bovis,1,not_applicable,H=absent; A=absent; rule=G1,pass1
+tuberculosis_other_than_m_bovis,2,not_applicable,H=absent; A=absent; rule=G1,pass1
+tuberculosis_other_than_m_bovis,3,not_applicable,H=absent; A=absent; rule=G1,pass1
+tuberculosis_other_than_m_bovis,4,not_applicable,H=absent; A=absent; rule=G1,pass1
+tuberculosis_other_than_m_bovis,5,not_applicable,H=absent; A=absent; rule=G1,pass1
+tuberculosis_other_than_m_bovis,6,not_applicable,H=absent; A=absent; rule=G1,pass1
+tuberculosis_other_than_m_bovis,7,not_applicable,H=absent; A=absent; rule=G1,pass1
+tuberculosis_other_than_m_bovis,8,not_applicable,H=absent; A=absent; rule=G1; link=none_located,pass1
+tuberculosis_other_than_m_bovis,9,not_applicable,H=absent; A=absent; rule=G1,pass1
+tuberculosis_other_than_m_bovis,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1

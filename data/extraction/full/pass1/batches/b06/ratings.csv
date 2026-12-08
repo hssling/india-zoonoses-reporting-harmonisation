@@ -1,0 +1,51 @@
+disease_id,dimension,rating,rationale,extractor
+ebola_virus_disease,1,not_aligned,"H=idsp_p:listed,idsp_l:listed; A=absent; rule=G4",pass1
+ebola_virus_disease,2,not_aligned,H=executive_instrument; A=absent; rule=G4,pass1
+ebola_virus_disease,3,not_aligned,H=owner_or_public:own_sector_authority; A=absent; rule=G4,pass1
+ebola_virus_disease,4,not_aligned,H=immediate; A=absent; rule=G4,pass1
+ebola_virus_disease,5,not_aligned,H=tier:confirmed+probable; A=absent; rule=G4; lower_rank=ncdc_cd_alert_ebola_2022 p4,pass1
+ebola_virus_disease,6,not_aligned,"H=clinical:constitutional+fever+gastrointestinal+haemorrhagic+musculoskeletal+ocular+other_sign+respiratory+sudden_death,epi_link:area_or_travel+human_case; A=absent; rule=G4",pass1
+ebola_virus_disease,7,not_aligned,H=test:antibody_single+culture+nucleic_acid; A=absent; rule=G4; lower_rank=ncdc_zdphi_manual_2025 p134,pass1
+ebola_virus_disease,8,not_determinable,"H=unlocated; A=absent; rule=G3; link=none_located; not_transferred=idsp_tot_manual_2020 p41; not_transferred=ncdc_technical_guidance_zoonotic_disease p15; no unit or platform provision names Ebola at ranks 2-3, and generic provisions do not carry over (manual 2.3 M1)",pass1
+ebola_virus_disease,9,not_determinable,H=unlocated; A=absent; rule=D9; H_conf=undetermined; A_conf=does_not; not_transferred=idsp_tot_manual_2020 p180; not_transferred=ncdc_technical_guidance_zoonotic_disease p15; generic zoonoses cross-notification provisions do not carry over (manual 2.3 M1),pass1
+ebola_virus_disease,10,not_determinable,"H=obligation:applies; A=absent; rule=D10; H_conf=undetermined; A_conf=skipped; not_transferred=idsp_tot_manual_2020 p194; human route unlocated: the ToT reproduction of IHR Annex 2 names Ebola only in brackets within the viral haemorrhagic fevers entry (manual 2.3 M1, 6.1)",pass1
+echinococcosis,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass1
+echinococcosis,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass1
+echinococcosis,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4",pass1
+echinococcosis,4,not_determinable,H=absent; A=unlocated; rule=G3; not_transferred=dahd_lhdcp_operational_guidelines_2025 p91; the Act states no time limit and the LHDCP reporting timelines do not carry over to a disease that is not an entry on its lists (manual 2.3 M1),pass1
+echinococcosis,5,not_aligned,H=absent; A=absent; rule=G5,pass1
+echinococcosis,6,not_aligned,H=absent; A=absent; rule=G5,pass1
+echinococcosis,7,not_aligned,H=absent; A=absent; rule=G5,pass1
+echinococcosis,8,not_aligned,"H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located; cite=pcicda_act_2009 p3 ""The Village Officer shall visit the area falling within his jurisdiction for reporting any outbreak of the disease.""",pass1
+echinococcosis,9,not_determinable,"H=unlocated; A=absent; rule=D9; H_conf=undetermined; A_conf=does_not; not_transferred=idsp_tot_manual_2020 p180; not_transferred=ncdc_technical_guidance_zoonotic_disease p101; echinococcosis is named in a zoonoses sentence, not as an entry, so the zoonoses cross-sector provisions do not carry over (manual 2.3 M1)",pass1
+echinococcosis,10,partly_aligned,"H=absent; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass1
+edwardsiella_tarda_infection,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass1
+edwardsiella_tarda_infection,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass1
+edwardsiella_tarda_infection,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4",pass1
+edwardsiella_tarda_infection,4,not_determinable,H=absent; A=unlocated; rule=G3; not_transferred=dahd_lhdcp_operational_guidelines_2025 p91; the Act states no time limit and the LHDCP reporting timelines do not carry over to a disease that is not an entry on its lists (manual 2.3 M1),pass1
+edwardsiella_tarda_infection,5,not_aligned,H=absent; A=absent; rule=G5,pass1
+edwardsiella_tarda_infection,6,not_aligned,H=absent; A=absent; rule=G5,pass1
+edwardsiella_tarda_infection,7,not_aligned,H=absent; A=absent; rule=G5,pass1
+edwardsiella_tarda_infection,8,not_aligned,"H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located; cite=pcicda_act_2009 p3 ""The Village Officer shall visit the area falling within his jurisdiction for reporting any outbreak of the disease.""",pass1
+edwardsiella_tarda_infection,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1
+edwardsiella_tarda_infection,10,not_applicable,H=absent; A=route:national_route; rule=D10; H_conf=skipped; A_conf=skipped,pass1
+ehrlichiosis,1,not_applicable,H=absent; A=absent; rule=G1,pass1
+ehrlichiosis,2,not_applicable,H=absent; A=absent; rule=G1,pass1
+ehrlichiosis,3,not_applicable,H=absent; A=absent; rule=G1,pass1
+ehrlichiosis,4,not_applicable,H=absent; A=absent; rule=G1,pass1
+ehrlichiosis,5,not_applicable,H=absent; A=absent; rule=G1,pass1
+ehrlichiosis,6,not_applicable,H=absent; A=absent; rule=G1,pass1
+ehrlichiosis,7,not_applicable,H=absent; A=absent; rule=G1,pass1
+ehrlichiosis,8,not_applicable,H=absent; A=absent; rule=G1,pass1
+ehrlichiosis,9,not_applicable,H=absent; A=absent; rule=G1,pass1
+ehrlichiosis,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1
+enzootic_abortion_of_ewes,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass1
+enzootic_abortion_of_ewes,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass1
+enzootic_abortion_of_ewes,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4",pass1
+enzootic_abortion_of_ewes,4,not_determinable,H=absent; A=unlocated; rule=G3; not_transferred=dahd_lhdcp_operational_guidelines_2025 p91; the Act states no time limit and the LHDCP reporting timelines do not carry over to a disease that is not an entry on its lists (manual 2.3 M1),pass1
+enzootic_abortion_of_ewes,5,not_aligned,H=absent; A=absent; rule=G5,pass1
+enzootic_abortion_of_ewes,6,not_aligned,H=absent; A=absent; rule=G5,pass1
+enzootic_abortion_of_ewes,7,not_aligned,H=absent; A=absent; rule=G5,pass1
+enzootic_abortion_of_ewes,8,not_aligned,"H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located; cite=pcicda_act_2009 p3 ""The Village Officer shall visit the area falling within his jurisdiction for reporting any outbreak of the disease.""",pass1
+enzootic_abortion_of_ewes,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1
+enzootic_abortion_of_ewes,10,partly_aligned,"H=absent; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass1

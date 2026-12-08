@@ -1,0 +1,6 @@
+disease_id,zoonotic_ref,on_priority,on_idsp_p,on_idsp_l,on_animal_schedule,schedule_group,benchmark_flags,endemicity,host_stratum,in_scope,exclusion_reason,extractor
+ebola_virus_disease,woah=yes;taylor=yes,no,yes,yes,no,,ihr;eu_ah;us_nndss,exotic,wildlife_vector_only,yes,,pass1
+echinococcosis,woah=yes;taylor=yes,no,no,no,yes,a,woah;eu_ah;eu_zoo;eu_hum;us_nlrad,endemic,both,yes,,pass1
+edwardsiella_tarda_infection,woah=no_page;taylor=yes,no,no,no,yes,i,none,sporadic,not_classified,yes,,pass1
+ehrlichiosis,woah=no_page;taylor=yes,no,no,no,no,,us_nndss,endemic,not_classified,yes,,pass1
+enzootic_abortion_of_ewes,woah=yes;taylor=no,no,no,no,yes,c,woah;us_nlrad,sporadic,domestic,yes,,pass1

@@ -1,0 +1,6 @@
+disease_id,zoonotic_ref,on_priority,on_idsp_p,on_idsp_l,on_animal_schedule,schedule_group,benchmark_flags,endemicity,host_stratum,in_scope,exclusion_reason,extractor
+newcastle_disease,woah=yes;taylor=not_checked,no,no,no,yes,f,woah;eu_ah;us_nlrad,endemic,domestic,yes,,pass2
+nipah_virus_disease,woah=yes;taylor=not_checked,no,yes,yes,yes,a+e,woah;us_nlrad,endemic,both,yes,,pass2
+non_typhoidal_salmonellosis,woah=yes;taylor=not_checked,no,no,no,no,,eu_zoo;eu_hum;us_nndss,endemic,domestic,yes,,pass2
+old_world_screwworm,woah=yes;taylor=not_checked,no,no,no,yes,a,woah;us_nlrad,sporadic,domestic,yes,,pass2
+pigeon_fever,woah=no_page;taylor=yes,no,no,no,no,,us_nlrad,sporadic,domestic,yes,,pass2

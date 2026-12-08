@@ -1,0 +1,11 @@
+disease_id,dimension,rating,rationale,extractor
+zika_virus_disease,1,not_aligned,"H=idsp_p:listed,idsp_l:listed; A=absent; rule=G4",pass1
+zika_virus_disease,2,not_aligned,H=executive_instrument; A=absent; rule=G4,pass1
+zika_virus_disease,3,not_aligned,H=owner_or_public:own_sector_authority; A=absent; rule=G4,pass1
+zika_virus_disease,4,not_determinable,"H=unlocated; A=absent; rule=G3; not_transferred=idsp_tot_manual_2020 p41; no time limit or reporting cycle located for Zika in the rank-3 Zika-specific sources (idsp_zika_guidelines_2016, ncdc_cd_alert_zika_2016); the ToT weekly cycle applies only to its own list, on which Zika is not an entry (2.3 M1, 6.4)",pass1
+zika_virus_disease,5,not_aligned,H=tier:confirmed+probable; A=absent; rule=G4; lower_rank=ncdc_cd_alert_zika_2016 p4,pass1
+zika_virus_disease,6,not_aligned,"H=clinical:constitutional+fever+musculoskeletal+ocular+skin_or_mucosa,epi_link:human_case; A=absent; rule=G4; lower_rank=ncdc_cd_alert_zika_2016 p4",pass1
+zika_virus_disease,7,not_aligned,H=test:nucleic_acid; A=absent; rule=G4; lower_rank=ncdc_cd_alert_zika_2016 p4,pass1
+zika_virus_disease,8,not_aligned,"H=unit:individual_case,platform:paper_or_email; A=absent; rule=G4; link=none_located",pass1
+zika_virus_disease,9,not_determinable,"H=unlocated; A=absent; rule=D9; H_conf=undetermined; A_conf=does_not; not_transferred=ncdc_nohp_pcz_operational_guidelines p63; not_transferred=idsp_tot_manual_2020 p41; not_transferred=ncdc_sssz_operational_guidelines_2023 p9; no Zika-specific cross-sector provision located; generic zoonosis data-sharing provisions apply only through their own lists, and Zika is named there only in a run-on prose list (NOHP-PCZ p63), as an example (SSSZ p9) or not at all (ToT p41) (2.3 M1, 6.1)",pass1
+zika_virus_disease,10,not_applicable,H=route:national_route; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1

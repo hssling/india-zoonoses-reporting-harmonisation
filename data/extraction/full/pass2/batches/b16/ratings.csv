@@ -1,0 +1,51 @@
+disease_id,dimension,rating,rationale,extractor
+swine_vesicular_disease,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass2
+swine_vesicular_disease,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass2
+swine_vesicular_disease,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4",pass2
+swine_vesicular_disease,4,not_aligned,H=absent; A=immediate; rule=G4,pass2
+swine_vesicular_disease,5,not_aligned,H=absent; A=absent; rule=G5,pass2
+swine_vesicular_disease,6,not_aligned,H=absent; A=absent; rule=G5,pass2
+swine_vesicular_disease,7,not_aligned,H=absent; A=absent; rule=G5,pass2
+swine_vesicular_disease,8,not_aligned,H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located,pass2
+swine_vesicular_disease,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass2
+swine_vesicular_disease,10,not_applicable,H=absent; A=route:national_route; rule=D10; H_conf=skipped; A_conf=skipped,pass2
+trichinellosis,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass2
+trichinellosis,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass2
+trichinellosis,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4",pass2
+trichinellosis,4,not_aligned,H=absent; A=immediate; rule=G4,pass2
+trichinellosis,5,not_aligned,H=absent; A=absent; rule=G5,pass2
+trichinellosis,6,not_aligned,H=absent; A=absent; rule=G5,pass2
+trichinellosis,7,not_aligned,H=absent; A=absent; rule=G5,pass2
+trichinellosis,8,not_aligned,H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located,pass2
+trichinellosis,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass2
+trichinellosis,10,partly_aligned,"H=absent; A=obligation:applies,route:national_route; rule=D10; H_conf=skipped; A_conf=partly",pass2
+trichomonosis,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass2
+trichomonosis,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass2
+trichomonosis,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4",pass2
+trichomonosis,4,not_aligned,H=absent; A=immediate; rule=G4,pass2
+trichomonosis,5,not_aligned,H=absent; A=absent; rule=G5,pass2
+trichomonosis,6,not_aligned,H=absent; A=absent; rule=G5,pass2
+trichomonosis,7,not_aligned,H=absent; A=absent; rule=G5,pass2
+trichomonosis,8,not_aligned,H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located,pass2
+trichomonosis,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass2
+trichomonosis,10,partly_aligned,"H=absent; A=obligation:applies,route:national_route; rule=D10; H_conf=skipped; A_conf=partly",pass2
+tetanus,1,not_applicable,H=absent; A=absent; rule=G1,pass2
+tetanus,2,not_applicable,H=absent; A=absent; rule=G1,pass2
+tetanus,3,not_applicable,H=absent; A=absent; rule=G1,pass2
+tetanus,4,not_applicable,H=absent; A=absent; rule=G1,pass2
+tetanus,5,not_applicable,H=absent; A=absent; rule=G1,pass2
+tetanus,6,not_applicable,H=absent; A=absent; rule=G1,pass2
+tetanus,7,not_applicable,H=absent; A=absent; rule=G1,pass2
+tetanus,8,not_applicable,H=absent; A=absent; rule=G1; link=none_located,pass2
+tetanus,9,not_applicable,H=absent; A=absent; rule=G1,pass2
+tetanus,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass2
+toxoplasmosis,1,not_applicable,H=absent; A=absent; rule=G1,pass2
+toxoplasmosis,2,not_applicable,H=absent; A=absent; rule=G1,pass2
+toxoplasmosis,3,not_applicable,H=absent; A=absent; rule=G1,pass2
+toxoplasmosis,4,not_applicable,H=absent; A=absent; rule=G1,pass2
+toxoplasmosis,5,not_applicable,H=absent; A=absent; rule=G1,pass2
+toxoplasmosis,6,not_applicable,H=absent; A=absent; rule=G1,pass2
+toxoplasmosis,7,not_applicable,H=absent; A=absent; rule=G1,pass2
+toxoplasmosis,8,not_applicable,H=absent; A=absent; rule=G1; link=none_located,pass2
+toxoplasmosis,9,not_applicable,H=absent; A=absent; rule=G1,pass2
+toxoplasmosis,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass2

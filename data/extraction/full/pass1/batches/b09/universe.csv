@@ -1,0 +1,6 @@
+disease_id,zoonotic_ref,on_priority,on_idsp_p,on_idsp_l,on_animal_schedule,schedule_group,benchmark_flags,endemicity,host_stratum,in_scope,exclusion_reason,extractor
+kala_azar,woah=yes;taylor=yes,no,yes,yes,no,,none,endemic,both,yes,,pass1
+kyasanur_forest_disease,woah=no_page;taylor=yes,no,yes,yes,no,,none,endemic,wildlife_vector_only,yes,,pass1
+leishmaniosis,woah=yes;taylor=yes,no,no,no,yes,a+m,woah;us_nlrad,endemic,both,yes,,pass1
+leprosy,woah=no_page;taylor=yes,no,no,no,no,,us_nndss,endemic,wildlife_vector_only,yes,,pass1
+leptospirosis,woah=yes;taylor=yes,yes,yes,yes,yes,a,eu_zoo;eu_hum;us_nndss,endemic,both,yes,,pass1

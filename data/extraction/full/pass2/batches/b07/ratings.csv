@@ -1,0 +1,51 @@
+disease_id,dimension,rating,rationale,extractor
+equine_influenza,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass2
+equine_influenza,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass2
+equine_influenza,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4; cite=jan_vishwas_act_2026 p136 ""Every owner, any other person, non-governmental organisation or local authority, in-charge of any animal""; cite=jan_vishwas_act_2026 p136 ""report the matter to the Veterinary Officer, State Government and Central Government in such form and manner as may be prescribed by the Central Government""",pass2
+equine_influenza,4,not_aligned,H=absent; A=immediate; rule=G4,pass2
+equine_influenza,5,not_aligned,H=absent; A=absent; rule=G5,pass2
+equine_influenza,6,not_aligned,H=absent; A=absent; rule=G5,pass2
+equine_influenza,7,not_aligned,H=absent; A=absent; rule=G5,pass2
+equine_influenza,8,not_aligned,H=absent; A=unit:outbreak; rule=G4; link=none_located,pass2
+equine_influenza,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass2
+equine_influenza,10,partly_aligned,"H=absent; A=obligation:applies,route:national_route; rule=D10; H_conf=skipped; A_conf=partly",pass2
+fowl_cholera,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass2
+fowl_cholera,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass2
+fowl_cholera,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4; cite=jan_vishwas_act_2026 p136 ""Every owner, any other person, non-governmental organisation or local authority, in-charge of any animal""; cite=jan_vishwas_act_2026 p136 ""report the matter to the Veterinary Officer, State Government and Central Government in such form and manner as may be prescribed by the Central Government""",pass2
+fowl_cholera,4,not_aligned,H=absent; A=immediate; rule=G4,pass2
+fowl_cholera,5,not_aligned,H=absent; A=absent; rule=G5,pass2
+fowl_cholera,6,not_aligned,H=absent; A=absent; rule=G5,pass2
+fowl_cholera,7,not_aligned,H=absent; A=absent; rule=G5,pass2
+fowl_cholera,8,not_aligned,H=absent; A=unit:outbreak; rule=G4; link=none_located,pass2
+fowl_cholera,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass2
+fowl_cholera,10,not_applicable,H=absent; A=route:national_route; rule=D10; H_conf=skipped; A_conf=skipped,pass2
+giardiasis,1,not_applicable,H=absent; A=absent; rule=G1,pass2
+giardiasis,2,not_applicable,H=absent; A=absent; rule=G1,pass2
+giardiasis,3,not_applicable,H=absent; A=absent; rule=G1,pass2
+giardiasis,4,not_applicable,H=absent; A=absent; rule=G1,pass2
+giardiasis,5,not_applicable,H=absent; A=absent; rule=G1,pass2
+giardiasis,6,not_applicable,H=absent; A=absent; rule=G1,pass2
+giardiasis,7,not_applicable,H=absent; A=absent; rule=G1,pass2
+giardiasis,8,not_applicable,H=absent; A=absent; rule=G1,pass2
+giardiasis,9,not_applicable,H=absent; A=absent; rule=G1,pass2
+giardiasis,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass2
+glanders,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass2
+glanders,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass2
+glanders,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4; cite=jan_vishwas_act_2026 p136 ""Every owner, any other person, non-governmental organisation or local authority, in-charge of any animal""; cite=jan_vishwas_act_2026 p136 ""report the matter to the Veterinary Officer, State Government and Central Government in such form and manner as may be prescribed by the Central Government""",pass2
+glanders,4,not_aligned,H=absent; A=immediate; rule=G4,pass2
+glanders,5,not_aligned,H=absent; A=tier:confirmed+suspected; rule=G4,pass2
+glanders,6,not_aligned,"H=absent; A=clinical:other_sign,epi_link:infected_animal_or_herd+other_link; rule=G4",pass2
+glanders,7,not_aligned,"H=absent; A=specimen:blood+secretion_or_swab+tissue,test:antibody_single+antigen_detection+culture+nucleic_acid; rule=G4; cite=dahd_glanders_action_plan_2025 p13 ""qPCR (in swabs, wound and nodular aspirate samples)""",pass2
+glanders,8,not_aligned,H=absent; A=unit:outbreak; rule=G4; link=none_located; lower_rank=dahd_glanders_action_plan_2025 p11,pass2
+glanders,9,partly_aligned,H=absent; A=mandatory; rule=D9; H_conf=does_not; A_conf=conforms,pass2
+glanders,10,partly_aligned,"H=absent; A=obligation:applies,route:national_route; rule=D10; H_conf=skipped; A_conf=partly",pass2
+hantavirus_pulmonary_syndrome,1,not_applicable,H=absent; A=absent; rule=G1,pass2
+hantavirus_pulmonary_syndrome,2,not_applicable,H=absent; A=absent; rule=G1,pass2
+hantavirus_pulmonary_syndrome,3,not_applicable,H=absent; A=absent; rule=G1,pass2
+hantavirus_pulmonary_syndrome,4,not_applicable,H=absent; A=absent; rule=G1,pass2
+hantavirus_pulmonary_syndrome,5,not_applicable,H=absent; A=absent; rule=G1,pass2
+hantavirus_pulmonary_syndrome,6,not_applicable,H=absent; A=absent; rule=G1,pass2
+hantavirus_pulmonary_syndrome,7,not_applicable,H=absent; A=absent; rule=G1,pass2
+hantavirus_pulmonary_syndrome,8,not_applicable,H=absent; A=absent; rule=G1,pass2
+hantavirus_pulmonary_syndrome,9,not_applicable,H=absent; A=absent; rule=G1,pass2
+hantavirus_pulmonary_syndrome,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass2

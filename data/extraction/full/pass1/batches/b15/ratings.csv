@@ -1,0 +1,51 @@
+disease_id,dimension,rating,rationale,extractor
+staphylococcus_aureus_infection,1,not_applicable,H=absent; A=absent; rule=G1,pass1
+staphylococcus_aureus_infection,2,not_applicable,H=absent; A=absent; rule=G1,pass1
+staphylococcus_aureus_infection,3,not_applicable,H=absent; A=absent; rule=G1,pass1
+staphylococcus_aureus_infection,4,not_applicable,H=absent; A=absent; rule=G1,pass1
+staphylococcus_aureus_infection,5,not_applicable,H=absent; A=absent; rule=G1,pass1
+staphylococcus_aureus_infection,6,not_applicable,H=absent; A=absent; rule=G1,pass1
+staphylococcus_aureus_infection,7,not_applicable,H=absent; A=absent; rule=G1,pass1
+staphylococcus_aureus_infection,8,not_applicable,H=absent; A=absent; rule=G1; link=none_located,pass1
+staphylococcus_aureus_infection,9,not_applicable,H=absent; A=absent; rule=G1,pass1
+staphylococcus_aureus_infection,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1
+staphylococcus_aureus_visa,1,not_applicable,H=absent; A=absent; rule=G1,pass1
+staphylococcus_aureus_visa,2,not_applicable,H=absent; A=absent; rule=G1,pass1
+staphylococcus_aureus_visa,3,not_applicable,H=absent; A=absent; rule=G1,pass1
+staphylococcus_aureus_visa,4,not_applicable,H=absent; A=absent; rule=G1,pass1
+staphylococcus_aureus_visa,5,not_applicable,H=absent; A=absent; rule=G1,pass1
+staphylococcus_aureus_visa,6,not_applicable,H=absent; A=absent; rule=G1,pass1
+staphylococcus_aureus_visa,7,not_applicable,H=absent; A=absent; rule=G1,pass1
+staphylococcus_aureus_visa,8,not_applicable,H=absent; A=absent; rule=G1; link=none_located,pass1
+staphylococcus_aureus_visa,9,not_applicable,H=absent; A=absent; rule=G1,pass1
+staphylococcus_aureus_visa,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1
+staphylococcus_aureus_vrsa,1,not_applicable,H=absent; A=absent; rule=G1,pass1
+staphylococcus_aureus_vrsa,2,not_applicable,H=absent; A=absent; rule=G1,pass1
+staphylococcus_aureus_vrsa,3,not_applicable,H=absent; A=absent; rule=G1,pass1
+staphylococcus_aureus_vrsa,4,not_applicable,H=absent; A=absent; rule=G1,pass1
+staphylococcus_aureus_vrsa,5,not_applicable,H=absent; A=absent; rule=G1,pass1
+staphylococcus_aureus_vrsa,6,not_applicable,H=absent; A=absent; rule=G1,pass1
+staphylococcus_aureus_vrsa,7,not_applicable,H=absent; A=absent; rule=G1,pass1
+staphylococcus_aureus_vrsa,8,not_applicable,H=absent; A=absent; rule=G1; link=none_located,pass1
+staphylococcus_aureus_vrsa,9,not_applicable,H=absent; A=absent; rule=G1,pass1
+staphylococcus_aureus_vrsa,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1
+strangles,1,not_applicable,H=absent; A=absent; rule=G1,pass1
+strangles,2,not_applicable,H=absent; A=absent; rule=G1,pass1
+strangles,3,not_applicable,H=absent; A=absent; rule=G1,pass1
+strangles,4,not_applicable,H=absent; A=absent; rule=G1,pass1
+strangles,5,not_applicable,H=absent; A=absent; rule=G1,pass1
+strangles,6,not_applicable,H=absent; A=absent; rule=G1,pass1
+strangles,7,not_applicable,H=absent; A=absent; rule=G1,pass1
+strangles,8,not_applicable,H=absent; A=absent; rule=G1; link=none_located,pass1
+strangles,9,not_applicable,H=absent; A=absent; rule=G1,pass1
+strangles,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1
+surra,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass1
+surra,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass1
+surra,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""report the matter to the Veterinary Officer, State Government and Central Government in such form and manner as may be prescribed by the Central Government""",pass1
+surra,4,not_determinable,H=absent; A=unlocated; rule=G3; not_transferred=dahd_lhdcp_operational_guidelines_2025 p91,pass1
+surra,5,not_aligned,H=absent; A=absent; rule=G5,pass1
+surra,6,not_aligned,H=absent; A=absent; rule=G5,pass1
+surra,7,not_aligned,H=absent; A=absent; rule=G5,pass1
+surra,8,not_aligned,"H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located; cite=pcicda_act_2009 p3 ""The Village Officer shall visit the area falling within his jurisdiction for reporting any outbreak of the disease.""",pass1
+surra,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1
+surra,10,partly_aligned,"H=absent; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass1

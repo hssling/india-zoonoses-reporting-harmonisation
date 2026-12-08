@@ -1,0 +1,51 @@
+disease_id,dimension,rating,rationale,extractor
+dengue,1,not_aligned,"H=idsp_p:listed,idsp_l:listed; A=absent; rule=G4",pass2
+dengue,2,not_aligned,H=executive_instrument; A=absent; rule=G4,pass2
+dengue,3,not_aligned,H=laboratory:local_body+own_sector_authority; A=absent; rule=G4; lower_rank=idsp_tot_manual_2020 p53,pass2
+dengue,4,not_aligned,H=weekly; A=absent; rule=G4,pass2
+dengue,5,not_aligned,"H=confirmed+probable; A=absent; rule=G4; cite=idsp_lform_casedef_2024 p8 ""A case compatible with the clinical description (see below) of Dengue Fever with at least one of the following:""",pass2
+dengue,6,not_aligned,"H=clinical:constitutional+fever+haemorrhagic+musculoskeletal+other_sign+skin_or_mucosa,epi_link:human_case; A=absent; rule=G4",pass2
+dengue,7,not_aligned,"H=specimen:blood,test:antibody_paired+antibody_single+antigen_detection+culture+nucleic_acid; A=absent; rule=G4",pass2
+dengue,8,not_aligned,"H=unit:individual_case,platform:ihip,data_link:planned_link; A=absent; rule=G4; link=planned_link; lower_rank=idsp_tot_manual_2020 p51",pass2
+dengue,9,partly_aligned,H=discretionary; A=absent; rule=D9; H_conf=partly; A_conf=does_not,pass2
+dengue,10,aligned,"H=route:international_route,obligation:applies; A=absent; rule=D10; H_conf=conforms; A_conf=skipped",pass2
+eastern_equine_encephalomyelitis,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass2
+eastern_equine_encephalomyelitis,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass2
+eastern_equine_encephalomyelitis,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4",pass2
+eastern_equine_encephalomyelitis,4,not_aligned,H=absent; A=immediate; rule=G4,pass2
+eastern_equine_encephalomyelitis,5,not_aligned,H=absent; A=absent; rule=G5,pass2
+eastern_equine_encephalomyelitis,6,not_aligned,H=absent; A=absent; rule=G5,pass2
+eastern_equine_encephalomyelitis,7,not_aligned,H=absent; A=absent; rule=G5,pass2
+eastern_equine_encephalomyelitis,8,not_aligned,"H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""which he or it has reason to believe to be infective of a scheduled disease shall report the fact to the Village Officer or village panchayat in-charge, who may report the same in writing to the nearest available Veterinarian.""",pass2
+eastern_equine_encephalomyelitis,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass2
+eastern_equine_encephalomyelitis,10,partly_aligned,"H=absent; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass2
+cryptosporidiosis,1,not_applicable,H=absent; A=absent; rule=G1,pass2
+cryptosporidiosis,2,not_applicable,H=absent; A=absent; rule=G1,pass2
+cryptosporidiosis,3,not_applicable,H=absent; A=absent; rule=G1,pass2
+cryptosporidiosis,4,not_applicable,H=absent; A=absent; rule=G1,pass2
+cryptosporidiosis,5,not_applicable,H=absent; A=absent; rule=G1,pass2
+cryptosporidiosis,6,not_applicable,H=absent; A=absent; rule=G1,pass2
+cryptosporidiosis,7,not_applicable,H=absent; A=absent; rule=G1,pass2
+cryptosporidiosis,8,not_applicable,H=absent; A=absent; rule=G1,pass2
+cryptosporidiosis,9,not_applicable,H=absent; A=absent; rule=G1,pass2
+cryptosporidiosis,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass2
+cyclosporiasis,1,not_applicable,H=absent; A=absent; rule=G1,pass2
+cyclosporiasis,2,not_applicable,H=absent; A=absent; rule=G1,pass2
+cyclosporiasis,3,not_applicable,H=absent; A=absent; rule=G1,pass2
+cyclosporiasis,4,not_applicable,H=absent; A=absent; rule=G1,pass2
+cyclosporiasis,5,not_applicable,H=absent; A=absent; rule=G1,pass2
+cyclosporiasis,6,not_applicable,H=absent; A=absent; rule=G1,pass2
+cyclosporiasis,7,not_applicable,H=absent; A=absent; rule=G1,pass2
+cyclosporiasis,8,not_applicable,H=absent; A=absent; rule=G1,pass2
+cyclosporiasis,9,not_applicable,H=absent; A=absent; rule=G1,pass2
+cyclosporiasis,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass2
+cysticercosis,1,not_applicable,H=absent; A=absent; rule=G1,pass2
+cysticercosis,2,not_applicable,H=absent; A=absent; rule=G1,pass2
+cysticercosis,3,not_applicable,H=absent; A=absent; rule=G1,pass2
+cysticercosis,4,not_applicable,H=absent; A=absent; rule=G1,pass2
+cysticercosis,5,not_applicable,H=absent; A=absent; rule=G1,pass2
+cysticercosis,6,not_applicable,H=absent; A=absent; rule=G1,pass2
+cysticercosis,7,not_applicable,H=absent; A=absent; rule=G1,pass2
+cysticercosis,8,not_applicable,H=absent; A=absent; rule=G1,pass2
+cysticercosis,9,not_applicable,H=absent; A=absent; rule=G1,pass2
+cysticercosis,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass2

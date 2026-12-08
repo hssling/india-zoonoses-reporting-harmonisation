@@ -1,0 +1,51 @@
+disease_id,dimension,rating,rationale,extractor
+malaria,1,not_aligned,"H=idsp_p:listed,idsp_l:listed; A=absent; rule=G4",pass1
+malaria,2,not_aligned,H=executive_instrument; A=absent; rule=G4,pass1
+malaria,3,not_aligned,"H=institution:own_sector_authority,practitioner:own_sector_authority; A=absent; rule=G4",pass1
+malaria,4,not_aligned,H=immediate; A=absent; rule=G4,pass1
+malaria,5,not_aligned,"H=tier:confirmed+probable+suspected; A=absent; rule=G4; cite=idsp_lform_casedef_2024 p7 ""Malaria A confirmed malaria case (or infection) is one in which the parasite has been detected by a diagnostic test""",pass1
+malaria,6,not_aligned,"H=clinical:fever,epi_link:area_or_travel; A=absent; rule=G4",pass1
+malaria,7,not_aligned,H=test:microscopy+nucleic_acid+other_test; A=absent; rule=G4,pass1
+malaria,8,not_aligned,"H=unit:aggregate_count+individual_case+outbreak,platform:ihip+other_named_system+paper_or_email; A=absent; rule=G4; link=none_located; cite=ncvbdc_malaria_operational_manual_2016 p165 ""Proforma - 4: Final report on malaria outbreak and its control""; cite=ncvbdc_malaria_operational_manual_2016 p113 ""The subcentre-wise data of all PHCs is entered into the NAMMIS at the district level""; cite=ncvbdc_malaria_operational_manual_2016 p30 ""The laboratory will be notified immediately on all positive cases of malaria by each state/UT through either SMS, e-mail or telephone""",pass1
+malaria,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1
+malaria,10,not_applicable,H=route:national_route; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1
+marburg_virus_disease,1,not_aligned,"H=idsp_p:listed,idsp_l:listed; A=absent; rule=G4",pass1
+marburg_virus_disease,2,not_aligned,H=executive_instrument; A=absent; rule=G4,pass1
+marburg_virus_disease,3,not_aligned,H=owner_or_public:own_sector_authority; A=absent; rule=G4,pass1
+marburg_virus_disease,4,not_aligned,H=immediate; A=absent; rule=G4,pass1
+marburg_virus_disease,5,not_aligned,H=tier:confirmed+probable; A=absent; rule=G4,pass1
+marburg_virus_disease,6,not_aligned,"H=clinical:constitutional+fever+gastrointestinal+haemorrhagic+musculoskeletal+skin_or_mucosa,epi_link:area_or_travel+human_case+other_link+wildlife_source; A=absent; rule=G4",pass1
+marburg_virus_disease,7,not_aligned,H=test:antibody_single+culture; A=absent; rule=G4,pass1
+marburg_virus_disease,8,not_aligned,H=absent; A=absent; rule=G5; link=none_located,pass1
+marburg_virus_disease,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1
+marburg_virus_disease,10,not_aligned,H=obligation:applies; A=absent; rule=D10; H_conf=does_not; A_conf=skipped,pass1
+listeriosis,1,not_applicable,H=absent; A=absent; rule=G1,pass1
+listeriosis,2,not_applicable,H=absent; A=absent; rule=G1,pass1
+listeriosis,3,not_applicable,H=absent; A=absent; rule=G1,pass1
+listeriosis,4,not_applicable,H=absent; A=absent; rule=G1,pass1
+listeriosis,5,not_applicable,H=absent; A=absent; rule=G1,pass1
+listeriosis,6,not_applicable,H=absent; A=absent; rule=G1,pass1
+listeriosis,7,not_applicable,"H=specimen:aborted_material+blood+csf+faeces+other_specimen+secretion_or_swab,test:culture; A=absent; rule=G1",pass1
+listeriosis,8,not_applicable,H=absent; A=absent; rule=G1,pass1
+listeriosis,9,not_applicable,H=absent; A=absent; rule=G1,pass1
+listeriosis,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1
+lyme_disease,1,not_applicable,H=absent; A=absent; rule=G1,pass1
+lyme_disease,2,not_applicable,H=executive_instrument; A=absent; rule=G1,pass1
+lyme_disease,3,not_applicable,H=institution:own_sector_authority; A=absent; rule=G1,pass1
+lyme_disease,4,not_applicable,H=immediate; A=absent; rule=G1,pass1
+lyme_disease,5,not_applicable,H=absent; A=absent; rule=G1,pass1
+lyme_disease,6,not_applicable,H=absent; A=absent; rule=G1,pass1
+lyme_disease,7,not_applicable,"H=specimen:blood+csf+tissue+urine,test:antibody_paired+antibody_single+nucleic_acid; A=absent; rule=G1; cite=ncdc_zdphi_manual_2025 p176 ""serologic evidence of infection is best obtained by testing of paired acute- and convalescent-phase serum samples""; cite=ncdc_sssz_operational_guidelines_2023 p22 ""Lyme Disease Immunoblot and NAAT""",pass1
+lyme_disease,8,not_applicable,"H=unit:aggregate_count+individual_case,platform:ihip; A=absent; rule=G1; link=none_located",pass1
+lyme_disease,9,not_applicable,H=discretionary; A=absent; rule=G1,pass1
+lyme_disease,10,not_applicable,H=route:national_route; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1
+lymphogranuloma_venereum,1,not_applicable,H=absent; A=absent; rule=G1,pass1
+lymphogranuloma_venereum,2,not_applicable,H=absent; A=absent; rule=G1,pass1
+lymphogranuloma_venereum,3,not_applicable,H=absent; A=absent; rule=G1,pass1
+lymphogranuloma_venereum,4,not_applicable,H=absent; A=absent; rule=G1,pass1
+lymphogranuloma_venereum,5,not_applicable,H=absent; A=absent; rule=G1,pass1
+lymphogranuloma_venereum,6,not_applicable,H=absent; A=absent; rule=G1,pass1
+lymphogranuloma_venereum,7,not_applicable,H=absent; A=absent; rule=G1,pass1
+lymphogranuloma_venereum,8,not_applicable,H=absent; A=absent; rule=G1; link=none_located,pass1
+lymphogranuloma_venereum,9,not_applicable,H=absent; A=absent; rule=G1,pass1
+lymphogranuloma_venereum,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1

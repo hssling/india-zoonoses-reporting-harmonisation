@@ -1,0 +1,51 @@
+disease_id,dimension,rating,rationale,extractor
+ebola_virus_disease,1,not_aligned,"H=idsp_p:listed,idsp_l:listed; A=absent; rule=G4",pass2
+ebola_virus_disease,2,not_aligned,H=executive_instrument; A=absent; rule=G4,pass2
+ebola_virus_disease,3,not_aligned,H=owner_or_public:own_sector_authority; A=absent; rule=G4,pass2
+ebola_virus_disease,4,not_aligned,H=immediate; A=absent; rule=G4,pass2
+ebola_virus_disease,5,not_aligned,"H=tier:confirmed+probable; A=absent; rule=G4; cite=idsp_lform_casedef_2024 p1 ""L form Case Definitions 2024""",pass2
+ebola_virus_disease,6,not_aligned,"H=clinical:constitutional+fever+gastrointestinal+haemorrhagic+musculoskeletal+ocular+other_sign+respiratory+sudden_death,epi_link:area_or_travel+human_case; A=absent; rule=G4; cite=idsp_pform_casedef_2024 p12 ""OR Any unexplained death. AND Residence in or travel to an area""",pass2
+ebola_virus_disease,7,not_aligned,H=test:antibody_single+culture+nucleic_acid; A=absent; rule=G4; lower_rank=ncdc_zdphi_manual_2025 p134,pass2
+ebola_virus_disease,8,not_determinable,H=unlocated; A=absent; rule=G3; link=none_located; not_transferred=idsp_tot_manual_2020 p41,pass2
+ebola_virus_disease,9,not_determinable,H=unlocated; A=absent; rule=D9; H_conf=undetermined; A_conf=does_not; not_transferred=idsp_tot_manual_2020 p41,pass2
+ebola_virus_disease,10,aligned,"H=obligation:applies,route:international_route; A=absent; rule=D10; H_conf=conforms; A_conf=skipped",pass2
+echinococcosis,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass2
+echinococcosis,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass2
+echinococcosis,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4",pass2
+echinococcosis,4,not_aligned,H=absent; A=immediate; rule=G4,pass2
+echinococcosis,5,not_aligned,H=absent; A=absent; rule=G5,pass2
+echinococcosis,6,not_aligned,H=absent; A=absent; rule=G5,pass2
+echinococcosis,7,not_aligned,H=absent; A=absent; rule=G5,pass2
+echinococcosis,8,not_aligned,"H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""(3) Every Veterinarian shall, on receipt of a report under sub-section (1), or otherwise, if he has reason to believe that any animal is infected with a scheduled disease,""",pass2
+echinococcosis,9,not_determinable,H=unlocated; A=absent; rule=D9; H_conf=undetermined; A_conf=does_not; not_transferred=idsp_tot_manual_2020 p180,pass2
+echinococcosis,10,partly_aligned,"H=absent; A=obligation:applies,route:national_route; rule=D10; H_conf=skipped; A_conf=partly",pass2
+edwardsiella_tarda_infection,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass2
+edwardsiella_tarda_infection,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass2
+edwardsiella_tarda_infection,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4",pass2
+edwardsiella_tarda_infection,4,not_aligned,H=absent; A=immediate; rule=G4,pass2
+edwardsiella_tarda_infection,5,not_aligned,H=absent; A=absent; rule=G5,pass2
+edwardsiella_tarda_infection,6,not_aligned,H=absent; A=absent; rule=G5,pass2
+edwardsiella_tarda_infection,7,not_aligned,H=absent; A=absent; rule=G5,pass2
+edwardsiella_tarda_infection,8,not_aligned,"H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""(3) Every Veterinarian shall, on receipt of a report under sub-section (1), or otherwise, if he has reason to believe that any animal is infected with a scheduled disease,""",pass2
+edwardsiella_tarda_infection,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass2
+edwardsiella_tarda_infection,10,not_applicable,H=absent; A=route:national_route; rule=D10; H_conf=skipped; A_conf=skipped,pass2
+enzootic_abortion_of_ewes,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass2
+enzootic_abortion_of_ewes,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass2
+enzootic_abortion_of_ewes,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4",pass2
+enzootic_abortion_of_ewes,4,not_aligned,H=absent; A=immediate; rule=G4,pass2
+enzootic_abortion_of_ewes,5,not_aligned,H=absent; A=absent; rule=G5,pass2
+enzootic_abortion_of_ewes,6,not_aligned,H=absent; A=absent; rule=G5,pass2
+enzootic_abortion_of_ewes,7,not_aligned,H=absent; A=absent; rule=G5,pass2
+enzootic_abortion_of_ewes,8,not_aligned,"H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""(3) Every Veterinarian shall, on receipt of a report under sub-section (1), or otherwise, if he has reason to believe that any animal is infected with a scheduled disease,""",pass2
+enzootic_abortion_of_ewes,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass2
+enzootic_abortion_of_ewes,10,partly_aligned,"H=absent; A=obligation:applies,route:national_route; rule=D10; H_conf=skipped; A_conf=partly",pass2
+ehrlichiosis,1,not_applicable,H=absent; A=absent; rule=G1,pass2
+ehrlichiosis,2,not_applicable,H=absent; A=absent; rule=G1,pass2
+ehrlichiosis,3,not_applicable,H=absent; A=absent; rule=G1,pass2
+ehrlichiosis,4,not_applicable,H=absent; A=absent; rule=G1,pass2
+ehrlichiosis,5,not_applicable,H=absent; A=absent; rule=G1,pass2
+ehrlichiosis,6,not_applicable,H=absent; A=absent; rule=G1,pass2
+ehrlichiosis,7,not_applicable,H=absent; A=absent; rule=G1,pass2
+ehrlichiosis,8,not_applicable,H=absent; A=absent; rule=G1; link=none_located,pass2
+ehrlichiosis,9,not_applicable,H=absent; A=absent; rule=G1,pass2
+ehrlichiosis,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass2

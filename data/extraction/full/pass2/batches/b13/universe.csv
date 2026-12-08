@@ -1,0 +1,6 @@
+disease_id,zoonotic_ref,on_priority,on_idsp_p,on_idsp_l,on_animal_schedule,schedule_group,benchmark_flags,endemicity,host_stratum,in_scope,exclusion_reason,extractor
+plague,woah=yes;taylor=not_checked,yes,yes,yes,no,,ihr;eu_hum;us_nndss,exotic,wildlife_vector_only,yes,,pass2
+porcine_cysticercosis,woah=yes;taylor=not_checked,no,no,no,yes,e,woah;eu_zoo;us_nlrad,endemic,domestic,yes,,pass2
+q_fever,woah=yes;taylor=not_checked,no,no,no,yes,a,woah;eu_ah;eu_hum;us_nndss;us_nlrad,endemic,domestic,yes,,pass2
+rabies,woah=yes;taylor=not_checked,yes,yes,yes,yes,a,woah;eu_ah;eu_zoo;eu_hum;us_nndss;us_nlrad,endemic,domestic,yes,,pass2
+rift_valley_fever,woah=yes;taylor=not_checked,no,no,no,yes,a,woah;ihr;eu_ah;us_nndss;us_nlrad,exotic,both,yes,,pass2

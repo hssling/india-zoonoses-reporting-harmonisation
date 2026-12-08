@@ -1,0 +1,6 @@
+disease_id,zoonotic_ref,on_priority,on_idsp_p,on_idsp_l,on_animal_schedule,schedule_group,benchmark_flags,endemicity,host_stratum,in_scope,exclusion_reason,extractor
+measles,woah=no_page;taylor=yes,no,yes,yes,no,,eu_hum;us_nndss,endemic,not_classified,yes,,pass1
+melioidosis,woah=yes;taylor=not_checked,no,no,no,no,,us_nndss;us_nlrad,endemic,not_classified,yes,,pass1
+mers,woah=yes;taylor=not_checked,no,yes,yes,yes,m,woah;us_nlrad,exotic,domestic,yes,,pass1
+mpox,woah=yes;taylor=not_checked,no,yes,yes,no,,us_nndss,sporadic,wildlife_vector_only,yes,,pass1
+new_world_screwworm,woah=yes;taylor=not_checked,no,no,no,yes,a,woah;us_nlrad,exotic,both,yes,,pass1

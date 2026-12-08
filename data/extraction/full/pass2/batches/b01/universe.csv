@@ -1,0 +1,6 @@
+disease_id,zoonotic_ref,on_priority,on_idsp_p,on_idsp_l,on_animal_schedule,schedule_group,benchmark_flags,endemicity,host_stratum,in_scope,exclusion_reason,extractor
+aeromonas_hydrophila_infection,woah=no_page;taylor=yes,no,no,no,yes,i,none,endemic,domestic,yes,,pass2
+american_foulbrood,woah=yes;taylor=not_checked,no,no,no,yes,h,woah;eu_ah;us_nlrad,exotic,domestic,yes,,pass2
+anisakiasis,woah=no_page;taylor=yes,no,no,no,no,,eu_zoo,sporadic,wildlife_vector_only,yes,,pass2
+anthrax,woah=yes;taylor=not_checked,yes,yes,yes,yes,a,woah;eu_ah;eu_hum;us_nndss;us_nlrad,endemic,both,yes,,pass2
+avian_chlamydiosis,woah=yes;taylor=not_checked,no,no,no,yes,f,woah;eu_ah;eu_zoo;us_nndss;us_nlrad,sporadic,domestic,yes,,pass2

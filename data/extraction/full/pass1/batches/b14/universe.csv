@@ -1,0 +1,5 @@
+disease_id,zoonotic_ref,on_priority,on_idsp_p,on_idsp_l,on_animal_schedule,schedule_group,benchmark_flags,endemicity,host_stratum,in_scope,exclusion_reason,extractor
+scrub_typhus,woah=no_page;taylor=yes,yes,yes,yes,no,,none,endemic,wildlife_vector_only,yes,,pass1
+shiga_toxin_producing_e_coli_infection,woah=yes;taylor=not_checked,no,no,no,no,,eu_zoo;eu_hum;us_nndss,endemic,domestic,yes,,pass1
+shigellosis,woah=no_page;taylor=yes,no,no,yes,no,,eu_hum;us_nndss,endemic,not_classified,yes,,pass1
+spotted_fever_rickettsiosis,woah=no_page;taylor=yes,no,no,no,no,,us_nndss,endemic,not_classified,yes,,pass1

@@ -1,0 +1,51 @@
+disease_id,dimension,rating,rationale,extractor
+brucellosis,1,aligned,"H=idsp_p:listed,idsp_l:listed; A=schedule:listed; rule=D1",pass1
+brucellosis,2,partly_aligned,H=executive_instrument; A=statute_names_disease; rule=D2,pass1
+brucellosis,3,not_aligned,"H=institution:own_sector_authority,laboratory:own_sector_authority; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=D3",pass1
+brucellosis,4,aligned,"H=immediate; A=immediate; rule=D4; cite=ncdc_sssz_operational_guidelines_2023 p29 ""To ensure updating of laboratory confirmed cases of zoonotic diseases on IDSP/IHIP portal in L form on real time basis""",pass1
+brucellosis,5,not_aligned,"H=tier:confirmed+probable; A=absent; rule=G4; cite=idsp_pform_casedef_2024 p8 ""Brucellosis An illness characterized by acute or insidious onset of fever with any of the following""",pass1
+brucellosis,6,not_aligned,"H=clinical:constitutional+fever+musculoskeletal+neurological+other_sign+reproductive+visceral,epi_link:animal_contact+animal_product; A=absent; rule=G4; cite=idsp_pform_casedef_2024 p8 ""endocarditis, orchitis/ epididymitis, hepatomegaly, splenomegaly""",pass1
+brucellosis,7,not_aligned,"H=specimen:blood,test:antibody_paired+antibody_single+culture+nucleic_acid; A=absent; rule=G4; cite=idsp_lform_casedef_2024 p12 ""High titre of IgM antibodies in ELISA""; cite=idsp_lform_casedef_2024 p12 ""Seroconversion on ELISA in paired serology""",pass1
+brucellosis,8,partly_aligned,"H=unit:aggregate_count+individual_case+outbreak,platform:ihip; A=unit:individual_case+outbreak; rule=D8; link=planned_link; cite=ncdc_sssz_operational_guidelines_2023 p25 ""Quarterly Report Consolidated report about number of cases enrolled/positive""; cite=ncdc_technical_guidance_zoonotic_disease p66 ""Outbreak should be reported under the existing monitoring system""; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""which he or it has reason to believe to be infective of a scheduled disease shall report the fact""; lower_rank=dahd_lhdcp_operational_guidelines_2025 p14",pass1
+brucellosis,9,partly_aligned,H=mandatory; A=absent; rule=D9; H_conf=conforms; A_conf=does_not,pass1
+brucellosis,10,partly_aligned,"H=route:national_route; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly; lower_rank=dahd_lhdcp_operational_guidelines_2025 p14",pass1
+bovine_tuberculosis,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass1
+bovine_tuberculosis,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass1
+bovine_tuberculosis,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4",pass1
+bovine_tuberculosis,4,not_aligned,H=absent; A=immediate; rule=G4,pass1
+bovine_tuberculosis,5,not_aligned,H=absent; A=absent; rule=G5,pass1
+bovine_tuberculosis,6,not_aligned,H=absent; A=absent; rule=G5,pass1
+bovine_tuberculosis,7,not_aligned,H=absent; A=absent; rule=G5,pass1
+bovine_tuberculosis,8,not_aligned,"H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""which he or it has reason to believe to be infective of a scheduled disease shall report the fact""",pass1
+bovine_tuberculosis,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1
+bovine_tuberculosis,10,partly_aligned,"H=absent; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass1
+camelpox,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass1
+camelpox,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass1
+camelpox,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4",pass1
+camelpox,4,not_aligned,H=absent; A=immediate; rule=G4,pass1
+camelpox,5,not_aligned,H=absent; A=absent; rule=G5,pass1
+camelpox,6,not_aligned,H=absent; A=absent; rule=G5,pass1
+camelpox,7,not_aligned,H=absent; A=absent; rule=G5,pass1
+camelpox,8,not_aligned,"H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""which he or it has reason to believe to be infective of a scheduled disease shall report the fact""",pass1
+camelpox,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1
+camelpox,10,partly_aligned,"H=absent; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass1
+chikungunya,1,not_aligned,"H=idsp_p:listed,idsp_l:listed; A=absent; rule=G4",pass1
+chikungunya,2,not_aligned,H=executive_instrument; A=absent; rule=G4,pass1
+chikungunya,3,not_aligned,H=laboratory:local_body+own_sector_authority; A=absent; rule=G4,pass1
+chikungunya,4,not_aligned,H=weekly; A=absent; rule=G4,pass1
+chikungunya,5,not_aligned,"H=tier:confirmed+probable; A=absent; rule=G4; cite=idsp_pform_casedef_2024 p5 ""Chikungunya A patient meeting the clinical criteria only""",pass1
+chikungunya,6,not_aligned,"H=clinical:fever+musculoskeletal+skin_or_mucosa,epi_link:area_or_travel; A=absent; rule=G4",pass1
+chikungunya,7,not_aligned,"H=specimen:blood,test:antibody_paired+antibody_single+culture+nucleic_acid; A=absent; rule=G4; cite=idsp_lform_casedef_2024 p8 ""Presence of virus specific IgM antibodies in single serum sample""; cite=idsp_lform_casedef_2024 p8 ""Four-fold increase in IgG values in samples collected at least three weeks apart""",pass1
+chikungunya,8,not_aligned,"H=unit:aggregate_count+individual_case+outbreak,platform:ihip+other_named_system+paper_or_email; A=absent; rule=G4; link=none_located; cite=idsp_tot_manual_2020 p38 ""Weekly reporting of outbreaks based on analysis of information gathered through indicator and event based surveillance""; cite=idsp_tot_manual_2020 p82 ""IDSP-IHIP is a near real time, case based surveillance platform.""; cite=idsp_tot_manual_2020 p51 ""the filled hard copy of S, P and L form from each RU under the District has to reach District surveillance Unit""",pass1
+chikungunya,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1
+chikungunya,10,not_applicable,H=route:national_route; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1
+campylobacteriosis,1,not_applicable,H=absent; A=absent; rule=G1,pass1
+campylobacteriosis,2,not_applicable,H=absent; A=absent; rule=G1,pass1
+campylobacteriosis,3,not_applicable,H=absent; A=absent; rule=G1,pass1
+campylobacteriosis,4,not_applicable,H=absent; A=absent; rule=G1,pass1
+campylobacteriosis,5,not_applicable,H=absent; A=absent; rule=G1,pass1
+campylobacteriosis,6,not_applicable,H=absent; A=absent; rule=G1,pass1
+campylobacteriosis,7,not_applicable,H=absent; A=absent; rule=G1,pass1
+campylobacteriosis,8,not_applicable,H=absent; A=absent; rule=G1,pass1
+campylobacteriosis,9,not_applicable,H=absent; A=absent; rule=G1,pass1
+campylobacteriosis,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1

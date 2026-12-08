@@ -1,0 +1,51 @@
+disease_id,dimension,rating,rationale,extractor
+kala_azar,1,not_aligned,"H=idsp_p:listed,idsp_l:listed; A=absent; rule=G4",pass2
+kala_azar,2,not_aligned,H=executive_instrument; A=absent; rule=G4,pass2
+kala_azar,3,not_aligned,H=institution:own_sector_authority; A=absent; rule=G4,pass2
+kala_azar,4,not_aligned,H=longer_than_weekly; A=absent; rule=G4,pass2
+kala_azar,5,not_aligned,H=tier:confirmed+probable; A=absent; rule=G4,pass2
+kala_azar,6,not_aligned,"H=clinical:fever+visceral,epi_link:area_or_travel; A=absent; rule=G4",pass2
+kala_azar,7,not_aligned,"H=specimen:tissue,test:microscopy+nucleic_acid+other_test; A=absent; rule=G4",pass2
+kala_azar,8,not_aligned,"H=unit:aggregate_count+individual_case,platform:other_named_system; A=absent; rule=G4; link=none_located; cite=ncvbdc_kalaazar_operational_guidelines_2015 p21 ""It is recommended that line-listing of cases should be done and reported to supplement existing reporting system.""",pass2
+kala_azar,9,not_determinable,H=unlocated; A=absent; rule=D9; H_conf=undetermined; A_conf=does_not; not_transferred=ncdc_technical_guidance_zoonotic_disease p35,pass2
+kala_azar,10,not_applicable,H=route:national_route; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass2
+kyasanur_forest_disease,1,not_aligned,"H=idsp_p:listed,idsp_l:listed; A=absent; rule=G4",pass2
+kyasanur_forest_disease,2,not_aligned,H=executive_instrument; A=absent; rule=G4,pass2
+kyasanur_forest_disease,3,not_aligned,"H=institution:own_sector_authority,owner_or_public:other_sector_authority+own_sector_authority; A=absent; rule=G4",pass2
+kyasanur_forest_disease,4,not_aligned,H=immediate; A=absent; rule=G4,pass2
+kyasanur_forest_disease,5,not_aligned,"H=tier:confirmed+probable; A=absent; rule=G4; cite=idsp_lform_casedef_2024 p1 ""L form Case Definitions 2024""",pass2
+kyasanur_forest_disease,6,not_aligned,"H=clinical:constitutional+fever+gastrointestinal+haemorrhagic+musculoskeletal+neurological,epi_link:area_or_travel+vector; A=absent; rule=G4",pass2
+kyasanur_forest_disease,7,not_aligned,"H=specimen:blood+tissue,test:antibody_single+culture+nucleic_acid; A=absent; rule=G4",pass2
+kyasanur_forest_disease,8,not_aligned,"H=unit:aggregate_count+individual_case,platform:ihip; A=absent; rule=G4; link=none_located; cite=ncdc_sssz_operational_guidelines_2023 p25 ""Quarterly Report Consolidated report about number of cases""",pass2
+kyasanur_forest_disease,9,partly_aligned,H=mandatory; A=absent; rule=D9; H_conf=conforms; A_conf=does_not,pass2
+kyasanur_forest_disease,10,not_applicable,H=route:national_route; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass2
+leptospirosis,1,aligned,"H=idsp_p:listed,idsp_l:listed; A=schedule:listed; rule=D1",pass2
+leptospirosis,2,partly_aligned,H=executive_instrument; A=statute_names_disease; rule=D2,pass2
+leptospirosis,3,partly_aligned,"H=institution:own_sector_authority,practitioner:own_sector_authority; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=D3; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""which he or it has reason to believe to be infective of a scheduled disease shall report the fact to the Village Officer or village panchayat in-charge""; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""report the matter to the Veterinary Officer, State Government and Central Government in such form and manner as may be prescribed by the Central Government""",pass2
+leptospirosis,4,aligned,H=immediate; A=immediate; rule=D4,pass2
+leptospirosis,5,not_aligned,"H=tier:confirmed+probable; A=absent; rule=G4; cite=idsp_pform_casedef_2024 p1 ""P form Case Definitions 2024""; cite=idsp_lform_casedef_2024 p1 ""L form Case Definitions 2024""",pass2
+leptospirosis,6,not_aligned,"H=clinical:constitutional+fever+gastrointestinal+haemorrhagic+musculoskeletal+neurological+ocular+visceral,epi_link:environment+infected_animal_or_herd; A=absent; rule=G4",pass2
+leptospirosis,7,not_aligned,"H=specimen:blood,test:antibody_paired+antibody_single+culture+nucleic_acid; A=absent; rule=G4",pass2
+leptospirosis,8,partly_aligned,"H=unit:aggregate_count+individual_case+outbreak,platform:ihip; A=unit:individual_case+outbreak; rule=D8; link=planned_link; cite=ncdc_technical_guidance_zoonotic_disease p66 ""Outbreak should be reported under the existing monitoring system""; cite=ncdc_sssz_operational_guidelines_2023 p25 ""Quarterly Report Consolidated report about number of cases""",pass2
+leptospirosis,9,partly_aligned,H=discretionary; A=absent; rule=D9; H_conf=partly; A_conf=does_not,pass2
+leptospirosis,10,not_applicable,H=route:national_route; A=route:national_route; rule=D10; H_conf=skipped; A_conf=skipped,pass2
+leishmaniosis,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass2
+leishmaniosis,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass2
+leishmaniosis,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""which he or it has reason to believe to be infective of a scheduled disease shall report the fact to the Village Officer or village panchayat in-charge""; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""report the matter to the Veterinary Officer, State Government and Central Government in such form and manner as may be prescribed by the Central Government""",pass2
+leishmaniosis,4,not_aligned,H=absent; A=immediate; rule=G4,pass2
+leishmaniosis,8,not_aligned,H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located,pass2
+leishmaniosis,5,not_aligned,H=absent; A=absent; rule=G5,pass2
+leishmaniosis,6,not_aligned,H=absent; A=absent; rule=G5,pass2
+leishmaniosis,7,not_aligned,H=absent; A=absent; rule=G5,pass2
+leishmaniosis,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass2
+leishmaniosis,10,partly_aligned,"H=absent; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass2
+leprosy,1,not_applicable,H=absent; A=absent; rule=G1,pass2
+leprosy,2,not_applicable,H=absent; A=absent; rule=G1,pass2
+leprosy,3,not_applicable,H=absent; A=absent; rule=G1,pass2
+leprosy,4,not_applicable,H=absent; A=absent; rule=G1,pass2
+leprosy,5,not_applicable,H=absent; A=absent; rule=G1,pass2
+leprosy,6,not_applicable,H=absent; A=absent; rule=G1,pass2
+leprosy,7,not_applicable,H=absent; A=absent; rule=G1,pass2
+leprosy,8,not_applicable,H=absent; A=absent; rule=G1,pass2
+leprosy,9,not_applicable,H=absent; A=absent; rule=G1,pass2
+leprosy,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass2

@@ -1,0 +1,6 @@
+disease_id,field,value,basis,reference,note
+vesicular_stomatitis,zoonotic_ref,woah=yes;taylor=not_checked,"woah=yes: WOAH Terrestrial Manual chapter states humans are susceptible (WOAH disease page is an empty stub, DEV-11)",woah_terrestrial_manual p001,
+vibriosis,zoonotic_ref,woah=no_page;taylor=yes,"woah=no_page: WOAH has no page or chapter for vibriosis; taylor=yes: Vibrio parahaemolyticus, V. vulnificus recorded zoonotic",taylor_2001 p003,
+west_nile_fever,zoonotic_ref,woah=yes;taylor=not_checked,woah=yes: WOAH disease page states West Nile fever is a zoonosis,woah_disease_pages p001,
+western_equine_encephalomyelitis,zoonotic_ref,woah=yes;taylor=not_checked,woah=yes: WOAH disease page states WEE virus can cause disease in humans and equids,woah_disease_pages p001,
+yellow_fever,zoonotic_ref,woah=yes;taylor=not_checked,woah=yes: technical disease card linked from the WOAH disease page states YFV is zoonotic,woah_disease_cards p001,WOAH page text itself says only non WOAH-listed disease in wildlife; card used

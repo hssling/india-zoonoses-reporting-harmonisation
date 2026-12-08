@@ -1,0 +1,51 @@
+disease_id,dimension,rating,rationale,extractor
+measles,1,not_aligned,"H=idsp_p:listed,idsp_l:listed; A=absent; rule=G4",pass2
+measles,2,not_aligned,H=executive_instrument; A=absent; rule=G4,pass2
+measles,3,not_aligned,"H=institution:own_sector_authority,laboratory:own_sector_authority,practitioner:own_sector_authority; A=absent; rule=G4",pass2
+measles,4,not_aligned,H=weekly; A=absent; rule=G4,pass2
+measles,5,not_aligned,"H=tier:confirmed+probable+suspected; A=absent; rule=G4; cite=idsp_lform_casedef_2024 p4 ""10. Measles A presumptive case with""",pass2
+measles,6,not_aligned,"H=clinical:fever+skin_or_mucosa,epi_link:human_case; A=absent; rule=G4",pass2
+measles,7,not_aligned,"H=specimen:secretion_or_swab+urine,test:antibody_single+culture+nucleic_acid; A=absent; rule=G4",pass2
+measles,8,not_aligned,"H=unit:aggregate_count+individual_case+outbreak,platform:ihip+other_named_system+paper_or_email; A=absent; rule=G4; link=none_located; cite=idsp_tot_manual_2020 p38 ""Indicator based – weekly reporting of aggregate data collected based on standard case definitions through standardised formats.""; cite=idsp_tot_manual_2020 p38 ""Weekly reporting of outbreaks based on analysis of information gathered through indicator and event based surveillance""; cite=idsp_tot_manual_2020 p82 ""IDSP-IHIP is a near real time, case based surveillance platform.""",pass2
+measles,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass2
+measles,10,not_applicable,H=route:national_route; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass2
+melioidosis,1,not_applicable,H=absent; A=absent; rule=G1,pass2
+melioidosis,2,not_applicable,H=absent; A=absent; rule=G1,pass2
+melioidosis,3,not_applicable,H=absent; A=absent; rule=G1,pass2
+melioidosis,4,not_applicable,H=absent; A=absent; rule=G1,pass2
+melioidosis,5,not_applicable,H=absent; A=absent; rule=G1,pass2
+melioidosis,6,not_applicable,H=absent; A=absent; rule=G1,pass2
+melioidosis,7,not_applicable,"H=specimen:blood+secretion_or_swab+tissue+urine,test:culture+nucleic_acid; A=absent; rule=G1; cite=ncdc_zdphi_manual_2025 p182 ""Specimens such as pus/exudate, USG-guided aspirates from deep- seated organ abscesses and lymph node aspirates have a high bacterial load.""; cite=ncdc_zdphi_manual_2025 p184 ""Molecular confirmation remains the reference method for final species level identification""",pass2
+melioidosis,8,not_applicable,H=absent; A=absent; rule=G1,pass2
+melioidosis,9,not_applicable,H=absent; A=absent; rule=G1,pass2
+melioidosis,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass2
+mers,1,aligned,"H=idsp_p:listed,idsp_l:listed; A=schedule:listed; rule=D1",pass2
+mers,2,partly_aligned,H=executive_instrument; A=statute_names_disease; rule=D2,pass2
+mers,3,not_determinable,"H=unlocated; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G3; not_transferred=idsp_tot_manual_2020 p41; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""report the matter to the Veterinary Officer, State Government and Central Government in such form and manner as may be prescribed by the Central Government""",pass2
+mers,4,not_determinable,H=unlocated; A=immediate; rule=G3; not_transferred=idsp_tot_manual_2020 p41,pass2
+mers,5,not_aligned,"H=tier:confirmed+probable; A=absent; rule=G4; cite=idsp_lform_casedef_2024 p15 ""34. MERS CoV A presumptive case with:""",pass2
+mers,6,not_aligned,"H=clinical:constitutional+fever+gastrointestinal+musculoskeletal+other_sign+respiratory,epi_link:human_case+infected_animal_or_herd; A=absent; rule=G4",pass2
+mers,7,not_aligned,H=test:antibody_paired+nucleic_acid; A=absent; rule=G4,pass2
+mers,8,not_determinable,"H=unlocated; A=unit:individual_case+outbreak; rule=G3; link=none_located; not_transferred=idsp_tot_manual_2020 p41; cite=pcicda_act_2009 p3 ""The Village Officer shall visit the area falling within his jurisdiction for reporting any outbreak of the disease.""",pass2
+mers,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass2
+mers,10,partly_aligned,"H=absent; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass2
+mpox,1,not_aligned,"H=idsp_p:listed,idsp_l:listed; A=absent; rule=G4",pass2
+mpox,2,not_aligned,H=executive_instrument; A=absent; rule=G4,pass2
+mpox,3,not_determinable,"H=unlocated; A=absent; rule=G3; human provision fits no code: ncdc_cd_alert_mpox_2024 p4 places no reporter duty (2.3), see notes.md",pass2
+mpox,4,not_aligned,H=immediate; A=absent; rule=G4,pass2
+mpox,5,not_aligned,"H=tier:confirmed+probable; A=absent; rule=G4; cite=idsp_lform_casedef_2024 p13 ""31. Monkeypox A presumptive case is confirmed for monkeypox virus by""",pass2
+mpox,6,not_aligned,"H=clinical:constitutional+fever+lymph_node+musculoskeletal+skin_or_mucosa,epi_link:area_or_travel+human_case; A=absent; rule=G4",pass2
+mpox,7,not_aligned,H=test:nucleic_acid; A=absent; rule=G4,pass2
+mpox,8,not_aligned,"H=unit:individual_case+outbreak,platform:ihip; A=absent; rule=G4; link=none_located; cite=ncdc_cd_alert_mpox_2024 p4 ""Reporting of cases is to be done in the specified format as per MoHFW Guidelines for Management of Mpox Disease.""",pass2
+mpox,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass2
+mpox,10,not_applicable,H=route:national_route; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass2
+new_world_screwworm,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass2
+new_world_screwworm,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass2
+new_world_screwworm,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""report the matter to the Veterinary Officer, State Government and Central Government in such form and manner as may be prescribed by the Central Government""",pass2
+new_world_screwworm,4,not_aligned,H=absent; A=immediate; rule=G4,pass2
+new_world_screwworm,5,not_aligned,H=absent; A=absent; rule=G5,pass2
+new_world_screwworm,6,not_aligned,H=absent; A=absent; rule=G5,pass2
+new_world_screwworm,7,not_aligned,H=absent; A=absent; rule=G5,pass2
+new_world_screwworm,8,not_aligned,"H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located; cite=pcicda_act_2009 p3 ""The Village Officer shall visit the area falling within his jurisdiction for reporting any outbreak of the disease.""",pass2
+new_world_screwworm,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass2
+new_world_screwworm,10,partly_aligned,"H=absent; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass2

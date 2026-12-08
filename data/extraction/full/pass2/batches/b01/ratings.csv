@@ -1,0 +1,51 @@
+disease_id,dimension,rating,rationale,extractor
+aeromonas_hydrophila_infection,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass2
+aeromonas_hydrophila_infection,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass2
+aeromonas_hydrophila_infection,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4",pass2
+aeromonas_hydrophila_infection,4,not_aligned,H=absent; A=immediate; rule=G4,pass2
+aeromonas_hydrophila_infection,5,not_aligned,H=absent; A=absent; rule=G5,pass2
+aeromonas_hydrophila_infection,6,not_aligned,H=absent; A=absent; rule=G5,pass2
+aeromonas_hydrophila_infection,7,not_aligned,H=absent; A=absent; rule=G5,pass2
+aeromonas_hydrophila_infection,8,not_aligned,H=absent; A=unit:individual_case+outbreak; rule=G4; link=planned_link,pass2
+aeromonas_hydrophila_infection,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass2
+aeromonas_hydrophila_infection,10,not_applicable,H=absent; A=route:national_route; rule=D10; H_conf=skipped; A_conf=skipped,pass2
+american_foulbrood,1,not_aligned,H=absent; A=schedule:listed_restricted; rule=G4,pass2
+american_foulbrood,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass2
+american_foulbrood,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4",pass2
+american_foulbrood,4,not_aligned,H=absent; A=immediate; rule=G4,pass2
+american_foulbrood,5,not_aligned,H=absent; A=absent; rule=G5,pass2
+american_foulbrood,6,not_aligned,H=absent; A=absent; rule=G5,pass2
+american_foulbrood,7,not_aligned,H=absent; A=absent; rule=G5,pass2
+american_foulbrood,8,not_aligned,H=absent; A=unit:individual_case+outbreak; rule=G4; link=planned_link,pass2
+american_foulbrood,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass2
+american_foulbrood,10,partly_aligned,"H=absent; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass2
+anisakiasis,1,not_applicable,H=absent; A=absent; rule=G1,pass2
+anisakiasis,2,not_applicable,H=absent; A=absent; rule=G1,pass2
+anisakiasis,3,not_applicable,H=absent; A=absent; rule=G1,pass2
+anisakiasis,4,not_applicable,H=absent; A=absent; rule=G1,pass2
+anisakiasis,5,not_applicable,H=absent; A=absent; rule=G1,pass2
+anisakiasis,6,not_applicable,H=absent; A=absent; rule=G1,pass2
+anisakiasis,7,not_applicable,H=absent; A=absent; rule=G1,pass2
+anisakiasis,8,not_applicable,H=absent; A=absent; rule=G1,pass2
+anisakiasis,9,not_applicable,H=absent; A=absent; rule=G1,pass2
+anisakiasis,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass2
+anthrax,1,aligned,"H=idsp_p:listed,idsp_l:listed; A=schedule:listed; rule=D1",pass2
+anthrax,2,partly_aligned,H=executive_instrument; A=statute_names_disease; rule=D2,pass2
+anthrax,3,not_aligned,"H=laboratory:own_sector_authority; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=D3",pass2
+anthrax,4,aligned,H=immediate; A=immediate; rule=D4,pass2
+anthrax,5,not_aligned,"H=tier:confirmed+probable; A=absent; rule=G4; cite=idsp_lform_casedef_2024 p12 ""Isolation and identification of B. anthracis from relevant samples and identified by colony morphology""",pass2
+anthrax,6,not_aligned,"H=clinical:constitutional+fever+gastrointestinal+haemorrhagic+lymph_node+other_sign+respiratory+skin_or_mucosa,epi_link:animal_product+infected_animal_or_herd; A=absent; rule=G4",pass2
+anthrax,7,not_aligned,"H=specimen:other_specimen,test:culture+microscopy+nucleic_acid+other_test; A=absent; rule=G4",pass2
+anthrax,8,partly_aligned,"H=unit:individual_case,platform:ihip; A=unit:individual_case+outbreak; rule=D8; link=planned_link",pass2
+anthrax,9,partly_aligned,H=discretionary; A=absent; rule=D9; H_conf=partly; A_conf=does_not,pass2
+anthrax,10,partly_aligned,"H=route:international_route; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass2
+avian_chlamydiosis,1,not_aligned,H=absent; A=schedule:listed_restricted; rule=G4,pass2
+avian_chlamydiosis,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass2
+avian_chlamydiosis,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4",pass2
+avian_chlamydiosis,4,not_aligned,H=absent; A=immediate; rule=G4,pass2
+avian_chlamydiosis,5,not_aligned,H=absent; A=absent; rule=G5,pass2
+avian_chlamydiosis,6,not_aligned,H=absent; A=absent; rule=G5,pass2
+avian_chlamydiosis,7,not_aligned,H=absent; A=absent; rule=G5,pass2
+avian_chlamydiosis,8,not_aligned,H=absent; A=unit:individual_case+outbreak; rule=G4; link=planned_link,pass2
+avian_chlamydiosis,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass2
+avian_chlamydiosis,10,partly_aligned,"H=absent; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass2

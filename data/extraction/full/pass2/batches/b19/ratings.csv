@@ -1,0 +1,11 @@
+disease_id,dimension,rating,rationale,extractor
+zika_virus_disease,1,not_aligned,"H=idsp_p:listed,idsp_l:listed; A=absent; rule=G4",pass2
+zika_virus_disease,2,not_aligned,H=executive_instrument; A=absent; rule=G4,pass2
+zika_virus_disease,3,not_determinable,H=unlocated; A=absent; rule=G3; not_transferred=idsp_tot_manual_2020 p41,pass2
+zika_virus_disease,4,not_determinable,H=unlocated; A=absent; rule=G3; not_transferred=idsp_tot_manual_2020 p41,pass2
+zika_virus_disease,5,not_aligned,H=tier:confirmed+probable; A=absent; rule=G4,pass2
+zika_virus_disease,6,not_aligned,"H=clinical:constitutional+fever+musculoskeletal+ocular+skin_or_mucosa,epi_link:human_case; A=absent; rule=G4",pass2
+zika_virus_disease,7,not_aligned,H=test:nucleic_acid; A=absent; rule=G4,pass2
+zika_virus_disease,8,not_determinable,H=unlocated; A=absent; rule=G3; link=none_located; not_transferred=idsp_tot_manual_2020 p41,pass2
+zika_virus_disease,9,not_determinable,H=unlocated; A=absent; rule=D9; H_conf=undetermined; A_conf=does_not; not_transferred=idsp_tot_manual_2020 p41,pass2
+zika_virus_disease,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass2

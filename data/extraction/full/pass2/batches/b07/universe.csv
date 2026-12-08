@@ -1,0 +1,6 @@
+disease_id,zoonotic_ref,on_priority,on_idsp_p,on_idsp_l,on_animal_schedule,schedule_group,benchmark_flags,endemicity,host_stratum,in_scope,exclusion_reason,extractor
+equine_influenza,woah=no;taylor=yes,no,no,no,yes,d,woah;us_nlrad,endemic,domestic,no,not_zoonotic,pass2
+fowl_cholera,woah=no_page;taylor=yes,no,no,no,yes,f,none,sporadic,domestic,yes,,pass2
+giardiasis,woah=no_page;taylor=yes,no,no,no,no,,eu_hum;us_nndss,endemic,domestic,yes,,pass2
+glanders,woah=yes;taylor=not_checked,no,no,no,yes,d,woah;eu_ah;us_nlrad,endemic,domestic,yes,,pass2
+hantavirus_pulmonary_syndrome,woah=yes;taylor=not_checked,no,no,no,no,,us_nndss,endemic,wildlife_vector_only,yes,,pass2
