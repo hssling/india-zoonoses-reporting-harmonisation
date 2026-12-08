@@ -1,0 +1,90 @@
+{
+  "india_human": {
+    "woah": {
+      "both": 8,
+      "india_only": 18,
+      "benchmark_only": 26,
+      "neither": 38
+    },
+    "ihr": {
+      "both": 5,
+      "india_only": 21,
+      "benchmark_only": 1,
+      "neither": 63
+    },
+    "eu_human": {
+      "both": 15,
+      "india_only": 11,
+      "benchmark_only": 19,
+      "neither": 45
+    },
+    "eu_animal": {
+      "both": 6,
+      "india_only": 20,
+      "benchmark_only": 20,
+      "neither": 44
+    },
+    "eu_zoonoses_directive": {
+      "both": 5,
+      "india_only": 21,
+      "benchmark_only": 15,
+      "neither": 49
+    },
+    "us_human": {
+      "both": 18,
+      "india_only": 8,
+      "benchmark_only": 31,
+      "neither": 33
+    },
+    "us_animal": {
+      "both": 8,
+      "india_only": 18,
+      "benchmark_only": 32,
+      "neither": 32
+    }
+  },
+  "india_animal": {
+    "woah": {
+      "both": 34,
+      "india_only": 6,
+      "benchmark_only": 0,
+      "neither": 50
+    },
+    "ihr": {
+      "both": 2,
+      "india_only": 38,
+      "benchmark_only": 4,
+      "neither": 46
+    },
+    "eu_human": {
+      "both": 10,
+      "india_only": 30,
+      "benchmark_only": 24,
+      "neither": 26
+    },
+    "eu_animal": {
+      "both": 22,
+      "india_only": 18,
+      "benchmark_only": 4,
+      "neither": 46
+    },
+    "eu_zoonoses_directive": {
+      "both": 7,
+      "india_only": 33,
+      "benchmark_only": 13,
+      "neither": 37
+    },
+    "us_human": {
+      "both": 14,
+      "india_only": 26,
+      "benchmark_only": 35,
+      "neither": 15
+    },
+    "us_animal": {
+      "both": 36,
+      "india_only": 4,
+      "benchmark_only": 4,
+      "neither": 46
+    }
+  }
+}
