@@ -17,13 +17,59 @@ from zrh.schema import ELEMENT_NOT_SUPPORTED
 # 8 of 2026, serial 65 (DEV-9; author decision 6 Dec 2026): jan_vishwas_act_2026 is rank 1 beside the 2009 Act, and
 # the India Code consolidated text is listed at the Act's rank as the citation copy for amended provisions (controller
 # rulings P2-R30, P2-R31: it governs only as the text of the amended Act; its authority is the two Gazettes).
+# The 39 governing step-6 instruments (registered in b1ea9cc) are added after the 6 Dec 2026 ids (DEV-14; author
+# decision "Approve proposal; CD Alerts rank 3", Hold H, 8 Dec 2026): ncdc_nipah_case_definitions rank 2; 34 human
+# programme guidelines, plans and the 9 CD Alerts plus the 2026 leptospirosis advisory rank 3; three DAHD instruments
+# rank 3 (animal); ncdc_frontline_workers_zoonoses_guideline rank 4. Four step-6 instruments do not govern
+# (idsp_lform_casedef_2017 superseded; ncvbdc_dengue_chik_midterm_plan_2011_13, ntep_nsp_tb_2017_25 and
+# ncvbdc_kalaazar_accelerated_plan_2017, plan period ended before the cut-off): they are in no table below.
+_DEV14_HUMAN_3: tuple[str, ...] = (
+    "ncdc_leptospirosis_national_guidelines_2015",
+    "ncvbdc_nppcja_operational_guidelines_2014",
+    "ncvbdc_aes_surveillance_guidelines_2006",
+    "ncdc_national_guidelines_rabies_prophylaxis",
+    "ncdc_rabies_general_aspects_lab_diagnosis_2022",
+    "ncvbdc_malaria_nsp_2023_27",
+    "ncvbdc_malaria_framework_2016_2030",
+    "ncvbdc_malaria_operational_manual_2016",
+    "ncvbdc_dengue_clinical_guidelines_2023",
+    "ncvbdc_chikungunya_clinical_guidelines_2023",
+    "ncvbdc_dengue_chik_containment_guidelines",
+    "ncvbdc_kalaazar_operational_guidelines_2015",
+    "ncvbdc_kalaazar_operational_definitions_2021",
+    "ntep_revised_technical_operational_guidelines",
+    "nlep_nsp_roadmap_2023_27",
+    "nlep_pep_guidelines",
+    "nvhcp_operational_guidelines_2018",
+    "nvhcp_national_action_plan_2019",
+    "mohfw_mpox_management_guidelines_2022",
+    "idsp_zika_guidelines_2016",
+    "mohfw_influenza_categorisation_guidelines_2019",
+    "ncdc_sssz_operational_guidelines_2023",
+    "ncdc_nohp_pcz_operational_guidelines",
+    "ncdc_technical_guidance_zoonotic_disease",
+    "ncdc_cd_alert_nipah",
+    "ncdc_cd_alert_cchf_2025_10",
+    "ncdc_cd_alert_avian_influenza_h5n1",
+    "ncdc_cd_alert_scrub_typhus",
+    "ncdc_cd_alert_kfd",
+    "ncdc_cd_alert_mpox_2024",
+    "ncdc_cd_alert_ebola_2022",
+    "ncdc_cd_alert_marburg_2023",
+    "ncdc_cd_alert_zika_2016",
+    "ncdc_leptospirosis_advisory_do_2026_06",
+)
 GOVERNING: dict[str, dict[str, int]] = {
     "human": {"epidemic_diseases_act_1897": 1, "epidemic_diseases_amendment_act_2020": 1,
               "idsp_pform_casedef_2024": 2, "idsp_lform_casedef_2024": 2, "ihip_casedef_manual": 2,
-              "ncdc_zdphi_manual_2025": 3, "napre_2021": 3, "idsp_tot_manual_2020": 4},
+              "ncdc_zdphi_manual_2025": 3, "napre_2021": 3, "idsp_tot_manual_2020": 4,
+              "ncdc_nipah_case_definitions": 2, **{i: 3 for i in _DEV14_HUMAN_3},
+              "ncdc_frontline_workers_zoonoses_guideline": 4},
     "animal": {"jan_vishwas_act_2026": 1, "pcicda_act_2009": 1, "pcicda_act_2009_gazette": 1,
                "indiacode_pcicda_2009_as_on_2026_07_01": 1,
-               "dahd_glanders_action_plan_2025": 3, "napre_2021": 3},
+               "dahd_glanders_action_plan_2025": 3, "napre_2021": 3,
+               "dahd_avian_influenza_action_plan_2021": 3, "dahd_lhdcp_operational_guidelines_2025": 3,
+               "dahd_brucellosis_vaccination_sop_2026": 3},
 }
 # Jointly issued instruments (manual 2.1, 2.2; DEV-8): listed on both sides, at the same rank.
 JOINT: tuple[str, ...] = tuple(sorted(set(GOVERNING["human"]) & set(GOVERNING["animal"])))

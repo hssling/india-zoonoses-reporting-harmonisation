@@ -157,3 +157,23 @@ def test_dev9_the_amending_act_governs_the_animal_side_at_rank_1():
     assert notes.startswith("Consolidated text; citation copy for amended provisions under DEV-9 decision (3); its "
                             "authority comes from the 2009 Gazette and the Act 8 of 2026 Gazette")
     assert "not governing" not in notes.lower()
+
+
+def test_dev14_step6_instruments_govern():
+    """DEV-14 (author decision of 8 Dec 2026, Hold H, "Approve proposal; CD Alerts rank 3"): the 39 governing
+    instruments registered in Task 4 step 6 rank as the author decided; the four others govern on no side."""
+    h, a = GOVERNING["human"], GOVERNING["animal"]
+    assert h["ncdc_nipah_case_definitions"] == 2
+    assert h["ncdc_cd_alert_cchf_2025_10"] == 3
+    assert h["ncdc_leptospirosis_advisory_do_2026_06"] == 3
+    assert h["ncdc_frontline_workers_zoonoses_guideline"] == 4
+    assert a["dahd_lhdcp_operational_guidelines_2025"] == 3
+    assert a["dahd_avian_influenza_action_plan_2021"] == a["dahd_brucellosis_vaccination_sop_2026"] == 3
+    assert sum(1 for i in h if i.startswith("ncdc_cd_alert_")) == 9
+    step6 = {i for i in h if i not in ("epidemic_diseases_act_1897", "epidemic_diseases_amendment_act_2020",
+                                       "idsp_pform_casedef_2024", "idsp_lform_casedef_2024", "ihip_casedef_manual",
+                                       "ncdc_zdphi_manual_2025", "napre_2021", "idsp_tot_manual_2020")}
+    assert len(step6) == 36 and len(a) - 6 == 3      # 1 + 34 + 1 human, 3 animal: 39 in all
+    for sid in ("idsp_lform_casedef_2017", "ncvbdc_dengue_chik_midterm_plan_2011_13", "ntep_nsp_tb_2017_25",
+                "ncvbdc_kalaazar_accelerated_plan_2017"):
+        assert sid in set(REGISTER["source_id"]) and not any(sid in g for g in GOVERNING.values())

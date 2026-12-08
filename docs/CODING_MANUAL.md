@@ -70,7 +70,7 @@ both sides in 2.2 (deviation DEV-8, author ruling of 6 Dec 2026). Sources with s
 `obligation` is quoted from the benchmark text that creates the obligation (WOAH list for the animal side, IHR
 Annex 2 for the human side; 6.10).
 
-### 2.2 Governing and non-governing sources (as registered on 6 Dec 2026)
+### 2.2 Governing and non-governing sources (as registered on 6 Dec 2026, with the step-6 instruments added by DEV-14, 8 Dec 2026)
 
 A **governing source** is a national instrument of a side that is in force at the cut-off and not superseded.
 Rank 1 is the strongest.
@@ -78,16 +78,16 @@ Rank 1 is the strongest.
 | Rank | Kind | Human side | Animal side |
 |---|---|---|---|
 | 1 | Statute, its Schedule, or a statutory rule/notification under it | `epidemic_diseases_act_1897`, `epidemic_diseases_amendment_act_2020` (read together) | `jan_vishwas_act_2026` (Act 8 of 2026, serial 65: the provisions and the Schedule it substitutes, inserts or amends; DEV-9); `pcicda_act_2009` and `pcicda_act_2009_gazette` (same Act; one source for every rule here; provisions serial 65 does not touch); `indiacode_pcicda_2009_as_on_2026_07_01` (citation copy of the Act as amended, for the provisions serial 65 amends; DEV-9); section-38 notifications when registered |
-| 2 | National case-definition or reporting-list set | `idsp_pform_casedef_2024`, `idsp_lform_casedef_2024`, `ihip_casedef_manual` | NADRS / Bharat Pashudhan disease list or manual, when registered |
-| 3 | National disease manual, programme guideline or action plan | `ncdc_zdphi_manual_2025`, `napre_2021` | `dahd_glanders_action_plan_2025`, `napre_2021` (jointly issued, 2.1) |
-| 4 | National training manual | `idsp_tot_manual_2020` | none registered |
+| 2 | National case-definition or reporting-list set | `idsp_pform_casedef_2024`, `idsp_lform_casedef_2024`, `ihip_casedef_manual`; `ncdc_nipah_case_definitions` (DEV-14) | NADRS / Bharat Pashudhan disease list or manual, when registered |
+| 3 | National disease manual, programme guideline or action plan | `ncdc_zdphi_manual_2025`, `napre_2021`; `ncdc_leptospirosis_national_guidelines_2015`, `ncvbdc_nppcja_operational_guidelines_2014`, `ncvbdc_aes_surveillance_guidelines_2006`, `ncdc_national_guidelines_rabies_prophylaxis`, `ncdc_rabies_general_aspects_lab_diagnosis_2022`, `ncvbdc_malaria_nsp_2023_27`, `ncvbdc_malaria_framework_2016_2030`, `ncvbdc_malaria_operational_manual_2016`, `ncvbdc_dengue_clinical_guidelines_2023`, `ncvbdc_chikungunya_clinical_guidelines_2023`, `ncvbdc_dengue_chik_containment_guidelines`, `ncvbdc_kalaazar_operational_guidelines_2015`, `ncvbdc_kalaazar_operational_definitions_2021`, `ntep_revised_technical_operational_guidelines`, `nlep_nsp_roadmap_2023_27`, `nlep_pep_guidelines`, `nvhcp_operational_guidelines_2018`, `nvhcp_national_action_plan_2019`, `mohfw_mpox_management_guidelines_2022`, `idsp_zika_guidelines_2016`, `mohfw_influenza_categorisation_guidelines_2019`, `ncdc_sssz_operational_guidelines_2023`, `ncdc_nohp_pcz_operational_guidelines`, `ncdc_technical_guidance_zoonotic_disease`, `ncdc_cd_alert_nipah`, `ncdc_cd_alert_cchf_2025_10`, `ncdc_cd_alert_avian_influenza_h5n1`, `ncdc_cd_alert_scrub_typhus`, `ncdc_cd_alert_kfd`, `ncdc_cd_alert_mpox_2024`, `ncdc_cd_alert_ebola_2022`, `ncdc_cd_alert_marburg_2023`, `ncdc_cd_alert_zika_2016`, `ncdc_leptospirosis_advisory_do_2026_06` (DEV-14) | `dahd_glanders_action_plan_2025`, `napre_2021` (jointly issued, 2.1); `dahd_avian_influenza_action_plan_2021`, `dahd_lhdcp_operational_guidelines_2025`, `dahd_brucellosis_vaccination_sop_2026` (DEV-14) |
+| 4 | National training manual | `idsp_tot_manual_2020`; `ncdc_frontline_workers_zoonoses_guideline` (DEV-14) | none registered |
 
 **Non-governing sources** (never used for primary facts): superseded versions (`idsp_pform_casedef_legacy`,
 `idsp_pform_casedef_2017`, and the 2024 P/L sets if `ihip_casedef_manual` proves to be a later version of the same
 lists), which feed only the version timeline (A6); drafts not in force (`dahd_draft_amendment_bill_2025`, unless
 enacted and in force by the cut-off); the priority paper `tiwari_2025_priority_zoonoses` (universe column
 `on_priority` only); State-layer sources such as `rs_uq3470_2025_rabies` (section 11 only); benchmarks (sections 1
-and 9 only); context sources such as `us_ohzdp_2019`.
+and 9 only); context sources such as `us_ohzdp_2019`. Four step-6 instruments are non-governing (DEV-14): `idsp_lform_casedef_2017` (superseded by `idsp_lform_casedef_2024`; version timeline A6 only), and `ncvbdc_dengue_chik_midterm_plan_2011_13`, `ntep_nsp_tb_2017_25` and `ncvbdc_kalaazar_accelerated_plan_2017` (plan period ended before the cut-off; a time-bound plan is not in force after its period ends).
 
 Citation copy rule (controller ruling R8): when both `pcicda_act_2009_gazette` and `pcicda_act_2009` have text
 extracts, cite the Gazette copy; otherwise cite the copy whose text you have. OCR text is not a text extract under
