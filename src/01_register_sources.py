@@ -7,7 +7,8 @@ docs/AUTHOR_DOWNLOADS.md listing author-fetched rows still missing a file (text 
 Register provenance is never overwritten on a re-run (final review I4): only `title`, `url` and
 `fetch_method` are seed-owned; every other seed value fills an empty register cell only. A row whose
 `local_file` exists and matches its `sha256` is already archived wherever it lives (data_raw/sources/ or
-data_raw/author_downloads/) and is not fetched or ingested again. `access_date` is set only when a file is
+data_raw/author_downloads/) and is not fetched or ingested again. A `controller_curl` row (ADD-10) is ingested from
+data_raw/controller_downloads/, where the controller saved it with curl and the project user agent. `access_date` is set only when a file is
 newly archived or the cell is empty. A changed archive is never overwritten.
 
 `--only <source_id,...>` (Task 4b, ruling P2-R26) fetches, archives and writes only the named seed rows: every other
@@ -103,6 +104,7 @@ def main(root: Path = REPO_ROOT, only: list[str] | None = None) -> int:
     REGISTER = root / "data" / "source_register.csv"
     SOURCES_DIR = root / "data_raw" / "sources"
     AUTHOR_DIR = root / "data_raw" / "author_downloads"
+    CONTROLLER_DIR = root / "data_raw" / "controller_downloads"
     TEXT_DIR = root / "data_local" / "text"
     AUTHOR_MD = root / "docs" / "AUTHOR_DOWNLOADS.md"
 
@@ -173,6 +175,14 @@ def main(root: Path = REPO_ROOT, only: list[str] | None = None) -> int:
             elif rec["fetch_method"] == "author":
                 found = sorted(AUTHOR_DIR.glob(f"{sid}.*")) if AUTHOR_DIR.exists() else []
                 if found:
+                    archived, new_file = S.ingest_local(sid, found[0], SOURCES_DIR, expect), True
+            elif rec["fetch_method"] == "controller_curl":
+                # ADD-10: the controller saved the file with curl and the project user agent because the script's
+                # fetch failed (incomplete certificate chain); ingested from data_raw/controller_downloads/.
+                found = sorted(CONTROLLER_DIR.glob(f"{sid}.*")) if CONTROLLER_DIR.exists() else []
+                if not found:
+                    failures.append(f"{sid}: controller_curl row has no file in data_raw/controller_downloads/")
+                else:
                     archived, new_file = S.ingest_local(sid, found[0], SOURCES_DIR, expect), True
             elif rec["fetch_method"] == "portal":
                 pass  # dynamic portal: dated query exports are saved at extraction, nothing to archive here (R72)

@@ -21,7 +21,7 @@ REGISTER_COLUMNS = [
 SIDES = {"human", "animal", "priority", "benchmark", "state", "context"}
 # script: the runner downloads and archives a fixed file; author: the author saves it in a browser; portal (R72): a
 # dynamic portal with no fixed file, whose evidence is saved as dated per-disease query exports at extraction.
-FETCH_METHODS = {"script", "author", "portal"}
+FETCH_METHODS = {"script", "author", "portal", "controller_curl"}  # controller_curl: ADD-10
 USER_AGENT = "research-archiver/1.0"
 TIMEOUT = 60
 
@@ -40,10 +40,12 @@ def sha256_file(path: Path) -> str:
 
 def sniff_kind(path: Path) -> str:
     with open(path, "rb") as fh:
-        head = fh.read(2048)
+        head = fh.read(8192)
     if head.startswith(b"%PDF"):
         return "pdf"
     low = head.lstrip(b"\xef\xbb\xbf \t\r\n").lower()
+    while low.startswith(b"<!--") and b"-->" in low:  # leading comments, e.g. Drupal theme debug (ADD-10)
+        low = low.split(b"-->", 1)[1].lstrip(b"\xef\xbb\xbf \t\r\n")
     if low.startswith(b"<!doctype html") or low.startswith(b"<html"):
         return "html"
     return "other"

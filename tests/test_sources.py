@@ -90,3 +90,14 @@ def test_wayback_save_relative_content_location(monkeypatch):
 def test_wayback_save_no_snapshot_is_failed(monkeypatch):
     monkeypatch.setattr(S.requests, "get", lambda *a, **k: _Resp(200, {}))
     assert S.wayback_save("https://x.org/a.pdf").startswith("failed")
+
+
+def test_sniff_kind_skips_leading_html_comments(tmp_path):
+    """ADD-10: Drupal theme-debug output puts comments (and a BOM) before the doctype; still html."""
+    from zrh.sources import sniff_kind
+    f = tmp_path / "p.html"
+    f.write_bytes(b"\n\n<!-- THEME DEBUG -->\n<!-- CALL: theme('html') -->\n\xef\xbb\xbf<!DOCTYPE html>\n<html>")
+    assert sniff_kind(f) == "html"
+    g = tmp_path / "q.html"
+    g.write_bytes(b"<!-- only a comment -->\nnot html at all")
+    assert sniff_kind(g) == "other"

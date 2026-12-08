@@ -304,3 +304,28 @@ def test_only_keeps_a_row_with_a_line_separator_byte_identical(tmp_path, monkeyp
     reg.write_bytes((HAND_HEADER + HAND_ROW.split("\r\n")[0] + "\r\n" + odd).encode("utf-8"))
     assert R.main(tmp_path, only=["s1"]) == 0
     assert reg.read_bytes().decode("utf-8").endswith(odd)
+
+
+def test_controller_curl_row_ingests_the_saved_file(tmp_path, monkeypatch):
+    """ADD-10: a `controller_curl` row is archived from data_raw/controller_downloads/<id>.* (never fetched)."""
+    _patch(monkeypatch, b"%PDF-network-must-not-be-used")
+    (tmp_path / "data").mkdir(parents=True, exist_ok=True)
+    (tmp_path / "data" / "source_seed.csv").write_text(
+        SEED_COLS + "c1,T,O,state,Goa,2020,http://x/c1.pdf,controller_curl,\n", encoding="utf-8")
+    f = tmp_path / "data_raw" / "controller_downloads" / "c1.pdf"
+    f.parent.mkdir(parents=True)
+    f.write_bytes(b"%PDF-curl")
+    assert R.main(tmp_path) == 0
+    row = _read(tmp_path).iloc[0]
+    assert row["local_file"] == "data_raw/sources/c1.pdf"
+    assert (tmp_path / "data_raw" / "sources" / "c1.pdf").read_bytes() == b"%PDF-curl"
+    assert row["sha256"] == S.sha256_file(f)
+
+
+def test_controller_curl_row_without_file_is_a_failure(tmp_path, monkeypatch, capsys):
+    _patch(monkeypatch)
+    (tmp_path / "data").mkdir(parents=True, exist_ok=True)
+    (tmp_path / "data" / "source_seed.csv").write_text(
+        SEED_COLS + "c2,T,O,state,Goa,2020,http://x/c2.pdf,controller_curl,\n", encoding="utf-8")
+    assert R.main(tmp_path) != 0
+    assert "c2" in capsys.readouterr().err
