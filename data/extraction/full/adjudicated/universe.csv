@@ -83,7 +83,7 @@ covid_19_paediatric_mortality,,no,no,no,no,,us_nndss,,,no,syndrome_or_slot,pass1
 crayfish_plague,woah=no;taylor=no,no,no,no,no,,woah;us_nlrad,exotic,,no,not_zoonotic,author,author
 creutzfeldt_jakob_disease,woah=no_page;taylor=no,no,no,no,no,,eu_hum,endemic,,no,not_zoonotic,pass1,agreed
 crimean_congo_haemorrhagic_fever,woah=yes;taylor=not_checked,yes,yes,yes,yes,a,woah;us_nndss;us_nlrad,endemic,both,yes,,author,author_recheck
-cronobacter_invasive_infection,woah=no_page;taylor=yes,no,no,no,no,,us_nndss,exotic,,no,not_zoonotic,author,author
+cronobacter_invasive_infection,woah=no_page;taylor=yes,no,no,no,no,,us_nndss,exotic,,no,benchmark_only_exotic,author,author_recheck
 cryptosporidiosis,woah=no_page;taylor=yes,no,no,no,no,,eu_zoo;eu_hum;us_nndss,endemic,domestic,yes,,author,author_recheck
 cyclosporiasis,woah=no_page;taylor=yes,no,no,no,no,,us_nndss,endemic,,yes,,pass1,author_recheck
 cysticercosis,woah=yes;taylor=not_checked,no,no,no,no,,eu_zoo,endemic,domestic,yes,,author,author
@@ -258,7 +258,7 @@ spring_viraemia_of_carp,woah=no;taylor=no,no,no,no,yes,i,woah;us_nlrad,exotic,,n
 st_louis_encephalitis,woah=no_page;taylor=yes,no,no,no,no,,us_nndss,exotic,,no,benchmark_only_exotic,pass1,agreed
 staphylococcus_aureus_infection,woah=no_page;taylor=yes,no,no,no,no,,us_nndss,endemic,domestic,yes,,author,author_recheck
 staphylococcus_aureus_visa,woah=no_page;taylor=yes,no,no,no,no,,us_nndss,endemic,domestic,yes,,author,author_recheck
-staphylococcus_aureus_vrsa,woah=no_page;taylor=yes,no,no,no,no,,us_nndss,,domestic,yes,,author,author_recheck
+staphylococcus_aureus_vrsa,woah=no_page;taylor=yes,no,no,no,no,,us_nndss,sporadic,domestic,yes,,author,author_recheck
 strangles,woah=no_page;taylor=yes,no,no,no,no,,us_nlrad,sporadic,domestic,yes,,author,author
 streptococcal_toxic_shock_syndrome,,no,no,no,no,,us_nndss,,,no,syndrome_or_slot,pass1,author_recheck
 streptococcus_iniae_infection,woah=no_page;taylor=no,no,no,no,yes,i,none,sporadic,,no,not_zoonotic,author,author

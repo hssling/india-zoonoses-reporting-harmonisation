@@ -9,9 +9,9 @@
   "candidates_other_route": 16,
   "n_candidates": 306,
   "excluded": {
-    "not_zoonotic": 173,
+    "not_zoonotic": 172,
     "syndrome_or_slot": 27,
-    "benchmark_only_exotic": 16
+    "benchmark_only_exotic": 17
   },
   "n_in_scope": 90,
   "n_ratings_dropped_out_of_scope": 0

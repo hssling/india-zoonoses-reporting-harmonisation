@@ -572,9 +572,9 @@
       "disease_id": "staphylococcus_aureus_vrsa",
       "column": "endemicity",
       "old_value": "endemic",
-      "new_value": "",
-      "author_note": "The captured animal VRSA papers do not establish occurrence years. The 2026 raw-milk isolate report is food detection, not an animal case. No dated in-window case can be confirmed under DEV-13; leave endemicity unclassified. See PubMed India p001-p003 and WAHIS union.",
-      "cycle": 1
+      "new_value": "sporadic",
+      "author_note": "The India PubMed capture documents animal VRSA reports and human clinical isolates, but does not establish three distinct event years. A 2025 Indian tertiary-care clinical study reports VRSA isolates, has ethics approval dated 2022, and was received in 2025; this supports an in-window occurrence, although the exact case year is not stated. Sources: pubmed_india_2016_2026__staphylococcus_aureus_vrsa, pp. 1\u20133; WAHIS union, pp. 1\u201326 (no disease-specific VRSA status); Gitanjali et al., 2025, doi:10.22207/JPAM.19.4.24, Methods/ethics and results.",
+      "cycle": 5
     },
     {
       "disease_id": "turbot_reddish_body_iridovirus_infection",
@@ -855,15 +855,23 @@
       "new_value": "wildlife_vector_only",
       "author_note": "The WOAH card describes yellow fever maintenance in non-human primates and transmission by mosquitoes through sylvatic and urban cycles; it names no domestic animal as a maintenance or amplifying host. Sources: woah_disease_cards__yellow_fever, pp. 1\u20134; pubmed_india_2016_2026__yellow_fever, pp. 1\u20132.",
       "cycle": 4
+    },
+    {
+      "disease_id": "cronobacter_invasive_infection",
+      "column": "exclusion_reason",
+      "old_value": "not_zoonotic",
+      "new_value": "benchmark_only_exotic",
+      "author_note": "Applying manual 9.2 as ruled in P2-R83: Cronobacter is benchmark-only and exotic, so it is excluded with this reason.",
+      "cycle": 5
     }
   ],
-  "cells_changed_by_author": 76,
+  "cells_changed_by_author": 77,
   "recheck": {
-    "n_cells": 128,
-    "n_changed": 76,
+    "n_cells": 131,
+    "n_changed": 77,
     "decision_entry_counts": {
-      "sidda_entered": 124,
-      "author_direct": 4
+      "sidda_entered": 123,
+      "author_direct": 8
     },
     "files": [
       {
@@ -881,6 +889,10 @@
       {
         "name": "recheck_universe_4.xlsx",
         "sha256": "5a06f793ba095582acd782c906b65b32031279c315fe464c92beeebb314ae616"
+      },
+      {
+        "name": "recheck_universe_5.xlsx",
+        "sha256": "af9f506eca57943fe135b22cea81579167d9714aada077ca8c050a01877753ab"
       }
     ]
   },

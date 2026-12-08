@@ -83,7 +83,7 @@ covid_19_paediatric_mortality,no,no,no,no,us_nndss,no,syndrome_or_slot
 crayfish_plague,no,no,no,no,woah;us_nlrad,no,not_zoonotic
 creutzfeldt_jakob_disease,no,no,no,no,eu_hum,no,not_zoonotic
 crimean_congo_haemorrhagic_fever,yes,yes,yes,yes,woah;us_nndss;us_nlrad,yes,
-cronobacter_invasive_infection,no,no,no,no,us_nndss,no,not_zoonotic
+cronobacter_invasive_infection,no,no,no,no,us_nndss,no,benchmark_only_exotic
 cryptosporidiosis,no,no,no,no,eu_zoo;eu_hum;us_nndss,yes,
 cyclosporiasis,no,no,no,no,us_nndss,yes,
 cysticercosis,no,no,no,no,eu_zoo,yes,
