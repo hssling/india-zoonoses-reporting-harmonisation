@@ -16,7 +16,7 @@ import pandas as pd
 from zrh.capture import DERIVED_CSV_CAPTURES, LITERATURE_SOURCES
 from zrh.sources import recheck_items
 
-CUTOFF = date(2026, 12, 31)
+CUTOFF = date(2026, 12, 9)  # DEV-19 (was 2026-12-31)
 IST = timezone(timedelta(hours=5, minutes=30), "Asia/Kolkata")  # no daylight saving in India
 OUT_NAME = f"cutoff_recheck_{CUTOFF.isoformat()}.csv"
 COLUMNS = ["source_or_capture_id", "kind", "url", "old_sha256", "new_sha256", "status", "new_file", "affected_rows"]

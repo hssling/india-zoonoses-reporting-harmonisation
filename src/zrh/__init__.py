@@ -2,5 +2,5 @@
 from pathlib import Path
 
 SEED = 20261206
-CUTOFF = "2026-12-31"
+CUTOFF = "2026-12-09"  # DEV-19 (was 2026-12-31)
 REPO_ROOT = Path(__file__).resolve().parents[2]

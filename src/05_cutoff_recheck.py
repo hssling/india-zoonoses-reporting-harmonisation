@@ -2,7 +2,7 @@
 
 Run: python -I src/05_cutoff_recheck.py [--root <repo root>] [--dry-run]
 
-Refuses to run before 2026-12-31 (Asia/Kolkata) unless --dry-run. Writes data/cutoff_recheck_2026-12-31.csv
+Refuses to run before the cut-off 2026-12-09 (DEV-19; Asia/Kolkata) unless --dry-run. Writes data/cutoff_recheck_2026-12-09.csv
 (zrh.cutoff.COLUMNS) and saves each changed file's new bytes beside the archived one as <id>.cutoff.<ext>; the
 archived files are never replaced and an existing output file is never overwritten. --dry-run fetches and prints
 the summary but writes nothing. Each `changed` row needs a DEVIATIONS entry and re-extraction of its affected rows

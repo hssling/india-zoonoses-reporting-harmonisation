@@ -124,22 +124,22 @@ def test_affected_rows_exact_token():
 
 def test_refuses_before_cutoff(tmp_path):
     mod, root = _script(), _repo(tmp_path)
-    early = datetime(2026, 12, 30, 23, 59, tzinfo=IST)
-    with pytest.raises(SystemExit, match="2026-12-31"):
+    early = datetime(2026, 12, 8, 23, 59, tzinfo=IST)
+    with pytest.raises(SystemExit, match="2026-12-09"):
         mod.main(["--root", str(root)], now=early, fetcher=_fetcher)
-    assert not (root / "data" / "cutoff_recheck_2026-12-31.csv").exists()
+    assert not (root / "data" / "cutoff_recheck_2026-12-09.csv").exists()
     assert not (root / "data_raw" / "sources" / "s1.cutoff.pdf").exists()
     # --dry-run runs early and writes nothing
     assert mod.main(["--root", str(root), "--dry-run"], now=early, fetcher=_fetcher) == 0
-    assert not (root / "data" / "cutoff_recheck_2026-12-31.csv").exists()
+    assert not (root / "data" / "cutoff_recheck_2026-12-09.csv").exists()
     assert not (root / "data_raw" / "sources" / "s1.cutoff.pdf").exists()
 
 
 def test_runs_on_cutoff_in_kolkata_and_never_overwrites(tmp_path):
     mod, root = _script(), _repo(tmp_path)
-    utc_evening = datetime(2026, 12, 30, 19, 0, tzinfo=timezone.utc)  # 31 Dec 00:30 IST
+    utc_evening = datetime(2026, 12, 8, 19, 0, tzinfo=timezone.utc)  # 9 Dec 00:30 IST
     assert mod.main(["--root", str(root)], now=utc_evening, fetcher=_fetcher) == 0
-    out = root / "data" / "cutoff_recheck_2026-12-31.csv"
+    out = root / "data" / "cutoff_recheck_2026-12-09.csv"
     df = pd.read_csv(out, dtype=str, keep_default_na=False)
     assert list(df.columns) == COLUMNS and len(df) == 4
     with pytest.raises(SystemExit, match="exists"):
