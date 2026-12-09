@@ -26,6 +26,10 @@ STAGE_A_SOURCES = (
     "usda_nlrad_2026")
 STAGE_A_COLUMNS = ["source_id", "list_part", "printed_name", "pdf_page", "disease_id", "proposed_id", "extractor"]
 STAGE_A_EXTRACTORS = ("stageA_pass1", "stageA_pass2")
+# A6 version timeline (ADD-11): the superseded and draft lists coded with the stage A prompt and checker.
+A6_SOURCES = ("idsp_pform_casedef_legacy", "idsp_pform_casedef_2017", "idsp_lform_casedef_2017",
+              "dahd_draft_amendment_bill_2025")
+A6_EXTRACTORS = ("a6_pass1", "a6_pass2")
 PROPOSED_ID = re.compile(r"[a-z0-9]+(_[a-z0-9]+)*")
 CANDIDATES = "candidates.csv"
 NOTES = "notes.md"
@@ -292,11 +296,12 @@ def check_stage_a(folder: Path, root: Path) -> list[str]:
     return check_stage_a_detail(folder, root)[0]
 
 
-def check_stage_a_detail(folder: Path, root: Path) -> tuple[list[str], list[dict]]:
+def check_stage_a_detail(folder: Path, root: Path, sources: tuple = STAGE_A_SOURCES,
+                          extractors: tuple = STAGE_A_EXTRACTORS) -> tuple[list[str], list[dict]]:
     """(problems, ok_ocr rows) of one stage A pass folder. An ok_ocr row (csv_line, source_id, pdf_page,
     printed_name, reason) is a name found only on an OCR page or only under the OCR/layout tolerance (Task 4c,
     ruling P2-R34): not a problem, but listed for confirmation against the page image."""
-    full = check_stage_a_full(folder, root)
+    full = check_stage_a_full(folder, root, sources, extractors)
     return full["all_problems"], full["ok_ocr"]
 
 
@@ -304,7 +309,8 @@ REASON_CODES = {"ok": "", "ok_ocr: OCR page, exact": "exact_ocr", "ok_ocr: OCR p
                 "ok_ocr: text layer, layout tolerance": "layout"}
 
 
-def check_stage_a_full(folder: Path, root: Path) -> dict:
+def check_stage_a_full(folder: Path, root: Path, sources: tuple = STAGE_A_SOURCES,
+                       extractors: tuple = STAGE_A_EXTRACTORS) -> dict:
     """Everything the checker finds in one stage A pass folder (Task 4c fix round 2, ruling P2-R40):
     `all_problems` (every problem, in csv order, as `check_stage_a` gives them); `name_problems` (dicts csv_line,
     source_id, pdf_page, printed_name, problem: the printed name is not on its page, the only problem the page-image
@@ -338,11 +344,11 @@ def check_stage_a_full(folder: Path, root: Path) -> dict:
         return done(io_problems)
     if header != STAGE_A_COLUMNS:
         return done([f"{CANDIDATES} csv_line 1: header must be exactly {','.join(STAGE_A_COLUMNS)}"])
-    if folder.name not in STAGE_A_EXTRACTORS:
-        problems.append(f"{folder.name}: the folder must be named one of {' or '.join(STAGE_A_EXTRACTORS)}")
+    if folder.name not in extractors:
+        problems.append(f"{folder.name}: the folder must be named one of {' or '.join(extractors)}")
     pages: dict[tuple[str, int], dict[str, str] | str | None] = {}
     seen: dict[tuple[str, str, str, str], int] = {}
-    per_source = {s: 0 for s in STAGE_A_SOURCES}
+    per_source = {s: 0 for s in sources}
     for line, cells in rows:
         tag = f"{CANDIDATES} csv_line {line}"
         if len(cells) != len(STAGE_A_COLUMNS):
@@ -353,7 +359,7 @@ def check_stage_a_full(folder: Path, root: Path) -> dict:
         if r["extractor"] != folder.name:
             problems.append(f"{tag}: extractor {r['extractor']!r} must be the folder name {folder.name!r}")
         if sid not in per_source:
-            problems.append(f"{tag}: source_id {sid!r} is not one of the {len(STAGE_A_SOURCES)} stage A sources")
+            problems.append(f"{tag}: source_id {sid!r} is not one of the {len(sources)} sources of this stage")
         else:
             per_source[sid] += 1
         if not r["printed_name"].strip():

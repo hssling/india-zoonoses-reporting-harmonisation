@@ -376,3 +376,19 @@ def test_prompt_source_table_equals_stage_a_sources_in_order():
     text = (SRC.parent / "docs" / "UNIVERSE_STAGE_A_PROMPT.md").read_text(encoding="utf-8")
     ids = [m.group(1) for m in re.finditer(r"^\| `([a-z0-9_]+)` \|", text, flags=re.M)]
     assert tuple(ids) == STAGE_A_SOURCES
+
+
+def test_a6_folder_checked_against_a6_sources(tmp_path):
+    """ADD-11: an a6_pass folder is checked against the four A6 version sources, not the stage A sources."""
+    from zrh.stage_a import A6_SOURCES
+    root = _root(tmp_path)
+    for sid in A6_SOURCES:
+        d = root / "data_local" / "text" / sid
+        d.mkdir(parents=True)
+        (d / "p001.txt").write_text(PAGE, encoding="utf-8")
+    folder = _folder(root, "a6_pass1")
+    _write(folder, [_row(sid, extractor="a6_pass1") for sid in A6_SOURCES])
+    assert CHECKER.main([str(folder)], root=root) == 0
+    _write(folder, [_row(sid, extractor="a6_pass1") for sid in A6_SOURCES] +
+           [_row("jan_vishwas_act_2026", extractor="a6_pass1", name="Rabies", did="rabies")])
+    assert CHECKER.main([str(folder)], root=root) == 1
