@@ -14,7 +14,7 @@ import pandas as pd
 
 from zrh.quotes import normalise
 from zrh.reliability import blind_sample
-from zrh.schema import (ELEMENT_NOT_SUPPORTED, FACT_ELEMENTS, NOT_CLASSIFIED, RATINGS, check_fact_value,
+from zrh.schema import (ELEMENT_NOT_SUPPORTED, FACT_ELEMENTS, NOT_CLASSIFIED, RATINGS, STATE_STATUS, check_fact_value,
                         check_universe_value)
 from zrh.xlsafe import guard_author_file, safe_frame
 
@@ -294,6 +294,8 @@ def _author_value_problems(table: str, row: pd.Series, value: str) -> list[str]:
         return [f"{ELEMENT_NOT_SUPPORTED} is an entry for facts elements only (R25)"]
     if table == "ratings":
         return [] if value in RATINGS else [f"bad rating {value!r} (one of: {', '.join(RATINGS)})"]
+    if table == "state_matrix":  # Phase 3 (ADD-10): manual 11.1 statuses
+        return [] if value in STATE_STATUS else [f"bad status {value!r} (one of: {', '.join(STATE_STATUS)})"]
     return check_universe_value(row["column"], value)
 
 
@@ -321,7 +323,7 @@ def read_disagreement_workbook(path: Path, table: str) -> tuple[pd.DataFrame, pd
 
 def _read_author_sheets(path: Path, table: str, sheets: tuple[str, ...]) -> list[pd.DataFrame]:
     path = Path(path)
-    if table not in ("facts", "ratings", "universe"):
+    if table not in ("facts", "ratings", "universe", "state_matrix"):
         raise ValueError(f"no author workbook for table {table!r}")
     if not path.exists():
         raise ValueError(f"author workbook not found: {path}")

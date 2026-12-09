@@ -31,7 +31,7 @@ from zrh.workbook import (TABLE_KEYS, blind_blank_cells, compare_passes, read_bl
                           release_frames, write_disagreement_workbook)
 from zrh.xlsafe import safe_frame  # noqa: E402
 
-TABLES = ("facts", "ratings", "universe")
+TABLES = ("facts", "ratings", "universe", "state_matrix")  # state_matrix: Phase 3 (ADD-10)
 
 
 def _keys(df: pd.DataFrame, key: list[str]) -> list[tuple[str, ...]]:

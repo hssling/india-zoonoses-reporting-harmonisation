@@ -77,3 +77,21 @@ def test_other_files_and_missing_notes(tmp_path):
     (out / "notes.md").unlink()
     probs = " ".join(check_state_stage(out, root))
     assert "facts.csv is present" in probs and "notes.md" in probs
+
+
+def test_state_matrix_author_workbook_reads_statuses(tmp_path):
+    """ADD-10 / Phase 3: the State blind workbook is read under the closed STATE_STATUS list."""
+    import pandas as pd
+    import pytest
+    from zrh.workbook import read_blind_workbook
+    good = pd.DataFrame({"state": ["Goa", "Bihar"], "disease_id": ["rabies", "rabies"], "cited": ["s p3", " p"],
+                         "author_value": ["notified", "not_located"], "author_note": ["n", "n"],
+                         "decision_entry": ["author_direct", "author_direct"]})
+    p = tmp_path / "state_matrix_blind.xlsx"
+    good.to_excel(p, sheet_name="blind_sample", index=False)
+    assert list(read_blind_workbook(p, "state_matrix")["author_value"]) == ["notified", "not_located"]
+    bad = good.assign(author_value=["notified", "absent"])
+    q = tmp_path / "bad.xlsx"
+    bad.to_excel(q, sheet_name="blind_sample", index=False)
+    with pytest.raises(ValueError, match="absent"):
+        read_blind_workbook(q, "state_matrix")
