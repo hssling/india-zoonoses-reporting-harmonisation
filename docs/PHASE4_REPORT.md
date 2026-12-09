@@ -1,8 +1,6 @@
 # Study 12 Phase 4 report: advanced analyses, sensitivity, Table 1, figures
 
-Date: 9 Dec 2026. Status: **provisional**. Every number below changes if the cut-off re-check (plan section 9; on or
-after 31 Dec 2026) changes a source. After that re-check every script listed here is re-run unchanged. Nothing has
-been pushed. Plan: `nexus_studies/docs/superpowers/plans/2026-12-09-study12-phase4-advanced-analyses.md`. The frozen
+Date: 9 Dec 2026. Status: **final**. The cut-off was moved to 9 Dec 2026 (DEV-19); the author's State-matrix rulings were applied (DEV-20); the cut-off re-check ran on 9 Dec 2026 and changed no coded provision (DEV-21, `data/cutoff_recheck_2026-12-09.csv`, triage `data/cutoff_recheck_2026-12-09_triage.txt`). Every script listed here was then re-run unchanged and every data output was byte-identical, except the State layer (P4), which reflects DEV-20 (rabies notified 5, not located 31). The sections below were written before the re-check and keep their provisional labels as a record. Plan: `nexus_studies/docs/superpowers/plans/2026-12-09-study12-phase4-advanced-analyses.md`. The frozen
 inputs (`docs/ANALYSIS_PLAN.md`, `docs/CODING_MANUAL.md`, `src/zrh/rule.py`) were not edited. No p-values or intervals
 are reported (plan section 9).
 
