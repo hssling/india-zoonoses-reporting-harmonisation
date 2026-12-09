@@ -1,0 +1,33 @@
+{
+  "table": "state_matrix",
+  "entry_provenance": "author_direct; not blind (the workbook's cited column shows where an instrument was cited) - disclosed",
+  "blinding_documented": false,
+  "blind_sample": {
+    "n_units": 21,
+    "author_vs_pass1": {
+      "n_cells": 21,
+      "percent_agreement": 1.0,
+      "alpha_nominal": 1.0
+    },
+    "author_vs_pass2": {
+      "n_cells": 21,
+      "percent_agreement": 1.0,
+      "alpha_nominal": 1.0
+    },
+    "disagreeing_units": []
+  },
+  "disagreements": {
+    "n": 1
+  },
+  "cells_changed_by_author": 0,
+  "resolutions": [
+    {
+      "state": "Nagaland",
+      "disease_id": "rabies",
+      "status": "not_located",
+      "decided_by": "author",
+      "rationale": "author ruling 9 Dec 2026: the signed March 2022 notice (HFW-17/B-2/RAB/2014; state_nagaland_01 PDF p78, quote verified ok_ocr) declares human rabies notifiable but 'will come into force from the date of publication in Official Gazette'; the archived copy does not establish that publication, so the in-force status is unconfirmed (not located; not a legal absence). The five notified States/UTs carry no such condition (Goa and J&K Gazette-printed; HP and J&K in force at once; Meghalaya and Ladakh unconditional)",
+      "quote_check": "ok_ocr"
+    }
+  ]
+}
