@@ -1,0 +1,43 @@
+{
+  "label": "advanced (pre-specified)",
+  "plan_section": "section 5, A4",
+  "n_ranked": 51,
+  "n_no_scored_dimension": 39,
+  "n_d10_only_woah": 0,
+  "n_d10_only_ihr": 0,
+  "weights": {
+    "equal": 0.1,
+    "roc_order": [
+      1,
+      9,
+      4,
+      7,
+      6,
+      5,
+      3,
+      8,
+      2,
+      10
+    ],
+    "roc": {
+      "1": 0.2928968253968254,
+      "9": 0.1928968253968254,
+      "4": 0.1428968253968254,
+      "7": 0.10956349206349207,
+      "6": 0.08456349206349206,
+      "5": 0.06456349206349206,
+      "3": 0.047896825396825396,
+      "8": 0.03361111111111111,
+      "2": 0.021111111111111112,
+      "10": 0.01
+    },
+    "dirichlet": {
+      "draws": 10000,
+      "seed": 20261206,
+      "concentration": 1
+    }
+  },
+  "bottom_quintile": "index <= 20th percentile (linear) of the draw's indices over all ranked diseases, inclusive",
+  "median_index_equal": 0.05,
+  "median_index_roc": 0.005
+}

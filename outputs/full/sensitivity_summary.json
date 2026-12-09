@@ -1,0 +1,654 @@
+{
+  "plan_section": "5 (A5, S1-S3, S6; table R50)",
+  "status": "provisional (pre-cut-off)",
+  "note": "differences from the primary; no p-values or intervals (plan section 9)",
+  "variants": {
+    "A5": {
+      "repeats": [
+        "P2",
+        "A1"
+      ],
+      "n_in_scope": 55,
+      "entered": [],
+      "left": [
+        "american_foulbrood",
+        "avian_chlamydiosis",
+        "babesiosis",
+        "bovine_spongiform_encephalopathy",
+        "bovine_tuberculosis",
+        "camelpox",
+        "congenital_toxoplasmosis",
+        "congenital_zika_virus_disease",
+        "eastern_equine_encephalomyelitis",
+        "ebola_virus_disease",
+        "echinococcosis",
+        "edwardsiella_tarda_infection",
+        "enzootic_abortion_of_ewes",
+        "fowl_cholera",
+        "hantavirus_pulmonary_syndrome",
+        "lymphogranuloma_venereum",
+        "marburg_virus_disease",
+        "mers",
+        "mpox",
+        "new_world_screwworm",
+        "old_world_screwworm",
+        "pigeon_fever",
+        "plague",
+        "rift_valley_fever",
+        "staphylococcus_aureus_vrsa",
+        "strangles",
+        "swine_vesicular_disease",
+        "trichinellosis",
+        "trichomonosis",
+        "trypanosomosis",
+        "tularemia",
+        "venezuelan_equine_encephalomyelitis",
+        "vesicular_stomatitis",
+        "western_equine_encephalomyelitis",
+        "yellow_fever"
+      ],
+      "undecidable_rows": [],
+      "not_applied": [],
+      "P2_diff": {
+        "all": {
+          "both": -1,
+          "human_only": -5,
+          "animal_only": -21,
+          "neither": -8,
+          "n_in_scope": -35
+        },
+        "priority": {
+          "both": 0,
+          "human_only": -1,
+          "animal_only": 0,
+          "neither": 0,
+          "n_in_scope": -1
+        }
+      },
+      "A1_jaccard_diff": {
+        "india_human|india_animal": 0.1088,
+        "eu_human|eu_animal": 0.0755,
+        "us_human|us_animal": -0.0048,
+        "india_human|woah": 0.0875,
+        "india_human|ihr": -0.1376,
+        "india_human|eu_human": 0.0606,
+        "india_human|eu_animal": 0.0481,
+        "india_human|eu_zoonoses_directive": 0.0393,
+        "india_human|us_human": 0.0013,
+        "india_human|us_animal": 0.0879,
+        "india_animal|woah": 0.0389,
+        "india_animal|ihr": 0.0657,
+        "india_animal|eu_human": 0.0329,
+        "india_animal|eu_animal": -0.0238,
+        "india_animal|eu_zoonoses_directive": -0.0353,
+        "india_animal|us_human": -0.0048,
+        "india_animal|us_animal": -0.0182
+      },
+      "A1_india_human_vs_animal_jaccard": 0.2667,
+      "A1_conformity": {
+        "india_human": {
+          "woah": {
+            "both": 7,
+            "india_only": 13,
+            "benchmark_only": 9,
+            "neither": 26
+          },
+          "ihr": {
+            "both": 1,
+            "india_only": 19,
+            "benchmark_only": 1,
+            "neither": 34
+          },
+          "eu_human": {
+            "both": 13,
+            "india_only": 7,
+            "benchmark_only": 13,
+            "neither": 22
+          },
+          "eu_animal": {
+            "both": 5,
+            "india_only": 15,
+            "benchmark_only": 8,
+            "neither": 27
+          },
+          "eu_zoonoses_directive": {
+            "both": 5,
+            "india_only": 15,
+            "benchmark_only": 11,
+            "neither": 24
+          },
+          "us_human": {
+            "both": 13,
+            "india_only": 7,
+            "benchmark_only": 21,
+            "neither": 14
+          },
+          "us_animal": {
+            "both": 7,
+            "india_only": 13,
+            "benchmark_only": 11,
+            "neither": 24
+          }
+        },
+        "india_animal": {
+          "woah": {
+            "both": 16,
+            "india_only": 2,
+            "benchmark_only": 0,
+            "neither": 37
+          },
+          "ihr": {
+            "both": 2,
+            "india_only": 16,
+            "benchmark_only": 0,
+            "neither": 37
+          },
+          "eu_human": {
+            "both": 7,
+            "india_only": 11,
+            "benchmark_only": 19,
+            "neither": 18
+          },
+          "eu_animal": {
+            "both": 10,
+            "india_only": 8,
+            "benchmark_only": 3,
+            "neither": 34
+          },
+          "eu_zoonoses_directive": {
+            "both": 3,
+            "india_only": 15,
+            "benchmark_only": 13,
+            "neither": 24
+          },
+          "us_human": {
+            "both": 8,
+            "india_only": 10,
+            "benchmark_only": 26,
+            "neither": 11
+          },
+          "us_animal": {
+            "both": 16,
+            "india_only": 2,
+            "benchmark_only": 2,
+            "neither": 35
+          }
+        }
+      }
+    },
+    "S1a": {
+      "repeats": [
+        "P2",
+        "A1",
+        "A4",
+        "Table 1"
+      ],
+      "n_in_scope": 56,
+      "entered": [],
+      "left": [
+        "aeromonas_hydrophila_infection",
+        "anisakiasis",
+        "campylobacteriosis",
+        "chikungunya",
+        "chlamydia_trachomatis_infection",
+        "congenital_toxoplasmosis",
+        "congenital_zika_virus_disease",
+        "cryptosporidiosis",
+        "cyclosporiasis",
+        "dengue",
+        "edwardsiella_tarda_infection",
+        "ehrlichiosis",
+        "fowl_cholera",
+        "giardiasis",
+        "hepatitis_a",
+        "hepatitis_e",
+        "invasive_pneumococcal_disease",
+        "kyasanur_forest_disease",
+        "leprosy",
+        "listeriosis",
+        "lymphogranuloma_venereum",
+        "measles",
+        "pigeon_fever",
+        "scrub_typhus",
+        "shigellosis",
+        "spotted_fever_rickettsiosis",
+        "staphylococcus_aureus_infection",
+        "staphylococcus_aureus_visa",
+        "staphylococcus_aureus_vrsa",
+        "strangles",
+        "tetanus",
+        "toxoplasmosis",
+        "vibriosis",
+        "zika_virus_disease"
+      ],
+      "undecidable_rows": [
+        "cancer",
+        "candida_auris_screening",
+        "carbapenemase_producing_organisms_screening",
+        "foodborne_disease_outbreaks",
+        "lead_in_blood",
+        "nosocomial_infections",
+        "pesticide_related_illness",
+        "silicosis"
+      ],
+      "not_applied": [],
+      "P2_diff": {
+        "all": {
+          "both": 0,
+          "human_only": -9,
+          "animal_only": -3,
+          "neither": -22,
+          "n_in_scope": -34
+        },
+        "priority": {
+          "both": 0,
+          "human_only": -2,
+          "animal_only": 0,
+          "neither": 0,
+          "n_in_scope": -2
+        }
+      },
+      "A1_jaccard_diff": {
+        "india_human|india_animal": 0.0421,
+        "eu_human|eu_animal": 0.0482,
+        "us_human|us_animal": 0.0878,
+        "india_human|woah": 0.0322,
+        "india_human|ihr": 0.0926,
+        "india_human|eu_human": 0.0128,
+        "india_human|eu_animal": 0.041,
+        "india_human|eu_zoonoses_directive": 0.0319,
+        "india_human|us_human": 0.0592,
+        "india_human|us_animal": 0.0323,
+        "india_animal|woah": 0.0689,
+        "india_animal|ihr": 0.0033,
+        "india_animal|eu_human": 0.066,
+        "india_animal|eu_animal": 0.0641,
+        "india_animal|eu_zoonoses_directive": 0.0307,
+        "india_animal|us_human": 0.0933,
+        "india_animal|us_animal": 0.1049
+      },
+      "A1_india_human_vs_animal_jaccard": 0.2,
+      "A4": {
+        "n_ranked": 41,
+        "entered_not_rated": [],
+        "d1_rerated": [],
+        "index_changed": [],
+        "n_rank_changed": 40,
+        "max_abs_rank_change_equal": 3,
+        "ranked_in_primary_only": [
+          "aeromonas_hydrophila_infection",
+          "chikungunya",
+          "dengue",
+          "edwardsiella_tarda_infection",
+          "fowl_cholera",
+          "hepatitis_a",
+          "hepatitis_e",
+          "kyasanur_forest_disease",
+          "measles",
+          "scrub_typhus"
+        ],
+        "ranked_in_variant_only": []
+      },
+      "table1_not_run_blank_endemicity": [],
+      "table1_by_rule": {
+        "R1": 28,
+        "R3": 12,
+        "no_change": 7,
+        "R2": 6,
+        "host_not_classified": 3
+      },
+      "table1_changed": {
+        "aeromonas_hydrophila_infection": "no_change -> (absent)",
+        "anisakiasis": "R2 -> (absent)",
+        "campylobacteriosis": "R1 -> (absent)",
+        "chikungunya": "R2 -> (absent)",
+        "chlamydia_trachomatis_infection": "host_not_classified -> (absent)",
+        "congenital_toxoplasmosis": "R1 -> (absent)",
+        "congenital_zika_virus_disease": "R2 -> (absent)",
+        "cryptosporidiosis": "R1 -> (absent)",
+        "cyclosporiasis": "host_not_classified -> (absent)",
+        "dengue": "host_not_classified -> (absent)",
+        "edwardsiella_tarda_infection": "no_change -> (absent)",
+        "ehrlichiosis": "R1 -> (absent)",
+        "fowl_cholera": "no_change -> (absent)",
+        "giardiasis": "host_not_classified -> (absent)",
+        "hepatitis_a": "host_not_classified -> (absent)",
+        "hepatitis_e": "no_change -> (absent)",
+        "invasive_pneumococcal_disease": "host_not_classified -> (absent)",
+        "kyasanur_forest_disease": "no_change -> (absent)",
+        "leprosy": "host_not_classified -> (absent)",
+        "listeriosis": "R1 -> (absent)",
+        "lymphogranuloma_venereum": "host_not_classified -> (absent)",
+        "measles": "host_not_classified -> (absent)",
+        "pigeon_fever": "R1 -> (absent)",
+        "scrub_typhus": "R2 -> (absent)",
+        "shigellosis": "host_not_classified -> (absent)",
+        "spotted_fever_rickettsiosis": "host_not_classified -> (absent)",
+        "staphylococcus_aureus_infection": "R1 -> (absent)",
+        "staphylococcus_aureus_visa": "R1 -> (absent)",
+        "staphylococcus_aureus_vrsa": "R1 -> (absent)",
+        "strangles": "R1 -> (absent)",
+        "tetanus": "host_not_classified -> (absent)",
+        "toxoplasmosis": "R1 -> (absent)",
+        "vibriosis": "host_not_classified -> (absent)",
+        "zika_virus_disease": "R2 -> (absent)"
+      }
+    },
+    "S1b": {
+      "repeats": [
+        "P2",
+        "A1",
+        "A4",
+        "Table 1"
+      ],
+      "n_in_scope": 95,
+      "entered": [
+        "acute_hepatopancreatic_necrosis_disease",
+        "aujeszkys_disease",
+        "bovine_genital_campylobacteriosis",
+        "foot_and_mouth_disease",
+        "haemorrhagic_septicaemia"
+      ],
+      "left": [],
+      "undecidable_rows": [
+        "cancer",
+        "candida_auris_screening",
+        "carbapenemase_producing_organisms_screening",
+        "enzootic_bovine_leucosis",
+        "epizootic_haematopoietic_necrosis",
+        "epizootic_haemorrhagic_disease",
+        "epizootic_ulcerative_syndrome",
+        "foodborne_disease_outbreaks",
+        "infectious_bovine_rhinotracheitis",
+        "infectious_bursal_disease",
+        "lead_in_blood",
+        "nosocomial_infections",
+        "pesticide_related_illness",
+        "silicosis"
+      ],
+      "not_applied": [],
+      "P2_diff": {
+        "all": {
+          "both": 0,
+          "human_only": 0,
+          "animal_only": 5,
+          "neither": 0,
+          "n_in_scope": 5
+        },
+        "priority": {
+          "both": 0,
+          "human_only": 0,
+          "animal_only": 0,
+          "neither": 0,
+          "n_in_scope": 0
+        }
+      },
+      "A1_jaccard_diff": {
+        "india_human|india_animal": -0.0127,
+        "eu_human|eu_animal": -0.013,
+        "us_human|us_animal": -0.0117,
+        "india_human|woah": -0.0135,
+        "india_human|eu_animal": -0.008,
+        "india_human|us_animal": -0.0109,
+        "india_animal|woah": 0.0167,
+        "india_animal|ihr": -0.0046,
+        "india_animal|eu_human": -0.0113,
+        "india_animal|eu_animal": 0.0102,
+        "india_animal|eu_zoonoses_directive": -0.0114,
+        "india_animal|us_human": -0.0117,
+        "india_animal|us_animal": 0.0186
+      },
+      "A1_india_human_vs_animal_jaccard": 0.1452,
+      "A4": {
+        "n_ranked": 51,
+        "entered_not_rated": [
+          "acute_hepatopancreatic_necrosis_disease",
+          "aujeszkys_disease",
+          "bovine_genital_campylobacteriosis",
+          "foot_and_mouth_disease",
+          "haemorrhagic_septicaemia"
+        ],
+        "d1_rerated": [],
+        "index_changed": [],
+        "n_rank_changed": 0,
+        "max_abs_rank_change_equal": 0,
+        "ranked_in_primary_only": [],
+        "ranked_in_variant_only": []
+      },
+      "table1_not_run_blank_endemicity": [],
+      "table1_by_rule": {
+        "R1": 41,
+        "host_not_classified": 16,
+        "R3": 15,
+        "no_change": 12,
+        "R2": 11
+      },
+      "table1_changed": {
+        "acute_hepatopancreatic_necrosis_disease": "(absent) -> R3",
+        "aujeszkys_disease": "(absent) -> R3",
+        "bovine_genital_campylobacteriosis": "(absent) -> R3",
+        "foot_and_mouth_disease": "(absent) -> R1",
+        "haemorrhagic_septicaemia": "(absent) -> R1"
+      }
+    },
+    "S2": {
+      "repeats": [
+        "P2",
+        "A1",
+        "A4",
+        "Table 1"
+      ],
+      "n_in_scope": 91,
+      "entered": [
+        "chandipura_virus_disease"
+      ],
+      "left": [],
+      "undecidable_rows": [],
+      "not_applied": [],
+      "P2_diff": {
+        "all": {
+          "both": 0,
+          "human_only": 1,
+          "animal_only": 0,
+          "neither": 0,
+          "n_in_scope": 1
+        },
+        "priority": {
+          "both": 0,
+          "human_only": 0,
+          "animal_only": 0,
+          "neither": 0,
+          "n_in_scope": 0
+        }
+      },
+      "A1_jaccard_diff": {
+        "india_human|india_animal": -0.0027,
+        "india_human|woah": -0.0029,
+        "india_human|ihr": -0.0066,
+        "india_human|eu_human": -0.0072,
+        "india_human|eu_animal": -0.0028,
+        "india_human|eu_zoonoses_directive": -0.0029,
+        "india_human|us_human": -0.0054,
+        "india_human|us_animal": -0.0023
+      },
+      "A1_india_human_vs_animal_jaccard": 0.1552,
+      "A4": {
+        "n_ranked": 51,
+        "entered_not_rated": [
+          "chandipura_virus_disease"
+        ],
+        "d1_rerated": [],
+        "index_changed": [],
+        "n_rank_changed": 0,
+        "max_abs_rank_change_equal": 0,
+        "ranked_in_primary_only": [],
+        "ranked_in_variant_only": []
+      },
+      "table1_not_run_blank_endemicity": [],
+      "table1_by_rule": {
+        "R1": 39,
+        "host_not_classified": 16,
+        "no_change": 13,
+        "R3": 12,
+        "R2": 11
+      },
+      "table1_changed": {
+        "chandipura_virus_disease": "(absent) -> no_change"
+      }
+    },
+    "S3": {
+      "repeats": [
+        "P2",
+        "A1",
+        "A4",
+        "Table 1"
+      ],
+      "n_in_scope": 88,
+      "entered": [],
+      "left": [
+        "avian_influenza",
+        "equine_influenza"
+      ],
+      "undecidable_rows": [],
+      "not_applied": [],
+      "P2_diff": {
+        "all": {
+          "both": 1,
+          "human_only": -1,
+          "animal_only": -1,
+          "neither": -1,
+          "n_in_scope": -2
+        },
+        "priority": {
+          "both": 0,
+          "human_only": 0,
+          "animal_only": -1,
+          "neither": 0,
+          "n_in_scope": -1
+        }
+      },
+      "A1_jaccard_diff": {
+        "india_human|india_animal": 0.0207,
+        "eu_human|eu_animal": -0.0162,
+        "us_human|us_animal": -0.0086,
+        "india_human|woah": 0.0062,
+        "india_human|ihr": 0.0071,
+        "india_human|eu_human": 0.0076,
+        "india_human|eu_animal": 0.0029,
+        "india_human|us_human": 0.0056,
+        "india_human|us_animal": 0.0049,
+        "india_animal|woah": -0.05,
+        "india_animal|ihr": -0.0227,
+        "india_animal|eu_human": 0.0212,
+        "india_animal|eu_animal": -0.0227,
+        "india_animal|eu_zoonoses_directive": 0.0444,
+        "india_animal|us_human": 0.0025,
+        "india_animal|us_animal": -0.0455
+      },
+      "A1_india_human_vs_animal_jaccard": 0.1786,
+      "A4": {
+        "n_ranked": 49,
+        "entered_not_rated": [],
+        "d1_rerated": [
+          {
+            "disease_id": "influenza",
+            "dimension": 1,
+            "primary": "not_aligned",
+            "S3": "partly_aligned"
+          }
+        ],
+        "index_changed": [
+          "influenza"
+        ],
+        "n_rank_changed": 15,
+        "max_abs_rank_change_equal": 25,
+        "ranked_in_primary_only": [
+          "avian_influenza",
+          "equine_influenza"
+        ],
+        "ranked_in_variant_only": []
+      },
+      "table1_not_run_blank_endemicity": [],
+      "table1_by_rule": {
+        "R1": 37,
+        "host_not_classified": 16,
+        "no_change": 12,
+        "R3": 12,
+        "R2": 11
+      },
+      "table1_changed": {
+        "avian_influenza": "R1 -> (absent)",
+        "equine_influenza": "R1 -> (absent)"
+      }
+    },
+    "S6": {
+      "repeats": [
+        "P2",
+        "A1",
+        "A4",
+        "Table 1"
+      ],
+      "n_in_scope": 89,
+      "entered": [
+        "leishmaniasis_merged_S6"
+      ],
+      "left": [
+        "kala_azar",
+        "leishmaniosis"
+      ],
+      "undecidable_rows": [],
+      "not_applied": [
+        "bovine_tuberculosis + human tuberculosis: no national human tuberculosis notification instrument is registered (plan S6 condition)"
+      ],
+      "P2_diff": {
+        "all": {
+          "both": 1,
+          "human_only": -1,
+          "animal_only": -1,
+          "neither": 0,
+          "n_in_scope": -1
+        },
+        "priority": {
+          "both": 0,
+          "human_only": 0,
+          "animal_only": 0,
+          "neither": 0,
+          "n_in_scope": 0
+        }
+      },
+      "A1_jaccard_diff": {
+        "india_human|india_animal": 0.0207,
+        "india_human|woah": 0.0226,
+        "india_human|us_animal": 0.02
+      },
+      "A1_india_human_vs_animal_jaccard": 0.1786,
+      "A4": {
+        "n_ranked": 50,
+        "entered_not_rated": [
+          "leishmaniasis_merged_S6"
+        ],
+        "d1_rerated": [],
+        "index_changed": [],
+        "n_rank_changed": 11,
+        "max_abs_rank_change_equal": 1,
+        "ranked_in_primary_only": [
+          "leishmaniosis"
+        ],
+        "ranked_in_variant_only": []
+      },
+      "table1_not_run_blank_endemicity": [],
+      "table1_by_rule": {
+        "R1": 39,
+        "host_not_classified": 16,
+        "R3": 12,
+        "no_change": 11,
+        "R2": 11
+      },
+      "table1_changed": {
+        "kala_azar": "no_change -> (absent)",
+        "leishmaniasis_merged_S6": "(absent) -> R1",
+        "leishmaniosis": "R1 -> (absent)"
+      }
+    }
+  }
+}

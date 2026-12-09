@@ -1,0 +1,122 @@
+{
+  "label": "advanced (pre-specified)",
+  "plan_section": "5 A2 (R42, R43, R47, R49, R54, R56)",
+  "null_label": "structural permutation share, not a sampling inference",
+  "systems": {
+    "india": {
+      "nodes": [
+        "idsp_p",
+        "idsp_l",
+        "animal_schedule"
+      ],
+      "sectors": [
+        "human",
+        "human",
+        "animal"
+      ],
+      "n_in_scope_diseases": {
+        "idsp_p": 20,
+        "idsp_l": 26,
+        "animal_schedule": 40
+      },
+      "edges": [
+        {
+          "a": "idsp_p",
+          "b": "idsp_l",
+          "jaccard": 0.7692307692307693
+        },
+        {
+          "a": "idsp_p",
+          "b": "animal_schedule",
+          "jaccard": 0.1320754716981132
+        },
+        {
+          "a": "idsp_l",
+          "b": "animal_schedule",
+          "jaccard": 0.15789473684210525
+        }
+      ],
+      "q_obs": -0.03747313434938013,
+      "n_labellings": 3,
+      "method": "exact_enumeration",
+      "null_values": [
+        -0.36204121597065275,
+        -0.3830807389530781,
+        -0.03747313434938013
+      ],
+      "k": 1,
+      "share": 0.3333333333333333,
+      "label": "structural permutation share, not a sampling inference",
+      "plan_section": "5 A2",
+      "notes": "With 3 nodes (3 distinct labellings) the result is near-uninformative [R49, R56]; it is a statement about structure, not sampling."
+    },
+    "eu": {
+      "nodes": [
+        "eu_human",
+        "eu_zoonoses_directive",
+        "eu_animal"
+      ],
+      "sectors": [
+        "human",
+        "animal",
+        "animal"
+      ],
+      "n_in_scope_diseases": {
+        "eu_human": 34,
+        "eu_zoonoses_directive": 20,
+        "eu_animal": 26
+      },
+      "edges": [
+        {
+          "a": "eu_human",
+          "b": "eu_zoonoses_directive",
+          "jaccard": 0.2857142857142857
+        },
+        {
+          "a": "eu_human",
+          "b": "eu_animal",
+          "jaccard": 0.22448979591836735
+        },
+        {
+          "a": "eu_zoonoses_directive",
+          "b": "eu_animal",
+          "jaccard": 0.24324324324324326
+        }
+      ],
+      "q_obs": -0.22927255519422757,
+      "n_labellings": 3,
+      "method": "exact_enumeration",
+      "null_values": [
+        -0.19269050288431241,
+        -0.24643694706627592,
+        -0.22927255519422757
+      ],
+      "k": 2,
+      "share": 0.6666666666666666,
+      "label": "structural permutation share, not a sampling inference",
+      "plan_section": "5 A2",
+      "notes": "With 3 nodes (3 distinct labellings) the result is near-uninformative [R49, R56]; it is a statement about structure, not sampling."
+    },
+    "us": {
+      "nodes": [
+        "us_nndss",
+        "us_nlrad"
+      ],
+      "n_in_scope_diseases": {
+        "us_nndss": 49,
+        "us_nlrad": 40
+      },
+      "nndss_nlrad_jaccard": 0.18666666666666668,
+      "edges": [
+        {
+          "a": "us_nndss",
+          "b": "us_nlrad",
+          "jaccard": 0.18666666666666668
+        }
+      ],
+      "label": "Jaccard index of two lists; Q is the constant -0.5 with two nodes and is not reported [R49]",
+      "plan_section": "5 A2",
+      "notes": "No Q and no null for the US (R49)."
+    }
+  }
+}

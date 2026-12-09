@@ -1,0 +1,8 @@
+system,a,b,jaccard
+india,idsp_p,idsp_l,0.7692
+india,idsp_p,animal_schedule,0.1321
+india,idsp_l,animal_schedule,0.1579
+eu,eu_human,eu_zoonoses_directive,0.2857
+eu,eu_human,eu_animal,0.2245
+eu,eu_zoonoses_directive,eu_animal,0.2432
+us,us_nndss,us_nlrad,0.1867

@@ -1,0 +1,30 @@
+{
+  "label": "advanced (pre-specified)",
+  "plan_section": "5 A3 (R44, R53, R57; manual 7.1)",
+  "n_priority_diseases": 10,
+  "n_element_rows": 50,
+  "element_score_counts": {
+    "0": 40,
+    "0.5": 7,
+    "excluded_both_none": 2,
+    "1": 1
+  },
+  "n_ratings_inconsistent_with_elements": 0,
+  "tfidf": {
+    "n_computable": 2,
+    "n_not_computable": 8,
+    "cosines": {
+      "anthrax": "not computable",
+      "avian_influenza": "0.5334",
+      "brucellosis": "not computable",
+      "crimean_congo_haemorrhagic_fever": "not computable",
+      "dengue": "not computable",
+      "japanese_encephalitis": "not computable",
+      "leptospirosis": "not computable",
+      "plague": "not computable",
+      "rabies": "0.5806",
+      "scrub_typhus": "not computable"
+    },
+    "note": "TF-IDF is exploratory and secondary (plan A3); no p-value or interval."
+  }
+}

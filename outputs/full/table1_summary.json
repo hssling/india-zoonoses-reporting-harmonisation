@@ -1,0 +1,68 @@
+{
+  "plan_section": "7",
+  "status": "provisional (pre-cut-off)",
+  "n_overrides": 0,
+  "literal": {
+    "n": 90,
+    "by_rule": {
+      "R1": 39,
+      "host_not_classified": 16,
+      "no_change": 12,
+      "R3": 12,
+      "R2": 11
+    },
+    "by_recommendation": {
+      "notifiable_both": 39,
+      "no_change": 28,
+      "notifiable_human_plus_wildlife_instrument": 11,
+      "keep_animal_border_listing": 8,
+      "keep_animal_border_listing_plus_human_immediate": 4
+    },
+    "by_gap": {
+      "none": 49,
+      "human_side_unlisted": 23,
+      "both_sides_unlisted": 17,
+      "animal_side_unlisted": 1
+    }
+  },
+  "as_wildlife_vector_only": {
+    "n": 90,
+    "by_rule": {
+      "R1": 39,
+      "R2": 27,
+      "R3": 12,
+      "no_change": 12
+    },
+    "by_recommendation": {
+      "notifiable_both": 39,
+      "notifiable_human_plus_wildlife_instrument": 27,
+      "no_change": 12,
+      "keep_animal_border_listing": 8,
+      "keep_animal_border_listing_plus_human_immediate": 4
+    },
+    "by_gap": {
+      "none": 37,
+      "human_side_unlisted": 35,
+      "both_sides_unlisted": 17,
+      "animal_side_unlisted": 1
+    }
+  },
+  "differ_between_readings": [
+    "borreliosis",
+    "chlamydia_trachomatis_infection",
+    "covid_19",
+    "cyclosporiasis",
+    "dengue",
+    "giardiasis",
+    "hepatitis_a",
+    "invasive_pneumococcal_disease",
+    "leprosy",
+    "lymphogranuloma_venereum",
+    "measles",
+    "melioidosis",
+    "shigellosis",
+    "spotted_fever_rickettsiosis",
+    "tetanus",
+    "vibriosis"
+  ]
+}

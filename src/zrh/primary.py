@@ -18,6 +18,9 @@ from zrh.schema import (DIMENSIONS, ENDEMICITY, HOST_STRATA, NO_BENCHMARK, NOT_C
 
 LIST_COLUMNS = ("on_priority", "on_idsp_p", "on_idsp_l", "on_animal_schedule")
 EXCLUSION_REASONS = ("not_zoonotic", "syndrome_or_slot", "benchmark_only_exotic")
+# Reasons a sensitivity variant (zrh.sensitivity.variant_universe, plan section 5) writes; accepted only on a universe
+# that carries attrs["variant"], so the adjudicated universe can never hold them.
+VARIANT_EXCLUSION_REASONS = ("not_endemic_A5", "merged_S3", "merged_S6", "not_classified")
 # DEVIATIONS DEV-16 (author decision, 8 Dec 2026): in the full run an in-scope disease whose host_stratum the
 # author reviewed and left `not_classified` (stored blank, manual 9.1) is treated as G2 treats
 # `wildlife_vector_only`. "stop" (default; the pilot, plan section 7) refuses it; "exempt" (10_primary --run full)
@@ -76,8 +79,9 @@ def _check_universe(universe: pd.DataFrame, host_unclassified: str = "stop") -> 
         if bad:
             raise ValueError(f"not_classified: {col} is not yes/no for {bad[:5]}")
     out = universe["in_scope"] == "no"
+    reasons = EXCLUSION_REASONS + (VARIANT_EXCLUSION_REASONS if universe.attrs.get("variant") else ())
     bad = [f"{r.disease_id}.exclusion_reason={r.exclusion_reason!r}" for r in universe[out].itertuples()
-           if r.exclusion_reason not in EXCLUSION_REASONS]
+           if r.exclusion_reason not in reasons]
     bad += [f"{r.disease_id}.exclusion_reason={r.exclusion_reason!r} (in scope: must be empty)"
             for r in universe[~out].itertuples() if r.exclusion_reason != ""]
     if bad:

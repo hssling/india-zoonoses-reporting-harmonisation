@@ -1,0 +1,11 @@
+disease_id,n_pages_human,n_pages_animal,n_missing_pages_human,n_missing_pages_animal,cosine
+anthrax,2,0,0,0,not computable
+avian_influenza,2,3,0,0,0.5334
+brucellosis,2,0,0,0,not computable
+crimean_congo_haemorrhagic_fever,2,0,0,0,not computable
+dengue,2,0,0,0,not computable
+japanese_encephalitis,2,0,0,0,not computable
+leptospirosis,2,0,0,0,not computable
+plague,2,0,0,0,not computable
+rabies,2,1,0,0,0.5806
+scrub_typhus,2,0,0,0,not computable

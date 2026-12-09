@@ -1,0 +1,901 @@
+disease_id,dimension,rating,rationale,extractor,adjudication
+aeromonas_hydrophila_infection,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass1,agreed
+aeromonas_hydrophila_infection,10,not_applicable,H=absent; A=route:national_route; rule=D10; H_conf=skipped; A_conf=skipped,pass1,agreed
+aeromonas_hydrophila_infection,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass1,agreed
+aeromonas_hydrophila_infection,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""Every owner, any other person, non-governmental organisation or local authority, in-charge of any animal,""; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""Every Veterinarian shall, on receipt of a report under sub-section (1), or otherwise, if he has reason to believe that any animal is infected with a scheduled disease,""",pass1,agreed
+aeromonas_hydrophila_infection,4,not_aligned,H=absent; A=immediate; rule=G4,pass1,agreed
+aeromonas_hydrophila_infection,5,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+aeromonas_hydrophila_infection,6,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+aeromonas_hydrophila_infection,7,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+aeromonas_hydrophila_infection,8,not_aligned,H=absent; A=unit:individual_case+outbreak; rule=G4; link=planned_link,pass1,author_recheck
+aeromonas_hydrophila_infection,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1,agreed
+american_foulbrood,1,not_aligned,H=absent; A=schedule:listed_restricted; rule=G4,pass1,agreed
+american_foulbrood,10,partly_aligned,"H=absent; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass1,agreed
+american_foulbrood,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass1,agreed
+american_foulbrood,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""Every owner, any other person, non-governmental organisation or local authority, in-charge of any animal,""; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""Every Veterinarian shall, on receipt of a report under sub-section (1), or otherwise, if he has reason to believe that any animal is infected with a scheduled disease,""",pass1,agreed
+american_foulbrood,4,not_aligned,H=absent; A=immediate; rule=G4,pass1,agreed
+american_foulbrood,5,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+american_foulbrood,6,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+american_foulbrood,7,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+american_foulbrood,8,not_aligned,H=absent; A=unit:individual_case+outbreak; rule=G4; link=planned_link,pass1,author_recheck
+american_foulbrood,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1,agreed
+anisakiasis,1,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+anisakiasis,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1,agreed
+anisakiasis,2,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+anisakiasis,3,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+anisakiasis,4,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+anisakiasis,5,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+anisakiasis,6,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+anisakiasis,7,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+anisakiasis,8,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+anisakiasis,9,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+anthrax,1,aligned,"H=idsp_p:listed,idsp_l:listed; A=schedule:listed; rule=D1",pass1,agreed
+anthrax,10,partly_aligned,"H=route:national_route; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass1,agreed
+anthrax,2,partly_aligned,H=executive_instrument; A=statute_names_disease; rule=D2,pass1,agreed
+anthrax,3,not_aligned,"H=institution:own_sector_authority,laboratory:own_sector_authority; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=D3; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""Every owner, any other person, non-governmental organisation or local authority, in-charge of any animal,""; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""Every Veterinarian shall, on receipt of a report under sub-section (1), or otherwise, if he has reason to believe that any animal is infected with a scheduled disease,""",pass1,agreed
+anthrax,4,aligned,H=immediate; A=immediate; rule=D4,pass1,agreed
+anthrax,5,not_aligned,H=tier:confirmed+probable; A=absent; rule=G4,pass1,agreed
+anthrax,6,not_aligned,"H=clinical:constitutional+fever+gastrointestinal+haemorrhagic+lymph_node+other_sign+respiratory+skin_or_mucosa,epi_link:animal_product+infected_animal_or_herd; A=absent; rule=G4; cite=idsp_pform_casedef_2024 p9 ""Gastrointestinal anthrax: There are two clinical forms of intestinal anthrax - Symptoms include nausea, vomiting, fever, abdominal pain, hematemesis, bloody diarrhea and ascites.""; cite=idsp_pform_casedef_2024 p9 ""Pulmonary (inhalation): brief prodrome resembling acute respiratory illness, rapid onset of hypoxia, dyspnea and high temperature.""",pass1,agreed
+anthrax,7,not_aligned,"H=specimen:other_specimen,test:culture+microscopy+nucleic_acid+other_test; A=absent; rule=G4",pass1,author_recheck
+anthrax,8,partly_aligned,"H=unit:aggregate_count+individual_case+outbreak,platform:ihip; A=unit:individual_case+outbreak; rule=D8; link=planned_link; cite=ncdc_technical_guidance_zoonotic_disease p66 ""Outbreak should be reported under the existing monitoring system""; cite=pcicda_act_2009 p3 ""(2) The Village Officer shall visit the area falling within his jurisdiction for reporting any outbreak of the disease.""; lower_rank=dahd_lhdcp_operational_guidelines_2025 p38",pass1,agreed
+anthrax,9,partly_aligned,H=mandatory; A=absent; rule=D9; H_conf=conforms; A_conf=does_not,pass1,agreed
+avian_chlamydiosis,1,not_aligned,H=absent; A=schedule:listed_restricted; rule=G4,pass1,agreed
+avian_chlamydiosis,10,partly_aligned,"H=absent; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass1,agreed
+avian_chlamydiosis,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass1,agreed
+avian_chlamydiosis,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""Every owner, any other person, non-governmental organisation or local authority, in-charge of any animal,""; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""Every Veterinarian shall, on receipt of a report under sub-section (1), or otherwise, if he has reason to believe that any animal is infected with a scheduled disease,""",pass1,agreed
+avian_chlamydiosis,4,not_aligned,H=absent; A=immediate; rule=G4,pass1,agreed
+avian_chlamydiosis,5,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+avian_chlamydiosis,6,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+avian_chlamydiosis,7,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+avian_chlamydiosis,8,not_aligned,H=absent; A=unit:individual_case+outbreak; rule=G4; link=planned_link,pass1,author_recheck
+avian_chlamydiosis,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1,agreed
+avian_influenza,1,not_aligned,H=absent; A=schedule:listed_restricted; rule=G4,pass1,agreed
+avian_influenza,10,partly_aligned,"H=obligation:applies,route:international_route; A=obligation:applies,route:national_route; rule=D10; H_conf=conforms; A_conf=partly; lower_rank=dahd_avian_influenza_action_plan_2021 p21",pass1,agreed
+avian_influenza,2,partly_aligned,H=executive_instrument; A=statute_names_disease; rule=D2,author,author
+avian_influenza,3,not_determinable,"H=unlocated; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G3; unlocated: ncdc_technical_guidance_zoonotic_disease p37 places the duty on the local surveillance authority, which fits no reporter code of manual 6.3, and p66 names no reporter; not_transferred=idsp_tot_manual_2020 p41; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""Every owner, any other person, non-governmental organisation or local authority, in-charge of any animal,""; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""report the matter to the Veterinary Officer, State Government and Central Government in such form and manner as may be prescribed by the Central Government""",author,author
+avian_influenza,4,not_determinable,"H=unlocated; A=immediate; rule=G3; no time limit for the human first report at rank 3 (ncdc_technical_guidance_zoonotic_disease p37, p66; ncdc_cd_alert_avian_influenza_h5n1); not_transferred=idsp_tot_manual_2020 p41",author,author
+avian_influenza,5,partly_aligned,H=tier:confirmed+probable+suspected; A=tier:confirmed+suspected; rule=D5,pass1,agreed
+avian_influenza,6,not_aligned,"H=clinical:fever+musculoskeletal+other_sign+respiratory,epi_link:human_case+infected_animal_or_herd; A=absent; rule=G4",pass1,agreed
+avian_influenza,7,partly_aligned,"H=specimen:blood+secretion_or_swab+tissue,test:antibody_single+culture+nucleic_acid; A=specimen:blood+faeces+secretion_or_swab+tissue,test:animal_inoculation+nucleic_acid; rule=D7",pass1,author_recheck
+avian_influenza,8,partly_aligned,"H=platform:ihip,unit:individual_case+outbreak; A=unit:individual_case+outbreak; rule=D8; link=planned_link",author,author_recheck
+avian_influenza,9,partly_aligned,H=discretionary; A=mandatory; rule=D9; H_conf=partly; A_conf=conforms,pass1,agreed
+babesiosis,1,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+babesiosis,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1,agreed
+babesiosis,2,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+babesiosis,3,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+babesiosis,4,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+babesiosis,5,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+babesiosis,6,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+babesiosis,7,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+babesiosis,8,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+babesiosis,9,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+borreliosis,1,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+borreliosis,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1,agreed
+borreliosis,2,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+borreliosis,3,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+borreliosis,4,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+borreliosis,5,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+borreliosis,6,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+borreliosis,7,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+borreliosis,8,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+borreliosis,9,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+bovine_babesiosis,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass1,agreed
+bovine_babesiosis,10,partly_aligned,"H=absent; A=obligation:applies,route:national_route; rule=D10; H_conf=skipped; A_conf=partly",pass1,agreed
+bovine_babesiosis,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass1,agreed
+bovine_babesiosis,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""Every owner, any other person, non-governmental organisation or local authority, in-charge of any animal,""; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""report the matter to the Veterinary Officer, State Government and Central Government in such form and manner as may be prescribed by the Central Government""",pass1,agreed
+bovine_babesiosis,4,not_aligned,H=absent; A=immediate; rule=G4,pass1,agreed
+bovine_babesiosis,5,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+bovine_babesiosis,6,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+bovine_babesiosis,7,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+bovine_babesiosis,8,not_aligned,H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located,pass1,agreed
+bovine_babesiosis,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1,agreed
+bovine_spongiform_encephalopathy,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass1,agreed
+bovine_spongiform_encephalopathy,10,partly_aligned,"H=absent; A=obligation:applies,route:national_route; rule=D10; H_conf=skipped; A_conf=partly",pass1,agreed
+bovine_spongiform_encephalopathy,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass1,agreed
+bovine_spongiform_encephalopathy,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""Every owner, any other person, non-governmental organisation or local authority, in-charge of any animal,""; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""report the matter to the Veterinary Officer, State Government and Central Government in such form and manner as may be prescribed by the Central Government""",pass1,agreed
+bovine_spongiform_encephalopathy,4,not_aligned,H=absent; A=immediate; rule=G4,pass1,agreed
+bovine_spongiform_encephalopathy,5,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+bovine_spongiform_encephalopathy,6,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+bovine_spongiform_encephalopathy,7,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+bovine_spongiform_encephalopathy,8,not_aligned,H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located,pass1,agreed
+bovine_spongiform_encephalopathy,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1,agreed
+bovine_tuberculosis,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass1,agreed
+bovine_tuberculosis,10,partly_aligned,"H=absent; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass1,agreed
+bovine_tuberculosis,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass1,agreed
+bovine_tuberculosis,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4",pass1,agreed
+bovine_tuberculosis,4,not_aligned,H=absent; A=immediate; rule=G4,pass1,agreed
+bovine_tuberculosis,5,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+bovine_tuberculosis,6,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+bovine_tuberculosis,7,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+bovine_tuberculosis,8,not_aligned,H=absent; A=unit:individual_case+outbreak; rule=G4; link=planned_link,pass1,author_recheck
+bovine_tuberculosis,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1,agreed
+brucellosis,1,aligned,"H=idsp_p:listed,idsp_l:listed; A=schedule:listed; rule=D1",pass1,agreed
+brucellosis,10,partly_aligned,"H=route:national_route; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly; lower_rank=dahd_lhdcp_operational_guidelines_2025 p14",pass1,agreed
+brucellosis,2,partly_aligned,H=executive_instrument; A=statute_names_disease; rule=D2,pass1,agreed
+brucellosis,3,not_aligned,"H=institution:own_sector_authority,laboratory:own_sector_authority; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=D3",pass1,agreed
+brucellosis,4,aligned,"H=immediate; A=immediate; rule=D4; cite=ncdc_sssz_operational_guidelines_2023 p29 ""To ensure updating of laboratory confirmed cases of zoonotic diseases on IDSP/IHIP portal in L form on real time basis""",pass1,agreed
+brucellosis,5,not_aligned,"H=tier:confirmed+probable; A=absent; rule=G4; cite=idsp_pform_casedef_2024 p8 ""Brucellosis An illness characterized by acute or insidious onset of fever with any of the following""",pass1,agreed
+brucellosis,6,not_aligned,"H=clinical:constitutional+fever+musculoskeletal+neurological+other_sign+reproductive+visceral,epi_link:animal_contact+animal_product; A=absent; rule=G4; cite=idsp_pform_casedef_2024 p8 ""endocarditis, orchitis/ epididymitis, hepatomegaly, splenomegaly""",pass1,agreed
+brucellosis,7,not_aligned,"H=specimen:blood,test:antibody_paired+antibody_single+culture+nucleic_acid; A=absent; rule=G4; cite=idsp_lform_casedef_2024 p12 ""High titre of IgM antibodies in ELISA""; cite=idsp_lform_casedef_2024 p12 ""Seroconversion on ELISA in paired serology""",pass1,agreed
+brucellosis,8,partly_aligned,"H=unit:aggregate_count+individual_case+outbreak,platform:ihip; A=unit:individual_case+outbreak; rule=D8; link=planned_link; cite=ncdc_sssz_operational_guidelines_2023 p25 ""Quarterly Report Consolidated report about number of cases enrolled/positive""; cite=ncdc_technical_guidance_zoonotic_disease p66 ""Outbreak should be reported under the existing monitoring system""; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""which he or it has reason to believe to be infective of a scheduled disease shall report the fact""; lower_rank=dahd_lhdcp_operational_guidelines_2025 p14",pass1,agreed
+brucellosis,9,partly_aligned,H=mandatory; A=absent; rule=D9; H_conf=conforms; A_conf=does_not,pass1,agreed
+camelpox,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass1,agreed
+camelpox,10,partly_aligned,"H=absent; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass1,agreed
+camelpox,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass1,agreed
+camelpox,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4",pass1,agreed
+camelpox,4,not_aligned,H=absent; A=immediate; rule=G4,pass1,agreed
+camelpox,5,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+camelpox,6,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+camelpox,7,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+camelpox,8,not_aligned,H=absent; A=unit:individual_case+outbreak; rule=G4; link=planned_link,pass1,author_recheck
+camelpox,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1,agreed
+campylobacteriosis,1,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+campylobacteriosis,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1,agreed
+campylobacteriosis,2,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+campylobacteriosis,3,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+campylobacteriosis,4,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+campylobacteriosis,5,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+campylobacteriosis,6,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+campylobacteriosis,7,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+campylobacteriosis,8,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+campylobacteriosis,9,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+chikungunya,1,not_aligned,"H=idsp_p:listed,idsp_l:listed; A=absent; rule=G4",pass1,agreed
+chikungunya,10,not_applicable,H=route:national_route; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1,agreed
+chikungunya,2,not_aligned,H=executive_instrument; A=absent; rule=G4,pass1,agreed
+chikungunya,3,not_aligned,H=laboratory:local_body+own_sector_authority; A=absent; rule=G4,pass1,agreed
+chikungunya,4,not_aligned,H=weekly; A=absent; rule=G4,pass1,agreed
+chikungunya,5,not_aligned,"H=tier:confirmed+probable; A=absent; rule=G4; cite=idsp_pform_casedef_2024 p5 ""Chikungunya A patient meeting the clinical criteria only""",pass1,agreed
+chikungunya,6,not_aligned,"H=clinical:fever+musculoskeletal+skin_or_mucosa,epi_link:area_or_travel; A=absent; rule=G4",pass1,agreed
+chikungunya,7,not_aligned,"H=specimen:blood,test:antibody_paired+antibody_single+culture+nucleic_acid; A=absent; rule=G4; cite=idsp_lform_casedef_2024 p8 ""Presence of virus specific IgM antibodies in single serum sample""; cite=idsp_lform_casedef_2024 p8 ""Four-fold increase in IgG values in samples collected at least three weeks apart""",pass1,agreed
+chikungunya,8,not_aligned,"H=unit:aggregate_count+individual_case+outbreak,platform:ihip+other_named_system+paper_or_email; A=absent; rule=G4; link=none_located; cite=idsp_tot_manual_2020 p38 ""Weekly reporting of outbreaks based on analysis of information gathered through indicator and event based surveillance""; cite=idsp_tot_manual_2020 p82 ""IDSP-IHIP is a near real time, case based surveillance platform.""; cite=idsp_tot_manual_2020 p51 ""the filled hard copy of S, P and L form from each RU under the District has to reach District surveillance Unit""",pass1,agreed
+chikungunya,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1,agreed
+chlamydia_trachomatis_infection,1,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+chlamydia_trachomatis_infection,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1,agreed
+chlamydia_trachomatis_infection,2,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+chlamydia_trachomatis_infection,3,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+chlamydia_trachomatis_infection,4,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+chlamydia_trachomatis_infection,5,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+chlamydia_trachomatis_infection,6,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+chlamydia_trachomatis_infection,7,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+chlamydia_trachomatis_infection,8,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+chlamydia_trachomatis_infection,9,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+congenital_toxoplasmosis,1,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+congenital_toxoplasmosis,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1,agreed
+congenital_toxoplasmosis,2,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+congenital_toxoplasmosis,3,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+congenital_toxoplasmosis,4,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+congenital_toxoplasmosis,5,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+congenital_toxoplasmosis,6,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+congenital_toxoplasmosis,7,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+congenital_toxoplasmosis,8,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+congenital_toxoplasmosis,9,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+congenital_zika_virus_disease,1,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+congenital_zika_virus_disease,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1,agreed
+congenital_zika_virus_disease,2,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+congenital_zika_virus_disease,3,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+congenital_zika_virus_disease,4,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+congenital_zika_virus_disease,5,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+congenital_zika_virus_disease,6,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+congenital_zika_virus_disease,7,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+congenital_zika_virus_disease,8,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+congenital_zika_virus_disease,9,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+covid_19,1,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+covid_19,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1,agreed
+covid_19,2,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+covid_19,3,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+covid_19,4,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+covid_19,5,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+covid_19,6,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+covid_19,7,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+covid_19,8,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+covid_19,9,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+crimean_congo_haemorrhagic_fever,1,aligned,"H=idsp_p:listed,idsp_l:listed; A=schedule:listed; rule=D1",pass1,agreed
+crimean_congo_haemorrhagic_fever,10,partly_aligned,"H=route:national_route; A=obligation:applies,route:national_route; rule=D10; H_conf=skipped; A_conf=partly",pass1,agreed
+crimean_congo_haemorrhagic_fever,2,partly_aligned,H=executive_instrument; A=statute_names_disease; rule=D2,pass1,agreed
+crimean_congo_haemorrhagic_fever,3,partly_aligned,"H=laboratory:own_sector_authority,owner_or_public:own_sector_authority; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=D3",author,author_recheck
+crimean_congo_haemorrhagic_fever,4,not_aligned,H=immediate; A=none; rule=D4,author,author_recheck
+crimean_congo_haemorrhagic_fever,5,not_aligned,"H=tier:confirmed+probable+suspected; A=absent; rule=G4; cite=idsp_lform_casedef_2024 p12 ""27. CCHF (Crimean Congo Hemorrhagic Fever) A presumptive case with""",pass1,agreed
+crimean_congo_haemorrhagic_fever,6,not_aligned,"H=clinical:constitutional+fever+gastrointestinal+haemorrhagic+musculoskeletal,epi_link:area_or_travel+human_case+infected_animal_or_herd+vector; A=absent; rule=G4; cite=idsp_pform_casedef_2024 p9 ""A suspected CCHF case* with any two type of hemorrhagic manifestations: • Petechiae, purpuric rash, rhinorrhagia, hematemesis, hemoptysis, gastrointestinal hemorrhage, gingival hemorrhage,""",pass1,agreed
+crimean_congo_haemorrhagic_fever,7,not_aligned,"H=specimen:other_specimen,test:antibody_paired+antibody_single+culture+nucleic_acid; A=absent; rule=G4",pass1,author_recheck
+crimean_congo_haemorrhagic_fever,8,partly_aligned,"H=platform:ihip,unit:aggregate_count+individual_case+outbreak; A=unit:individual_case+outbreak; rule=D8; link=planned_link",pass1,author_recheck
+crimean_congo_haemorrhagic_fever,9,partly_aligned,H=discretionary; A=absent; rule=D9; H_conf=partly; A_conf=does_not,pass1,agreed
+cryptosporidiosis,1,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+cryptosporidiosis,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1,agreed
+cryptosporidiosis,2,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+cryptosporidiosis,3,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+cryptosporidiosis,4,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+cryptosporidiosis,5,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+cryptosporidiosis,6,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+cryptosporidiosis,7,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+cryptosporidiosis,8,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+cryptosporidiosis,9,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+cyclosporiasis,1,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+cyclosporiasis,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1,agreed
+cyclosporiasis,2,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+cyclosporiasis,3,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+cyclosporiasis,4,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+cyclosporiasis,5,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+cyclosporiasis,6,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+cyclosporiasis,7,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+cyclosporiasis,8,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+cyclosporiasis,9,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+cysticercosis,1,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+cysticercosis,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1,agreed
+cysticercosis,2,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+cysticercosis,3,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+cysticercosis,4,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+cysticercosis,5,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+cysticercosis,6,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+cysticercosis,7,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+cysticercosis,8,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+cysticercosis,9,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+dengue,1,not_aligned,"H=idsp_p:listed,idsp_l:listed; A=absent; rule=G4",pass1,agreed
+dengue,10,aligned,"H=route:international_route,obligation:applies; A=absent; rule=D10; H_conf=conforms; A_conf=skipped",pass1,agreed
+dengue,2,not_aligned,H=executive_instrument; A=absent; rule=G4,pass1,agreed
+dengue,3,not_aligned,H=laboratory:local_body+own_sector_authority; A=absent; rule=G4; lower_rank=idsp_tot_manual_2020 p52,pass1,agreed
+dengue,4,not_aligned,H=weekly; A=absent; rule=G4,pass1,agreed
+dengue,5,not_aligned,"H=tier:confirmed+probable; A=absent; rule=G4; cite=idsp_lform_casedef_2024 p8 ""Dengue A case compatible with the clinical description""",pass1,agreed
+dengue,6,not_aligned,"H=clinical:constitutional+fever+haemorrhagic+musculoskeletal+other_sign+skin_or_mucosa,epi_link:human_case; A=absent; rule=G4",pass1,agreed
+dengue,7,not_aligned,"H=specimen:blood,test:antibody_paired+antibody_single+antigen_detection+culture+nucleic_acid; A=absent; rule=G4",pass1,agreed
+dengue,8,not_aligned,"H=unit:individual_case+outbreak,platform:ihip; A=absent; rule=G4; link=planned_link; cite=ncdc_technical_guidance_zoonotic_disease p74 ""Line listing of human cases and animal cases""",pass1,agreed
+dengue,9,partly_aligned,H=mandatory; A=absent; rule=D9; H_conf=conforms; A_conf=does_not,pass1,agreed
+eastern_equine_encephalomyelitis,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass1,agreed
+eastern_equine_encephalomyelitis,10,partly_aligned,"H=absent; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass1,agreed
+eastern_equine_encephalomyelitis,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass1,agreed
+eastern_equine_encephalomyelitis,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4",pass1,agreed
+eastern_equine_encephalomyelitis,4,not_aligned,H=absent; A=immediate; rule=G4,pass1,agreed
+eastern_equine_encephalomyelitis,5,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+eastern_equine_encephalomyelitis,6,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+eastern_equine_encephalomyelitis,7,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+eastern_equine_encephalomyelitis,8,not_aligned,"H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""shall report the fact to the Village Officer or village panchayat in-charge""",pass1,agreed
+eastern_equine_encephalomyelitis,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1,agreed
+ebola_virus_disease,1,not_aligned,"H=idsp_p:listed,idsp_l:listed; A=absent; rule=G4",pass1,agreed
+ebola_virus_disease,10,aligned,"H=obligation:applies,route:international_route; A=absent; rule=D10; H_conf=conforms; A_conf=skipped",author,author
+ebola_virus_disease,2,not_aligned,H=executive_instrument; A=absent; rule=G4,pass1,agreed
+ebola_virus_disease,3,not_aligned,H=owner_or_public:own_sector_authority; A=absent; rule=G4,pass1,agreed
+ebola_virus_disease,4,not_aligned,H=immediate; A=absent; rule=G4,pass1,agreed
+ebola_virus_disease,5,not_aligned,H=tier:confirmed+probable; A=absent; rule=G4; lower_rank=ncdc_cd_alert_ebola_2022 p4,pass1,agreed
+ebola_virus_disease,6,not_aligned,"H=clinical:constitutional+fever+gastrointestinal+haemorrhagic+musculoskeletal+ocular+other_sign+respiratory+sudden_death,epi_link:area_or_travel+human_case; A=absent; rule=G4",pass1,agreed
+ebola_virus_disease,7,not_aligned,H=test:antibody_single+culture+nucleic_acid; A=absent; rule=G4; lower_rank=ncdc_zdphi_manual_2025 p134,pass1,agreed
+ebola_virus_disease,8,not_determinable,"H=unlocated; A=absent; rule=G3; link=none_located; not_transferred=idsp_tot_manual_2020 p41; not_transferred=ncdc_technical_guidance_zoonotic_disease p15; no unit or platform provision names Ebola at ranks 2-3, and generic provisions do not carry over (manual 2.3 M1)",pass1,agreed
+ebola_virus_disease,9,not_determinable,H=unlocated; A=absent; rule=D9; H_conf=undetermined; A_conf=does_not; not_transferred=idsp_tot_manual_2020 p180; not_transferred=ncdc_technical_guidance_zoonotic_disease p15; generic zoonoses cross-notification provisions do not carry over (manual 2.3 M1),pass1,agreed
+echinococcosis,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass1,agreed
+echinococcosis,10,partly_aligned,"H=absent; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass1,agreed
+echinococcosis,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass1,agreed
+echinococcosis,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4",pass1,agreed
+echinococcosis,4,not_aligned,H=absent; A=immediate; rule=G4,author,author_recheck
+echinococcosis,5,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+echinococcosis,6,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+echinococcosis,7,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+echinococcosis,8,not_aligned,"H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located; cite=pcicda_act_2009 p3 ""The Village Officer shall visit the area falling within his jurisdiction for reporting any outbreak of the disease.""",pass1,agreed
+echinococcosis,9,not_determinable,"H=unlocated; A=absent; rule=D9; H_conf=undetermined; A_conf=does_not; not_transferred=idsp_tot_manual_2020 p180; not_transferred=ncdc_technical_guidance_zoonotic_disease p101; echinococcosis is named in a zoonoses sentence, not as an entry, so the zoonoses cross-sector provisions do not carry over (manual 2.3 M1)",pass1,agreed
+edwardsiella_tarda_infection,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass1,agreed
+edwardsiella_tarda_infection,10,not_applicable,H=absent; A=route:national_route; rule=D10; H_conf=skipped; A_conf=skipped,pass1,agreed
+edwardsiella_tarda_infection,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass1,agreed
+edwardsiella_tarda_infection,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4",pass1,agreed
+edwardsiella_tarda_infection,4,not_aligned,H=absent; A=immediate; rule=G4,author,author_recheck
+edwardsiella_tarda_infection,5,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+edwardsiella_tarda_infection,6,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+edwardsiella_tarda_infection,7,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+edwardsiella_tarda_infection,8,not_aligned,"H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located; cite=pcicda_act_2009 p3 ""The Village Officer shall visit the area falling within his jurisdiction for reporting any outbreak of the disease.""",pass1,agreed
+edwardsiella_tarda_infection,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1,agreed
+ehrlichiosis,1,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+ehrlichiosis,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1,agreed
+ehrlichiosis,2,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+ehrlichiosis,3,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+ehrlichiosis,4,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+ehrlichiosis,5,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+ehrlichiosis,6,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+ehrlichiosis,7,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+ehrlichiosis,8,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+ehrlichiosis,9,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+enzootic_abortion_of_ewes,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass1,agreed
+enzootic_abortion_of_ewes,10,partly_aligned,"H=absent; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass1,agreed
+enzootic_abortion_of_ewes,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass1,agreed
+enzootic_abortion_of_ewes,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4",pass1,agreed
+enzootic_abortion_of_ewes,4,not_aligned,H=absent; A=immediate; rule=G4,author,author_recheck
+enzootic_abortion_of_ewes,5,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+enzootic_abortion_of_ewes,6,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+enzootic_abortion_of_ewes,7,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+enzootic_abortion_of_ewes,8,not_aligned,"H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located; cite=pcicda_act_2009 p3 ""The Village Officer shall visit the area falling within his jurisdiction for reporting any outbreak of the disease.""",pass1,agreed
+enzootic_abortion_of_ewes,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1,agreed
+equine_influenza,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass1,agreed
+equine_influenza,10,partly_aligned,"H=absent; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass1,agreed
+equine_influenza,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass1,agreed
+equine_influenza,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4",pass1,agreed
+equine_influenza,4,not_aligned,H=absent; A=immediate; rule=G4,pass1,agreed
+equine_influenza,5,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+equine_influenza,6,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+equine_influenza,7,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+equine_influenza,8,not_aligned,H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located,pass1,agreed
+equine_influenza,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1,agreed
+fowl_cholera,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass1,agreed
+fowl_cholera,10,not_applicable,H=absent; A=route:national_route; rule=D10; H_conf=skipped; A_conf=skipped,pass1,agreed
+fowl_cholera,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass1,agreed
+fowl_cholera,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4",pass1,agreed
+fowl_cholera,4,not_aligned,H=absent; A=immediate; rule=G4,pass1,agreed
+fowl_cholera,5,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+fowl_cholera,6,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+fowl_cholera,7,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+fowl_cholera,8,not_aligned,H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located,pass1,agreed
+fowl_cholera,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1,agreed
+giardiasis,1,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+giardiasis,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1,agreed
+giardiasis,2,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+giardiasis,3,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+giardiasis,4,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+giardiasis,5,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+giardiasis,6,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+giardiasis,7,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+giardiasis,8,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+giardiasis,9,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+glanders,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass1,agreed
+glanders,10,partly_aligned,"H=absent; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass1,agreed
+glanders,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass1,agreed
+glanders,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4",pass1,agreed
+glanders,4,not_aligned,H=absent; A=immediate; rule=G4,pass1,agreed
+glanders,5,not_aligned,H=absent; A=tier:confirmed+suspected; rule=G4,pass1,agreed
+glanders,6,not_aligned,"H=absent; A=clinical:other_sign,epi_link:infected_animal_or_herd+other_link; rule=G4",pass1,agreed
+glanders,7,not_aligned,"H=absent; A=specimen:blood+secretion_or_swab+tissue,test:antibody_single+antigen_detection+culture+nucleic_acid; rule=G4",pass1,agreed
+glanders,8,not_aligned,H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located; lower_rank=dahd_glanders_action_plan_2025 p11,pass1,agreed
+glanders,9,partly_aligned,H=absent; A=mandatory; rule=D9; H_conf=does_not; A_conf=conforms,pass1,agreed
+hantavirus_pulmonary_syndrome,1,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+hantavirus_pulmonary_syndrome,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1,agreed
+hantavirus_pulmonary_syndrome,2,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+hantavirus_pulmonary_syndrome,3,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+hantavirus_pulmonary_syndrome,4,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+hantavirus_pulmonary_syndrome,5,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+hantavirus_pulmonary_syndrome,6,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+hantavirus_pulmonary_syndrome,7,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+hantavirus_pulmonary_syndrome,8,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+hantavirus_pulmonary_syndrome,9,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+hepatitis_a,1,not_aligned,H=idsp_l:listed; A=absent; rule=G4,pass1,agreed
+hepatitis_a,10,not_applicable,H=route:national_route; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1,agreed
+hepatitis_a,2,not_aligned,H=executive_instrument; A=absent; rule=G4,pass1,agreed
+hepatitis_a,3,not_aligned,"H=institution:own_sector_authority,laboratory:own_sector_authority,practitioner:own_sector_authority; A=absent; rule=G4",pass1,author_recheck
+hepatitis_a,4,not_aligned,H=weekly; A=absent; rule=G4,pass1,agreed
+hepatitis_a,5,not_aligned,H=tier:confirmed+probable; A=absent; rule=G4,pass1,agreed
+hepatitis_a,6,not_aligned,H=clinical:visceral; A=absent; rule=G4,pass1,agreed
+hepatitis_a,7,not_aligned,"H=specimen:blood,test:antibody_single; A=absent; rule=G4",pass1,agreed
+hepatitis_a,8,not_aligned,"H=platform:ihip+other_named_system+paper_or_email,unit:aggregate_count+individual_case+outbreak; A=absent; rule=G4; link=planned_link",pass1,author_recheck
+hepatitis_a,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1,agreed
+hepatitis_e,1,not_aligned,H=idsp_l:listed; A=absent; rule=G4,pass1,agreed
+hepatitis_e,10,not_applicable,H=route:national_route; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1,agreed
+hepatitis_e,2,not_aligned,H=executive_instrument; A=absent; rule=G4,pass1,agreed
+hepatitis_e,3,not_aligned,"H=institution:own_sector_authority,laboratory:own_sector_authority,practitioner:own_sector_authority; A=absent; rule=G4",pass1,author_recheck
+hepatitis_e,4,not_aligned,H=weekly; A=absent; rule=G4,pass1,agreed
+hepatitis_e,5,not_aligned,H=tier:confirmed+probable; A=absent; rule=G4,pass1,agreed
+hepatitis_e,6,not_aligned,H=clinical:visceral; A=absent; rule=G4,pass1,agreed
+hepatitis_e,7,not_aligned,"H=specimen:blood,test:antibody_single; A=absent; rule=G4",pass1,agreed
+hepatitis_e,8,not_aligned,"H=platform:ihip+other_named_system+paper_or_email,unit:aggregate_count+individual_case+outbreak; A=absent; rule=G4; link=planned_link",pass1,author_recheck
+hepatitis_e,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1,agreed
+influenza,1,not_aligned,H=idsp_l:listed; A=absent; rule=G4,pass1,agreed
+influenza,10,not_applicable,H=route:national_route; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1,agreed
+influenza,2,not_aligned,H=executive_instrument; A=absent; rule=G4,pass1,agreed
+influenza,3,not_aligned,"H=institution:own_sector_authority,laboratory:own_sector_authority,practitioner:own_sector_authority; A=absent; rule=G4",pass1,author_recheck
+influenza,4,not_aligned,H=weekly; A=absent; rule=G4,pass1,agreed
+influenza,5,not_aligned,H=tier:confirmed+probable; A=absent; rule=G4,pass1,agreed
+influenza,6,not_aligned,"H=clinical:fever+respiratory; A=absent; rule=G4; cite=idsp_lform_casedef_2024 p1 ""Influenza A presumptive case of ILI or SARI with""",pass1,agreed
+influenza,7,not_aligned,H=test:nucleic_acid; A=absent; rule=G4,pass1,agreed
+influenza,8,not_aligned,"H=platform:ihip+other_named_system+paper_or_email,unit:aggregate_count+individual_case+outbreak; A=absent; rule=G4; link=planned_link",pass1,author_recheck
+influenza,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1,agreed
+invasive_pneumococcal_disease,1,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+invasive_pneumococcal_disease,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1,agreed
+invasive_pneumococcal_disease,2,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+invasive_pneumococcal_disease,3,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+invasive_pneumococcal_disease,4,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+invasive_pneumococcal_disease,5,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+invasive_pneumococcal_disease,6,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+invasive_pneumococcal_disease,7,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+invasive_pneumococcal_disease,8,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+invasive_pneumococcal_disease,9,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+japanese_encephalitis,1,aligned,H=idsp_l:listed; A=schedule:listed; rule=D1,pass1,agreed
+japanese_encephalitis,10,partly_aligned,"H=route:national_route; A=obligation:applies,route:national_route; rule=D10; H_conf=skipped; A_conf=partly",pass1,agreed
+japanese_encephalitis,2,partly_aligned,H=executive_instrument; A=statute_names_disease; rule=D2,pass1,agreed
+japanese_encephalitis,3,partly_aligned,"H=institution:own_sector_authority,practitioner:own_sector_authority; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=D3; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""report the matter to the Veterinary Officer, State Government and Central Government in such form and manner as may be prescribed by the Central Government""",pass1,agreed
+japanese_encephalitis,4,aligned,H=immediate; A=immediate; rule=D4,author,author
+japanese_encephalitis,5,not_aligned,H=tier:confirmed+suspected; A=absent; rule=G4,pass1,agreed
+japanese_encephalitis,6,not_aligned,"H=clinical:fever+neurological; A=absent; rule=G4; cite=idsp_lform_casedef_2024 p9 ""Every AES is a Suspect case of JE and it has to be laboratory confirmed""",pass1,agreed
+japanese_encephalitis,7,not_aligned,"H=specimen:blood+csf+tissue,test:antibody_paired+antibody_single+antigen_detection+culture+nucleic_acid; A=absent; rule=G4; cite=idsp_lform_casedef_2024 p9 ""Virus isolation from brain tissue""; cite=idsp_lform_casedef_2024 p9 ""Fourfold difference in IgM antibody titre in paired sera""; cite=idsp_lform_casedef_2024 p9 ""Presence of IgM antibody in serum and/ or CSF to JE Virus""",pass1,agreed
+japanese_encephalitis,8,partly_aligned,"H=platform:ihip,unit:aggregate_count+individual_case+outbreak; A=unit:individual_case+outbreak; rule=D8; link=planned_link",pass1,author_recheck
+japanese_encephalitis,9,partly_aligned,H=discretionary; A=absent; rule=D9; H_conf=partly; A_conf=does_not; lower_rank=idsp_tot_manual_2020 p181,author,author
+kala_azar,1,not_aligned,"H=idsp_p:listed,idsp_l:listed; A=absent; rule=G4",pass1,agreed
+kala_azar,10,not_applicable,H=route:national_route; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1,agreed
+kala_azar,2,not_aligned,H=executive_instrument; A=absent; rule=G4,pass1,agreed
+kala_azar,3,not_aligned,H=institution:own_sector_authority; A=absent; rule=G4,pass1,agreed
+kala_azar,4,not_aligned,H=longer_than_weekly; A=absent; rule=G4,pass1,agreed
+kala_azar,5,not_aligned,H=tier:confirmed+probable; A=absent; rule=G4,pass1,agreed
+kala_azar,6,not_aligned,"H=clinical:fever+visceral,epi_link:area_or_travel; A=absent; rule=G4",pass1,agreed
+kala_azar,7,not_aligned,"H=specimen:tissue,test:microscopy+nucleic_acid+other_test; A=absent; rule=G4; cite=idsp_lform_casedef_2024 p9 ""Polymerase Chain Reaction (PCR) OR""; cite=idsp_lform_casedef_2024 p9 ""Rapid diagnostic test (RDT) OR""",pass1,agreed
+kala_azar,8,not_aligned,"H=unit:aggregate_count+individual_case,platform:paper_or_email; A=absent; rule=G4; link=none_located; cite=ncvbdc_kalaazar_operational_guidelines_2015 p20 ""Number of cases of Kala-azar diagnosed on the basis of clinical case definition and""",pass1,agreed
+kala_azar,9,not_determinable,H=unlocated; A=absent; rule=D9; H_conf=undetermined; A_conf=does_not; not_transferred=ncdc_technical_guidance_zoonotic_disease p35,author,author
+kyasanur_forest_disease,1,not_aligned,"H=idsp_p:listed,idsp_l:listed; A=absent; rule=G4",pass1,agreed
+kyasanur_forest_disease,10,not_applicable,H=route:national_route; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1,agreed
+kyasanur_forest_disease,2,not_aligned,H=executive_instrument; A=absent; rule=G4,pass1,agreed
+kyasanur_forest_disease,3,not_aligned,"H=institution:own_sector_authority,owner_or_public:other_sector_authority+own_sector_authority; A=absent; rule=G4",pass1,author_recheck
+kyasanur_forest_disease,4,not_aligned,H=immediate; A=absent; rule=G4,pass1,agreed
+kyasanur_forest_disease,5,not_aligned,H=tier:confirmed+probable; A=absent; rule=G4,pass1,agreed
+kyasanur_forest_disease,6,not_aligned,"H=clinical:constitutional+fever+gastrointestinal+haemorrhagic+musculoskeletal+neurological,epi_link:area_or_travel+vector; A=absent; rule=G4; cite=idsp_pform_casedef_2024 p10 ""A patient presenting with acute onset of high grade fever with:""; cite=idsp_pform_casedef_2024 p10 ""History of exposure to tick bite.""",pass1,agreed
+kyasanur_forest_disease,7,not_aligned,"H=specimen:blood+tissue,test:antibody_single+culture+nucleic_acid; A=absent; rule=G4; cite=idsp_lform_casedef_2024 p13 ""Positive for immunoglobulin M (IgM) enzyme-linked immunosorbent assay (ELISA) for KFD""; cite=idsp_lform_casedef_2024 p13 ""Isolation of KFDV in cell culture or in a mouse model from blood or tissues""",pass1,agreed
+kyasanur_forest_disease,8,not_aligned,"H=unit:aggregate_count+individual_case,platform:ihip; A=absent; rule=G4; link=planned_link; cite=ncdc_sssz_operational_guidelines_2023 p25 ""Consolidated report about number of cases enrolled/positive""",pass1,agreed
+kyasanur_forest_disease,9,partly_aligned,H=mandatory; A=absent; rule=D9; H_conf=conforms; A_conf=does_not,pass1,author_recheck
+leishmaniosis,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass1,agreed
+leishmaniosis,10,partly_aligned,"H=absent; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass1,agreed
+leishmaniosis,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass1,agreed
+leishmaniosis,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""report the matter to the Veterinary Officer, State Government and Central Government in such form and manner as may be prescribed by the Central Government""",pass1,agreed
+leishmaniosis,4,not_aligned,H=absent; A=immediate; rule=G4,pass1,agreed
+leishmaniosis,5,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+leishmaniosis,6,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+leishmaniosis,7,not_aligned,"H=specimen:blood+tissue+urine,test:antibody_single+antigen_detection+culture+microscopy+nucleic_acid; A=absent; rule=G4; cite=ncdc_zdphi_manual_2025 p159 ""KAtex is highly useful for the detection of VL in the urine sample""; cite=ncdc_zdphi_manual_2025 p158 ""For culture isolation of the causative agent, various culture media""; cite=ncdc_zdphi_manual_2025 p159 ""The indirect fluorescent antibody (IFA) test, direct agglutination test (DAT)""; cite=ncdc_zdphi_manual_2025 p159 ""Antigen detection is considered to be more specific than antibody-based""; cite=ncdc_zdphi_manual_2025 p159 ""The conventional polymerase chain reaction (PCR) and its variations""",pass1,agreed
+leishmaniosis,8,not_aligned,"H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located; cite=pcicda_act_2009 p3 ""The Village Officer shall visit the area falling within his jurisdiction for reporting any outbreak of the disease.""",pass1,agreed
+leishmaniosis,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1,agreed
+leprosy,1,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+leprosy,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1,agreed
+leprosy,2,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+leprosy,3,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+leprosy,4,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+leprosy,5,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+leprosy,6,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+leprosy,7,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+leprosy,8,not_applicable,H=absent; A=absent; rule=G1; link=none_located,pass1,agreed
+leprosy,9,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+leptospirosis,1,aligned,"H=idsp_p:listed,idsp_l:listed; A=schedule:listed; rule=D1",pass1,agreed
+leptospirosis,10,not_applicable,H=route:international_route; A=route:national_route; rule=D10; H_conf=skipped; A_conf=skipped,pass1,agreed
+leptospirosis,2,partly_aligned,H=executive_instrument; A=statute_names_disease; rule=D2,pass1,agreed
+leptospirosis,3,partly_aligned,"H=institution:own_sector_authority,practitioner:own_sector_authority; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=D3; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""report the matter to the Veterinary Officer, State Government and Central Government in such form and manner as may be prescribed by the Central Government""",pass1,agreed
+leptospirosis,4,aligned,H=immediate; A=immediate; rule=D4,pass1,agreed
+leptospirosis,5,not_aligned,"H=tier:confirmed+probable; A=absent; rule=G4; cite=idsp_pform_casedef_2024 p7 ""Leptospirosis A person having acute febrile illness with""",pass1,agreed
+leptospirosis,6,not_aligned,"H=clinical:constitutional+fever+gastrointestinal+haemorrhagic+musculoskeletal+neurological+ocular+other_sign+visceral,epi_link:environment+infected_animal_or_herd; A=absent; rule=G4",pass1,agreed
+leptospirosis,7,not_aligned,"H=specimen:blood,test:antibody_paired+antibody_single+culture+nucleic_acid; A=absent; rule=G4; cite=idsp_lform_casedef_2024 p11 ""High titre of IgM antibodies in ELISA""; cite=idsp_lform_casedef_2024 p11 ""Four-fold or greater rise or persistent titre""",pass1,agreed
+leptospirosis,8,partly_aligned,"H=platform:ihip+other_named_system,unit:aggregate_count+individual_case+outbreak; A=unit:individual_case+outbreak; rule=D8; link=planned_link",pass1,author_recheck
+leptospirosis,9,partly_aligned,H=mandatory; A=absent; rule=D9; H_conf=conforms; A_conf=does_not,pass1,agreed
+listeriosis,1,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+listeriosis,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1,agreed
+listeriosis,2,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+listeriosis,3,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+listeriosis,4,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+listeriosis,5,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+listeriosis,6,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+listeriosis,7,not_applicable,"H=specimen:aborted_material+blood+csf+faeces+other_specimen+secretion_or_swab,test:culture; A=absent; rule=G1",pass1,agreed
+listeriosis,8,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+listeriosis,9,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+lyme_disease,1,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+lyme_disease,10,not_applicable,H=route:national_route; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1,agreed
+lyme_disease,2,not_applicable,H=executive_instrument; A=absent; rule=G1,pass1,agreed
+lyme_disease,3,not_applicable,H=institution:own_sector_authority; A=absent; rule=G1,pass1,agreed
+lyme_disease,4,not_applicable,H=immediate; A=absent; rule=G1,pass1,agreed
+lyme_disease,5,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+lyme_disease,6,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+lyme_disease,7,not_applicable,"H=specimen:blood+csf+tissue+urine,test:antibody_paired+antibody_single+nucleic_acid; A=absent; rule=G1; cite=ncdc_zdphi_manual_2025 p176 ""serologic evidence of infection is best obtained by testing of paired acute- and convalescent-phase serum samples""; cite=ncdc_sssz_operational_guidelines_2023 p22 ""Lyme Disease Immunoblot and NAAT""",pass1,agreed
+lyme_disease,8,not_applicable,"H=unit:aggregate_count+individual_case,platform:ihip; A=absent; rule=G1; link=none_located",pass1,agreed
+lyme_disease,9,not_applicable,H=discretionary; A=absent; rule=G1,pass1,agreed
+lymphogranuloma_venereum,1,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+lymphogranuloma_venereum,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1,agreed
+lymphogranuloma_venereum,2,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+lymphogranuloma_venereum,3,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+lymphogranuloma_venereum,4,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+lymphogranuloma_venereum,5,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+lymphogranuloma_venereum,6,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+lymphogranuloma_venereum,7,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+lymphogranuloma_venereum,8,not_applicable,H=absent; A=absent; rule=G1; link=none_located,pass1,agreed
+lymphogranuloma_venereum,9,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+malaria,1,not_aligned,"H=idsp_p:listed,idsp_l:listed; A=absent; rule=G4",pass1,agreed
+malaria,10,not_applicable,H=route:national_route; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1,agreed
+malaria,2,not_aligned,H=executive_instrument; A=absent; rule=G4,pass1,agreed
+malaria,3,not_aligned,"H=institution:not_stated,practitioner:own_sector_authority; A=absent; rule=G4",pass1,author_recheck
+malaria,4,not_aligned,H=immediate; A=absent; rule=G4,pass1,agreed
+malaria,5,not_aligned,"H=tier:confirmed+probable+suspected; A=absent; rule=G4; cite=idsp_lform_casedef_2024 p7 ""Malaria A confirmed malaria case (or infection) is one in which the parasite has been detected by a diagnostic test""",pass1,agreed
+malaria,6,not_aligned,"H=clinical:fever,epi_link:area_or_travel; A=absent; rule=G4",pass1,agreed
+malaria,7,not_aligned,H=test:microscopy+nucleic_acid+other_test; A=absent; rule=G4,pass1,agreed
+malaria,8,not_aligned,"H=unit:aggregate_count+individual_case+outbreak,platform:ihip+other_named_system+paper_or_email; A=absent; rule=G4; link=none_located; cite=ncvbdc_malaria_operational_manual_2016 p165 ""Proforma - 4: Final report on malaria outbreak and its control""; cite=ncvbdc_malaria_operational_manual_2016 p113 ""The subcentre-wise data of all PHCs is entered into the NAMMIS at the district level""; cite=ncvbdc_malaria_operational_manual_2016 p30 ""The laboratory will be notified immediately on all positive cases of malaria by each state/UT through either SMS, e-mail or telephone""",pass1,agreed
+malaria,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1,agreed
+marburg_virus_disease,1,not_aligned,"H=idsp_p:listed,idsp_l:listed; A=absent; rule=G4",pass1,agreed
+marburg_virus_disease,10,not_determinable,H=obligation:applies; A=absent; H_conf=undetermined; A_conf=skipped; rule=D10; not_transferred=idsp_tot_manual_2020 p41,author,author
+marburg_virus_disease,2,not_aligned,H=executive_instrument; A=absent; rule=G4,pass1,agreed
+marburg_virus_disease,3,not_aligned,H=owner_or_public:own_sector_authority; A=absent; rule=G4,pass1,agreed
+marburg_virus_disease,4,not_aligned,H=immediate; A=absent; rule=G4,pass1,agreed
+marburg_virus_disease,5,not_aligned,H=tier:confirmed+probable; A=absent; rule=G4,pass1,agreed
+marburg_virus_disease,6,not_aligned,"H=clinical:constitutional+fever+gastrointestinal+haemorrhagic+musculoskeletal+skin_or_mucosa,epi_link:area_or_travel+human_case+other_link+wildlife_source; A=absent; rule=G4",pass1,agreed
+marburg_virus_disease,7,not_aligned,H=test:antibody_single+culture; A=absent; rule=G4,pass1,agreed
+marburg_virus_disease,8,not_determinable,H=unlocated; A=absent; rule=G3; not_transferred=idsp_tot_manual_2020 p41,author,author
+marburg_virus_disease,9,not_determinable,H=unlocated; A=absent; H_conf=undetermined; A_conf=does_not; rule=D9; not_transferred=idsp_tot_manual_2020 p105,author,author
+measles,1,not_aligned,"H=idsp_l:listed,idsp_p:listed; A=absent; rule=G4",pass1,agreed
+measles,10,not_applicable,H=route:national_route; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1,agreed
+measles,2,not_aligned,H=executive_instrument; A=absent; rule=G4,pass1,agreed
+measles,3,not_aligned,"H=institution:own_sector_authority,laboratory:own_sector_authority,practitioner:own_sector_authority; A=absent; rule=G4",pass1,agreed
+measles,4,not_aligned,H=weekly; A=absent; rule=G4,pass1,agreed
+measles,5,not_aligned,"H=tier:confirmed+probable+suspected; A=absent; rule=G4; cite=idsp_lform_casedef_2024 p4 ""10. Measles A presumptive case with""",pass1,agreed
+measles,6,not_aligned,"H=clinical:fever+skin_or_mucosa,epi_link:human_case; A=absent; rule=G4",pass1,agreed
+measles,7,not_aligned,"H=specimen:secretion_or_swab+urine,test:antibody_single+culture+nucleic_acid; A=absent; rule=G4",pass1,agreed
+measles,8,not_aligned,"H=unit:aggregate_count+individual_case+outbreak,platform:ihip+other_named_system+paper_or_email; A=absent; rule=G4; link=none_located; cite=idsp_tot_manual_2020 p53 ""Complete line list of all lab confirmed cases except malaria is also to be reported in ‘L’ form.""; cite=idsp_tot_manual_2020 p82 ""IDSP-IHIP is a near real time, case based surveillance platform.""",pass1,agreed
+measles,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1,agreed
+melioidosis,1,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+melioidosis,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1,agreed
+melioidosis,2,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+melioidosis,3,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+melioidosis,4,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+melioidosis,5,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+melioidosis,6,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+melioidosis,7,not_applicable,"H=specimen:blood+secretion_or_swab+tissue+urine,test:culture+nucleic_acid; A=absent; rule=G1",pass1,author_recheck
+melioidosis,8,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+melioidosis,9,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+mers,1,aligned,"H=idsp_l:listed,idsp_p:listed; A=schedule:listed; rule=D1",pass1,agreed
+mers,10,partly_aligned,"H=unlocated; A=obligation:applies,route:national_route; rule=D10; H_conf=skipped; A_conf=partly",pass1,agreed
+mers,2,partly_aligned,H=executive_instrument; A=statute_names_disease; rule=D2,pass1,agreed
+mers,3,not_determinable,"H=unlocated; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G3; not_transferred=idsp_tot_manual_2020 p41; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""report the matter to the Veterinary Officer, State Government and Central Government in such form and manner as may be prescribed by the Central Government""",pass1,agreed
+mers,4,not_determinable,H=unlocated; A=none; rule=G3; not_transferred=idsp_tot_manual_2020 p41,pass1,agreed
+mers,5,not_aligned,H=tier:confirmed+probable; A=absent; rule=G4,pass1,agreed
+mers,6,not_aligned,"H=clinical:constitutional+fever+gastrointestinal+musculoskeletal+other_sign+respiratory,epi_link:human_case+infected_animal_or_herd; A=absent; rule=G4",pass1,agreed
+mers,7,not_aligned,H=test:antibody_paired+nucleic_acid; A=absent; rule=G4,pass1,agreed
+mers,8,not_determinable,H=unlocated; A=unit:individual_case+outbreak; rule=G3; link=none_located; not_transferred=idsp_tot_manual_2020 p41,pass1,agreed
+mers,9,not_determinable,H=unlocated; A=absent; rule=D9; H_conf=undetermined; A_conf=does_not; not_transferred=idsp_tot_manual_2020 p180,author,author
+mpox,1,not_aligned,"H=idsp_l:listed,idsp_p:listed; A=absent; rule=G4",pass1,agreed
+mpox,10,not_applicable,H=route:national_route; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1,agreed
+mpox,2,not_aligned,H=executive_instrument; A=absent; rule=G4,pass1,agreed
+mpox,3,not_determinable,"H=unlocated; A=absent; rule=G3; reason=ncdc_cd_alert_mpox_2024 p4 and mohfw_mpox_management_guidelines_2022 p6 impose the duty to report a suspected case without naming who reports (wording fits no reporter code, manual 2.3); not_transferred=idsp_tot_manual_2020 p41",pass1,agreed
+mpox,4,not_aligned,H=immediate; A=absent; rule=G4,pass1,agreed
+mpox,5,not_aligned,H=tier:confirmed+probable; A=absent; rule=G4; lower_rank=ncdc_cd_alert_mpox_2024 p3,pass1,agreed
+mpox,6,not_aligned,"H=clinical:constitutional+fever+lymph_node+musculoskeletal+skin_or_mucosa,epi_link:area_or_travel+human_case; A=absent; rule=G4",pass1,agreed
+mpox,7,not_aligned,H=test:nucleic_acid; A=absent; rule=G4; lower_rank=ncdc_cd_alert_mpox_2024 p5,pass1,agreed
+mpox,8,not_aligned,"H=platform:ihip,unit:individual_case+outbreak; A=absent; rule=G4; link=none_located",pass1,author_recheck
+mpox,9,not_determinable,H=unlocated; A=absent; rule=D9; H_conf=undetermined; A_conf=does_not; not_transferred=idsp_tot_manual_2020 p180,author,author
+new_world_screwworm,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass1,agreed
+new_world_screwworm,10,partly_aligned,"H=absent; A=obligation:applies,route:national_route; rule=D10; H_conf=skipped; A_conf=partly",pass1,agreed
+new_world_screwworm,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass1,agreed
+new_world_screwworm,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""report the matter to the Veterinary Officer, State Government and Central Government in such form and manner as may be prescribed by the Central Government""",pass1,agreed
+new_world_screwworm,4,not_aligned,H=absent; A=none; rule=G4,pass1,agreed
+new_world_screwworm,5,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+new_world_screwworm,6,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+new_world_screwworm,7,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+new_world_screwworm,8,not_aligned,H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located,pass1,agreed
+new_world_screwworm,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1,agreed
+newcastle_disease,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass1,agreed
+newcastle_disease,10,partly_aligned,"H=absent; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass1,agreed
+newcastle_disease,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass1,agreed
+newcastle_disease,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4",pass1,agreed
+newcastle_disease,4,not_aligned,H=absent; A=immediate; rule=G4,pass1,agreed
+newcastle_disease,5,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+newcastle_disease,6,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+newcastle_disease,7,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+newcastle_disease,8,not_aligned,H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located,pass1,agreed
+newcastle_disease,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1,agreed
+nipah_virus_disease,1,aligned,"H=idsp_p:listed,idsp_l:listed; A=schedule:listed; rule=D1",pass1,agreed
+nipah_virus_disease,10,partly_aligned,"H=absent; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass1,agreed
+nipah_virus_disease,2,partly_aligned,H=executive_instrument; A=statute_names_disease; rule=D2,pass1,agreed
+nipah_virus_disease,3,partly_aligned,"H=owner_or_public:own_sector_authority; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=D3",author,author_recheck
+nipah_virus_disease,4,aligned,H=immediate; A=immediate; rule=D4,author,author_recheck
+nipah_virus_disease,5,not_aligned,"H=tier:confirmed+probable+suspected; A=absent; rule=G4; cite=ncdc_nipah_case_definitions p1 ""Suspect Nipah Case Person from a community affected by a Nipah virus (NiV) disease outbreak who has:""",pass1,agreed
+nipah_virus_disease,6,not_aligned,"H=clinical:constitutional+fever+neurological+respiratory,epi_link:area_or_travel+human_case; A=absent; rule=G4",pass1,agreed
+nipah_virus_disease,7,not_aligned,"H=specimen:csf+secretion_or_swab+urine,test:culture+nucleic_acid; A=absent; rule=G4",pass1,agreed
+nipah_virus_disease,8,partly_aligned,"H=unit:individual_case,platform:ihip; A=unit:individual_case+outbreak; rule=D8; link=planned_link",author,author
+nipah_virus_disease,9,partly_aligned,H=discretionary; A=absent; rule=D9; H_conf=partly; A_conf=does_not,pass1,agreed
+non_typhoidal_salmonellosis,1,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+non_typhoidal_salmonellosis,10,not_applicable,H=route:national_route; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1,agreed
+non_typhoidal_salmonellosis,2,not_applicable,H=executive_instrument; A=absent; rule=G1,pass1,agreed
+non_typhoidal_salmonellosis,3,not_applicable,"H=practitioner:own_sector_authority,laboratory:own_sector_authority; A=absent; rule=G1; cite=idsp_tot_manual_2020 p51 ""the filled hard copy of S, P and L form from each RU under the District has to reach District surveillance Unit (DSU).""",pass1,agreed
+non_typhoidal_salmonellosis,4,not_applicable,H=weekly; A=absent; rule=G1,pass1,agreed
+non_typhoidal_salmonellosis,5,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+non_typhoidal_salmonellosis,6,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+non_typhoidal_salmonellosis,7,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+non_typhoidal_salmonellosis,8,not_applicable,"H=unit:aggregate_count+individual_case+outbreak,platform:ihip+other_named_system+paper_or_email; A=absent; rule=G1; link=none_located; cite=idsp_tot_manual_2020 p53 ""Complete line list of all lab confirmed cases except malaria is also to be reported in""; cite=idsp_tot_manual_2020 p82 ""IDSP-IHIP is a near real time, case based surveillance platform.""",pass1,agreed
+non_typhoidal_salmonellosis,9,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+old_world_screwworm,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass1,agreed
+old_world_screwworm,10,partly_aligned,"H=absent; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass1,agreed
+old_world_screwworm,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass1,agreed
+old_world_screwworm,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4",pass1,agreed
+old_world_screwworm,4,not_aligned,H=absent; A=immediate; rule=G4,pass1,agreed
+old_world_screwworm,5,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+old_world_screwworm,6,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+old_world_screwworm,7,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+old_world_screwworm,8,not_aligned,H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located,pass1,agreed
+old_world_screwworm,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1,agreed
+pigeon_fever,1,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+pigeon_fever,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1,agreed
+pigeon_fever,2,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+pigeon_fever,3,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+pigeon_fever,4,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+pigeon_fever,5,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+pigeon_fever,6,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+pigeon_fever,7,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+pigeon_fever,8,not_applicable,H=absent; A=absent; rule=G1; link=none_located,pass1,agreed
+pigeon_fever,9,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+plague,1,not_aligned,"H=idsp_p:listed,idsp_l:listed; A=absent; rule=G4",pass1,agreed
+plague,10,partly_aligned,"H=obligation:applies,route:national_route; A=absent; rule=D10; H_conf=partly; A_conf=skipped",author,author_recheck
+plague,2,not_aligned,H=executive_instrument; A=absent; rule=G4,pass1,agreed
+plague,3,not_aligned,"H=institution:own_sector_authority,laboratory:own_sector_authority; A=absent; rule=G4",author,author_recheck
+plague,4,not_aligned,H=immediate; A=absent; rule=G4,author,author_recheck
+plague,5,not_aligned,"H=tier:confirmed+probable+suspected; A=absent; rule=G4; cite=idsp_lform_casedef_2024 p10 ""22. Plague A presumptive case with an isolate from a clinical sample identified as Y. pestis""",pass1,agreed
+plague,6,not_aligned,"H=clinical:constitutional+fever+haemorrhagic+lymph_node+other_sign+respiratory,epi_link:area_or_travel+human_case+infected_animal_or_herd+vector; A=absent; rule=G4",pass1,agreed
+plague,7,not_aligned,"H=specimen:blood+other_specimen,test:antibody_paired+antigen_detection+culture+nucleic_acid+other_test; A=absent; rule=G4",pass1,author_recheck
+plague,8,not_aligned,"H=unit:aggregate_count+individual_case,platform:ihip; A=absent; rule=G4; link=planned_link",pass1,agreed
+plague,9,partly_aligned,H=mandatory; A=absent; rule=D9; H_conf=conforms; A_conf=does_not,pass1,agreed
+porcine_cysticercosis,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass1,agreed
+porcine_cysticercosis,10,partly_aligned,"H=absent; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass1,agreed
+porcine_cysticercosis,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass1,agreed
+porcine_cysticercosis,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""report the matter to the Veterinary Officer, State Government and Central Government in such form and manner as may be prescribed by the Central Government""",pass1,agreed
+porcine_cysticercosis,4,not_aligned,H=absent; A=immediate; rule=G4,pass1,agreed
+porcine_cysticercosis,5,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+porcine_cysticercosis,6,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+porcine_cysticercosis,7,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+porcine_cysticercosis,8,not_aligned,H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located,pass1,agreed
+porcine_cysticercosis,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1,agreed
+q_fever,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass1,agreed
+q_fever,10,partly_aligned,"H=absent; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass1,agreed
+q_fever,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass1,agreed
+q_fever,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""report the matter to the Veterinary Officer, State Government and Central Government in such form and manner as may be prescribed by the Central Government""",pass1,agreed
+q_fever,4,not_aligned,H=absent; A=immediate; rule=G4,pass1,agreed
+q_fever,5,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+q_fever,6,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+q_fever,7,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+q_fever,8,not_aligned,H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located,pass1,agreed
+q_fever,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1,agreed
+rabies,1,aligned,"H=idsp_p:listed,idsp_l:listed; A=schedule:listed; rule=D1",pass1,agreed
+rabies,10,partly_aligned,"H=route:national_route; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass1,agreed
+rabies,2,partly_aligned,H=executive_instrument; A=statute_names_disease; rule=D2,pass1,agreed
+rabies,3,partly_aligned,"H=institution:own_sector_authority,laboratory:not_stated,practitioner:not_stated; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=D3; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""report the matter to the Veterinary Officer, State Government and Central Government in such form and manner as may be prescribed by the Central Government""",pass1,agreed
+rabies,4,not_aligned,H=longer_than_weekly; A=immediate; rule=D4,pass1,agreed
+rabies,5,aligned,"H=tier:confirmed+probable+suspected; A=tier:confirmed+probable+suspected; rule=D5; cite=idsp_lform_casedef_2024 p10 ""21. Human Rabies A suspected or probable case that is laboratory-confirmed""",pass1,agreed
+rabies,6,partly_aligned,"H=clinical:neurological+other_sign,epi_link:animal_contact+infected_animal_or_herd; A=clinical:constitutional+neurological+other_sign,epi_link:infected_animal_or_herd; rule=D6",pass1,agreed
+rabies,7,partly_aligned,"H=specimen:blood+csf+secretion_or_swab+tissue+urine,test:antibody_paired+antibody_single+antigen_detection+culture+nucleic_acid; A=specimen:tissue,test:antigen_detection; rule=D7",pass1,agreed
+rabies,8,partly_aligned,"H=unit:aggregate_count+individual_case+outbreak,platform:other_named_system+paper_or_email; A=unit:individual_case+outbreak; rule=D8; link=planned_link; cite=napre_2021 p86 ""Animal bite exposure register Rabies PEP card in duplicate""",pass1,agreed
+rabies,9,aligned,H=mandatory; A=mandatory; rule=D9; H_conf=conforms; A_conf=conforms,pass1,agreed
+rift_valley_fever,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass1,agreed
+rift_valley_fever,10,partly_aligned,"H=obligation:applies; A=obligation:applies,route:national_route; rule=D10; H_conf=does_not; A_conf=partly",pass1,author_recheck
+rift_valley_fever,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass1,agreed
+rift_valley_fever,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""report the matter to the Veterinary Officer, State Government and Central Government in such form and manner as may be prescribed by the Central Government""",pass1,agreed
+rift_valley_fever,4,not_aligned,H=absent; A=immediate; rule=G4,pass1,agreed
+rift_valley_fever,5,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+rift_valley_fever,6,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+rift_valley_fever,7,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+rift_valley_fever,8,not_aligned,H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located,pass1,agreed
+rift_valley_fever,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1,agreed
+scrub_typhus,1,not_aligned,"H=idsp_l:listed,idsp_p:listed; A=absent; rule=G4",pass1,agreed
+scrub_typhus,10,not_applicable,H=route:national_route; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,author,author
+scrub_typhus,2,not_aligned,H=executive_instrument; A=absent; rule=G4,pass1,agreed
+scrub_typhus,3,not_aligned,H=institution:own_sector_authority; A=absent; rule=G4,pass1,agreed
+scrub_typhus,4,not_aligned,H=immediate; A=absent; rule=G4,pass1,agreed
+scrub_typhus,5,not_aligned,"H=tier:confirmed+probable; A=absent; rule=G4; cite=idsp_lform_casedef_2024 p11 ""Scrub Typhus A case compatible with the clinical description of scrub typhus""",pass1,agreed
+scrub_typhus,6,not_aligned,H=clinical:constitutional+fever+lymph_node+neurological+other_sign+skin_or_mucosa; A=absent; rule=G4,pass1,agreed
+scrub_typhus,7,not_aligned,"H=specimen:blood,test:antibody_paired+antibody_single+culture+nucleic_acid; A=absent; rule=G4",pass1,agreed
+scrub_typhus,8,not_aligned,"H=platform:ihip,unit:aggregate_count+individual_case+outbreak; A=absent; rule=G4; link=planned_link",pass1,author_recheck
+scrub_typhus,9,partly_aligned,H=mandatory; A=absent; rule=D9; H_conf=conforms; A_conf=does_not,pass1,agreed
+shiga_toxin_producing_e_coli_infection,1,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+shiga_toxin_producing_e_coli_infection,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,author,author
+shiga_toxin_producing_e_coli_infection,2,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+shiga_toxin_producing_e_coli_infection,3,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+shiga_toxin_producing_e_coli_infection,4,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+shiga_toxin_producing_e_coli_infection,5,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+shiga_toxin_producing_e_coli_infection,6,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+shiga_toxin_producing_e_coli_infection,7,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+shiga_toxin_producing_e_coli_infection,8,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+shiga_toxin_producing_e_coli_infection,9,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+shigellosis,1,not_aligned,H=idsp_l:listed; A=absent; rule=G4,pass1,agreed
+shigellosis,10,not_applicable,H=route:national_route; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,author,author
+shigellosis,2,not_aligned,H=executive_instrument; A=absent; rule=G4,pass1,agreed
+shigellosis,3,not_aligned,"H=institution:own_sector_authority,laboratory:own_sector_authority,practitioner:not_stated; A=absent; rule=G4",pass1,agreed
+shigellosis,4,not_aligned,H=weekly; A=absent; rule=G4,pass1,agreed
+shigellosis,5,not_aligned,H=tier:confirmed; A=absent; rule=G4,pass1,agreed
+shigellosis,6,not_aligned,H=clinical:gastrointestinal; A=absent; rule=G4,pass1,agreed
+shigellosis,7,not_aligned,"H=specimen:faeces,test:culture+nucleic_acid; A=absent; rule=G4",pass1,agreed
+shigellosis,8,not_aligned,"H=platform:ihip+other_named_system+paper_or_email,unit:aggregate_count+individual_case+outbreak; A=absent; rule=G4; link=planned_link",pass1,author_recheck
+shigellosis,9,not_determinable,H=unlocated; A=absent; rule=D9; H_conf=undetermined; A_conf=does_not; not_transferred=ncdc_technical_guidance_zoonotic_disease p35; not_transferred=idsp_tot_manual_2020 p180,pass1,agreed
+spotted_fever_rickettsiosis,1,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+spotted_fever_rickettsiosis,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,author,author
+spotted_fever_rickettsiosis,2,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+spotted_fever_rickettsiosis,3,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+spotted_fever_rickettsiosis,4,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+spotted_fever_rickettsiosis,5,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+spotted_fever_rickettsiosis,6,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+spotted_fever_rickettsiosis,7,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+spotted_fever_rickettsiosis,8,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+spotted_fever_rickettsiosis,9,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+staphylococcus_aureus_infection,1,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+staphylococcus_aureus_infection,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1,agreed
+staphylococcus_aureus_infection,2,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+staphylococcus_aureus_infection,3,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+staphylococcus_aureus_infection,4,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+staphylococcus_aureus_infection,5,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+staphylococcus_aureus_infection,6,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+staphylococcus_aureus_infection,7,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+staphylococcus_aureus_infection,8,not_applicable,H=absent; A=absent; rule=G1; link=none_located,pass1,agreed
+staphylococcus_aureus_infection,9,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+staphylococcus_aureus_visa,1,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+staphylococcus_aureus_visa,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1,agreed
+staphylococcus_aureus_visa,2,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+staphylococcus_aureus_visa,3,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+staphylococcus_aureus_visa,4,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+staphylococcus_aureus_visa,5,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+staphylococcus_aureus_visa,6,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+staphylococcus_aureus_visa,7,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+staphylococcus_aureus_visa,8,not_applicable,H=absent; A=absent; rule=G1; link=none_located,pass1,agreed
+staphylococcus_aureus_visa,9,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+staphylococcus_aureus_vrsa,1,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+staphylococcus_aureus_vrsa,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1,agreed
+staphylococcus_aureus_vrsa,2,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+staphylococcus_aureus_vrsa,3,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+staphylococcus_aureus_vrsa,4,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+staphylococcus_aureus_vrsa,5,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+staphylococcus_aureus_vrsa,6,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+staphylococcus_aureus_vrsa,7,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+staphylococcus_aureus_vrsa,8,not_applicable,H=absent; A=absent; rule=G1; link=none_located,pass1,agreed
+staphylococcus_aureus_vrsa,9,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+strangles,1,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+strangles,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1,agreed
+strangles,2,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+strangles,3,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+strangles,4,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+strangles,5,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+strangles,6,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+strangles,7,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+strangles,8,not_applicable,H=absent; A=absent; rule=G1; link=none_located,pass1,agreed
+strangles,9,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+surra,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass1,agreed
+surra,10,partly_aligned,"H=absent; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass1,agreed
+surra,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass1,agreed
+surra,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""report the matter to the Veterinary Officer, State Government and Central Government in such form and manner as may be prescribed by the Central Government""",pass1,agreed
+surra,4,not_aligned,H=absent; A=none; rule=G4,author,author
+surra,5,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+surra,6,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+surra,7,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+surra,8,not_aligned,"H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located; cite=pcicda_act_2009 p3 ""The Village Officer shall visit the area falling within his jurisdiction for reporting any outbreak of the disease.""",pass1,agreed
+surra,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1,agreed
+swine_vesicular_disease,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass1,agreed
+swine_vesicular_disease,10,not_applicable,H=absent; A=route:national_route; rule=D10; H_conf=skipped; A_conf=skipped,pass1,agreed
+swine_vesicular_disease,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass1,agreed
+swine_vesicular_disease,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""report the matter to the Veterinary Officer, State Government and Central Government in such form and manner as may be prescribed by the Central Government""",pass1,agreed
+swine_vesicular_disease,4,not_aligned,H=absent; A=immediate; rule=G4,pass1,author_recheck
+swine_vesicular_disease,5,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+swine_vesicular_disease,6,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+swine_vesicular_disease,7,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+swine_vesicular_disease,8,not_aligned,H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located,pass1,agreed
+swine_vesicular_disease,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1,agreed
+tetanus,1,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+tetanus,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1,agreed
+tetanus,2,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+tetanus,3,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+tetanus,4,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+tetanus,5,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+tetanus,6,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+tetanus,7,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+tetanus,8,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+tetanus,9,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+toxoplasmosis,1,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+toxoplasmosis,10,not_applicable,H=route:national_route; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1,agreed
+toxoplasmosis,2,not_applicable,H=executive_instrument; A=absent; rule=G1,pass1,agreed
+toxoplasmosis,3,not_applicable,H=institution:own_sector_authority; A=absent; rule=G1,pass1,agreed
+toxoplasmosis,4,not_applicable,H=immediate; A=absent; rule=G1,pass1,agreed
+toxoplasmosis,5,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+toxoplasmosis,6,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+toxoplasmosis,7,not_applicable,"H=specimen:blood+csf+other_specimen+tissue,test:antibody_single+microscopy+nucleic_acid; A=absent; rule=G1",pass1,agreed
+toxoplasmosis,8,not_applicable,"H=unit:aggregate_count+individual_case,platform:ihip; A=absent; rule=G1; link=none_located",pass1,agreed
+toxoplasmosis,9,not_applicable,H=discretionary; A=absent; rule=G1,pass1,agreed
+trichinellosis,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass1,agreed
+trichinellosis,10,partly_aligned,"H=absent; A=obligation:applies,route:national_route; rule=D10; H_conf=skipped; A_conf=partly",pass1,agreed
+trichinellosis,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass1,agreed
+trichinellosis,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""report the matter to the Veterinary Officer, State Government and Central Government in such form and manner as may be prescribed by the Central Government""",pass1,agreed
+trichinellosis,4,not_aligned,H=absent; A=immediate; rule=G4,pass1,author_recheck
+trichinellosis,5,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+trichinellosis,6,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+trichinellosis,7,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+trichinellosis,8,not_aligned,H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located,pass1,agreed
+trichinellosis,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1,agreed
+trichomonosis,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass1,agreed
+trichomonosis,10,partly_aligned,"H=absent; A=obligation:applies,route:national_route; rule=D10; H_conf=skipped; A_conf=partly",pass1,agreed
+trichomonosis,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass1,agreed
+trichomonosis,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4; cite=indiacode_pcicda_2009_as_on_2026_07_01 p7 ""report the matter to the Veterinary Officer, State Government and Central Government in such form and manner as may be prescribed by the Central Government""",pass1,agreed
+trichomonosis,4,not_aligned,H=absent; A=immediate; rule=G4,pass1,author_recheck
+trichomonosis,5,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+trichomonosis,6,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+trichomonosis,7,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+trichomonosis,8,not_aligned,H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located,pass1,agreed
+trichomonosis,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1,agreed
+trypanosomosis,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass1,agreed
+trypanosomosis,10,partly_aligned,"H=absent; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass1,agreed
+trypanosomosis,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass1,agreed
+trypanosomosis,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4",pass1,agreed
+trypanosomosis,4,not_aligned,H=absent; A=immediate; rule=G4,pass1,agreed
+trypanosomosis,5,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+trypanosomosis,6,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+trypanosomosis,7,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+trypanosomosis,8,not_aligned,H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located,pass1,agreed
+trypanosomosis,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1,agreed
+tuberculosis,1,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+tuberculosis,10,not_applicable,H=route:national_route; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1,agreed
+tuberculosis,2,not_applicable,H=executive_instrument; A=absent; rule=G1,pass1,agreed
+tuberculosis,3,not_applicable,"H=institution:local_body+own_sector_authority,laboratory:own_sector_authority,practitioner:local_body+own_sector_authority; A=absent; rule=G1; cite=ntep_revised_technical_operational_guidelines p9 ""A Government Order issued by the GOI in May 2012 mandates all healthcare providers to notify every TB case diagnosed and/or treated, to local authorities.""; cite=ntep_revised_technical_operational_guidelines p116 ""All TB cases irrespective of method ofdiagnosis (microbiologically confirmed or clinical), initiation of treatment (whether on treatment or not), source of treatment (Government or non- government), type of patients (TB or DR-TB), type of regimen used for treatment (daily or intermittent) should be notified to public health system.""",pass1,agreed
+tuberculosis,4,not_applicable,H=24h; A=absent; rule=G1,pass1,agreed
+tuberculosis,5,not_applicable,H=tier:confirmed+probable; A=absent; rule=G1,pass1,agreed
+tuberculosis,6,not_applicable,"H=clinical:constitutional+fever+haemorrhagic+lymph_node+musculoskeletal+neurological+other_sign+respiratory,epi_link:human_case; A=absent; rule=G1",pass1,agreed
+tuberculosis,7,not_applicable,"H=specimen:other_specimen+secretion_or_swab,test:culture+microscopy+nucleic_acid; A=absent; rule=G1; cite=ntep_revised_technical_operational_guidelines p19 ""the acceptable methods for microbiological diagnosis of TB are: Sputum Smear Microscopy (for AFB)""",pass1,agreed
+tuberculosis,8,not_applicable,"H=unit:individual_case,platform:other_named_system+paper_or_email; A=absent; rule=G1; link=none_located; cite=ntep_revised_technical_operational_guidelines p105 ""A TB notification register is maintained at each peripheral health facility""",pass1,agreed
+tuberculosis,9,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+tuberculosis_other_than_m_bovis,1,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+tuberculosis_other_than_m_bovis,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1,agreed
+tuberculosis_other_than_m_bovis,2,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+tuberculosis_other_than_m_bovis,3,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+tuberculosis_other_than_m_bovis,4,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+tuberculosis_other_than_m_bovis,5,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+tuberculosis_other_than_m_bovis,6,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+tuberculosis_other_than_m_bovis,7,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+tuberculosis_other_than_m_bovis,8,not_applicable,H=absent; A=absent; rule=G1; link=none_located,pass1,agreed
+tuberculosis_other_than_m_bovis,9,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+tularemia,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass1,agreed
+tularemia,10,partly_aligned,"H=absent; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass1,agreed
+tularemia,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass1,agreed
+tularemia,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4",pass1,agreed
+tularemia,4,not_aligned,H=absent; A=immediate; rule=G4,pass1,agreed
+tularemia,5,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+tularemia,6,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+tularemia,7,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+tularemia,8,not_aligned,H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located,pass1,agreed
+tularemia,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1,agreed
+venezuelan_equine_encephalomyelitis,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass1,agreed
+venezuelan_equine_encephalomyelitis,10,partly_aligned,"H=absent; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass1,agreed
+venezuelan_equine_encephalomyelitis,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass1,agreed
+venezuelan_equine_encephalomyelitis,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4",pass1,agreed
+venezuelan_equine_encephalomyelitis,4,not_aligned,H=absent; A=immediate; rule=G4,pass1,agreed
+venezuelan_equine_encephalomyelitis,5,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+venezuelan_equine_encephalomyelitis,6,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+venezuelan_equine_encephalomyelitis,7,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+venezuelan_equine_encephalomyelitis,8,not_aligned,H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located,pass1,agreed
+venezuelan_equine_encephalomyelitis,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1,agreed
+vesicular_stomatitis,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass1,agreed
+vesicular_stomatitis,10,not_applicable,H=absent; A=route:national_route; rule=D10; H_conf=skipped; A_conf=skipped,pass1,agreed
+vesicular_stomatitis,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass1,agreed
+vesicular_stomatitis,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4",pass1,agreed
+vesicular_stomatitis,4,not_aligned,H=absent; A=immediate; rule=G4,pass1,author_recheck
+vesicular_stomatitis,5,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+vesicular_stomatitis,6,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+vesicular_stomatitis,7,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+vesicular_stomatitis,8,not_aligned,"H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located; cite=pcicda_act_2009 p3 ""(2) The Village Officer shall visit the area falling within his jurisdiction for reporting any outbreak of the disease.""",pass1,agreed
+vesicular_stomatitis,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1,agreed
+vibriosis,1,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+vibriosis,10,not_applicable,H=absent; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1,agreed
+vibriosis,2,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+vibriosis,3,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+vibriosis,4,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+vibriosis,5,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+vibriosis,6,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+vibriosis,7,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+vibriosis,8,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+vibriosis,9,not_applicable,H=absent; A=absent; rule=G1,pass1,agreed
+west_nile_fever,1,aligned,H=idsp_l:listed; A=schedule:listed; rule=D1,pass1,agreed
+west_nile_fever,10,partly_aligned,"H=route:national_route,obligation:applies; A=route:national_route,obligation:applies; rule=D10; H_conf=partly; A_conf=partly",author,author
+west_nile_fever,2,partly_aligned,H=executive_instrument; A=statute_names_disease; rule=D2,pass1,agreed
+west_nile_fever,3,not_aligned,"H=institution:own_sector_authority,laboratory:own_sector_authority; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=D3",author,author_recheck
+west_nile_fever,4,aligned,H=immediate; A=immediate; rule=D4,author,author_recheck
+west_nile_fever,5,not_aligned,H=tier:confirmed; A=absent; rule=G4,pass1,agreed
+west_nile_fever,6,not_aligned,H=clinical:neurological; A=absent; rule=G4,pass1,agreed
+west_nile_fever,7,not_aligned,H=test:antibody_single+culture+nucleic_acid+other_test; A=absent; rule=G4,pass1,author_recheck
+west_nile_fever,8,partly_aligned,"H=unit:aggregate_count+individual_case,platform:ihip; A=unit:individual_case+outbreak; rule=D8; link=planned_link; cite=pcicda_act_2009 p3 ""(2) The Village Officer shall visit the area falling within his jurisdiction for reporting any outbreak of the disease.""",pass1,agreed
+west_nile_fever,9,partly_aligned,H=mandatory; A=absent; rule=D9; H_conf=conforms; A_conf=does_not,author,author
+western_equine_encephalomyelitis,1,not_aligned,H=absent; A=schedule:listed; rule=G4,pass1,agreed
+western_equine_encephalomyelitis,10,partly_aligned,"H=absent; A=route:national_route,obligation:applies; rule=D10; H_conf=skipped; A_conf=partly",pass1,agreed
+western_equine_encephalomyelitis,2,not_aligned,H=absent; A=statute_names_disease; rule=G4,pass1,agreed
+western_equine_encephalomyelitis,3,not_aligned,"H=absent; A=owner_or_public:local_body,practitioner:own_sector_authority; rule=G4",pass1,agreed
+western_equine_encephalomyelitis,4,not_aligned,H=absent; A=immediate; rule=G4,pass1,author_recheck
+western_equine_encephalomyelitis,5,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+western_equine_encephalomyelitis,6,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+western_equine_encephalomyelitis,7,not_aligned,H=absent; A=absent; rule=G5,pass1,agreed
+western_equine_encephalomyelitis,8,not_aligned,"H=absent; A=unit:individual_case+outbreak; rule=G4; link=none_located; cite=pcicda_act_2009 p3 ""(2) The Village Officer shall visit the area falling within his jurisdiction for reporting any outbreak of the disease.""",pass1,agreed
+western_equine_encephalomyelitis,9,not_aligned,H=absent; A=absent; rule=D9; H_conf=does_not; A_conf=does_not,pass1,agreed
+yellow_fever,1,not_aligned,"H=idsp_p:listed,idsp_l:listed; A=absent; rule=G4",pass1,agreed
+yellow_fever,10,not_determinable,H=obligation:applies; A=absent; rule=D10; H_conf=undetermined; A_conf=skipped; not_transferred=idsp_tot_manual_2020 p41,pass1,agreed
+yellow_fever,2,not_aligned,H=executive_instrument; A=absent; rule=G4,pass1,agreed
+yellow_fever,3,not_determinable,H=unlocated; A=absent; rule=G3; not_transferred=idsp_tot_manual_2020 p41,pass1,agreed
+yellow_fever,4,not_determinable,H=unlocated; A=absent; rule=G3; not_transferred=idsp_tot_manual_2020 p41,pass1,agreed
+yellow_fever,5,not_aligned,H=tier:confirmed+probable; A=absent; rule=G4,pass1,agreed
+yellow_fever,6,not_aligned,"H=clinical:fever+visceral,epi_link:area_or_travel; A=absent; rule=G4",pass1,agreed
+yellow_fever,7,not_aligned,"H=specimen:blood+tissue,test:antibody_paired+antibody_single+antigen_detection+culture+histopathology+nucleic_acid; A=absent; rule=G4",pass1,agreed
+yellow_fever,8,not_determinable,H=unlocated; A=absent; rule=G3; link=none_located; not_transferred=idsp_tot_manual_2020 p41,pass1,agreed
+yellow_fever,9,not_determinable,H=unlocated; A=absent; rule=D9; H_conf=undetermined; A_conf=does_not; not_transferred=idsp_tot_manual_2020 p41,pass1,agreed
+zika_virus_disease,1,not_aligned,"H=idsp_p:listed,idsp_l:listed; A=absent; rule=G4",pass1,agreed
+zika_virus_disease,10,not_applicable,H=route:national_route; A=absent; rule=D10; H_conf=skipped; A_conf=skipped,pass1,agreed
+zika_virus_disease,2,not_aligned,H=executive_instrument; A=absent; rule=G4,pass1,agreed
+zika_virus_disease,3,not_aligned,H=owner_or_public:own_sector_authority; A=absent; rule=G4,author,author_recheck
+zika_virus_disease,4,not_determinable,"H=unlocated; A=absent; rule=G3; not_transferred=idsp_tot_manual_2020 p41; no time limit or reporting cycle located for Zika in the rank-3 Zika-specific sources (idsp_zika_guidelines_2016, ncdc_cd_alert_zika_2016); the ToT weekly cycle applies only to its own list, on which Zika is not an entry (2.3 M1, 6.4)",pass1,agreed
+zika_virus_disease,5,not_aligned,H=tier:confirmed+probable; A=absent; rule=G4; lower_rank=ncdc_cd_alert_zika_2016 p4,pass1,agreed
+zika_virus_disease,6,not_aligned,"H=clinical:constitutional+fever+musculoskeletal+ocular+skin_or_mucosa,epi_link:human_case; A=absent; rule=G4; lower_rank=ncdc_cd_alert_zika_2016 p4",pass1,agreed
+zika_virus_disease,7,not_aligned,H=test:nucleic_acid; A=absent; rule=G4; lower_rank=ncdc_cd_alert_zika_2016 p4,pass1,agreed
+zika_virus_disease,8,not_aligned,"H=platform:paper_or_email,unit:individual_case; A=absent; rule=G4; link=none_located",author,author_recheck
+zika_virus_disease,9,not_determinable,"H=unlocated; A=absent; rule=D9; H_conf=undetermined; A_conf=does_not; not_transferred=ncdc_nohp_pcz_operational_guidelines p63; not_transferred=idsp_tot_manual_2020 p41; not_transferred=ncdc_sssz_operational_guidelines_2023 p9; no Zika-specific cross-sector provision located; generic zoonosis data-sharing provisions apply only through their own lists, and Zika is named there only in a run-on prose list (NOHP-PCZ p63), as an example (SSSZ p9) or not at all (ToT p41) (2.3 M1, 6.1)",pass1,agreed
