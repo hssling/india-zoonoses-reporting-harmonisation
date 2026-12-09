@@ -69,13 +69,13 @@ def fig1(out: Path, flow: dict, p2: dict):
     c, ex, a = flow["candidates_by_list"], flow["excluded"], p2["all"]
     fig, ax = plt.subplots(figsize=(7.2, 4.9))
     ax.set_xlim(0, 1.01), ax.set_ylim(0.1, 1), ax.axis("off")
-    _box(ax, 0.5, 0.92, 0.86, 0.1,
+    _box(ax, 0.5, 0.915, 0.86, 0.13,
          "Lists read, one row per printed item (a disease can be on several lists):\n"
          f"national priority zoonoses {c['on_priority']}; IDSP P form {c['on_idsp_p']}; IDSP L form "
-         f"{c['on_idsp_l']}; animal Schedule (Act 8 of 2026) {c['on_animal_schedule']}\n"
-         f"benchmark lists only (WOAH, IHR, EU, US) {c['benchmark_only']}; other route "
-         f"{flow['candidates_other_route']}")
-    _arrow(ax, 0.5, 0.87, 0.5, 0.80)
+         f"{c['on_idsp_l']}\nanimal Schedule (Act 8 of 2026) {c['on_animal_schedule']}; "
+         f"benchmark lists only (WOAH, IHR, EU, US) {c['benchmark_only']}\n"
+         f"other route {flow['candidates_other_route']}")
+    _arrow(ax, 0.5, 0.85, 0.5, 0.80)
     _box(ax, 0.5, 0.76, 0.32, 0.07, f"Candidate diseases (universe)\nn = {flow['n_candidates']}", weight="bold")
     _arrow(ax, 0.5, 0.725, 0.5, 0.567)
     _arrow(ax, 0.5, 0.645, 0.678, 0.645)

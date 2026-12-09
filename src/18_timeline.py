@@ -50,8 +50,10 @@ def figure(states: pd.DataFrame, stem: Path):
         for i, (l0, v) in enumerate(zip(left, vals)):
             if v >= 1:
                 hatched = states["draft"].iloc[i] == "yes"
-                ax.text(l0 + v / 2, i, str(v), ha="center", va="center", fontsize=7 if v >= 3 else 6,
-                        color="#191919" if hatched or c not in ("both", "animal_only") else "white",
+                narrow = v < 3 and not hatched  # too narrow to hold its number: label just above the bar
+                ax.text(l0 + v / 2, i - 0.34 if narrow else i, str(v), ha="center",
+                        va="bottom" if narrow else "center", fontsize=7 if v >= 3 else 6,
+                        color="#191919" if narrow or hatched or c not in ("both", "animal_only") else "white",
                         bbox=dict(fc="white", ec="none", pad=0.8, alpha=0.85) if hatched else None)
         left = [a + b for a, b in zip(left, vals)]
     ax.set_yticks(list(x))
