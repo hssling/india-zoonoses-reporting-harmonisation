@@ -1,0 +1,213 @@
+source_id,list_part,printed_name,pdf_page,disease_id,proposed_id,extractor
+idsp_pform_casedef_legacy,P form,Acute Diarrhoeal Disease,1,,acute_diarrhoeal_disease,a6_pass2
+idsp_pform_casedef_legacy,P form,Cholera,1,cholera,,a6_pass2
+idsp_pform_casedef_legacy,P form,Bacillary Dysentery,1,dysentery,,a6_pass2
+idsp_pform_casedef_legacy,P form,Acute Viral Hepatitis,1,acute_viral_hepatitis,,a6_pass2
+idsp_pform_casedef_legacy,P form,Enteric Fever,1,enteric_fever,,a6_pass2
+idsp_pform_casedef_legacy,P form,Malaria,1,malaria,,a6_pass2
+idsp_pform_casedef_legacy,P form,Dengue Fever,2,dengue,,a6_pass2
+idsp_pform_casedef_legacy,P form,Dengue Hemorrhagic Fever (DHF),2,,dengue,a6_pass2
+idsp_pform_casedef_legacy,P form,Dengue Shock Syndrome (DSS),2,,dengue,a6_pass2
+idsp_pform_casedef_legacy,P form,Chikungunya,2,chikungunya,,a6_pass2
+idsp_pform_casedef_legacy,P form,Acute Encephalitis Syndrome,3,acute_encephalitis_syndrome,,a6_pass2
+idsp_pform_casedef_legacy,P form,Meningococcal Disease,3,meningococcal_disease,,a6_pass2
+idsp_pform_casedef_legacy,P form,Viral Meningitis,3,,viral_meningitis,a6_pass2
+idsp_pform_casedef_legacy,P form,Measles,3,measles,,a6_pass2
+idsp_pform_casedef_legacy,P form,Diphtheria,3,diphtheria,,a6_pass2
+idsp_pform_casedef_legacy,P form,Pertussis,3,pertussis,,a6_pass2
+idsp_pform_casedef_legacy,P form,Chicken pox,3,chickenpox,,a6_pass2
+idsp_pform_casedef_legacy,P form,Fever of Unknown Origin (PUO),4,fever_of_unknown_origin,,a6_pass2
+idsp_pform_casedef_legacy,P form,Acute Respiratory Illness (ARI) / Influenza Like Illness (ILI),4,,ari_ili,a6_pass2
+idsp_pform_casedef_legacy,P form,Pneumonia,4,pneumonia,,a6_pass2
+idsp_pform_casedef_legacy,P form,Leptospirosis,4,leptospirosis,,a6_pass2
+idsp_pform_casedef_legacy,P form,Acute Flaccid Paralysis,4,,acute_flaccid_paralysis,a6_pass2
+idsp_pform_casedef_2017,P form,Acute Diarrheal Disease,1,,acute_diarrhoeal_disease,a6_pass2
+idsp_pform_casedef_2017,P form,Dysentery,1,dysentery,,a6_pass2
+idsp_pform_casedef_2017,P form,Acute Hepatitis,1,acute_viral_hepatitis,,a6_pass2
+idsp_pform_casedef_2017,P form,Enteric Fever,1,enteric_fever,,a6_pass2
+idsp_pform_casedef_2017,P form,Malaria,1,malaria,,a6_pass2
+idsp_pform_casedef_2017,P form,Dengue Fever,2,dengue,,a6_pass2
+idsp_pform_casedef_2017,P form,Chikungunya,2,chikungunya,,a6_pass2
+idsp_pform_casedef_2017,P form,Acute Encephalitis Syndrome,2,acute_encephalitis_syndrome,,a6_pass2
+idsp_pform_casedef_2017,P form,Meningitis,3,meningitis,,a6_pass2
+idsp_pform_casedef_2017,P form,Measles,3,measles,,a6_pass2
+idsp_pform_casedef_2017,P form,Mumps,3,mumps,,a6_pass2
+idsp_pform_casedef_2017,P form,Diphtheria,3,diphtheria,,a6_pass2
+idsp_pform_casedef_2017,P form,Pertussis,4,pertussis,,a6_pass2
+idsp_pform_casedef_2017,P form,Chickenpox,4,chickenpox,,a6_pass2
+idsp_pform_casedef_2017,P form,Fever of Unknown Origin (PUO),4,fever_of_unknown_origin,,a6_pass2
+idsp_pform_casedef_2017,P form,Acute Respiratory illness (ARI) / Influenza Like Illness (ILI),5,,ari_ili,a6_pass2
+idsp_pform_casedef_2017,P form,Pneumonia,5,pneumonia,,a6_pass2
+idsp_pform_casedef_2017,P form,Leptospirosis,6,leptospirosis,,a6_pass2
+idsp_pform_casedef_2017,P form,Acute Flaccid Paralysis,6,,acute_flaccid_paralysis,a6_pass2
+idsp_pform_casedef_2017,P form,Kala Azar,6,,kala_azar,a6_pass2
+idsp_pform_casedef_2017,P form,Yellow Fever,7,yellow_fever,,a6_pass2
+idsp_pform_casedef_2017,P form,Scrub Typhus,7,scrub_typhus,,a6_pass2
+idsp_pform_casedef_2017,P form,Anthrax,8,anthrax,,a6_pass2
+idsp_pform_casedef_2017,P form,KFD( Kyasanur Forest Disease),9,,kyasanur_forest_disease,a6_pass2
+idsp_pform_casedef_2017,P form,CCHF (Crimean Congo Haemorrhagic Fever),9,,crimean_congo_haemorrhagic_fever,a6_pass2
+idsp_pform_casedef_2017,P form,Human Rabies,9,rabies,,a6_pass2
+idsp_lform_casedef_2017,L form,Dengue / DHF,1,,dengue,a6_pass2
+idsp_lform_casedef_2017,L form,Chikungunya,1,chikungunya,,a6_pass2
+idsp_lform_casedef_2017,L form,Leptospirosis,2,leptospirosis,,a6_pass2
+idsp_lform_casedef_2017,L form,Japanese Encephalitis,2,japanese_encephalitis,,a6_pass2
+idsp_lform_casedef_2017,L form,Shigellosis,2,shigellosis,,a6_pass2
+idsp_lform_casedef_2017,L form,Hepatitis A,2,hepatitis_a,,a6_pass2
+idsp_lform_casedef_2017,L form,Hepatitis E,3,hepatitis_e,,a6_pass2
+idsp_lform_casedef_2017,L form,Diphtheria,3,diphtheria,,a6_pass2
+idsp_lform_casedef_2017,L form,Meningococcal Meningitis,3,meningococcal_disease,,a6_pass2
+idsp_lform_casedef_2017,L form,Typhoid Fever,3,enteric_fever,,a6_pass2
+idsp_lform_casedef_2017,L form,Cholera,4,cholera,,a6_pass2
+idsp_lform_casedef_2017,L form,Malaria,4,malaria,,a6_pass2
+idsp_lform_casedef_2017,L form,Yellow Fever,4,yellow_fever,,a6_pass2
+idsp_lform_casedef_2017,L form,Measles,5,measles,,a6_pass2
+idsp_lform_casedef_2017,L form,Pertussis,6,pertussis,,a6_pass2
+idsp_lform_casedef_2017,L form,Rubella,6,rubella,,a6_pass2
+idsp_lform_casedef_2017,L form,Scrub Typhus,7,scrub_typhus,,a6_pass2
+idsp_lform_casedef_2017,L form,Anthrax,8,anthrax,,a6_pass2
+idsp_lform_casedef_2017,L form,KFD( Kyasanur Forest Disease),9,,kyasanur_forest_disease,a6_pass2
+idsp_lform_casedef_2017,L form,CCHF (Crimean Congo Haemorrhagic Fever),9,,crimean_congo_haemorrhagic_fever,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (a) Multiple species diseases,Anthrax,11,anthrax,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (a) Multiple species diseases,Aujeszky's disease,11,aujeszkys_disease,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (a) Multiple species diseases,Bluetongue,11,bluetongue,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (a) Multiple species diseases,Brucellosis,11,brucellosis,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (a) Multiple species diseases,Bunya viral disease (except CCHF and RVF),11,,bunya_viral_disease_except_cchf_rvf,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (a) Multiple species diseases,Crimean congohaemorrhagic fever,11,,crimean_congo_haemorrhagic_fever,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (a) Multiple species diseases,"Camplylobacteriosis (C.jejuni, C fetus and C. coli)",11,,campylobacteriosis,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (a) Multiple species diseases,Echinococcosis/hydatidosis/granulosus/ multilocularis,11,,echinococcosis,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (a) Multiple species diseases,Epizooticeheamorrhagic disease virus,11,,epizootic_haemorrhagic_disease,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (a) Multiple species diseases,Foot and Mouth Disesase,11,foot_and_mouth_disease,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (a) Multiple species diseases,Heartwater,11,heartwater,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (a) Multiple species diseases,Japanese encephalitis,11,japanese_encephalitis,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (a) Multiple species diseases,Leishmaniasis,11,leishmaniosis,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (a) Multiple species diseases,Leptospirosis,11,leptospirosis,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (a) Multiple species diseases,Mycobacterium tuberculosis complex,11,bovine_tuberculosis,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (a) Multiple species diseases,Infestation with Cochliomyiahominivorax (New World screwworm) and Infestation with Chrysomyabezziana (Old World screwworm),11,,new_and_old_world_screwworm_infestation,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (a) Multiple species diseases,Nipah Virus infection,11,nipah_virus_disease,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (a) Multiple species diseases,Paratuberculosis.,11,paratuberculosis,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (a) Multiple species diseases,Q fever,11,q_fever,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (a) Multiple species diseases,Rabies,11,rabies,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (a) Multiple species diseases,Rift valley fever,11,rift_valley_fever,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (a) Multiple species diseases,Rinderpest,11,rinderpest,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (a) Multiple species diseases,Theileriosis,11,theileriosis,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (a) Multiple species diseases,Trichinellosis,11,trichinellosis,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (a) Multiple species diseases,"Trypnosomiasis (Trypanosomabrucei, T. congolense, T. simiae , T. vivax and T. evansi)",11,,trypanosomiasis_multiple_species,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (a) Multiple species diseases,Tularemia,11,tularemia,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (a) Multiple species diseases,Vesicular stomatitis,11,vesicular_stomatitis,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (a) Multiple species diseases,West Nile fever,11,west_nile_fever,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (b) Bovine diseases,Bovine anaplasmosis,11,bovine_anaplasmosis,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (b) Bovine diseases,Bovine babesiosis,12,bovine_babesiosis,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (b) Bovine diseases,Bovine genital campylobacteriosis,12,bovine_genital_campylobacteriosis,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (b) Bovine diseases,Bovine spongiform encephalopathy,12,bovine_spongiform_encephalopathy,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (b) Bovine diseases,Bovine viral diarrhoea,12,bovine_viral_diarrhoea,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (b) Bovine diseases,Contagious bovine pleuropneumonia,12,contagious_bovine_pleuropneumonia,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (b) Bovine diseases,Enzootic bovine leucosis,12,enzootic_bovine_leucosis,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (b) Bovine diseases,Haemorrhagicsepticaemia,12,,haemorrhagic_septicaemia,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (b) Bovine diseases,Infectious bovine rhinotracheitis/infectious pustular vulvovaginitis,12,infectious_bovine_rhinotracheitis,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (b) Bovine diseases,Lumpy skin disease,12,lumpy_skin_disease,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (b) Bovine diseases,Malignant catarrhal fever,12,malignant_catarrhal_fever,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (b) Bovine diseases,Contagious bovine pleura pneumonia,12,,contagious_bovine_pleuropneumonia,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (b) Bovine diseases,Theileriosis,12,theileriosis,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (b) Bovine diseases,Trichomonosis,12,trichomonosis,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (c) Sheep and goat diseases,Caprine arthritis/encephalitis,12,caprine_arthritis_encephalitis,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (c) Sheep and goat diseases,Contagious agalactia,12,contagious_agalactia,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (c) Sheep and goat diseases,Contagious caprine pleuropneumonia,12,contagious_caprine_pleuropneumonia,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (c) Sheep and goat diseases,Enzootic abortion of ewes (ovine chlamydiosis),12,enzootic_abortion_of_ewes,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (c) Sheep and goat diseases,Maedi-visna,12,maedi_visna,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (c) Sheep and goat diseases,Nairobi sheep disease,12,nairobi_sheep_disease,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (c) Sheep and goat diseases,Ovine epididymitis (Brucellosis),12,,ovine_epididymitis,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (c) Sheep and goat diseases,Peste des petits ruminants,12,peste_des_petits_ruminants,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (c) Sheep and goat diseases,Salmonellosis (S. abortusovis),12,salmonellosis_abortusovis,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (c) Sheep and goat diseases,Scrapie,12,scrapie,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (c) Sheep and goat diseases,ox and goat pox,12,,sheep_pox_and_goat_pox,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (d) Equine diseases,African horse sickness,12,african_horse_sickness,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (d) Equine diseases,Contagious equine metritis,12,contagious_equine_metritis,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (d) Equine diseases,Dourine,12,dourine,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (d) Equine diseases,"Equine encephalomyelitis (Eastern Equine Encephalomyelitis, Western Equine encephalomyelitis, Venezuelan equine encephalomyelitis)",12,,equine_encephalomyelitis_eastern_western_venezuelan,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (d) Equine diseases,Equine infectious anaemia,12,equine_infectious_anaemia,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (d) Equine diseases,Equine influenza,12,equine_influenza,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (d) Equine diseases,Equine piroplasmosis,12,equine_piroplasmosis,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (d) Equine diseases,Equine rhinopneumonitis (EHV-1),12,,equine_rhinopneumonitis,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (d) Equine diseases,Equine viral arteritis,12,equine_viral_arteritis,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (d) Equine diseases,Glanders,12,glanders,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (d) Equine diseases,Surra (Trypanosomaevansi),13,,surra,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (e) Swine diseases,African swine fever,13,african_swine_fever,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (e) Swine diseases,Classical swine fever,13,classical_swine_fever,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (e) Swine diseases,Porcine cysticercosis,13,porcine_cysticercosis,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (e) Swine diseases,Porcine reproductive and respiratory syndrome,13,porcine_reproductive_and_respiratory_syndrome,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (e) Swine diseases,Swine vesicular disease,13,swine_vesicular_disease,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (e) Swine diseases,Transmissible gastroenteritis,13,transmissible_gastroenteritis,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (f) Avian diseases,Avian chlamydiosis,13,avian_chlamydiosis,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (f) Avian diseases,Avian infectious bronchitis,13,avian_infectious_bronchitis,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (f) Avian diseases,Avian infectious laryngotracheitis,13,avian_infectious_laryngotracheitis,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (f) Avian diseases,Avian Influenza (Highly pathogenic avian influenza and low pathogenic avian influenza in poultry),13,,avian_influenza,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (f) Avian diseases,Avian mycoplasmosis (M. gallisepticum and M. synoviae),13,,avian_mycoplasmosis_m_gallisepticum_and_m_synoviae,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (f) Avian diseases,Duck virus hepatitis,13,duck_virus_hepatitis,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (f) Avian diseases,Fowl cholera,13,fowl_cholera,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (f) Avian diseases,Fowl pox,13,,fowl_pox,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (f) Avian diseases,Fowl typhoid and pullorum disease,13,,fowl_typhoid,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (f) Avian diseases,Infectious bursal disease (Gumboro disease),13,infectious_bursal_disease,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (f) Avian diseases,Marek's disease,13,mareks_disease,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (f) Avian diseases,Newcastle disease,13,newcastle_disease,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (f) Avian diseases,Turkey rhinotracheitis,13,turkey_rhinotracheitis,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (g) Lagomorph diseases,Myxomatosis.,13,myxomatosis,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (g) Lagomorph diseases,Rabbit haemorrhagic disease.,13,rabbit_haemorrhagic_disease,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (h) Bee diseases,Acarapisosis of honey bees.,13,acarapisosis,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (h) Bee diseases,American foulbrood of honey bees.,13,american_foulbrood,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (h) Bee diseases,European foulbrood of honey bees.,13,european_foulbrood,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (h) Bee diseases,Small hive bettle infestation (Aethinatumida).,13,,small_hive_beetle_infestation,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (h) Bee diseases,Tropilaelaps infestation of honey bees.,13,tropilaelaps_infestation,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (h) Bee diseases,Varroosis of honey bees.,13,varroosis,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (i) Fish diseases,Epizootic haematopoietic necrosis,14,epizootic_haematopoietic_necrosis,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (i) Fish diseases,Infectious haematopoietic necrosis,14,infectious_haematopoietic_necrosis,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (i) Fish diseases,Spring viraemia of carp (SVC),14,spring_viraemia_of_carp,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (i) Fish diseases,Viral haemorrhagicsepticaemia (VHS),14,,viral_haemorrhagic_septicaemia,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (i) Fish diseases,Epizootic ulcerative syndrome (EUS),14,epizootic_ulcerative_syndrome,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (i) Fish diseases,Red seabream iridoviral disease (RSID),14,red_sea_bream_iridoviral_disease,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (i) Fish diseases,Koi herpesvirus disease (KHV),14,koi_herpesvirus_disease,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (i) Fish diseases,Grouper iridoviral disease,14,grouper_iridoviral_disease,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (i) Fish diseases,Viral encephalopathy and retinopathy,14,viral_encephalopathy_and_retinopathy,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (i) Fish diseases,Enteric septicaemia of catfish,14,enteric_septicaemia_of_catfish,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (i) Fish diseases,Infection with Aeromonashydrophila,14,,aeromonas_hydrophila_infection,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (i) Fish diseases,Infection with Edwardsiellatarda,14,,edwardsiella_tarda_infection,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (i) Fish diseases,Infection with Vibrio anguillarum,14,vibrio_anguillarum_infection,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (i) Fish diseases,Infection with Flavobacteriumcolumnare,14,,flavobacterium_columnare_infection,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (i) Fish diseases,Infection with Streptococusiniae in Tilapia,14,,streptococcus_iniae_infection,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (i) Fish diseases,Infectious pancreatic necrosis (cold water),14,infectious_pancreatic_necrosis,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (i) Fish diseases,Infection with Myxobolus spp.,14,myxobolus_infection,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (i) Fish diseases,Infection with Ichthyophthiriusmultifilis,14,,ichthyophthirius_multifiliis_infection,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (i) Fish diseases,Infection with Saprolegniaparasitica,14,,saprolegnia_parasitica_infection,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (i) Fish diseases,Infestation with Argulus spp.,14,argulus_infestation,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (i) Fish diseases,Infestation with Dactylogyrus spp.,14,dactylogyrus_infestation,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (i) Fish diseases,Infestation with Lernaeaspp,14,,lernaea_infestation,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (i) Fish diseases,Infestation with Caligus spp.,14,caligus_infestation,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (j) Mollusc diseases,Infection with Bonamiaexitiosa,14,,bonamia_exitiosa_infection,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (j) Mollusc diseases,Infection with Perkinsusolseni,14,,perkinsus_olseni_infection,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (j) Mollusc diseases,Infection with abalone herpesvirus,14,abalone_herpesvirus_infection,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (j) Mollusc diseases,Infection with Xenohaliotiscaliforniensis,14,,xenohaliotis_californiensis_infection,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (j) Mollusc diseases,Infection with Marteilioideschungmuensis,14,,marteilioides_chungmuensis_infection,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (j) Mollusc diseases,Acute viral necrosis (in scallops),14,acute_viral_necrosis,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (j) Mollusc diseases,Akoya oyster disease,14,akoya_oyster_disease,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (j) Mollusc diseases,Infection with Bomaniaostreae,14,,bonamia_ostreae_infection,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (j) Mollusc diseases,Infection with Marteiliaregringens,14,,marteilia_refringens_infection,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (j) Mollusc diseases,Infection with Perkinsusmarinus,14,,perkinsus_marinus_infection,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (j) Mollusc diseases,Infection with ostreid herpes virus,14,ostreid_herpesvirus_infection,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (k) Crustacean diseases,Taura syndrome (TS).,14,taura_syndrome,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (k) Crustacean diseases,White spot disease (WSD).,14,white_spot_disease,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (k) Crustacean diseases,Yellowhead disease (YHD).,15,yellowhead_disease,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (k) Crustacean diseases,Infectious hypodermal and haematopoietic necrosis (IHHN).,15,infectious_hypodermal_and_haematopoietic_necrosis,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (k) Crustacean diseases,Infectious myonecrosis (IMN).,15,infectious_myonecrosis,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (k) Crustacean diseases,White tail disease (MrNV).,15,white_tail_disease,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (k) Crustacean diseases,Necrotisinghepatopancreatitis (NHP),15,,necrotising_hepatopancreatitis,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (k) Crustacean diseases,Milkyhaemolymph disease of spiny lobster (Panulirus spp.),15,,milky_haemolymph_disease_of_spiny_lobster,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (k) Crustacean diseases,Monodon slow growth syndrome,15,monodon_slow_growth_syndrome,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (k) Crustacean diseases,Acute hepatopancreatic necrosis syndrome (AHPNS),15,acute_hepatopancreatic_necrosis_disease,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (k) Crustacean diseases,Hepatopancreatic parvovirus,15,hepatopancreatic_parvovirus_infection,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (k) Crustacean diseases,Monodon baculovirus,15,spherical_baculovirosis,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (k) Crustacean diseases,Loose shell syndrome,15,loose_shell_syndrome,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (k) Crustacean diseases,Soft shell syndrome,15,soft_shell_syndrome,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (k) Crustacean diseases,Gaffkemia,15,gaffkemia,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (l) Amphibian disease,Infection with Ranavirus.,15,ranavirus_infection,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (l) Amphibian disease,Infection with Batrachochytriumdendrobatidis,15,,batrachochytrium_dendrobatidis_infection,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (m) Other diseases,Camel pox,15,camelpox,,a6_pass2
+dahd_draft_amendment_bill_2025,Schedule group (m) Other diseases,Middle east respiratory syndrome (MERS),15,,mers,a6_pass2

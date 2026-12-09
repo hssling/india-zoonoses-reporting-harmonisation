@@ -1,0 +1,7 @@
+state,date,label,human_versions,animal_version,draft,n_human_listed,n_animal_listed,both,human_only,animal_only,neither
+S1,2009-03-20,"2009 Act Schedule; legacy P-form set (undated, c. 2006)",idsp_pform_casedef_legacy,pcicda_act_2009_gazette,no,5,37,1,4,36,49
+S2,2017-01,2017 P- and L-form sets,idsp_pform_casedef_2017;idsp_lform_casedef_2017,pcicda_act_2009_gazette,no,16,37,5,11,32,42
+S3,2020,2020 IDSP ToT manual lists,idsp_tot_manual_2020,pcicda_act_2009_gazette,no,16,37,5,11,32,42
+S4,2024-07-24,2024 IHIP P- and L-form sets,current,pcicda_act_2009_gazette,no,26,37,8,18,29,35
+S5,2025-12-15,Draft amendment bill Schedule (not in force),current,dahd_draft_amendment_bill_2025,yes,26,41,9,17,32,32
+S6,2026-07-01,Schedule substituted by Act 8 of 2026 (in force),current,current,no,26,40,9,17,31,33

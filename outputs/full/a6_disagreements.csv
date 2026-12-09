@@ -1,0 +1,8 @@
+source_id,disease_id,found_by,pages,listed,rationale
+dahd_draft_amendment_bill_2025,eastern_equine_encephalomyelitis,pass1,12,yes,"p12 group (d) item 4 'Equine encephalomyelitis (Eastern Equine Encephalomyelitis, Western ..., Venezuelan ...)': the item names each type in full; it is a disease entry, not a slot, so the bracket is not an example list (the 2026 Schedule prints the three as items 4, 5 and 13)"
+dahd_draft_amendment_bill_2025,new_world_screwworm,pass1,11,yes,"p11 group (a) item 16 names 'Infestation with Cochliomyiahominivorax (New World screwworm)' in full, joined by 'and' to the Old World entry; each infestation is named as an item (the 2026 Schedule prints them as items 14 and 16)"
+dahd_draft_amendment_bill_2025,old_world_screwworm,pass1,11,yes,p11 group (a) item 16 names 'Infestation with Chrysomyabezziana (Old World screwworm)' in full (see new_world_screwworm)
+dahd_draft_amendment_bill_2025,venezuelan_equine_encephalomyelitis,pass1,12,yes,p12 group (d) item 4 (see eastern_equine_encephalomyelitis)
+dahd_draft_amendment_bill_2025,western_equine_encephalomyelitis,pass1,12,yes,p12 group (d) item 4 (see eastern_equine_encephalomyelitis)
+idsp_pform_casedef_legacy,japanese_encephalitis,pass1,3,no,"p3: 'Probable JE (Japanese Encephalitis)' is a case class inside the definition of item 8 Acute Encephalitis Syndrome, not its own entry; a syndrome entry is not a listing of a disease it may include (manual 6.1)"
+idsp_tot_manual_2020,brucellosis,pass1,41,no,"p41: printed only as 'For e.g. Brucellosis/Chandipura virus disease' under the State-specific slot (P and L forms); an example of a slot is not a listing (manual 6.1, ruling R12); pass 2 labelled it so, pass 1 did not"

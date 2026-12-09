@@ -1,0 +1,332 @@
+{
+  "plan_section": "5 A6 (ADD-11)",
+  "status": "provisional (pre-cut-off)",
+  "version_listings": {
+    "dahd_draft_amendment_bill_2025": [
+      "aeromonas_hydrophila_infection",
+      "american_foulbrood",
+      "anthrax",
+      "avian_chlamydiosis",
+      "avian_influenza",
+      "bovine_babesiosis",
+      "bovine_spongiform_encephalopathy",
+      "bovine_tuberculosis",
+      "brucellosis",
+      "camelpox",
+      "campylobacteriosis",
+      "crimean_congo_haemorrhagic_fever",
+      "eastern_equine_encephalomyelitis",
+      "echinococcosis",
+      "edwardsiella_tarda_infection",
+      "enzootic_abortion_of_ewes",
+      "equine_influenza",
+      "fowl_cholera",
+      "glanders",
+      "japanese_encephalitis",
+      "leishmaniosis",
+      "leptospirosis",
+      "mers",
+      "new_world_screwworm",
+      "newcastle_disease",
+      "nipah_virus_disease",
+      "old_world_screwworm",
+      "porcine_cysticercosis",
+      "q_fever",
+      "rabies",
+      "rift_valley_fever",
+      "surra",
+      "swine_vesicular_disease",
+      "trichinellosis",
+      "trichomonosis",
+      "trypanosomosis",
+      "tularemia",
+      "venezuelan_equine_encephalomyelitis",
+      "vesicular_stomatitis",
+      "west_nile_fever",
+      "western_equine_encephalomyelitis"
+    ],
+    "idsp_lform_casedef_2017": [
+      "anthrax",
+      "chikungunya",
+      "crimean_congo_haemorrhagic_fever",
+      "dengue",
+      "hepatitis_a",
+      "hepatitis_e",
+      "japanese_encephalitis",
+      "kyasanur_forest_disease",
+      "leptospirosis",
+      "malaria",
+      "measles",
+      "scrub_typhus",
+      "shigellosis",
+      "yellow_fever"
+    ],
+    "idsp_pform_casedef_2017": [
+      "anthrax",
+      "chikungunya",
+      "crimean_congo_haemorrhagic_fever",
+      "dengue",
+      "kala_azar",
+      "kyasanur_forest_disease",
+      "leptospirosis",
+      "malaria",
+      "measles",
+      "rabies",
+      "scrub_typhus",
+      "yellow_fever"
+    ],
+    "idsp_pform_casedef_legacy": [
+      "chikungunya",
+      "dengue",
+      "leptospirosis",
+      "malaria",
+      "measles"
+    ],
+    "idsp_tot_manual_2020": [
+      "anthrax",
+      "chikungunya",
+      "crimean_congo_haemorrhagic_fever",
+      "dengue",
+      "hepatitis_a",
+      "hepatitis_e",
+      "influenza",
+      "japanese_encephalitis",
+      "kyasanur_forest_disease",
+      "leptospirosis",
+      "malaria",
+      "measles",
+      "non_typhoidal_salmonellosis",
+      "rabies",
+      "scrub_typhus",
+      "shigellosis"
+    ],
+    "pcicda_act_2009_gazette": [
+      "american_foulbrood",
+      "anthrax",
+      "avian_chlamydiosis",
+      "avian_influenza",
+      "bovine_babesiosis",
+      "bovine_spongiform_encephalopathy",
+      "bovine_tuberculosis",
+      "brucellosis",
+      "camelpox",
+      "crimean_congo_haemorrhagic_fever",
+      "eastern_equine_encephalomyelitis",
+      "echinococcosis",
+      "enzootic_abortion_of_ewes",
+      "equine_influenza",
+      "fowl_cholera",
+      "glanders",
+      "japanese_encephalitis",
+      "leishmaniosis",
+      "leptospirosis",
+      "new_world_screwworm",
+      "newcastle_disease",
+      "nipah_virus_disease",
+      "old_world_screwworm",
+      "porcine_cysticercosis",
+      "q_fever",
+      "rabies",
+      "rift_valley_fever",
+      "surra",
+      "swine_vesicular_disease",
+      "trichinellosis",
+      "trichomonosis",
+      "trypanosomosis",
+      "tularemia",
+      "venezuelan_equine_encephalomyelitis",
+      "vesicular_stomatitis",
+      "west_nile_fever",
+      "western_equine_encephalomyelitis"
+    ]
+  },
+  "n_one_pass_resolved": 7,
+  "n_resolution_rows": 8,
+  "states": [
+    {
+      "state": "S1",
+      "date": "2009-03-20",
+      "label": "2009 Act Schedule; legacy P-form set (undated, c. 2006)",
+      "human_versions": "idsp_pform_casedef_legacy",
+      "animal_version": "pcicda_act_2009_gazette",
+      "draft": "no",
+      "n_human_listed": 5,
+      "n_animal_listed": 37,
+      "both": 1,
+      "human_only": 4,
+      "animal_only": 36,
+      "neither": 49
+    },
+    {
+      "state": "S2",
+      "date": "2017-01",
+      "label": "2017 P- and L-form sets",
+      "human_versions": "idsp_pform_casedef_2017;idsp_lform_casedef_2017",
+      "animal_version": "pcicda_act_2009_gazette",
+      "draft": "no",
+      "n_human_listed": 16,
+      "n_animal_listed": 37,
+      "both": 5,
+      "human_only": 11,
+      "animal_only": 32,
+      "neither": 42
+    },
+    {
+      "state": "S3",
+      "date": "2020",
+      "label": "2020 IDSP ToT manual lists",
+      "human_versions": "idsp_tot_manual_2020",
+      "animal_version": "pcicda_act_2009_gazette",
+      "draft": "no",
+      "n_human_listed": 16,
+      "n_animal_listed": 37,
+      "both": 5,
+      "human_only": 11,
+      "animal_only": 32,
+      "neither": 42
+    },
+    {
+      "state": "S4",
+      "date": "2024-07-24",
+      "label": "2024 IHIP P- and L-form sets",
+      "human_versions": "current",
+      "animal_version": "pcicda_act_2009_gazette",
+      "draft": "no",
+      "n_human_listed": 26,
+      "n_animal_listed": 37,
+      "both": 8,
+      "human_only": 18,
+      "animal_only": 29,
+      "neither": 35
+    },
+    {
+      "state": "S5",
+      "date": "2025-12-15",
+      "label": "Draft amendment bill Schedule (not in force)",
+      "human_versions": "current",
+      "animal_version": "dahd_draft_amendment_bill_2025",
+      "draft": "yes",
+      "n_human_listed": 26,
+      "n_animal_listed": 41,
+      "both": 9,
+      "human_only": 17,
+      "animal_only": 32,
+      "neither": 32
+    },
+    {
+      "state": "S6",
+      "date": "2026-07-01",
+      "label": "Schedule substituted by Act 8 of 2026 (in force)",
+      "human_versions": "current",
+      "animal_version": "current",
+      "draft": "no",
+      "n_human_listed": 26,
+      "n_animal_listed": 40,
+      "both": 9,
+      "human_only": 17,
+      "animal_only": 31,
+      "neither": 33
+    }
+  ],
+  "changes_by_transition": {
+    "S1->S2": {
+      "gap_closed": [
+        "anthrax",
+        "crimean_congo_haemorrhagic_fever",
+        "japanese_encephalitis",
+        "rabies"
+      ],
+      "listed_one_side": [
+        "hepatitis_a",
+        "hepatitis_e",
+        "kala_azar",
+        "kyasanur_forest_disease",
+        "scrub_typhus",
+        "shigellosis",
+        "yellow_fever"
+      ]
+    },
+    "S2->S3": {
+      "listed_one_side": [
+        "influenza",
+        "non_typhoidal_salmonellosis"
+      ],
+      "unlisted": [
+        "kala_azar",
+        "yellow_fever"
+      ]
+    },
+    "S3->S4": {
+      "gap_closed": [
+        "brucellosis",
+        "nipah_virus_disease",
+        "west_nile_fever"
+      ],
+      "listed_one_side": [
+        "ebola_virus_disease",
+        "kala_azar",
+        "marburg_virus_disease",
+        "mers",
+        "mpox",
+        "plague",
+        "yellow_fever",
+        "zika_virus_disease"
+      ],
+      "unlisted": [
+        "non_typhoidal_salmonellosis"
+      ]
+    },
+    "S4->S5": {
+      "gap_closed": [
+        "mers"
+      ],
+      "listed_one_side": [
+        "aeromonas_hydrophila_infection",
+        "campylobacteriosis",
+        "edwardsiella_tarda_infection"
+      ]
+    },
+    "S5->S6": {
+      "unlisted": [
+        "campylobacteriosis"
+      ]
+    }
+  },
+  "non_list_instruments_cited_by_facts": {
+    "napre_2021": [
+      "aeromonas_hydrophila_infection",
+      "american_foulbrood",
+      "avian_chlamydiosis",
+      "bovine_tuberculosis",
+      "camelpox",
+      "hepatitis_a",
+      "hepatitis_e",
+      "influenza",
+      "rabies"
+    ],
+    "ncdc_zdphi_manual_2025": [
+      "avian_influenza",
+      "leishmaniosis",
+      "listeriosis",
+      "lyme_disease",
+      "melioidosis",
+      "rabies",
+      "toxoplasmosis"
+    ]
+  },
+  "schedule_2009_to_2026": {
+    "added": [
+      "aeromonas_hydrophila_infection",
+      "edwardsiella_tarda_infection",
+      "mers"
+    ],
+    "dropped": []
+  },
+  "draft_bill_vs_2026": {
+    "draft_only": [
+      "campylobacteriosis"
+    ],
+    "in_force_only": []
+  },
+  "note": "Fixed denominator: the primary analysis's in-scope diseases. The legacy set has no registered L-form companion. Non-list instruments open or close no listing gap."
+}
