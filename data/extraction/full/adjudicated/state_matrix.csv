@@ -1,0 +1,109 @@
+state,disease_id,status,instrument,instrument_date,source_id,pdf_page,quote,search_log_ref,adjudication
+Andhra Pradesh,rabies,not_located,,,,,,SL-andhra_pradesh-rabies,pass_agreed
+Andhra Pradesh,brucellosis,not_located,,,,,,SL-andhra_pradesh-brucellosis,pass_agreed
+Andhra Pradesh,scrub_typhus,not_located,,,,,,SL-andhra_pradesh-scrub_typhus,pass_agreed
+Arunachal Pradesh,rabies,not_located,,,,,,SL-arunachal_pradesh-rabies,pass_agreed
+Arunachal Pradesh,brucellosis,not_located,,,,,,SL-arunachal_pradesh-brucellosis,pass_agreed
+Arunachal Pradesh,scrub_typhus,not_located,,,,,,SL-arunachal_pradesh-scrub_typhus,pass_agreed
+Assam,rabies,not_located,,,,,,SL-assam-rabies,pass_agreed
+Assam,brucellosis,not_located,,,,,,SL-assam-brucellosis,pass_agreed
+Assam,scrub_typhus,not_located,,,,,,SL-assam-scrub_typhus,pass_agreed
+Bihar,rabies,not_located,,,,,,SL-bihar-rabies,pass_agreed
+Bihar,brucellosis,not_located,,,,,,SL-bihar-brucellosis,pass_agreed
+Bihar,scrub_typhus,not_located,,,,,,SL-bihar-scrub_typhus,pass_agreed
+Chhattisgarh,rabies,not_located,,,,,,SL-chhattisgarh-rabies,pass_agreed
+Chhattisgarh,brucellosis,not_located,,,,,,SL-chhattisgarh-brucellosis,pass_agreed
+Chhattisgarh,scrub_typhus,not_located,,,,,,SL-chhattisgarh-scrub_typhus,pass_agreed
+Goa,rabies,notified,"Notification No. 13/144/87-I/PHD (Official Gazette, Series I No. 51)",1996-03-04,state_goa_01,3,"the' Government of Goa' hereby declares the following diseases to be notified, diseases for the purposes of part II of the chapteT' VII Qf ""t.h.e, said Act, throughout the State of Goa. . (1) Acute influenza! pneumonia. ' --~- (2) . ~th~ax' (3) . Cerebrespinal fevet. (4) Chickenpox. (5) Cholel'la. (61) Diphtheria . . (7) Enteric fever. ' (8) Leprosy. ,(9) Plague. (10) Rabies",SL-goa-rabies,pass_agreed
+Goa,brucellosis,not_located,,,,,,SL-goa-brucellosis,pass_agreed
+Goa,scrub_typhus,not_located,,,,,,SL-goa-scrub_typhus,pass_agreed
+Gujarat,rabies,not_located,,,,,,SL-gujarat-rabies,pass_agreed
+Gujarat,brucellosis,not_located,,,,,,SL-gujarat-brucellosis,pass_agreed
+Gujarat,scrub_typhus,not_located,,,,,,SL-gujarat-scrub_typhus,pass_agreed
+Haryana,rabies,not_located,,,,,,SL-haryana-rabies,pass_agreed
+Haryana,brucellosis,not_located,,,,,,SL-haryana-brucellosis,pass_agreed
+Haryana,scrub_typhus,not_located,,,,,,SL-haryana-scrub_typhus,pass_agreed
+Himachal Pradesh,rabies,notified,Notification No.NHMHP-IDSPORC/2/2019-12315,2023-01-24,state_himachal_pradesh_01,1,the Governor of Himachal Pradesh is pleased to declare Human Rabies as a notifiable disease,SL-himachal_pradesh-rabies,pass_agreed
+Himachal Pradesh,brucellosis,not_located,,,,,,SL-himachal_pradesh-brucellosis,pass_agreed
+Himachal Pradesh,scrub_typhus,not_located,,,,,,SL-himachal_pradesh-scrub_typhus,pass_agreed
+Jharkhand,rabies,not_located,,,,,,SL-jharkhand-rabies,pass_agreed
+Jharkhand,brucellosis,not_located,,,,,,SL-jharkhand-brucellosis,pass_agreed
+Jharkhand,scrub_typhus,not_located,,,,,,SL-jharkhand-scrub_typhus,pass_agreed
+Karnataka,rabies,not_located,,,,,,SL-karnataka-rabies,pass_agreed
+Karnataka,brucellosis,not_located,,,,,,SL-karnataka-brucellosis,pass_agreed
+Karnataka,scrub_typhus,not_located,,,,,,SL-karnataka-scrub_typhus,pass_agreed
+Kerala,rabies,not_located,,,,,,SL-kerala-rabies,pass_agreed
+Kerala,brucellosis,not_located,,,,,,SL-kerala-brucellosis,pass_agreed
+Kerala,scrub_typhus,not_located,,,,,,SL-kerala-scrub_typhus,pass_agreed
+Madhya Pradesh,rabies,not_located,,,,,,SL-madhya_pradesh-rabies,pass_agreed
+Madhya Pradesh,brucellosis,not_located,,,,,,SL-madhya_pradesh-brucellosis,pass_agreed
+Madhya Pradesh,scrub_typhus,not_located,,,,,,SL-madhya_pradesh-scrub_typhus,pass_agreed
+Maharashtra,rabies,not_located,,,,,,SL-maharashtra-rabies,pass_agreed
+Maharashtra,brucellosis,not_located,,,,,,SL-maharashtra-brucellosis,pass_agreed
+Maharashtra,scrub_typhus,not_located,,,,,,SL-maharashtra-scrub_typhus,pass_agreed
+Manipur,rabies,not_located,,,,,,SL-manipur-rabies,pass_agreed
+Manipur,brucellosis,not_located,,,,,,SL-manipur-brucellosis,pass_agreed
+Manipur,scrub_typhus,not_located,,,,,,SL-manipur-scrub_typhus,pass_agreed
+Meghalaya,rabies,notified,Notification No. Health.19/2014/101,2023-03-03,state_meghalaya_01,1,shall notify every Human Rabies Case and/or death to the Director of Health Services (Research),SL-meghalaya-rabies,pass_agreed
+Meghalaya,brucellosis,not_located,,,,,,SL-meghalaya-brucellosis,pass_agreed
+Meghalaya,scrub_typhus,not_located,,,,,,SL-meghalaya-scrub_typhus,pass_agreed
+Mizoram,rabies,not_located,,,,,,SL-mizoram-rabies,pass_agreed
+Mizoram,brucellosis,not_located,,,,,,SL-mizoram-brucellosis,pass_agreed
+Mizoram,scrub_typhus,not_located,,,,,,SL-mizoram-scrub_typhus,pass_agreed
+Nagaland,rabies,not_located,,,,,,SL-nagaland-rabies,"author: author ruling 9 Dec 2026: the signed March 2022 notice (HFW-17/B-2/RAB/2014; state_nagaland_01 PDF p78, quote verified ok_ocr) declares human rabies notifiable but 'will come into force from the date of publication in Official Gazette'; the archived copy does not establish that publication, so the in-force status is unconfirmed (not located; not a legal absence). The five notified States/UTs carry no such condition (Goa and J&K Gazette-printed; HP and J&K in force at once; Meghalaya and Ladakh unconditional)"
+Nagaland,brucellosis,not_located,,,,,,SL-nagaland-brucellosis,pass_agreed
+Nagaland,scrub_typhus,not_located,,,,,,SL-nagaland-scrub_typhus,pass_agreed
+Odisha,rabies,not_located,,,,,,SL-odisha-rabies,pass_agreed
+Odisha,brucellosis,not_located,,,,,,SL-odisha-brucellosis,pass_agreed
+Odisha,scrub_typhus,not_located,,,,,,SL-odisha-scrub_typhus,pass_agreed
+Punjab,rabies,not_located,,,,,,SL-punjab-rabies,pass_agreed
+Punjab,brucellosis,not_located,,,,,,SL-punjab-brucellosis,pass_agreed
+Punjab,scrub_typhus,not_located,,,,,,SL-punjab-scrub_typhus,pass_agreed
+Rajasthan,rabies,not_located,,,,,,SL-rajasthan-rabies,pass_agreed
+Rajasthan,brucellosis,not_located,,,,,,SL-rajasthan-brucellosis,pass_agreed
+Rajasthan,scrub_typhus,not_located,,,,,,SL-rajasthan-scrub_typhus,pass_agreed
+Sikkim,rabies,not_located,,,,,,SL-sikkim-rabies,pass_agreed
+Sikkim,brucellosis,not_located,,,,,,SL-sikkim-brucellosis,pass_agreed
+Sikkim,scrub_typhus,not_located,,,,,,SL-sikkim-scrub_typhus,pass_agreed
+Tamil Nadu,rabies,not_located,,,,,,SL-tamil_nadu-rabies,pass_agreed
+Tamil Nadu,brucellosis,not_located,,,,,,SL-tamil_nadu-brucellosis,pass_agreed
+Tamil Nadu,scrub_typhus,not_located,,,,,,SL-tamil_nadu-scrub_typhus,pass_agreed
+Telangana,rabies,not_located,,,,,,SL-telangana-rabies,pass_agreed
+Telangana,brucellosis,not_located,,,,,,SL-telangana-brucellosis,pass_agreed
+Telangana,scrub_typhus,not_located,,,,,,SL-telangana-scrub_typhus,pass_agreed
+Tripura,rabies,not_located,,,,,,SL-tripura-rabies,pass_agreed
+Tripura,brucellosis,not_located,,,,,,SL-tripura-brucellosis,pass_agreed
+Tripura,scrub_typhus,not_located,,,,,,SL-tripura-scrub_typhus,pass_agreed
+Uttar Pradesh,rabies,not_located,,,,,,SL-uttar_pradesh-rabies,pass_agreed
+Uttar Pradesh,brucellosis,not_located,,,,,,SL-uttar_pradesh-brucellosis,pass_agreed
+Uttar Pradesh,scrub_typhus,not_located,,,,,,SL-uttar_pradesh-scrub_typhus,pass_agreed
+Uttarakhand,rabies,not_located,,,,,,SL-uttarakhand-rabies,pass_agreed
+Uttarakhand,brucellosis,not_located,,,,,,SL-uttarakhand-brucellosis,pass_agreed
+Uttarakhand,scrub_typhus,not_located,,,,,,SL-uttarakhand-scrub_typhus,pass_agreed
+West Bengal,rabies,not_located,,,,,,SL-west_bengal-rabies,pass_agreed
+West Bengal,brucellosis,not_located,,,,,,SL-west_bengal-brucellosis,pass_agreed
+West Bengal,scrub_typhus,not_located,,,,,,SL-west_bengal-scrub_typhus,pass_agreed
+Andaman and Nicobar Islands,rabies,not_located,,,,,,SL-andaman_and_nicobar_islands-rabies,pass_agreed
+Andaman and Nicobar Islands,brucellosis,not_located,,,,,,SL-andaman_and_nicobar_islands-brucellosis,pass_agreed
+Andaman and Nicobar Islands,scrub_typhus,not_located,,,,,,SL-andaman_and_nicobar_islands-scrub_typhus,pass_agreed
+Chandigarh,rabies,not_located,,,,,,SL-chandigarh-rabies,pass_agreed
+Chandigarh,brucellosis,not_located,,,,,,SL-chandigarh-brucellosis,pass_agreed
+Chandigarh,scrub_typhus,not_located,,,,,,SL-chandigarh-scrub_typhus,pass_agreed
+Dadra and Nagar Haveli and Daman and Diu,rabies,not_located,,,,,,SL-dadra_and_nagar_haveli_and_daman_and_diu-rabies,pass_agreed
+Dadra and Nagar Haveli and Daman and Diu,brucellosis,not_located,,,,,,SL-dadra_and_nagar_haveli_and_daman_and_diu-brucellosis,pass_agreed
+Dadra and Nagar Haveli and Daman and Diu,scrub_typhus,not_located,,,,,,SL-dadra_and_nagar_haveli_and_daman_and_diu-scrub_typhus,pass_agreed
+Delhi,rabies,not_located,,,,,,SL-delhi-rabies,pass_agreed
+Delhi,brucellosis,not_located,,,,,,SL-delhi-brucellosis,pass_agreed
+Delhi,scrub_typhus,not_located,,,,,,SL-delhi-scrub_typhus,pass_agreed
+Jammu and Kashmir,rabies,notified,"Notification SO-315 (J&K Official Gazette Extraordinary, Vol. 137, No. 8-d)",2024-05-29,state_jammu_and_kashmir_01,2,the Lieutenant Governor of Jammu and Kashmir hereby declares ‘Human Rabies’ as a ‘Notifiable Disease’ in the Union Territory of Jammu and Kashmir,SL-jammu_and_kashmir-rabies,pass_agreed
+Jammu and Kashmir,brucellosis,not_located,,,,,,SL-jammu_and_kashmir-brucellosis,pass_agreed
+Jammu and Kashmir,scrub_typhus,not_located,,,,,,SL-jammu_and_kashmir-scrub_typhus,pass_agreed
+Ladakh,rabies,notified,Notification S.O. 18 (File No: M-13/6/2025-OFFICE OF SNO(NPCCHH)/1281-88),2025-02-19,state_ladakh_01,1,the Lieutenant Governor of Union territory of Ladakh hereby declares 'Human Rabies' as a 'Notifiable Disease' in the Union territory of Ladakh,SL-ladakh-rabies,pass_agreed
+Ladakh,brucellosis,not_located,,,,,,SL-ladakh-brucellosis,pass_agreed
+Ladakh,scrub_typhus,not_located,,,,,,SL-ladakh-scrub_typhus,pass_agreed
+Lakshadweep,rabies,not_located,,,,,,SL-lakshadweep-rabies,pass_agreed
+Lakshadweep,brucellosis,not_located,,,,,,SL-lakshadweep-brucellosis,pass_agreed
+Lakshadweep,scrub_typhus,not_located,,,,,,SL-lakshadweep-scrub_typhus,pass_agreed
+Puducherry,rabies,not_located,,,,,,SL-puducherry-rabies,pass_agreed
+Puducherry,brucellosis,not_located,,,,,,SL-puducherry-brucellosis,pass_agreed
+Puducherry,scrub_typhus,not_located,,,,,,SL-puducherry-scrub_typhus,pass_agreed

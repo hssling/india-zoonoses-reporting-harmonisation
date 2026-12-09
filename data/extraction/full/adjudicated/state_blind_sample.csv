@@ -1,0 +1,22 @@
+state,disease_id,author_value,author_note,decision_entry
+Andaman and Nicobar Islands,brucellosis,not_located,No archived State instrument located.,author_direct
+Andaman and Nicobar Islands,scrub_typhus,not_located,No archived State instrument located.,author_direct
+Arunachal Pradesh,rabies,not_located,Only a news report was archived; no State instrument located.,author_direct
+Assam,brucellosis,not_located,The archived notice is leprosy-specific; no brucellosis instrument located.,author_direct
+Bihar,scrub_typhus,not_located,No archived State instrument located.,author_direct
+Dadra and Nagar Haveli and Daman and Diu,brucellosis,not_located,No archived State instrument located.,author_direct
+Goa,rabies,notified,"state_goa_01, pp. 3–4: the Goa Government “hereby declares the following diseases to be notified diseases”; item (10) is “Rabies”. No later archived instrument removes it.",author_direct
+Gujarat,scrub_typhus,not_located,No archived State instrument located.,author_direct
+Haryana,brucellosis,not_located,No archived State instrument located.,author_direct
+Himachal Pradesh,rabies,notified,"state_himachal_pradesh_01, p. 1: “declare Human Rabies as a notifiable disease”; the notification says it is in force at once and remains valid till further orders.",author_direct
+Jammu and Kashmir,rabies,notified,"state_jammu_and_kashmir_01, p. 2: the Lieutenant Governor “hereby declares ‘Human Rabies’ as a ‘Notifiable Disease’”; effective immediately and valid till further orders.",author_direct
+Karnataka,brucellosis,not_located,Archived rabies action plan and news report are not brucellosis instruments.,author_direct
+Ladakh,rabies,notified,"state_ladakh_01, p. 1: the Lieutenant Governor “hereby declares ‘Human Rabies’ as a ‘Notifiable Disease’” in Ladakh.",author_direct
+Madhya Pradesh,scrub_typhus,not_located,The archived M.P. Public Health Act §51 lists “typhus” generally but does not specifically settle whether it includes scrub typhus; the state_search_log records no scrub-typhus instrument located. Do not treat this ambiguous entry as legal absence.,author_direct
+Nagaland,brucellosis,not_located,The archived action plan concerns rabies; no brucellosis instrument located.,author_direct
+Puducherry,rabies,not_located,Only an undated web page was archived; no in-force State instrument located.,author_direct
+Puducherry,scrub_typhus,not_located,Only an undated web page was archived; no in-force complete list located.,author_direct
+Punjab,brucellosis,not_located,No archived State instrument located.,author_direct
+Rajasthan,scrub_typhus,not_located,"The archived third-party page concerns rabies, not scrub typhus; no State instrument located.",author_direct
+Uttarakhand,rabies,not_located,No archived State instrument located.,author_direct
+Uttarakhand,scrub_typhus,not_located,No archived State instrument located.,author_direct
